@@ -1,3 +1,9 @@
+## Android preview v0.1.13 — EAS submission accepted (2026-11-23)
+
+- Bumped `package.json` and `brand.config.json` to `0.1.13`; `app.config.js` Android `versionCode` to `13`. Resolved Expo config confirms package ID `com.admissionbd.app`, slug and EAS project ID are unchanged.
+- EAS internal Android `preview` APK build `5e0caa26-0b5b-47a5-b511-6a3f6e23d70b` was accepted and verified once as `IN_PROGRESS`. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/5e0caa26-0b5b-47a5-b511-6a3f6e23d70b). Cloud build status was not monitored after acceptance, per owner request.
+- Passed: 318 tests, TypeScript, lint, pack/content/assets validation, Expo dependency/config checks and `git diff --check`. No manual installation or physical Android visual QA is claimed for this version.
+
 ## Question visual asset reconstruction — complete (2026-11-23)
 
 - Completed and integrated 43 artworks: 17 RU-V, 21 RU Lokkho replacements, 5 CU placeholders; HSTU had no explicit image placeholder/reference in the available packs.

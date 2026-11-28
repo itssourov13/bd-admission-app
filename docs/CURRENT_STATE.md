@@ -1,3 +1,10 @@
+## Android preview v0.1.13 — submitted to EAS (2026-11-23)
+
+- Release version metadata: app / brand / package `0.1.13`, Android `versionCode 13`; `com.admissionbd.app`; existing Expo slug, EAS project ID and signing credentials retained.
+- EAS build `5e0caa26-0b5b-47a5-b511-6a3f6e23d70b`: internal Android `preview` APK; single post-submit verification returned `IN_PROGRESS` with the expected platform/profile/distribution/version/package tuple. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/5e0caa26-0b5b-47a5-b511-6a3f6e23d70b). Per owner instruction, no further status polling was done; APK artifact/finished status is not yet known.
+- All local release gates passed: 318/318 tests, TypeScript, lint, pack validation (230 / 14,579 / 0 errors), content build/check (231 / 16,407 / 29.64 MiB), assets (67 / 68 refs), Expo dependency check, resolved Expo config and `git diff --check`.
+- The build includes current RU/CU/HSTU explanation improvements and the reconstructed question-figure assets. No physical Android visual QA for v0.1.13 has been performed; representative QuestionCard figure inspection remains pending.
+
 ## Question visual assets — generated and integrated (2026-11-23)
 
 - Generated 43 source-mapped artworks (17 RU-V, 21 selected RU Lokkho replacements, 5 CU placeholders); 43 editable SVG masters and 43 app-compatible PNGs are preserved in the external visual-asset workspace.

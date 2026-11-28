@@ -4,19 +4,19 @@ This is the canonical, repeatable procedure for preparing and submitting Android
 
 ## Current submitted build
 
-- App version: `0.1.12`
-- Android versionCode: `12`
+- App version: `0.1.13`
+- Android versionCode: `13`
 - Application ID: `com.admissionbd.app`
 - Expo slug: `bd-admission-app`
 - EAS project: `16ba69b8-96d7-4856-a197-77acddebe1ec` (`@sk_king13/bd-admission-app`)
 - Profile / distribution / artifact: `preview` / `INTERNAL` / APK
 - EAS CLI used: `27.11.0`; Node: `22.23.1`; pnpm: `11.10.0`
-- Build ID: `32339eb3-cef2-45fa-b268-2917fecd82be`
-- Build page: [v0.1.12 Android preview](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/32339eb3-cef2-45fa-b268-2917fecd82be)
-- Final EAS status: **FINISHED**, completed 2026-11-22 at 05:52:33 UTC / 11:52:33 Asia/Dhaka.
-- APK artifact: [Download v0.1.12 APK](https://expo.dev/artifacts/eas/TMGMPfAQMCOrlZ4hKHmZSx-iDDCLjN57_FwM5zGA66Y.apk) (internal preview; artifact expiry 2026-12-06 at approximately 11:37 Asia/Dhaka).
-- Owner installed the APK and completed on-device checks, confirming the question-report feature works as expected. See [QA_CHECKLIST.md](QA_CHECKLIST.md).
-- The uploaded project archive was 36.6 MB. EAS reported `Uploaded to EAS 1m 4s`.
+- Build ID: `5e0caa26-0b5b-47a5-b511-6a3f6e23d70b`
+- Build page: [v0.1.13 Android preview](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/5e0caa26-0b5b-47a5-b511-6a3f6e23d70b)
+- EAS status at the single post-submit verification: **IN_PROGRESS** (2026-11-23 03:52:37 Asia/Dhaka). The build was accepted; cloud completion was not monitored further, per owner instruction.
+- APK artifact: not available at submission verification; obtain it from the EAS page after the cloud build finishes.
+- Uploaded project archive: 36.5 MB; EAS reported `Uploaded to EAS 2m 1s`.
+- The v0.1.12 completed APK and owner QA remain in [ANDROID_RELEASE.md](ANDROID_RELEASE.md) and [QA_CHECKLIST.md](QA_CHECKLIST.md) as historical evidence.
 
 For the complete release history and owner QA evidence, see [ANDROID_RELEASE.md](ANDROID_RELEASE.md), [HANDOFF.md](HANDOFF.md) and [QA_CHECKLIST.md](QA_CHECKLIST.md).
 

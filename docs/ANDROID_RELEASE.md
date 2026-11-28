@@ -1,4 +1,15 @@
-## Current Android preview — 2026-11-22 (v0.1.12; built, installed and owner-checked)
+## Current Android preview — 2026-11-23 (v0.1.13; submitted to EAS, cloud build not monitored)
+
+- Release metadata: Expo app / brand / package `0.1.13`, Android versionCode `13`; application ID `com.admissionbd.app`; EAS `preview` / `INTERNAL` APK. Existing Expo slug, EAS project ID `16ba69b8-96d7-4856-a197-77acddebe1ec` and EAS-managed Android signing identity are retained.
+- Release scope: newly completed RU/CU/HSTU explanation-quality content and 43 integrated question-artwork replacements (17 RU-V, 21 RU Lokkho, 5 CU). This is a content/asset release; no QuestionCard/UI/runtime/scoring implementation changes were introduced in this version-bump step.
+- Automated gates on Node 22.23.1: tests 318/318, TypeScript, lint, pack validation (230 packs / 14,579 questions / 0 errors), content build/check (231 packs / 16,407 questions / 29.64 MiB seed), question assets (67 files / 68 refs), Expo dependency check, resolved Expo config and `git diff --check` — all passed.
+- EAS Android preview build `5e0caa26-0b5b-47a5-b511-6a3f6e23d70b` was accepted. A single `build:view` verification confirmed **IN_PROGRESS**, platform ANDROID, profile `preview`, distribution `INTERNAL`, app version `0.1.13`, build version `13`, application ID `com.admissionbd.app`. [Open EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/5e0caa26-0b5b-47a5-b511-6a3f6e23d70b).
+- Archive upload: 36.5 MB; `Uploaded to EAS` completed in 2m 1s. Cloud build completion was intentionally not monitored further, per owner instruction. No APK artifact was available in the submission snapshot; download it from the EAS page after completion.
+- Physical Android install/visual QA for this version has not been performed or claimed. Representative QuestionCard figure rendering still needs owner/device inspection. This is an internal preview APK submission, not a production AAB or Google Play submission.
+
+---
+
+## Previous Android preview — 2026-11-22 (v0.1.12; built, installed and owner-checked)
 
 - Release metadata: Expo app / brand / package `0.1.12`, Android versionCode `12`; application ID `com.admissionbd.app`; EAS `preview` / `INTERNAL` APK. Existing Expo slug, EAS project ID `16ba69b8-96d7-4856-a197-77acddebe1ec` and EAS-managed Android signing identity are retained.
 - Feature scope: CU Bangla catalogue localization, Profile shortcut ordering, local question issue reports (SQLite v13), Profile list/detail/edit/delete, privacy-bounded versioned JSON export and native Android Sharesheet. Report action remains distinct from Standard Exam Flag for review.

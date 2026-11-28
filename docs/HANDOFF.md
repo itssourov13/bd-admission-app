@@ -1,3 +1,10 @@
+## Android preview v0.1.13 — submitted to EAS (2026-11-23)
+
+- Version metadata is `0.1.13` / Android `versionCode 13`; application ID `com.admissionbd.app`; existing Expo slug, EAS project and EAS-managed signing credentials retained.
+- Internal EAS Android `preview` APK submission was accepted: build `5e0caa26-0b5b-47a5-b511-6a3f6e23d70b`, verified once as `IN_PROGRESS`. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/5e0caa26-0b5b-47a5-b511-6a3f6e23d70b). Owner requested no monitoring after submission, so completion/artifact availability is intentionally unknown.
+- All local release gates passed: 318/318 tests, typecheck, lint, content/pack/assets validation, Expo dependency/config checks and diff check. Full summary: docs/ANDROID_RELEASE.md and docs/QA_CHECKLIST.md.
+- Do not claim APK install/device QA for v0.1.13 yet. Physical Android QuestionCard figure inspection remains pending.
+
 ## Question artwork integration — 2026-11-23
 
 The 43-item artwork campaign is integrated and all automated validation passed. Start with docs/QUESTION_VISUAL_ASSETS.md; the external working set and final question map live under /home/kali/gpt-workspace/bd-admission-app-data/visual-asset-workspace/. Only pending manual QA is representative physical Android QuestionCard viewing. No app runtime/UI logic changed. Do not re-import the old whole-question RU-V crops; the figure-only replacements and 3 false-positive removals are already in the content packs.

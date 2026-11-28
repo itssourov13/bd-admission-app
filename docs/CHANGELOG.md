@@ -1,3 +1,9 @@
+## 2026-11-23 — Android preview v0.1.13 submitted to EAS
+- Bumped app/brand/package version to `0.1.13` and Android `versionCode` to `13`; retained the existing application ID, Expo slug, EAS project and Android signing credentials.
+- Submitted the internal Android `preview` APK to EAS. Build `5e0caa26-0b5b-47a5-b511-6a3f6e23d70b` was confirmed `IN_PROGRESS` by one post-submit `build:view`; [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/5e0caa26-0b5b-47a5-b511-6a3f6e23d70b). Per owner instruction, no further cloud status monitoring was performed; this entry does not claim a finished build or available APK.
+- Release preflight passed: 318/318 tests, TypeScript, lint, 230-pack validation (0 errors), 231-pack content build/check (16,407 questions), 67 question assets / 68 refs, Expo dependency/config checks and `git diff --check`.
+- This release packages the latest RU/CU/HSTU explanation content and integrated question figures. Physical Android visual QA remains pending.
+
 ## 2026-11-23 — Question artwork reconstruction and integration
 - Generated 43 figure-only vector artworks (17 RU-V, 21 RU Lokkho, 5 CU) and integrated 43 mobile-sized PNGs into the offline question asset tree.
 - Removed 3 RU-V false-positive crop references and separated mixed prompt text from two Lokkho figures; replaced the five CU placeholder descriptions with linked art.
