@@ -95,3 +95,57 @@ The source archive remains at:
 /home/kali/gpt-workspace/bd-admission-app-data/ju/JU_Science_Full_Collection_FINAL_2026-11-22.zip
 
 This is a data-only staging audit. The app's dirty working-tree changes that pre-dated this task were intentionally left untouched. No production import, app code change, build, push, or release operation was performed.
+
+---
+
+## 2026-11-28 — Answer verification continuation checkpoint
+
+This section supersedes the 2026-11-27 interim counts above. Verification has continued in the external data workspace; it is still not complete for every question.
+
+### Current answer status
+
+| Result | Questions |
+|---|---:|
+| Total questions / packs | 7,253 / 86 |
+| Content accepted under the user's workflow policy | 7,253 |
+| Practice-ready (verified correct option) | **5,708** |
+| Verified no-correct-option (browse-only) | 159 |
+| Answer unverified (browse-only) | 1,314 |
+| Answer unknown (browse-only) | 72 |
+| Total unresolved (unverified + unknown) | **1,386** |
+| Total browse-only (including no-correct-option) | 1,545 |
+
+The 5,708 practice-ready count must not be conflated with the 5,867 verified dispositions: 159 of those dispositions certify that no printed option is correct and must remain outside practice mode.
+
+### Integrity and validation
+
+- 86 staging JSON packs parse; 7,253 unique question IDs.
+- Decision ledger: 7,253 rows; zero qID, answer-status, correct-option-ID or answer-disposition mismatches against staging JSON.
+- Answer-state invariant checks: pass (no malformed no-correct representation, no verified single-choice item with multiple keys, no verified multiple-choice item with fewer than two keys).
+- App question-pack validator: 86 packs, **0 errors, 1,362 warnings**. Warnings are retained as review signals, including unresolved answer keys/provisional keys and duplicate option text.
+- AI-generated explanations remain explanationSource=ai_generated and explanationVerification=unverified.
+- Original source ZIP remains unchanged: SHA-256 013cf622e691f6084684139a279084775fa2f91ba7718404ac4cc315376194f6.
+- Refreshed staging ZIP: 88 entries (86 JSON + report + policy), CRC pass, SHA-256 222fe345c93c25812323b098c6ff3ea9a909ba58c02533a869f3aae966a2836e.
+
+### Representative corrections and deferrals
+
+Independent calculations corrected previously stored answer keys where the old key contradicted the printed question (including Higher Mathematics parallel-line/circle problems and a Physics vector-angle problem). Defective stems or options were recorded as verified no-correct-option where mathematically justified. Duplicate-equivalent options, source conflicts, missing assumptions and OCR/formula defects remain unverified/unknown and browse-only. The full question-by-question evidence is in the external ANSWER_VERIFICATION_DECISIONS.csv ledger and each changed question's extractionNote.
+
+### External data-workspace documentation
+
+Updated files:
+- bd-admission-app-data/ju/verification-workspace/README.md
+- STAGING_SUMMARY.md
+- VERIFICATION_POLICY.md
+- CURRENT_PROGRESS_2026-11-28.md
+- FINAL_REPORT.md
+- HANDOFF.md
+- ANSWER_VERIFICATION_REVIEW_LOG_2026-11-28.md
+- CHANGELOG.md
+- refreshed staging ZIP
+
+### Import and scope boundary
+
+The earlier import-readiness blockers remain unresolved: overlapping JU/JU-U question IDs and ownership, existing batch/source IDs, explicit replacement and retirement semantics, importer preservation of QA/provenance fields, unconfigured exam rules, and distribution rights. **Do not import or release this staging ZIP yet.**
+
+No app source, database, installed APK, version, release metadata or production content was changed during this continuation. Only this audit document is being updated in the app repository; all other pre-existing dirty working-tree changes remain untouched. No push was performed.
