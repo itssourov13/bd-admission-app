@@ -73,7 +73,7 @@ Question, option, appearance, paper and source IDs must be stable within the bat
 
 ## Which questions are eligible for practice?
 
-Current implementation: the Flash/Standard practice pool is restricted to questions that have a **verified answer**, use the **single-choice** format, have at least two options, and identify at least one valid correct option. The schema can describe multiple-choice questions, but the current practice engine does not yet support them as eligible questions. This limitation is scheduled to be resolved in the shared app engine for all content origins under ADR-033; it is not a RU-only import feature.
+Current implementation: the scored Flash/Standard practice pool supports both **single-choice** and **multiple-choice** questions when the answer and content are verified, there are at least two options, and the correct-option count matches the question type. A multiple-choice submission is graded by exact set: missing a correct option or selecting an extra option makes the response incorrect. Verified no-correct-option records are never scored. The provisional review-candidate pool remains single-choice only; unverified multiple-choice items are browse-only until their full correct set is confirmed.
 
 A missing or uncertain answer must remain missing/uncertain. Never infer an official answer from memory or from an unverified key.
 

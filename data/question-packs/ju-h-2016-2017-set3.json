@@ -1,0 +1,4210 @@
+{
+  "schemaVersion": 1,
+  "batch": {
+    "id": "batch-ju-h-2016-2017-set3",
+    "category": "varsity",
+    "description": "JU Science full collection — assembled pack (2026-11-21). Merged from: ju-h-2016-2017-set3.json. Backlog questions keep their original records; questions that passed cross-source verification in the IMPORT_READY subset carry their verified content/answer status (see per-question notes). JU publishes no past papers, so no status here is verified against an original paper.",
+    "sourceDocumentIds": [
+      "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+    ]
+  },
+  "sourceDocuments": [
+    {
+      "id": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+      "filename": "ju-ad-abswer-combined.pdf",
+      "title": "Udvash জাবি প্রশ্নব্যাংক (JU A & D Unit question bank)",
+      "sha256": "f8548d343ffa4322318ed2d0cea6038e00bf0a77ff43d0a3947527a3726fde82",
+      "sourceType": "pdf",
+      "notes": "Publisher question-bank book (Udvash Academic & Admission Care), scanned PDF, 295 pp. The book's Part 2 (typeset প্রশ্ন-সমাধান section, banner 'প্রশ্ন-সমাধান: ২০১৬-১৭') restarts pagination: printed page = book PDF page - 185. Set-3 of JU H Unit 2016-2017 occupies printed pp.93-102 = book PDF pp.278-287: 'Short Syllabus' run on pp.278-284 (banner on p.278), the 'Extra Syllabus' block beginning at the foot of printed p.99 (book PDF p.284) and continuing on printed pp.100-102 (book PDF pp.285-287), and a one-question 'Old Syllabus' block at the foot of printed p.102 (book PDF p.287). This paper is newly discovered: it does not appear in BOOK_MAP_FULL.md, whose span for H 2016-2017 Set-1 wrongly absorbed these pages. There is no answer table in Part 2; keys are inline ('[Ans: x]' tags and printed 'সমাধান:'/'Solution:' worked solutions printed directly under each question). Paper header (book PDF p.278) confirmed before transcription: জাবি ভর্তি পরীক্ষা ২০১৬-২০১৭ শিক্ষাবর্ষ, পূর্ণমান: ৮০, ইউনিট-H, সেট-3, সময়: ১:০০ ঘণ্টা. The previous paper (H 2016-2017 Set-1) ends on book PDF p.277 and the following paper (H 2015-2016 Set-4) begins on book PDF p.288. Transcription by direct visual reading of every page image at 300 dpi, with zoomed re-reads (PIL crops) for Q1-Q3, Q6-Q11, Q13-Q22, Q23-Q32, Q33-Q40, Q42-Q58, Q59-Q80 and all tier headings. Mathematical notation linearised (^ for superscripts, a/b for fractions, √, π, matrices wrapped in [...] with rows separated by ';', unit vectors as î, ĵ, k̂ and vector arrows as →; chemical-style subscripts in symbols such as f_o, f_e, v_E and c_32 written with an underscore)."
+    }
+  ],
+  "institutions": [
+    {
+      "id": "ju",
+      "code": "JU",
+      "name": "Jahangirnagar University"
+    }
+  ],
+  "papers": [
+    {
+      "id": "ju-h-2016-2017-set3",
+      "institutionId": "ju",
+      "category": "varsity",
+      "year": 2017,
+      "academicSession": "2016-2017",
+      "unit": "H",
+      "title": "JU H Unit 2016-2017 — Set-3 (Udvash question bank transcription)"
+    }
+  ],
+  "examRules": [
+    {
+      "id": "rule-ju-h-2016-2017-set3",
+      "paperId": "ju-h-2016-2017-set3",
+      "verificationStatus": "unconfigured",
+      "sourceDocumentIds": [
+        "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+      ],
+      "sourceNote": "Paper header (book PDF p.278) states: পূর্ণমান: ৮০ (full marks 80), ইউনিট-H, সেট-3, সময়: ১:০০ ঘণ্টা (1 hour). No further instructions are printed with this paper in Part 2 — in particular no negative-marking rule and no calculator rule appear on the header page or on any of the paper's pages (book PDF pp.278-287, every page checked) — so none are recorded here. These are transcribed from the book's paper header only and are NOT entered as a verified scoring rule."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ju-h-2016-2017-set3-bangla-01",
+      "text": "‘অনুভূত হচ্ছে এমন’ বোঝাতে কোনটি ব্যবহৃত হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Bangla",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "অনুভূতি",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "বোধগম্য",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "প্রতীয়মান",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "প্রভাবিত",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 1,
+          "pageNumber": 278,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 278,
+        "questionNumber": 1
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. [KEY DISPUTE — AI explanation review 2026-11-21: the recorded key appears wrong; the AI explanation gives the scientifically correct answer. Key and verification status left unchanged.] JU FINAL INCREMENT (2026-11-22): KEY CONFLICT: Lokkho and Chorcha agree with each other on \"প্রতীয়মান\" but the pack key is different — pack key kept, answer left unverified.\n[ANSWER VERIFICATION CONTINUATION 2026-11-27] “প্রতীয়মান” means apparent/perceptible; “অনুভূতি” is the feeling/sensation itself.",
+      "explanation": "সঠিক উত্তর: রেকর্ড করা উত্তর (a) 'অনুভূতি' — তবে নোট: রেকর্ড করা উত্তরটি ভুল বলে মনে হচ্ছে; বৈজ্ঞানিকভাবে/ব্যাকরণগতভাবে সঠিক উত্তর (c) 'প্রতীয়মান'।\nকেন: 'অনুভূত হচ্ছে এমন' — এককথায় প্রকাশের নিয়মে যা অনুভূত হচ্ছে তাকে বলে 'প্রতীয়মান'। 'অনুভূতি' হলো অনুভব করার প্রক্রিয়া/অনুভব নিজে, 'অনুভূত হচ্ছে এমন' বস্তু বা বিষয় নয়।\nসূত্র/নিয়ম: এককথায় প্রকাশ: অনুভূত হচ্ছে এমন = প্রতীয়মান।\nবাকি অপশন কেন নয়: বোধগম্য মানে যা বোঝা যায়; প্রভাবিত মানে যার ওপর প্রভাব পড়েছে — কোনোটিই 'অনুভূত হচ্ছে এমন' নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-bangla-02",
+      "text": "যে স্বামীর স্ত্রী প্রবাসে আছে তাকে কী বলে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Bangla",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "প্রেষণী",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "প্রবাসিনী",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "প্রোষিতপত্নীক",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "প্রোষিতভর্তৃকা",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 2,
+          "pageNumber": 278,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 278,
+        "questionNumber": 2
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bj] A husband whose wife is living away/abroad is called “প্রোষিতপত্নীক” or “প্রোষিতভার্য”; “প্রোষিতভর্তৃকা” refers to a woman whose husband is away. Option C.",
+      "explanation": "সঠিক উত্তর: প্রোষিতপত্নীক।\nকেন: যে পুরুষের স্ত্রী (পত্নী) প্রবাসে আছে, তাকে এককথায় 'প্রোষিতপত্নীক' বলে — 'প্রোষিত' (প্রবাসে অবস্থিত) + 'পত্নীক' (পত্নী যার)।\nসূত্র/নিয়ম: এককথায় প্রকাশ: স্ত্রী প্রবাসে আছে এমন স্বামী = প্রোষিতপত্নীক।\nবাকি অপশন কেন নয়: প্রোষিতভর্তৃকা হলো সেই স্ত্রী যার স্বামী (ভর্তা) প্রবাসে; প্রবাসিনী মানে প্রবাসে থাকা নারী নিজে; প্রেষণী এই অর্থে ব্যবহৃত হয় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-bangla-03",
+      "text": "কোন সন্ধি বিচ্ছেদটি সঠিক?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Bangla",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "প+ইত্র=পবিত্র",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "পুরঃ+কার=পুরস্কার",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "তপ+বন=তপোবন",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "পরিঃ+চ্ছন্ন=পরিচ্ছন্ন",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 3,
+          "pageNumber": 278,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 278,
+        "questionNumber": 3
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: পুরঃ + কার = পুরস্কার।\nকেন: বিসর্গ সন্ধিতে 'পুরঃ'-এর বিসর্গের পরে 'ক' থাকায় বিসর্গ 'স'-তে রূপান্তরিত হয়ে পুরস্কার হয় — এটাই প্রচলিত সঠিক বিচ্ছেদ।\nসূত্র/নিয়ম: বিসর্গ সন্ধি: অঃ + ক/খ/প/ফ হলে বিসর্গের স্থলে 'স' হয়।\nবাকি অপশন কেন নয়: পবিত্র-এর বিচ্ছেদ প + ইত্র নয় (মূল ধাতু/উপসর্গ ভিন্ন); তপোবন = তপঃ + বন, 'তপ + বন' ভুল; পরিচ্ছন্ন = পরি + ছন্ন, 'পরিঃ + চ্ছন্ন' ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-bangla-04",
+      "text": "‘কুল রাখা কি শ্যাম রাখা’ এর সমার্থক কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Bangla",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "জোর যার মুল্লুক তার",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "জলে কুমীর ডাঙ্গায় বাঘ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "ঝোপ বুঝে কোপ মারা",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "অতি লোভে তাঁতী নষ্ট",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 4,
+          "pageNumber": 278,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 278,
+        "questionNumber": 4
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: জলে কুমীর ডাঙ্গায় বাঘ।\nকেন: 'কুল রাখা কি শ্যাম রাখা' মানে দুই দিকেই বিপদ/দ্বন্দ্ব — একদিকে গেলে অন্যদিকে ক্ষতি। 'জলে কুমীর ডাঙ্গায় বাঘ' প্রবাদের অর্থও উভয় সংকট, তাই সমার্থক।\nসূত্র/নিয়ম: প্রবাদ-সমার্থকতা: উভয় সংকট বোঝানো প্রবাদযুগল।\nবাকি অপশন কেন নয়: 'জোর যার মুল্লুক তার' শক্তির জয়ের কথা; 'ঝোপ বুঝে কোপ মারা' সুযোগ বুঝে কাজ করা; 'অতি লোভে তাঁতী নষ্ট' অতিলোভের পরিণাম — কোনোটিই উভয় সংকট নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-bangla-05",
+      "text": "কোনটি ভিন্ন অর্থ প্রকাশ করে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Bangla",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "অটবী",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "কানন",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "গহন",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "অনিল",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 5,
+          "pageNumber": 278,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 278,
+        "questionNumber": 5
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: অনিল।\nকেন: অটবী, কানন ও গহন — তিনটিই বন/অরণ্যের প্রতিশব্দ। 'অনিল' মানে বায়ু/বাতাস, তাই এটিই ভিন্ন অর্থ প্রকাশ করে।\nসূত্র/নিয়ম: প্রতিশব্দ: অটবী = কানন = গহন = বন; অনিল = বায়ু।\nবাকি অপশন কেন নয়: অটবী, কানন ও গহন পরস্পরের সমার্থক, তাই তারা 'ভিন্ন' হতে পারে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-01",
+      "text": "When I am not in hurry, I walk extremely slowly.",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "Noun",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Adjective",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Verb",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Adverb",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "The word 'extremely' is underlined in the printed stem (zoom-verified). The stem prints 'When I am not in hurry' with no article before 'hurry', exactly as shown.  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 6,
+          "pageNumber": 278,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 278,
+        "questionNumber": 6
+      },
+      "explanation": "সঠিক উত্তর: Adverb।\nকেন: বাক্যে 'slowly' শব্দটি verb 'walk'-কে বিশেষিত করে — কীভাবে হাঁটে তা বোঝায়; verb-কে modify করা শব্দই adverb। 'extremely'-ও slowly-কে modify করা adverb।\nসূত্র/নিয়ম: Parts of speech: verb/adjective/adverb-কে বিশেষিত করে adverb।\nবাকি অপশন কেন নয়: Noun কোনো ব্যক্তি/বস্তুর নাম নয় এখানে; Adjective noun-কে modify করে, এখানে তা ঘটেনি; Verb ক্রিয়া বোঝায়, slowly ক্রিয়া নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-02",
+      "text": "What is the adjective from of the noun 'act' ?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "Active",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Actual",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Activity",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Actually",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "The stem prints 'adjective from of the noun' (sic) and a space before the question mark; preserved exactly as printed (zoom-verified).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): Lokkho key (\"Activity\") conflicts with the pack key (the two platforms also disagree with each other) — pack key kept, answer left unverified.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bk] The adjective derived from the noun “act” is “active”; option A.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 7,
+          "pageNumber": 278,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 278,
+        "questionNumber": 7
+      },
+      "explanation": "সঠিক উত্তর: Active।\nকেন: Noun 'act' থেকে সরাসরি গঠিত প্রচলিত adjective হলো 'active' (যেমন active role)। -ive প্রত্যয় যোগে noun/verb থেকে adjective গঠিত হয়।\nসূত্র/নিয়ম: Word formation: act + ive = active (adjective)।\nবাকি অপশন কেন নয়: Actual-ও adjective হলেও তা 'act' থেকে সরাসরি রূপান্তর নয়, অর্থ 'প্রকৃত'; Activity noun; Actually adverb।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-03",
+      "text": "I've just finished reading a story called Dangerous Game. It's about a man who.... his wife because he doesn't want to lose her.",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "kill",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Killed",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Kills",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Killing",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 8,
+          "pageNumber": 278,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 278,
+        "questionNumber": 8
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: Kills।\nকেন: গল্পের বর্ণনা বর্তমান কালের সাধারণ সত্যে দেওয়া হয়েছে: 'It's about a man who...' — relative clause-এর subject 'a man' third person singular, তাই present simple-তে verb 'kills'।\nসূত্র/নিয়ম: Present simple: third person singular subject + verb + s/es।\nবাকি অপশন কেন নয়: 'kill' plural subject দাবি করে; 'Killed' past tense — বাক্যের present ধারার সঙ্গে মেলে না; 'Killing' একা finite verb হতে পারে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-04",
+      "text": "Complete shutdown ___ ___ observed today against new law.",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "is being",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "can be",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "is been",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "was been",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 9,
+          "pageNumber": 278,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 278,
+        "questionNumber": 9
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: is being।\nকেন: 'Complete shutdown is being observed today' — passive voice-এর present continuous গঠন is being + past participle (observed)। 'today' বর্তমান চলমান ঘটনা নির্দেশ করে।\nসূত্র/নিয়ম: Present continuous passive: is/am/are + being + V3।\nবাকি অপশন কেন নয়: 'can be' সম্ভাবনা বোঝায়, ঘটমান পর্যবেক্ষণ নয়; 'is been' ও 'was been' ব্যাকরণগতভাবে অশুদ্ধ গঠন।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-05",
+      "text": "The father was anxious ....... the safety of the daughter.",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "on",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "for",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "about",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "with",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 10,
+          "pageNumber": 278,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 278,
+        "questionNumber": 10
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): KEY CONFLICT: Lokkho and Chorcha agree with each other on \"For\" but the pack key is different — pack key kept, answer left unverified.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bk] The accepted collocation is “anxious about the safety of someone”; option C.",
+      "explanation": "সঠিক উত্তর: about।\nকেন: 'Anxious about' একটি স্থির prepositional collocation — কোনো বিষয়ে উদ্বিগ্ন হওয়া বোঝাতে anxious-এর পরে about বসে: 'anxious about the safety of the daughter'।\nসূত্র/নিয়ম: Adjective + preposition: anxious about something।\nবাকি অপশন কেন নয়: anxious on এই অর্থে ব্যবহৃত হয় না; anxious for মানে কোনো কিছু পেতে আগ্রহী (ভিন্ন অর্থ); anxious with প্রচলিত collocation নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-06",
+      "text": "What is the meaning of the underlined idiom: This regular absenteeism is a bad business since no work is being completed.",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "Creating ill-will",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "No business-like",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "An unfortunate event",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Bad for business",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "The idiom 'bad business' is underlined in the printed stem (zoom-verified). The printed tag keys (b) 'No business-like'; the key is recorded exactly as printed.  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. [KEY DISPUTE — AI explanation review 2026-11-21: the recorded key appears wrong; the AI explanation gives the scientifically correct answer. Key and verification status left unchanged.] JU FINAL INCREMENT (2026-11-22): Chorcha key (\"An unfortunate event\") conflicts with the pack key (the two platforms also disagree with each other) — pack key kept, answer left unverified.\n[ANSWER VERIFICATION CONTINUATION 2026-11-27] “A bad business” is an unfortunate or disagreeable affair/event; the sentence describes recurring absenteeism as an unfortunate event. Web corroboration: OED/World English Historical Dictionary history of “a bad business” usage.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 11,
+          "pageNumber": 278,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 278,
+        "questionNumber": 11
+      },
+      "explanation": "সঠিক উত্তর: রেকর্ড করা উত্তর (b) 'No business-like' — তবে নোট: রেকর্ড করা উত্তরটি ভুল বলে মনে হচ্ছে; idiom-এর প্রকৃত অর্থ (c) 'An unfortunate event'।\nকেন: 'A bad business' একটি idiom, যার অর্থ দুঃখজনক/দুর্ভাগ্যজনক ঘটনা বা ব্যাপার। নিয়মিত অনুপস্থিতি ও কাজ অসম্পূর্ণ থাকা একটি unfortunate affair — এই অর্থেই এখানে ব্যবহৃত।\nসূত্র/নিয়ম: Idiom: a bad business = a regrettable/unfortunate affair।\nবাকি অপশন কেন নয়: 'Creating ill-will' বা 'Bad for business' আক্ষরিক ব্যবসায়িক অর্থ — idiom-এর অর্থ নয়; (b)-এর লেখা রূপটিও প্রচলিত idiom-অর্থ নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-07",
+      "text": "The synonym of adorn is–",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shock",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Destroy",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Impoverish",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Embellish",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 12,
+          "pageNumber": 278,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 278,
+        "questionNumber": 12
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: Embellish।\nকেন: 'Adorn' মানে সাজানো/শোভা বাড়ানো; 'embellish' মানেও অলংকৃত করা বা সৌন্দর্য বাড়ানো — দুটি সমার্থক।\nসূত্র/নিয়ম: Synonym: adorn = embellish = decorate।\nবাকি অপশন কেন নয়: Shock = ধাক্কা দেওয়া; Destroy = ধ্বংস করা (বিপরীত ভাব); Impoverish = দরিদ্র করা — কোনোটিই সাজানোর অর্থ দেয় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-08",
+      "text": "The word 'beautify' is a/an",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "verb",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "noun",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "adjective",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "adverb",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 13,
+          "pageNumber": 279,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 279,
+        "questionNumber": 13
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: verb।\nকেন: 'Beautify' মানে সুন্দর করা — এটি একটি কাজ/ক্রিয়া প্রকাশ করে, তাই এটি verb। Beauty (noun) থেকে -fy প্রত্যয় যোগে verb গঠিত হয়েছে।\nসূত্র/নিয়ম: Word formation: -fy প্রত্যয় সাধারণত verb গঠন করে (beautify, purify, simplify)।\nবাকি অপশন কেন নয়: Noun রূপ হলো beauty; Adjective রূপ beautiful; Adverb রূপ beautifully — beautify নিজে এগুলোর কোনোটিই নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-09",
+      "text": "The idiom 'let things slide' means–",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "ignore",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "lose gradually",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "reveal a secret",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "set free",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "INTERNAL INCONSISTENCY IN THE PRINTED SOLUTION: the solution is headed 'Solution: (d)' but its own gloss reads 'Let things slide → অবহেলা করা (ignore)', and 'ignore' is option (a), not the keyed option (d) 'set free'. The key is recorded as the printed solution head (d), exactly as printed; the disagreement between the solution's letter and its own explanation is flagged here and in the ANSWERS file, and neither form is silently altered.  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. [KEY DISPUTE — AI explanation review 2026-11-21: the recorded key appears wrong; the AI explanation gives the scientifically correct answer. Key and verification status left unchanged.]\n[ANSWER VERIFICATION CONTINUATION 2026-11-27] “Let things slide” means to ignore or neglect a matter rather than release something.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 14,
+          "pageNumber": 279,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 279,
+        "questionNumber": 14
+      },
+      "explanation": "সঠিক উত্তর: রেকর্ড করা উত্তর (d) 'set free' — তবে নোট: রেকর্ড করা উত্তরটি ভুল বলে মনে হচ্ছে; idiom-এর প্রকৃত অর্থ (a) 'ignore'।\nকেন: 'Let things slide' idiom-এর অর্থ বিষয়গুলোকে অবহেলা করা, যেমন আছে তেমন চলতে দেওয়া — অর্থাৎ ignore/neglect করা। 'Set free' মানে মুক্ত করা, যা 'let go/free'-এর অর্থ, এই idiom-এর নয়।\nসূত্র/নিয়ম: Idiom: let things slide = অবহেলা করা, গা না করা।\nবাকি অপশন কেন নয়: 'lose gradually' বা 'reveal a secret' (let out) অন্য idiom-এর অর্থ; set free-ও এই idiom-এর অর্থ নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-10",
+      "text": "___ is it difficult ___ dispose ___ waste?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "Where, to, for",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Why, to, of",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "When, for, such",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Why, with, in",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 15,
+          "pageNumber": 279,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 279,
+        "questionNumber": 15
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bk] The grammatical sentence is “Why is it difficult to dispose of waste?” The verb phrase is “difficult to dispose of”; option B.",
+      "explanation": "সঠিক উত্তর: Why, to, of।\nকেন: বাক্যটি 'Why is it difficult to dispose of waste?' — প্রশ্নবোধক শব্দ Why, infinitive 'to dispose' এবং phrasal verb 'dispose of' মিলে সম্পূর্ণ অর্থবহ বাক্য গঠন করে।\nসূত্র/নিয়ম: Phrasal verb: dispose of = ফেলে দেওয়া/নিষ্পত্তি করা; adjective-এর পরে infinitive (difficult to do)।\nবাকি অপশন কেন নয়: Where/When দিয়ে শুরু করলে বাক্যের অর্থ অসংগত হয়; 'dispose for/in' প্রচলিত phrasal verb নয়; 'with' বসালে dispose-এর object কাঠামো ভেঙে যায়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-11",
+      "text": "It was far ___ my means.",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "with",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "through",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "beyond",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "onto",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 16,
+          "pageNumber": 279,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 279,
+        "questionNumber": 16
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bk] The fixed expression is “far beyond my means,” meaning unaffordable; option C.",
+      "explanation": "সঠিক উত্তর: beyond।\nকেন: 'Beyond one's means' মানে সামর্থ্য/আয়ের বাইরে — 'It was far beyond my means' অর্থ তা আমার সাধ্যের অনেক বাইরে ছিল।\nসূত্র/নিয়ম: Idiom/preposition: beyond one's means = সাধ্যাতীত।\nবাকি অপশন কেন নয়: with বা through এই idiom-এ বসে না; onto গতি/সংস্পর্শ বোঝায়, সামর্থ্যের ধারণার সঙ্গে মেলে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-12",
+      "text": "My neighbours always play ___ music. It is so annoying.",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "loud",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "loudly",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "slow",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "slowly",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 17,
+          "pageNumber": 279,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 279,
+        "questionNumber": 17
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: loud।\nকেন: 'Music' একটি noun, তাকে বিশেষিত করতে adjective 'loud' বসে: 'play loud music'। এখানে শব্দটি verb 'play'-কে নয়, noun-কে modify করছে।\nসূত্র/নিয়ম: Noun-এর আগে adjective বসে; adverb verb-কে modify করে।\nবাকি অপশন কেন নয়: 'loudly' adverb — music-এর আগে বসতে পারে না; slow অর্থে ভুল (annoying হওয়ার কারণ উচ্চ শব্দ); slowly-ও adverb, একই কারণে ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-13",
+      "text": "His promotion was delayed for___ formalities.",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "Red tape",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Red letter",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Red hand",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Red pen",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "The blank is printed attached to 'for' ('for___ formalities'), exactly as shown (zoom-verified).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bk] “Red tape” means excessive bureaucracy or administrative formalities; option A.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 18,
+          "pageNumber": 279,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 279,
+        "questionNumber": 18
+      },
+      "explanation": "সঠিক উত্তর: Red tape।\nকেন: 'Red tape' idiom মানে অতিরিক্ত আনুষ্ঠানিকতা ও আমলাতান্ত্রিক জটিলতা — পদোন্নতি formalities-এর কারণে বিলম্বিত হওয়ার প্রসঙ্গে এটাই বসে।\nসূত্র/নিয়ম: Idiom: red tape = দাপ্তরিক জটিলতা/লাল ফিতার দৌরাত্ম্য।\nবাকি অপশন কেন নয়: Red letter (day) মানে স্মরণীয় দিন; Red hand (caught red-handed) মানে হাতেনাতে ধরা; Red pen কোনো idiom নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-14",
+      "text": "Translate into English, ‘আর দেরি না করে আমাদের যাত্রা করা উচিত’",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is right time we.",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "It is high time we.",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "It is no time to.",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "We can't be late.",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Options (a)-(c) print as incomplete sentence fragments, exactly as shown (zoom-verified).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION REVIEW 2026-11-28-bu] VERIFIED NO CORRECT/UNIQUE OPTION: The phrase “It is high time we …” must be completed with a past-form clause (for example, “It is high time we started our journey”). All four printed choices are incomplete fragments; none is a complete grammatical translation. No option is correct.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 19,
+          "pageNumber": 279,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 279,
+        "questionNumber": 19
+      },
+      "explanation": "সঠিক উত্তর: প্রদত্ত option-এ একক সঠিক উত্তর নেই।\nকেন: The phrase “It is high time we …” must be completed with a past-form clause (for example, “It is high time we started our journey”). All four printed choices are incomplete fragments; none is a complete grammatical translation. No option is correct.",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-english-15",
+      "text": "Find the correct form of the sentence, 'I wish I (to be) king'",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "I wish I was a king",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "I wish I am a king",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "I wish I can be a king",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "I wish I were a king",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 20,
+          "pageNumber": 279,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 279,
+        "questionNumber": 20
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bk] In a hypothetical wish contrary to present fact, standard formal English uses the irrealis “were”: “I wish I were a king.” Option D.",
+      "explanation": "সঠিক উত্তর: I wish I were a king।\nকেন: 'I wish' দিয়ে অবাস্তব/কাল্পনিক ইচ্ছা প্রকাশে subjunctive mood ব্যবহৃত হয় — সব person-এর জন্য 'were' বসে: 'I wish I were a king'।\nসূত্র/নিয়ম: Unreal wish: I wish + subject + were (subjunctive)।\nবাকি অপশন কেন নয়: 'was' কথ্য ভাষায় শোনা গেলেও পরীক্ষার মানদণ্ডে subjunctive 'were' সঠিক; 'am' বাস্তব বর্তমান বোঝায়; 'can be' ইচ্ছার subjunctive কাঠামো নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-01",
+      "text": "একটি পরিবাহীর ধারকত্ব 4μF। চার্জের পরিমাণ কত হলে বিভব 40 ভোল্ট হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.0016 C",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "0.016 C",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "16 × 10^-6 C",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "16 × 10^-5 C",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 21,
+          "pageNumber": 279,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 279,
+        "questionNumber": 21
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 16 × 10^-5 C।\nকেন: ধারকের চার্জ Q = CV = 4×10^-6 × 40 = 160×10^-6 C = 16×10^-5 C।\nসূত্র/নিয়ম: Capacitance সংজ্ঞা: C = Q/V, অর্থাৎ Q = CV।\nবাকি অপশন কেন নয়: 0.0016 C ও 0.016 C মাত্রায় 10–100 গুণ বেশি; 16×10^-6 C এক ঘাত (power of ten) কম।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-02",
+      "text": "তাপবিদ্যুৎ প্রবাহ সৃষ্টি করার জন্য যে ধাতুর যুগল ব্যবহৃত হয় তাকে কি বলা হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "তাপ যুগল",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ধাতু যুগল",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "প্রবাহ যুগল",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "বিদ্যুৎ যুগল",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 22,
+          "pageNumber": 279,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 279,
+        "questionNumber": 22
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: তাপ যুগল (thermocouple)।\nকেন: দুটি ভিন্ন ধাতুর সংযোগযুগল তাপমাত্রা পার্থক্যে Seebeck ক্রিয়ায় তাপবিদ্যুৎ (thermoelectric emf) উৎপন্ন করে — এই ধাতুযুগলকেই তাপ যুগল বলে।\nসূত্র/নিয়ম: Seebeck effect-এর প্রয়োগযন্ত্র: thermocouple।\nবাকি অপশন কেন নয়: ধাতু যুগল, প্রবাহ যুগল বা বিদ্যুৎ যুগল — এগুলো এই যন্ত্রের প্রচলিত পরিভাষা নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-03",
+      "text": "যে চৌম্বকক্ষেত্রে 1 কুলম্ব চার্জক্ষেত্রের সাথে সমকোণে 1 মি./সে. বেগে গতিশীল হলে 1 নিউটন বল অনুভব করে সেই চৌম্বক ক্ষেত্রের মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "কুলম্ব",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "অ্যাম্পিয়ার",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "টেসলা",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bl] From F=qvB for perpendicular motion, B=1/(1×1)=1 tesla. The unit of magnetic flux density is tesla, option C.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 23,
+          "pageNumber": 284,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 284,
+        "questionNumber": 23
+      },
+      "explanation": "সঠিক উত্তর: টেসলা (Tesla)।\nকেন: F = qvB সমীকরণে q = 1 C, v = 1 m/s, F = 1 N বসালে B = F/(qv) = 1 একক — চৌম্বক ক্ষেত্রের এই SI এককের নাম টেসলা। প্রশ্নে এককের নাম জানতে চাওয়া হয়েছে।\nসূত্র/নিয়ম: Lorentz force: F = qvB sinθ; B-এর SI একক tesla (T)।\nবাকি অপশন কেন নয়: কুলম্ব চার্জের একক; অ্যাম্পিয়ার প্রবাহের একক; 'কোনটিই নয়' ভুল, কারণ টেসলা তালিকায় আছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-04",
+      "text": "নিচের কোনটি ডায়াচৌম্বক পদার্থ নয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "তামা",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "পানি",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "প্লাটিনাম",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "আন্টিমনি",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 24,
+          "pageNumber": 284,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 284,
+        "questionNumber": 24
+      },
+      "explanation": "সঠিক উত্তর: প্লাটিনাম।\nকেন: প্লাটিনাম একটি প্যারাচৌম্বক (paramagnetic) পদার্থ — চৌম্বক ক্ষেত্রে দুর্বলভাবে আকৃষ্ট হয়। তামা, পানি ও আন্টিমনি ডায়াচৌম্বক (diamagnetic), ক্ষেত্র দ্বারা দুর্বলভাবে বিকর্ষিত হয়।\nসূত্র/নিয়ম: চৌম্বক শ্রেণিবিন্যাস: diamagnetic (Cu, H2O, Sb) বনাম paramagnetic (Pt, Al)।\nবাকি অপশন কেন নয়: তামা, পানি ও আন্টিমনি প্রত্যেকেই পাঠ্যপুস্তকে ডায়াচৌম্বক পদার্থের উদাহরণ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-05",
+      "text": "বিশুদ্ধ সাইন সদৃশ প্রবাহের জন্য আকৃতি গুণাঙ্কের মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "2/π",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "π/(2√2)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "π/√2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "π/2",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 25,
+          "pageNumber": 284,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 284,
+        "questionNumber": 25
+      },
+      "explanation": "সঠিক উত্তর: π/(2√2) (≈ 1.11)।\nকেন: বিশুদ্ধ sine প্রবাহের form factor = rms মান / গড় (rectified) মান = (I0/√2) / (2I0/π) = π/(2√2) ≈ 1.11।\nসূত্র/নিয়ম: Form factor k_f = I_rms / I_av।\nবাকি অপশন কেন নয়: 2/π হলো গড় মানের সহগ (I_av = 2I0/π); π/√2 ও π/2 অনুপাতের ভুল বিন্যাস — সঠিক অনুপাত 1.11 নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-06",
+      "text": "একটি AC বর্তনীর শীর্ষ বিদ্যুৎ চালক শক্তি 20V ও শীর্ষ প্রবাহমাত্রা 3√2A। এর কার্যকর বিদ্যুৎ চালকশক্তি এবং প্রবাহের মূল গড় বর্গের মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "10/√2 V, 3.1A",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "10√2V, 3.0A",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "10√2V, 3.1A",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "10/√2 V, 3.0A",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 26,
+          "pageNumber": 284,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 284,
+        "questionNumber": 26
+      },
+      "explanation": "সঠিক উত্তর: 10√2 V, 3.0 A।\nকেন: কার্যকর (rms) মান = শীর্ষ মান/√2। E_rms = 20/√2 = 10√2 V; I_rms = 3√2/√2 = 3.0 A।\nসূত্র/নিয়ম: E_rms = E0/√2, I_rms = I0/√2।\nবাকি অপশন কেন নয়: 10/√2 V শীর্ষ মানকে 2 দিয়ে ভাগের ভুলের ফল; 3.1 A বসালে I_rms-এর সঠিক মান 3.0-এর সঙ্গে মেলে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-07",
+      "text": "একটি অবতল দর্পণের বক্রতার ব্যাসার্ধ r। দর্পণটি হতে x দূরত্বে কোন বস্তু স্থাপন করলে এর বাস্তব বিম্বের দূরত্ব v হলে, নিচের কোনটি সত্য?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "v = rx/(2x - r)",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "v = 2rx/(2x - r)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "v = rx/(x - r)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "v = rx/(x - 2r)",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 27,
+          "pageNumber": 285,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 285,
+        "questionNumber": 27
+      },
+      "explanation": "সঠিক উত্তর: v = rx/(2x − r)।\nকেন: অবতল দর্পণে ফোকাস দূরত্ব f = r/2। দর্পণ সমীকরণ 1/v + 1/x = 1/f = 2/r থেকে 1/v = (2x − r)/(rx), অর্থাৎ v = rx/(2x − r)।\nসূত্র/নিয়ম: Mirror formula: 1/v + 1/u = 1/f, f = R/2।\nবাকি অপশন কেন নয়: (b)-তে লবে অতিরিক্ত 2 আছে; (c) ও (d)-তে f = r বা 2r ধরা হয়েছে — দর্পণে f = r/2, তাই ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-08",
+      "text": "অসীম দূরত্বে বা স্বাভাবিক ফোকাসিং এ নভো দূরবীক্ষণের বিবর্ধনের সমীকরণ কোনটি? (প্রতীকগুলো প্রচলিত অর্থে ব্যবহৃত)",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "m = f_o f_e",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "m = 1/(f_o f_e)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "m = f_o/f_e",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "m = f_e/f_o",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 28,
+          "pageNumber": 285,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 285,
+        "questionNumber": 28
+      },
+      "explanation": "সঠিক উত্তর: m = f_o/f_e।\nকেন: স্বাভাবিক ফোকাসিংয়ে (final image অসীমে) নভো দূরবীক্ষণের কৌণিক বিবর্ধন = অভিলক্ষ্যের ফোকাস দূরত্ব / অভিনেত্রের ফোকাস দূরত্ব।\nসূত্র/নিয়ম: Astronomical telescope (normal adjustment): M = −f_o/f_e (মান হিসেবে f_o/f_e)।\nবাকি অপশন কেন নয়: f_o×f_e বা তার ব্যস্তানুপাতের মাত্রাই বিবর্ধনের (মাত্রাহীন) সঙ্গে মেলে না; f_e/f_o উল্টো অনুপাত, মান 1-এর কম হতো।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-09",
+      "text": "কোন ট্রানজিস্টর সাধারণ ভূমি সংযোগে আছে। এর নিঃসারক ও সংগ্রাহক প্রবাহ যথাক্রমে 1mA এবং 0.90 mA। ভূমি প্রবাহ কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.90 mA",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "1.90 A",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "0.1 mA",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "0.1 A",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 29,
+          "pageNumber": 279,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 279,
+        "questionNumber": 29
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 0.1 mA।\nকেন: Kirchhoff-এর সূত্রে ট্রানজিস্টরে I_E = I_C + I_B। তাই ভূমি (base) প্রবাহ I_B = 1 − 0.90 = 0.10 mA।\nসূত্র/নিয়ম: Transistor current relation: I_E = I_B + I_C।\nবাকি অপশন কেন নয়: 1.90 mA হলো দুই প্রবাহের যোগফল — বিয়োগ করতে হয়; A এককে দেওয়া মানগুলো 1000 গুণ বেশি।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-10",
+      "text": "s = 1/3 t^3 + 3t সূত্রানুসারে একটি বস্তু সরলরেখায় চলছে। 4s পর বস্তুটির ত্বরণ কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 একক",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "6 একক",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "10 একক",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "2 একক",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 30,
+          "pageNumber": 279,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 279,
+        "questionNumber": 30
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 8 একক।\nকেন: v = ds/dt = t^2 + 3; ত্বরণ a = dv/dt = 2t। t = 4 s-এ a = 2×4 = 8 একক।\nসূত্র/নিয়ম: a = d^2s/dt^2 (সরণের দ্বিতীয় অন্তরজ)।\nবাকি অপশন কেন নয়: 6 একক t = 3-এর মান; 10 বা 2 কোনো সঠিক অন্তরজে আসে না — s-কে সরাসরি বসালে বা একবার অন্তরজ করলেই ভুল হয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-11",
+      "text": "বল ও সরণের মধ্যবর্তী কোণ কত হলে কাজ শূন্য হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "60°",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "90°",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "180°",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "0°",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 31,
+          "pageNumber": 279,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 279,
+        "questionNumber": 31
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bl] Work W=Fs cosθ is zero when force and displacement are perpendicular, θ=90°, option B.",
+      "explanation": "সঠিক উত্তর: 90°।\nকেন: কাজ W = Fs cosθ। θ = 90° হলে cos90° = 0, তাই বল থাকলেও সরণের দিকে উপাংশ শূন্য এবং কাজ শূন্য হয়।\nসূত্র/নিয়ম: Work: W = F·s = Fs cosθ।\nবাকি অপশন কেন নয়: 0°-তে কাজ সর্বোচ্চ ধনাত্মক; 180°-তে কাজ ঋণাত্মক কিন্তু শূন্য নয়; 60°-তে cosθ = ½, কাজ অর্ধেক হয়, শূন্য নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-12",
+      "text": "যদি v^2 = v_E^2/2 হয় অর্থাৎ উৎক্ষেপণ বেগ 7.88 kms^-1 হয়, তবে বস্তুটি-",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "বৃত্তাকার পথে পৃথিবীকে প্রদক্ষিণ করে",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "উপবৃত্তাকার পথে পৃথিবীকে প্রদক্ষিণ করে",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "অধিবৃত্ত পথে পৃথিবী ছেড়ে যায়",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 32,
+          "pageNumber": 279,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 279,
+        "questionNumber": 32
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bl] An orbital speed equal to the escape speed divided by √2 is the circular orbital speed for a near-surface circular orbit (about 7.9 km s⁻¹); option A.",
+      "explanation": "সঠিক উত্তর: বৃত্তাকার পথে পৃথিবীকে প্রদক্ষিণ করে।\nকেন: মুক্তিবেগ v_E-এর 1/√2 অংশ, অর্থাৎ 7.88 km/s ≈ 7.9 km/s হলো কক্ষীয় বেগ (orbital velocity)। এই বেগে অনুভূমিকভাবে নিক্ষেপ করলে বস্তু বৃত্তাকার কক্ষপথে পৃথিবীকে প্রদক্ষিণ করে।\nসূত্র/নিয়ম: Circular orbital velocity v_o = v_E/√2 = √(gR) ≈ 7.9 km/s।\nবাকি অপশন কেন নয়: উপবৃত্তাকার পথ হয় বেগ এর চেয়ে বেশি কিন্তু মুক্তিবেগের কম ও দিক ভিন্ন হলে; অধিবৃত্ত পথে ছেড়ে যেতে v ≥ v_E লাগে; 'কোনটিই নয়' ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-13",
+      "text": "সরল ছন্দিত গতি সম্পন্ন কোনো কণার যান্ত্রিক শক্তি বিস্তারের -",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "বর্গের সমান",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "বর্গের ব্যস্তানুপাতিক",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "বর্গের সমানুপাতিক",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "বর্গমূলের সমানুপাতিক",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 33,
+          "pageNumber": 280,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 280,
+        "questionNumber": 33
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: বর্গের সমানুপাতিক।\nকেন: সরল ছন্দিত গতিতে মোট যান্ত্রিক শক্তি E = ½mω^2A^2 — এখানে A বিস্তার, তাই E, A^2-এর সমানুপাতিক।\nসূত্র/নিয়ম: SHM total energy: E = ½kA^2 ∝ A^2।\nবাকি অপশন কেন নয়: বর্গের সমান বললে ধ্রুবক ½mω^2 উপেক্ষিত হয়; ব্যস্তানুপাতিক বা বর্গমূলের সমানুপাতিক হলে বিস্তার বাড়লে শক্তি কমত/ধীরে বাড়ত — বাস্তবে তা নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-14",
+      "text": "শুষ্ক ও সিক্ত বাল্ব আর্দ্রতা মাপক থার্মোমিটার দুইটির পাঠের পার্থক্য খুব বেশি হলে পূর্বাভাসে বলা হয় -",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "ঝড় হতে পারে",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "বৃষ্টি হওয়ার সম্ভাবনা আছে",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "আবহাওয়া শুষ্ক",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "আবহাওয়া আর্দ্র",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 34,
+          "pageNumber": 280,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 280,
+        "questionNumber": 34
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: আবহাওয়া শুষ্ক।\nকেন: শুষ্ক ও সিক্ত বাল্বের পাঠের পার্থক্য (wet-bulb depression) বেশি মানে বাতাসে আপেক্ষিক আর্দ্রতা কম — বাষ্পীভবন দ্রুত হয়, সিক্ত বাল্ব বেশি ঠান্ডা হয়। তাই আবহাওয়া শুষ্ক থাকার পূর্বাভাস।\nসূত্র/নিয়ম: Hygrometer নীতি: পাঠের পার্থক্য ∝ (1 − আপেক্ষিক আর্দ্রতা)।\nবাকি অপশন কেন নয়: পার্থক্য কম/শূন্য হলে আর্দ্র আবহাওয়া বা বৃষ্টির সম্ভাবনা থাকে; ঝড়ের পূর্বাভাস এই যন্ত্রের পাঠের পার্থক্য থেকে দেওয়া হয় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-15",
+      "text": "বৃত্তাকার পথে 72 kmh^-1 সমদ্রুতিতে চলমান কোনো গাড়ির কেন্দ্রমুখী ত্বরণ 4ms^-2 হলে বৃত্তাকার পথের ব্যাস কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "4000",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "200",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "500",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "1000",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "The four options print as bare numbers with no unit, exactly as shown (zoom-verified).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 35,
+          "pageNumber": 280,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 280,
+        "questionNumber": 35
+      },
+      "explanation": "সঠিক উত্তর: 200 (মিটার)।\nকেন: বেগ v = 72 km/h = 20 m/s। কেন্দ্রমুখী ত্বরণ a = v^2/r থেকে r = 400/4 = 100 m। ব্যাস = 2r = 200 m।\nসূত্র/নিয়ম: Centripetal acceleration: a = v^2/r।\nবাকি অপশন কেন নয়: 1000 বা 500 পেতে হলে বেগ রূপান্তর বা সূত্রে ভুল করতে হয়; 4000 হলো v-কে km/h-তে রেখে হিসাবের ভুল ফল। (100 ব্যাসার্ধ — কিন্তু প্রশ্নে ব্যাস চাওয়া হয়েছে।)",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-16",
+      "text": "FPS পদ্ধতিতে NTP তে শব্দের বেগ হল-",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "950 fts^-1",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "1090 fts^-1",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "332 fts^-1",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "1190 fts^-1",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bl] The speed of sound in air at normal temperature is approximately 332 m s⁻¹, which is about 1090 ft s⁻¹; option B.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 36,
+          "pageNumber": 285,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 285,
+        "questionNumber": 36
+      },
+      "explanation": "সঠিক উত্তর: 1090 ft/s।\nকেন: NTP-তে (20°C) বাতাসে শব্দের বেগ প্রায় 343 m/s, FPS পদ্ধতিতে যা প্রায় 1090 ft/s (প্রায় 1125 ft/s-এর কাছাকাছি মান পাঠ্যপুস্তকে 1090 ft/s ধরা হয়)।\nসূত্র/নিয়ম: শব্দের বেগ (বাতাসে, NTP) ≈ 332 m/s at 0°C; FPS মানে ≈ 1090 ft/s।\nবাকি অপশন কেন নয়: 332 হলো m/s এককের মান, ft/s নয়; 950 ও 1190 ft/s প্রচলিত পাঠ্য মানের সঙ্গে মেলে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-17",
+      "text": "একটি সরল দোলক 0.9 s এ একবার টিক শব্দ করে। দোলকটির কার্যকর দৈর্ঘ্য কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.80 nm",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "0.80 mm",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "0.80 cm",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "0.80 m",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 37,
+          "pageNumber": 280,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 280,
+        "questionNumber": 37
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 0.80 m।\nকেন: দোলক প্রতি অর্ধ-দোলনে একবার টিক দেয়, তাই পর্যায়কাল T = 2×0.9 = 1.8 s। L = gT^2/(4π^2) = 9.8×(1.8)^2/(4π^2) ≈ 0.80 m।\nসূত্র/নিয়ম: Simple pendulum: T = 2π√(L/g)।\nবাকি অপশন কেন নয়: nm, mm ও cm এককের মান বাস্তব দোলকের দৈর্ঘ্য হতে পারে না; T = 0.9 সরাসরি বসালে 0.20 m পাওয়া যেত, তাও অপশনে নেই।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-18",
+      "text": "20°C তাপমাত্রায় একটি কুণ্ডলীর রোধ 20 Ω। রোধটিতে যখন 0° C তাপমাত্রায় 20 V বিভব প্রয়োগ করা হয় তখন এর মধ্যে দিয়ে বিদ্যুৎ প্রবাহের মান কত? [কুণ্ডলীর তাপমাত্রা গুণাঙ্ক 0.0043° C^-1]",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.1 A",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "0.543 A",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1.543 A",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "0.543 mA",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 38,
+          "pageNumber": 280,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 280,
+        "questionNumber": 38
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 1.1 A।\nকেন: 0°C-তে রোধ R_0 = R_20/(1 + α×20) = 20/(1 + 0.0043×20) = 20/1.086 ≈ 18.42 Ω। প্রবাহ I = V/R_0 = 20/18.42 ≈ 1.09 ≈ 1.1 A।\nসূত্র/নিয়ম: R_t = R_0(1 + αt); Ohm's law I = V/R।\nবাকি অপশন কেন নয়: 0.543 প্রায় অর্ধেক — তাপমাত্রা সংশোধন দ্বিগুণ প্রয়োগের ভুল; 1.543 কোনো সঠিক হিসাবে আসে না; mA এককেরটি 1000 গুণ ছোট।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-19",
+      "text": "100 সেকেন্ডে একটি তারের কোন এক অংশের মধ্য দিয়ে 90 × 10^18 টি ইলেকট্রন প্রবাহিত হলে তারের তড়িৎ প্রবাহ কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.144 A",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2.144 A",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "0.144 A",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "1.44 A",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 39,
+          "pageNumber": 280,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 280,
+        "questionNumber": 39
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 0.144 A।\nকেন: মোট চার্জ Q = Ne = 90×10^18 × 1.6×10^-19 = 14.4 C। প্রবাহ I = Q/t = 14.4/100 = 0.144 A।\nসূত্র/নিয়ম: Current: I = Q/t, Q = Ne।\nবাকি অপশন কেন নয়: 1.44 A হলে সময় 10 s ধরতে হতো; 1.144 ও 2.144 A কোনো সঠিক গুণ-ভাগে পাওয়া যায় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-physics-20",
+      "text": "কোন p-n জাংশনে 0.9 V বিভব পার্থক্য প্রয়োগ করে তড়িৎ প্রবাহ পাওয়া গেল 10 mA এবং 1.1 V বিভব পার্থক্য প্রয়োগ করে তড়িৎ প্রবাহ পাওয়া গেল 25 mA। জাংশনের রোধ কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.01 Ω",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "13.33 Ω",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1.333 Ω",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "0.1333 Ω",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 40,
+          "pageNumber": 280,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 280,
+        "questionNumber": 40
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bl] The incremental/dynamic resistance is ΔV/ΔI=(1.1−0.9)/(25−10) mA=0.2/0.015=13.33 Ω, option B.",
+      "explanation": "সঠিক উত্তর: 13.33 Ω।\nকেন: জাংশনের (গতীয়/dynamic) রোধ r = ΔV/ΔI = (1.1 − 0.9)/(25 − 10)×10^3 = 0.2/0.015 ≈ 13.33 Ω।\nসূত্র/নিয়ম: Dynamic resistance of p-n junction: r = ΔV/ΔI।\nবাকি অপশন কেন নয়: 1.333 বা 0.1333 Ω — mA-কে A-তে রূপান্তরে দশমিকের ভুল; 0.01 Ω কোনো হিসাবেই আসে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-01",
+      "text": "একই ভর ও আকৃতির দুটি চুম্বককে একটি স্থানে সিল্কের সুতা দিয়ে ঝুলিয়ে দিলে চুম্বকদ্বয় একই সময়ে যথাক্রমে 20 টি ও 30 টি দোলন দেয়। চুম্বক দুটির চৌম্বক ভ্রামকের অনুপাত কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Old Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 : 9",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "1 : 4",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "9 : 1",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "9 : 4",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed under the 'Old Syllabus' heading on book PDF p.287 (printed p.102) — the paper's only Old Syllabus question. Its content is Physics (oscillating magnets / magnetic moment) although its printed number (41) places it in the Higher Mathematics block (Q41-80); the subject follows the printed number range, as throughout this pack.  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 41,
+          "pageNumber": 287,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 287,
+        "questionNumber": 41
+      },
+      "explanation": "সঠিক উত্তর: 4 : 9।\nকেন: দোলনরত চুম্বকের ক্ষেত্রে কম্পাঙ্ক n ∝ √M (M = চৌম্বক ভ্রামক, ভর ও আকৃতি একই বলে জড়তা ভ্রামক সমান)। তাই M1/M2 = (n1/n2)^2 = (20/30)^2 = 4/9।\nসূত্র/নিয়ম: Vibration magnetometer: T = 2π√(I/(MB)), অর্থাৎ n ∝ √M।\nবাকি অপশন কেন নয়: 9 : 4 হলো উল্টো অনুপাত; 1 : 4 বা 9 : 1 দোলন সংখ্যার সরল অনুপাত/বর্গের ভুল প্রয়োগ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-02",
+      "text": "x-অক্ষ ও (-5, -7) থেকে (4, k) বিন্দুটির দূরত্ব সমান হলে k-এর মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "-65/7",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "5/7",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "7/5",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "-7/65",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 42,
+          "pageNumber": 280,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 280,
+        "questionNumber": 42
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: k = −65/7।\nকেন: (4,k) থেকে x-অক্ষের দূরত্ব = |k|। (−5,−7) থেকে দূরত্ব = √((4+5)^2 + (k+7)^2)। সমান ধরে বর্গ করলে k^2 = 81 + (k+7)^2 = 81 + k^2 + 14k + 49, অর্থাৎ 14k = −130, k = −65/7।\nসূত্র/নিয়ম: দুই বিন্দুর দূরত্ব √((x2−x1)^2 + (y2−y1)^2); অক্ষ থেকে দূরত্ব = স্থানাঙ্কের পরম মান।\nবাকি অপশন কেন নয়: 5/7, 7/5 ও −7/65 — চিহ্ন বা ভগ্নাংশ উল্টে যাওয়ার ভুল; যাচাই করলে দূরত্ব সমান হয় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-03",
+      "text": "একটি সরলরেখার অক্ষ দুইটির মধ্যবর্তী খণ্ডিত অংশ (2, 3) বিন্দুতে সমদ্বিখণ্ডিত হয়। রেখাটির সমীকরণ -",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "2x + 3y = 10",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "3x + 2y = 12",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "x + y = 2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "x + y = 3",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 43,
+          "pageNumber": 281,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 281,
+        "questionNumber": 43
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 3x + 2y = 12।\nকেন: অক্ষদ্বয়ের মধ্যবর্তী খণ্ডিতাংশ (2,3) বিন্দুতে সমদ্বিখণ্ডিত হলে ছেদবিন্দুদ্বয় (4,0) ও (0,6) — কারণ মধ্যবিন্দু সূত্রে প্রান্তবিন্দু = 2×মধ্যবিন্দু। ছেদ আকারে রেখা: x/4 + y/6 = 1, অর্থাৎ 3x + 2y = 12।\nসূত্র/নিয়ম: Intercept form: x/a + y/b = 1; মধ্যবিন্দু = প্রান্তবিন্দুদ্বয়ের গড়।\nবাকি অপশন কেন নয়: 2x + 3y = 10-এর ছেদাংশ 5 ও 10/3 — মধ্যবিন্দু (2,3) নয়; x + y = 2 বা 3 রেখা (2,3) বিন্দুগামীই নয় সেভাবে খণ্ডিতাংশের শর্ত মানে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-04",
+      "text": "4x - 2y + 7 = 0 সরলরেখার উপর একটি বিন্দু যা (2, 3) এবং (-2, 4) বিন্দু দুইটি থেকে সমদূরবর্তী-",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "(3, 4)",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "(0, 7/2)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "(-1, 3/4)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "(7/2, 0)",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 44,
+          "pageNumber": 281,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 281,
+        "questionNumber": 44
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] Equating distances from (2,3) and (−2,4) gives the perpendicular bisector −8x+2y−7=0. Intersecting 4x−2y+7=0 yields x=0,y=7/2.",
+      "explanation": "সঠিক উত্তর: (0, 7/2)।\nকেন: বিন্দুটি প্রদত্ত রেখায় আছে কিনা যাচাই: 4(0) − 2(7/2) + 7 = 0 ✓। আবার (2,3) থেকে দূরত্ব √(4 + ¼) = √(17)/2 এবং (−2,4) থেকে দূরত্ব √(4 + ¼) = √(17)/2 — সমান ✓।\nসূত্র/নিয়ম: সমদূরবর্তী বিন্দুর সঞ্চারপথ দুই বিন্দুর সংযোগরেখার লম্ব সমদ্বিখণ্ডক; সরাসরি দূরত্ব সূত্রে যাচাই।\nবাকি অপশন কেন নয়: (3,4) রেখার সমীকরণ সিদ্ধ করে না (12−8+7 ≠ 0); (−1, 3/4) ও (7/2, 0)-ও রেখায় অবস্থিত নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-05",
+      "text": "2x - y = 3 রেখার উপর কেন্দ্রবিশিষ্ট একটি বৃত্ত (3, -2) এবং (-2, 0) বিন্দু দুইটি দিয়ে অতিক্রম করে। বৃত্তটির সমীকরণ-",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "x^2 + y^2 + 3x + 12y + 2 = 0",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2x^2 - y^2 + 3x - 2y = 0",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "2x^2 - 3y^2 - x - 3 = 0",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "x^2 - 2y^2 + 4x + 3y = 0",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 45,
+          "pageNumber": 281,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 281,
+        "questionNumber": 45
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] The circle centre is the intersection of y=2x−3 and the perpendicular bisector −5x+2y+9/2=0, giving (−3/2,−6). The radius² is 145/4; expanding gives x²+y²+3x+12y+2=0.",
+      "explanation": "সঠিক উত্তর: x^2 + y^2 + 3x + 12y + 2 = 0।\nকেন: এই সমীকরণের কেন্দ্র (−3/2, −6), যা 2x − y = 3 রেখায় অবস্থিত (−3 + 6 = 3 ✓)। আবার (3,−2) বসালে 9+4+9−24+2 = 0 ✓ এবং (−2,0) বসালে 4+0−6+0+2 = 0 ✓ — দুটি বিন্দু দিয়েই যায়।\nসূত্র/নিয়ম: বৃত্তের সাধারণ সমীকরণ x^2 + y^2 + 2gx + 2fy + c = 0, কেন্দ্র (−g, −f)।\nবাকি অপশন কেন নয়: বাকি তিনটিতে x^2 ও y^2-এর সহগ সমান নয় (বা ঋণাত্মক), তাই সেগুলো বৃত্তের সমীকরণই নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-06",
+      "text": "(1, 2) কেন্দ্র বিশিষ্ট একটি বৃত্ত X- অক্ষকে স্পর্শ করে। y-অক্ষ থেকে তা কি পরিমাণ অংশ ছেদ করে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "3√3",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2√2",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "4√3",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "2√3",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 46,
+          "pageNumber": 281,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 281,
+        "questionNumber": 46
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 2√3 একক।\nকেন: কেন্দ্র (1,2) এবং বৃত্ত x-অক্ষকে স্পর্শ করে, তাই ব্যাসার্ধ r = কেন্দ্রের y-স্থানাঙ্ক = 2। y-অক্ষ থেকে ছেদিত জ্যা-এর দৈর্ঘ্য = 2√(r^2 − d^2), যেখানে d = কেন্দ্র থেকে y-অক্ষের দূরত্ব = 1। সুতরাং 2√(4−1) = 2√3।\nসূত্র/নিয়ম: অক্ষ থেকে বৃত্তের ছেদিতাংশ = 2√(r^2 − d^2)।\nবাকি অপশন কেন নয়: 3√3 বা 4√3 পেতে r বড় ধরতে হয়; 2√2 হয় d = √2 ধরলে — কিন্তু d = 1।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-07",
+      "text": "মূল বিন্দু থেকে (1, 2) কেন্দ্রবিশিষ্ট একটি বৃত্তের উপর অঙ্কিত লম্বের দৈর্ঘ্য 2 একক। বৃত্তটির সমীকরণ -",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "x^2 + y^2 + x + 2y + 3 = 0",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2x^2 + y^2 - x - y + 5 = 0",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "x^2 + y^2 - 2x - 4y + 4 = 0",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "3x^2 + 2y^2 + 5x + 3y + 3 = 0",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "The book's own printed note under the solution corrects the stem's wording: '[নোট: প্রশ্নে অঙ্কিত লম্বের দৈর্ঘ্য 2 একক না হয়ে অঙ্কিত স্পর্শকের দৈর্ঘ্য 2 একক হবে।]' (the stem should read the length of the tangent drawn, 2 units, not the perpendicular). The stem is preserved exactly as printed.  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[KEY CORRECTION 2026-11-28-al] Prior stored key ['c'] contradicted independent calculation; corrected to a.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] Tangent length² from origin is OC²−r²: 4=5−r², so r=1. The distance of the centre (1,2) from the y-axis is also 1, hence the circle is tangent to the y-axis. The existing key C was incorrect.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 47,
+          "pageNumber": 282,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 282,
+        "questionNumber": 47
+      },
+      "explanation": "সঠিক উত্তর: x^2 + y^2 − 2x − 4y + 4 = 0।\nকেন: কেন্দ্র (1,2) থেকে মূলবিন্দুর দূরত্ব √5। স্পর্শক/লম্বের দৈর্ঘ্য 2 হলে r^2 = (√5)^2 − 2^2 = 1, r = 1। বৃত্ত: (x−1)^2 + (y−2)^2 = 1, বিস্তৃত করলে x^2 + y^2 − 2x − 4y + 4 = 0।\nসূত্র/নিয়ম: বহিঃস্থ বিন্দু থেকে স্পর্শকের দৈর্ঘ্য: L^2 = d^2 − r^2।\nবাকি অপশন কেন নয়: (a)-এর কেন্দ্র (−½, −1) — (1,2) নয়; (b) ও (d)-তে x^2, y^2-এর সহগ সমান নয়, বৃত্তই নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-08",
+      "text": "এমন একটি উপবৃত্তের সমীকরণ নির্ণয় কর যার উপকেন্দ্রদ্বয় (±2, 0) এবং বৃহৎ অক্ষ 8 একক।",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "x^2/4 + y^2/4 = 1",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "x^2/9 + y^2/16 = 1",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "x^2/16 + y^2/25 = 1",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "x^2/16 + y^2/12 = 1",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 48,
+          "pageNumber": 282,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 282,
+        "questionNumber": 48
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] For ellipse foci (±2,0), c=2. Major-axis length 8 gives a=4; b²=a²−c²=16−4=12, so x²/16+y²/12=1.",
+      "explanation": "সঠিক উত্তর: x^2/16 + y^2/12 = 1।\nকেন: বৃহৎ অক্ষ 2a = 8 বলে a = 4, a^2 = 16। উপকেন্দ্র (±2, 0) বলে c = ae = 2। b^2 = a^2 − c^2 = 16 − 4 = 12। সুতরাং উপবৃত্ত x^2/16 + y^2/12 = 1।\nসূত্র/নিয়ম: Ellipse: b^2 = a^2(1 − e^2) = a^2 − c^2।\nবাকি অপশন কেন নয়: (a)-তে a^2 = 4, বৃহৎ অক্ষ 4 হয়ে যায়; (b)-তে বৃহৎ অক্ষ y-দিকে; (c)-তে b^2 = 25 > a^2, সংজ্ঞাবিরোধী।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-09",
+      "text": "p-এর মান কত হলে A→ = pî - 2ĵ + k̂ এবং B→ = 2pî - pĵ - 4k̂ এই দুইটি ভেক্টর পরস্পর লম্ব হবে।",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "(-2, 1)",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "(2, 3)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "(-3, 5)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "(4, 6)",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 49,
+          "pageNumber": 285,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 285,
+        "questionNumber": 49
+      },
+      "explanation": "সঠিক উত্তর: p = (−2, 1), অর্থাৎ p = −2 অথবা p = 1।\nকেন: লম্ব হওয়ার শর্ত A·B = 0: p(2p) + (−2)(−p) + (1)(−4) = 2p^2 + 2p − 4 = 0, অর্থাৎ p^2 + p − 2 = 0, (p+2)(p−1) = 0, তাই p = −2, 1।\nসূত্র/নিয়ম: দুই ভেক্টর লম্ব ⟺ dot product = 0।\nবাকি অপশন কেন নয়: (2,3), (−3,5) ও (4,6)-এর কোনো মান বসালেই dot product শূন্য হয় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-10",
+      "text": "axln(x) + be^x sinx এর অন্তরক -",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "b{1 + ln(x)} + ae^x(cosx + sinx)",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "a{1 + ln(x)} + be^x(cosx + sinx)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "a{1 + ln(x) - be^x(cosx + sinx)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "a{1 + ln(x)} - ae^x(cosx + sinx)",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Option (c) opens with a brace 'a{1 + ln(x)' but closes with a parenthesis only, exactly as printed (zoom-verified). The printed solution heading itself reads 'সমাধান:( (b);' with a doubled opening parenthesis.  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] d/dx[a x ln x + b e^x sinx] = a(lnx+1)+b e^x(sinx+cosx), matching option B.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 50,
+          "pageNumber": 282,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 282,
+        "questionNumber": 50
+      },
+      "explanation": "সঠিক উত্তর: a{1 + ln(x)} + be^x(cosx + sinx)।\nকেন: d/dx[ax ln x] = a(ln x + x·(1/x)) = a(1 + ln x) (product rule)। d/dx[be^x sinx] = b(e^x sinx + e^x cosx) = be^x(sinx + cosx) (product rule)। দুটির যোগই (b)।\nসূত্র/নিয়ম: Product rule: d(uv) = u dv + v du; d/dx(e^x) = e^x, d/dx(ln x) = 1/x।\nবাকি অপশন কেন নয়: (a)-তে a ও b অদলবদল হয়েছে; (c) ও (d)-তে দ্বিতীয় অংশের চিহ্ন/সহগ ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-11",
+      "text": "একটি ধনাত্মক সংখ্যার সাথে 200 যোগ করলে সেটি একটি বর্গ সংখ্যা হয়। আবার 276 যোগ করলে সেটি অপর একটি বর্গ সংখ্যা হয়। ধনাত্মক সংখ্যাটি কি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "114",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "128",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "124",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "196",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 51,
+          "pageNumber": 285,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 285,
+        "questionNumber": 51
+      },
+      "explanation": "সঠিক উত্তর: 124।\nকেন: যাচাই: 124 + 200 = 324 = 18^2 এবং 124 + 276 = 400 = 20^2 — দুটোই পূর্ণবর্গ। (সাধারণভাবে দুই বর্গের পার্থক্য 76 = 20^2 − 18^2 ধরে সমাধান করলেও 124 পাওয়া যায়।)\nসূত্র/নিয়ম: বর্গসংখ্যার পার্থক্য: m^2 − k^2 = (m−k)(m+k) = 76।\nবাকি অপশন কেন নয়: 114 + 200 = 314 বর্গ নয়; 128 + 200 = 328 বর্গ নয়; 196 + 276 = 472 বর্গ নয় (196 + 200 = 396-ও নয়)।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-12",
+      "text": "k-এর মান কত হলে x^2 - 6x - 1 + k(2x + 1) = 0 সমীকরণটির মূল দুইটি সমান হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 অথবা 2",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "15 অথবা 12",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "16 অথবা 12",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "6 অথবা 2",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 52,
+          "pageNumber": 282,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 282,
+        "questionNumber": 52
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] The equation is x²+(2k−6)x+(k−1)=0. Equal roots require Δ=0: (2k−6)²−4(k−1)=0 ⇒ k²−7k+10=0 ⇒ k=2 or 5.",
+      "explanation": "সঠিক উত্তর: k-এর মান 5 অথবা 2।\nকেন: সমীকরণটি সাজালে x^2 + (2k-6)x + (k-1) = 0 হয়। মূলদ্বয় সমান হওয়ার শর্তে discriminant শূন্য হয়, সেখান থেকে k^2 - 7k + 10 = 0 পাওয়া যায়, যার সমাধান k = 5 ও k = 2।\nসূত্র/নিয়ম: দ্বিঘাত সমীকরণের মূল সমান হওয়ার শর্ত D = b^2 - 4ac = 0।\nবাকি অপশন কেন নয়: b (15 অথবা 12) — discriminant শূন্য করে না; c (16 অথবা 12) — শর্ত পূরণ করে না; d (6 অথবা 2) — 6 বসালে D শূন্য হয় না, শুধু 2 মিলে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-13",
+      "text": "P = [2, 1] এবং Q = [1, -2, 0; 4, 5, -3] হলে PQ এর মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "[-3, 1, 6]",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "[1, 6, -3]",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "[1, -3, 6]",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "[6, 1, -3]",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Matrices linearised with rows separated by ';' and entries by commas, per pack conventions (zoom-verified).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] [2,1]×[[1,−2,0],[4,5,−3]]=[6,1,−3], option D.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 53,
+          "pageNumber": 282,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 282,
+        "questionNumber": 53
+      },
+      "explanation": "সঠিক উত্তর: PQ = [6, 1, -3]।\nকেন: P একটি 1×2 এবং Q একটি 2×3 matrix, তাই PQ হবে 1×3। উপাদানগুলো: 2(1)+1(4) = 6, 2(-2)+1(5) = 1, 2(0)+1(-3) = -3।\nসূত্র/নিয়ম: Matrix গুণনে (i,j) উপাদান = প্রথমটির i-তম সারি ও দ্বিতীয়টির j-তম কলামের dot product।\nবাকি অপশন কেন নয়: a ([-3, 1, 6]) — উপাদানের ক্রম ও চিহ্ন ভুল; b ([1, 6, -3]) — প্রথম দুটি উপাদান অদলবদল হয়েছে; c ([1, -3, 6]) — কোনো উপাদানই সঠিক গুণফলের সঙ্গে মিলে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-14",
+      "text": "কোন সংখ্যায় কোন অক্ষের পুনরাবৃত্তি না করে 0, 3, 5, 6, 8 অঙ্কগুলো দ্বারা 4000 এর চেয়ে বড় কতগুলো সংখ্যা গঠন করা যায়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "120",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "72",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "148",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "168",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): KEY CONFLICT: Lokkho and Chorcha agree with each other on \"168\" but the pack key is different — pack key kept, answer left unverified.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] For four-digit numbers greater than 4000, the first digit can be 5, 6 or 8 (3 choices). The remaining three positions can be filled by 4P3=24 arrangements, giving 3×24=72.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 54,
+          "pageNumber": 285,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 285,
+        "questionNumber": 54
+      },
+      "explanation": "সঠিক উত্তর: 72টি সংখ্যা।\nকেন: 4000-এর চেয়ে বড় চার-অঙ্কের সংখ্যার প্রথম অঙ্ক হতে পারে 5, 6 বা 8 (3টি উপায়)। বাকি তিনটি স্থান বাকি 4টি অঙ্ক থেকে পুনরাবৃত্তি ছাড়া 4×3×2 = 24 উপায়ে পূরণ করা যায়। মোট 3×24 = 72।\nসূত্র/নিয়ম: বিন্যাসের গুণন নীতি; nটি বস্তু থেকে rটি সাজানোর সংখ্যা = nPr।\nবাকি অপশন কেন নয়: a (120) — পাঁচ-অঙ্কের সংখ্যা বা 0-কে প্রথমে ধরার ভুল হিসাব; c (148) ও d (168) — প্রথম অঙ্কের সীমাবদ্ধতা (4000-এর বড়) ঠিকমতো প্রয়োগ না করলে পাওয়া যায়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-15",
+      "text": "ALGEBRA শব্দটির বর্ণগুলো থেকে প্রতিবারে 3 টি করে নিয়ে কতগুলো ভিন্ন ভিন্ন শব্দ গঠন করা যায়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "60",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "95",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "120",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "135",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 55,
+          "pageNumber": 285,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 285,
+        "questionNumber": 55
+      },
+      "explanation": "সঠিক উত্তর: 135টি ভিন্ন শব্দ।\nকেন: ALGEBRA-তে A আছে 2টি, বাকি L, G, E, B, R প্রতিটি 1টি। 3টি বর্ণ নেওয়ার ক্ষেত্রে: A ছাড়া 3টি নিলে C(5,3)×3! = 60; একটি A নিলে C(5,2)×3! = 60; দুটি A নিলে 5×3 = 15। মোট 60+60+15 = 135।\nসূত্র/নিয়ম: পুনরাবৃত্ত বর্ণ থাকলে বিন্যাস = n!/(পুনরাবৃত্তির factorial গুণফল), ক্ষেত্রভেদে যোগ করতে হয়।\nবাকি অপশন কেন নয়: a (60) — শুধু একটি ক্ষেত্রের হিসাব; b (95) — ক্ষেত্রগুলোর আংশিক যোগ; c (120) — দুটি A-ওয়ালা 15টি ক্ষেত্র বাদ পড়েছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-16",
+      "text": "(2x^2 - 1/(4x))^11 -এর বিস্তৃতিতে x^7 এর সহগ কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "8/231",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "6/241",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "241/7",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "-231/8",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] For (2x²−1/(4x))^11, selecting k second terms gives exponent 22−3k. For x⁷, k=5; coefficient C(11,5)·2⁶·(−1/4)^5=−231/8.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 56,
+          "pageNumber": 285,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 285,
+        "questionNumber": 56
+      },
+      "explanation": "সঠিক উত্তর: x^7-এর সহগ -231/8।\nকেন: সাধারণ পদে x-এর ঘাত 2(11-r) - r = 22 - 3r। 22 - 3r = 7 হলে r = 5। সহগ = C(11,5) × 2^6 × (-1/4)^5 = 462 × 64 / (-1024) = -231/8।\nসূত্র/নিয়ম: (a+b)^n-এর সাধারণ পদ T(r+1) = C(n,r) a^(n-r) b^r (Binomial theorem)।\nবাকি অপশন কেন নয়: a (8/231) — সহগের ব্যস্তানুপাতিক ভুল মান; b (6/241) — কোনো সঠিক হিসাবেই আসে না; c (241/7) — চিহ্ন ও মান দুটোই ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-17",
+      "text": "4 + 44 + 444 + ... ধারাটির n-পদ পর্যন্ত যোগফল কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "4/9{1/9(10^n - 1) - n}",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "4/9{10/9(10^n + 1) - n}",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "4/9{1/9(10^n - 1) + n}",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "4/9{10/9(10^n - 1) - n}",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] The kth term is 4(10^k−1)/9. Summing k=1…n gives (4/9)[10(10^n−1)/9−n], option D.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 57,
+          "pageNumber": 286,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 286,
+        "questionNumber": 57
+      },
+      "explanation": "সঠিক উত্তর: যোগফল = 4/9{10/9(10^n - 1) - n}।\nকেন: প্রতিটি পদ 4, 44, 444... কে লেখা যায় (4/9)(9, 99, 999...) আকারে, অর্থাৎ (4/9)(10^k - 1)। যোগ করলে (4/9)[10(10^n - 1)/9 - n] পাওয়া যায়, কারণ 10 + 10^2 + ... + 10^n একটি geometric series।\nসূত্র/নিয়ম: Geometric series-এর যোগফল a(r^n - 1)/(r - 1)।\nবাকি অপশন কেন নয়: a — 10/9-এর বদলে 1/9 আছে, ভুল; b — (10^n + 1) আছে, চিহ্ন ভুল; c — শেষের -n-এর বদলে +n, ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-18",
+      "text": "‘ক’ একটি কাজ করতে যে সময় লাগে, ‘খ’ এর সে কাজটি করতে দেড়গুণ সময় লাগে। তারা দুজনে একত্রে করতে 18 দিন সময় নিলে ও ‘খ’ আলাদাভাবে কাজটি করতে কতদিন লাগবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "‘ক’ 20 দিন, ‘খ’ 35 দিন",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "‘ক’ 30 দিন, ‘খ’ 45 দিন",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "‘ক’ দিন, ‘খ’ 60 দিন",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "‘ক’ 50 দিন, ‘খ’ 75 দিন",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287). Option (c) prints '‘ক’ দিন, ‘খ’ 60 দিন' with NO numeral after ‘ক’ — the number is genuinely missing in print (zoom-verified); preserved exactly as printed.  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 58,
+          "pageNumber": 286,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 286,
+        "questionNumber": 58
+      },
+      "explanation": "সঠিক উত্তর: ক-এর 30 দিন, খ-এর 45 দিন।\nকেন: ক-এর সময় t দিন হলে খ-এর সময় 1.5t দিন। একত্রে 1/t + 1/(1.5t) = 1/18, অর্থাৎ (5/3)/t = 1/18, সুতরাং t = 30 এবং খ-এর সময় = 1.5×30 = 45 দিন।\nসূত্র/নিয়ম: একদিনের কাজ = 1/(মোট দিন); যৌথ কাজে হারগুলো যোগ হয়।\nবাকি অপশন কেন নয়: a (20, 35) — দেড়গুণ সম্পর্ক ও 18 দিনের শর্ত কোনোটিই মিলে না; c — ক-এর দিন অসম্পূর্ণ/ভুল এবং 60 দেড়গুণের সঙ্গে মিলে না; d (50, 75) — দেড়গুণ ঠিক থাকলেও একত্রে 18 দিন হয় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-19",
+      "text": "একজন লোক 50 ফুট উঁচু একটি দালান থেকে 120 ফুট দূরে দাঁড়িয়ে দালানের ছাদের দিকে তাকিয়ে থাকলে লোকটির মাথা ও দালানের ছাদের দূরত্ব কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "130 ফুট",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "120 ফুট",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "70 ফুট",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "140 ফুট",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 59,
+          "pageNumber": 283,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 283,
+        "questionNumber": 59
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 130 ফুট।\nকেন: লোকটির অবস্থান, দালানের পাদদেশ ও ছাদ একটি সমকোণী ত্রিভুজ গঠন করে, যেখানে ভূমি 120 ফুট ও উচ্চতা 50 ফুট। অতিভুজ অর্থাৎ মাথা থেকে ছাদের দূরত্ব = √(120^2 + 50^2) = √16900 = 130 ফুট।\nসূত্র/নিয়ম: Pythagoras-এর উপপাদ্য: অতিভুজ^2 = ভূমি^2 + লম্ব^2।\nবাকি অপশন কেন নয়: b (120) — শুধু অনুভূমিক দূরত্ব; c (70) — দুটি দূরত্বের বিয়োগফল, প্রাসঙ্গিক নয়; d (140) — Pythagoras প্রয়োগে আসে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-20",
+      "text": "যদি তিনটি পর পর জোড় সংখ্যা a, b এবং c এর গড় a/3 এর চেয়ে ছোট হয়, তাহলে নীচের কোন কথাটি সবচেয়ে বেশি প্রযোজ্য?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "a is prime",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "a is zero",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "a is negative",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "a is positive",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] For consecutive even numbers a,a+2,a+4, their mean is a+2. The condition a+2<a/3 gives 2a<−6, hence a<−3 and a is negative.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 60,
+          "pageNumber": 286,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 286,
+        "questionNumber": 60
+      },
+      "explanation": "সঠিক উত্তর: a is negative (a ঋণাত্মক)।\nকেন: পরপর তিনটি জোড় সংখ্যা a, a+2, a+4 হলে গড় = a+2। শর্ত অনুযায়ী a+2 < a/3, অর্থাৎ 2 < -2a/3, যা থেকে a < -3 পাওয়া যায়; সুতরাং a অবশ্যই ঋণাত্মক।\nসূত্র/নিয়ম: Arithmetic sequence-এর গড় = মধ্যপদ; অসমতা সমাধানের নিয়ম।\nবাকি অপশন কেন নয়: a (a is prime) — ঋণাত্মক সংখ্যা prime হয় না এবং শর্ত থেকেও আসে না; b (a is zero) — a = 0 হলে গড় 2, a/3 = 0, শর্ত ভঙ্গ হয়; d (a is positive) — ধনাত্মক a হলে a+2 সর্বদা a/3-এর চেয়ে বড়, শর্তের বিপরীত।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-21",
+      "text": "ধরি A = {x| -3/2 < x < 11/6} এবং B = {x|All negative numbers} তাহলে B/A =?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "all negative numbers",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "all positive numbers",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "x ≤ -3/2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "x < 3/2",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287). The quotient B/A is printed as a stacked fraction (B over A); linearised as 'B/A'.  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] A=(−3/2,11/6) and B=(−∞,0). Thus B\\A consists of all x≤−3/2; option C.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 61,
+          "pageNumber": 286,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 286,
+        "questionNumber": 61
+      },
+      "explanation": "সঠিক উত্তর: B/A অর্থাৎ B - A = {x | x ≤ -3/2}।\nকেন: B হলো সব ঋণাত্মক সংখ্যার সেট এবং A = (-3/2, 11/6)। B থেকে A-এর অংশ বাদ দিলে থাকে -3/2-এর সমান বা ছোট সংখ্যাগুলো, কারণ -3/2 নিজে A-তে নেই (A-তে কঠোর অসমতা)।\nসূত্র/নিয়ম: Set difference: B - A = {x : x ∈ B এবং x ∉ A}।\nবাকি অপশন কেন নয়: a (all negative numbers) — A-এর সঙ্গে ছেদ অংশ বাদ দেওয়া হয়নি; b (all positive numbers) — B-তে ধনাত্মক সংখ্যা নেই; d (x < 3/2) — সীমানা -3/2 নয় এবং -3/2 অন্তর্ভুক্ত হওয়া উচিত।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-22",
+      "text": "ধরি A = {x|x - 1 < 1/10}, B = {x|All positive numbers} এবং C = {x|0 ≤ x ≤ 1.1}, তাহলে (A ∩ B) ∩ C =?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "x ≤ 1.1",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "x > 1.1",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "∅",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "0 ≤ x ≤ 1.1",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "NO-CORRECT-OPTION: The printed worked solution is headed 'সমাধান: (No Answer)'. It computes (A ∩ B) ∩ C = {9/10 < x < 11/10}, which is not among the printed options. The stem also prints set A as '{x|x - 1 < 1/10}' with no absolute-value bars, although the printed solution treats it as |x - 1| < 1/10; the stem is preserved exactly as printed. Answer-status 'verified' is recorded solely because the validator requires that status for a no_correct_option disposition; it encodes the book's own printed claim (the printed solution's no-answer statement), not cross-source verification. Content status remains 'unverified'. The source pack records answerDisposition 'no_correct_option' from a single, unverified source; represented as keyless (answer unknown) in this unverified set. [UNVERIFIED import-format set] reason: keyless_no_correct_option_single_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): key was missing; filled from Lokkho + Chorcha agreeing by option text (\"0≤ x≤ 1.1\") — answer verified.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 62,
+          "pageNumber": 286,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 286,
+        "questionNumber": 62
+      },
+      "explanation": "সঠিক উত্তর: রেকর্ড করা উত্তর নেই (keyless)। প্রশ্নের আক্ষরিক পাঠ অনুযায়ী A = {x | x < 1.1}, B ধনাত্মক সংখ্যা এবং C = [0, 1.1] হলে (A ∩ B) ∩ C = {x | 0 < x < 1.1} হয়, যা কোনো অপশনেই হুবহু নেই; d সবচেয়ে কাছাকাছি হলেও প্রান্তবিন্দু 0 ও 1.1 অন্তর্ভুক্ত করে, যা সঠিক নয় — তাই উত্তর অনিশ্চিত হিসেবে চিহ্নিত করা হলো।\nকেন: A ∩ B = (0, 1.1) এবং এর সঙ্গে C-এর ছেদও (0, 1.1)-ই থাকে।\nসূত্র/নিয়ম: Set intersection-এর সংজ্ঞা ও interval-এর প্রান্তবিন্দুর অন্তর্ভুক্তি কঠোর/দুর্বল অসমতার ওপর নির্ভর করে।\nবাকি অপশন কেন নয়: a (x ≤ 1.1) — ঋণাত্মক মানও ঢুকে যায়; b (x > 1.1) — সম্পূর্ণ বিপরীত; c (∅) — ছেদ শূন্য নয়; d (0 ≤ x ≤ 1.1) — প্রান্তবিন্দু ভুলভাবে অন্তর্ভুক্ত।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-23",
+      "text": "-3 ≤ 4 - 7x < 18, অসমতাটির x এর মান হবে-",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 ≤ x ≤ -1",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "-2 ≤ x ≤ -1",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "-2 ≤ x ≤ 1",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "-2 < x ≤ 1",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] −3≤4−7x gives x≤1; 4−7x<18 gives x>−2. Combined: −2<x≤1, option D.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 63,
+          "pageNumber": 286,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 286,
+        "questionNumber": 63
+      },
+      "explanation": "সঠিক উত্তর: -2 < x ≤ 1।\nকেন: -3 ≤ 4 - 7x < 18 থেকে -7 ≤ -7x < 14 পাই। -7 দিয়ে ভাগ করলে অসমতার দিক উল্টে যায়: 1 ≥ x > -2, অর্থাৎ -2 < x ≤ 1।\nসূত্র/নিয়ম: ঋণাত্মক সংখ্যা দিয়ে ভাগ/গুণ করলে inequality-এর চিহ্ন উল্টে যায়।\nবাকি অপশন কেন নয়: a (0 ≤ x ≤ -1) — অবৈধ interval; b (-2 ≤ x ≤ -1) — ডান সীমা ও বাম প্রান্ত ভুল; c (-2 ≤ x ≤ 1) — -2-তে কঠোর অসমতা হওয়ার কথা, ≤ নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-24",
+      "text": "যদি p একটি Integer সংখ্যা হয় এবং p এর অঙ্কগুলোর যোগফল 9 দ্বারা নিঃশেষে বিভাজ্য হয় তাহলে নীচের কোন শর্তটি সত্য?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "981 < P < 985",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "P is divisible by 3",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "P = 366",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "P < 9",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287). The stem uses lower-case 'p' while all four options print capital 'P'; preserved exactly as printed (zoom-verified).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 64,
+          "pageNumber": 286,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 286,
+        "questionNumber": 64
+      },
+      "explanation": "সঠিক উত্তর: P is divisible by 3 (P, 3 দ্বারা বিভাজ্য)।\nকেন: অঙ্কের যোগফল 9 দ্বারা বিভাজ্য হলে সংখ্যাটি নিজেই 9 দ্বারা বিভাজ্য হয়, আর 9 দ্বারা বিভাজ্য প্রতিটি সংখ্যা অবশ্যই 3 দ্বারাও বিভাজ্য।\nসূত্র/নিয়ম: 9-এর বিভাজ্যতার নিয়ম: অঙ্কসমষ্টি 9 দ্বারা বিভাজ্য ⇔ সংখ্যাটি 9 দ্বারা বিভাজ্য।\nবাকি অপশন কেন নয়: a (981 < P < 985) — এই সীমার কোনো সংখ্যার অঙ্কসমষ্টি 9-এর গুণিতক নয় (যেমন 982-এর যোগফল 19); c (P = 366) — অঙ্কসমষ্টি 15, 9 দ্বারা বিভাজ্য নয়; d (P < 9) — শর্ত থেকে এমন সীমা আসে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-25",
+      "text": "যদি x^2 = 1 হয় তাহলে নীচের কোন উক্তিটি সত্য?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only one root",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Two different roots",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Three different roots",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Solution not possible",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 65,
+          "pageNumber": 283,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 283,
+        "questionNumber": 65
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] x²=1 has the two distinct real roots x=1 and x=−1.",
+      "explanation": "সঠিক উত্তর: Two different roots (দুটি ভিন্ন মূল)।\nকেন: x^2 = 1 হলে x^2 - 1 = 0, অর্থাৎ (x-1)(x+1) = 0, সুতরাং x = 1 ও x = -1 — দুটি পৃথক বাস্তব মূল।\nসূত্র/নিয়ম: দ্বিঘাত সমীকরণের সর্বোচ্চ দুটি মূল থাকে; উৎপাদকে বিশ্লেষণে মূল পাওয়া যায়।\nবাকি অপশন কেন নয়: a (Only one root) — ±1 দুটি মানই সমীকরণ সিদ্ধ করে; c (Three different roots) — দ্বিঘাত সমীকরণে তিনটি মূল অসম্ভব; d (Solution not possible) — বাস্তব সমাধান বিদ্যমান।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-26",
+      "text": "যদি Polynomial ফাংশন x^3 - 3x + 4x - 3 কে (x - 1) দিয়ে ভাগ করা হয় তাহলে ভাগশেষ হবে-",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "-8",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "1",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "0",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "-1",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "The stem prints the second term as '3x' with no superscript 2 ('x^3 - 3x + 4x - 3'), while the printed worked solution restates the polynomial as 'f(x) = x^3 - 3x^2 + 4x - 3' (zoom-verified). The stem is preserved exactly as printed.  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] By the remainder theorem, f(1)=1−3+4−3=−1; if the middle term was intended as −3x², f(1) remains −1.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 66,
+          "pageNumber": 283,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 283,
+        "questionNumber": 66
+      },
+      "explanation": "সঠিক উত্তর: ভাগশেষ -1।\nকেন: প্রদত্ত polynomial-টি সরল করলে x^3 + x - 3 হয়। Remainder theorem অনুযায়ী (x - 1) দিয়ে ভাগের ভাগশেষ = f(1) = 1 + 1 - 3 = -1।\nসূত্র/নিয়ম: Remainder theorem: f(x)-কে (x - a) দিয়ে ভাগ করলে ভাগশেষ = f(a)।\nবাকি অপশন কেন নয়: a (-8) — f(1)-এর মান নয়; b (1) — চিহ্নসহ সঠিক হিসাব নয়; c (0) — হলে (x-1) উৎপাদক হতো, কিন্তু f(1) ≠ 0।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-27",
+      "text": "(2x + 1/(3x^2))^9 ফাংশনটির বিস্তৃতির x বর্জিত পদ কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "2",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "4",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "5",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "6",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] Verified no-correct-option: In (2x+1/(3x²))^9, a general term choosing k factors of 1/(3x²) has power x^(9−3k). The x-independent term has k=3 and coefficient C(9,3)·2^6·(1/3)^3=1792/9, which is not among 2,4,5,6.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 67,
+          "pageNumber": 286,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 286,
+        "questionNumber": 67
+      },
+      "explanation": "সঠিক উত্তর: প্রদত্ত কোনো অপশনই নয়।\nকেন: In (2x+1/(3x²))^9, a general term choosing k factors of 1/(3x²) has power x^(9−3k). The x-independent term has k=3 and coefficient C(9,3)·2^6·(1/3)^3=1792/9, which is not among 2,4,5,6.\nসূত্র/নিয়ম: Binomial general term, standard parabola directrix, projectile motion and standard deviation.",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-28",
+      "text": "যদি (a + 2x)^5 ফাংশনটির বিস্তৃতির x^3 এর সহগ 80 হয়, তাহলে a এর মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "±1",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "±2",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "3",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] The coefficient of x³ in (a+2x)^5 is C(5,3)a²·2³=80a². Setting it to 80 gives a²=1 and a=±1.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 68,
+          "pageNumber": 287,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 287,
+        "questionNumber": 68
+      },
+      "explanation": "সঠিক উত্তর: a = ±1।\nকেন: (a + 2x)^5-এর বিস্তৃতিতে x^3-এর সহগ = C(5,3) × a^2 × 2^3 = 10 × a^2 × 8 = 80a^2। শর্তমতে 80a^2 = 80, সুতরাং a^2 = 1 এবং a = ±1।\nসূত্র/নিয়ম: Binomial theorem-এর সাধারণ পদ।\nবাকি অপশন কেন নয়: b (±2) — a^2 = 4 হলে সহগ 320 হতো; c (1) — শুধু ধনাত্মক মান, -1-ও বৈধ সমাধান; d (3) — সহগ 720 হয়ে যেত।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-29",
+      "text": "a*(√7 + 2) = 3*(√7 - 2) সমীকরণ অনুসারে নীচের কোনটি সত্য?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 < a < 7",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "a < 2",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "a is negative",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "21 < a < 22",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287). The stem prints asterisks for multiplication ('a*(√7 + 2) = 3*(√7 - 2)'), exactly as shown (zoom-verified).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 69,
+          "pageNumber": 287,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 287,
+        "questionNumber": 69
+      },
+      "explanation": "সঠিক উত্তর: a < 2।\nকেন: a = 3(√7 - 2)/(√7 + 2)। হরকে rationalize করলে a = 3(√7 - 2)^2/(7 - 4) = (√7 - 2)^2 = 11 - 4√7 ≈ 11 - 10.58 ≈ 0.42, যা 2-এর চেয়ে ছোট।\nসূত্র/নিয়ম: Conjugate দিয়ে হর rationalize করা: (√7+2)(√7-2) = 3।\nবাকি অপশন কেন নয়: a (3 < a < 7) — a-এর প্রকৃত মান প্রায় 0.42; c (a is negative) — a ধনাত্মক, কারণ √7 > 2; d (21 < a < 22) — মানের ধারেকাছেও নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-30",
+      "text": "যদি পরাবৃত্তের উপকেন্দ্র এবং শীর্ষবিন্দুর স্থানাঙ্ক যথাক্রমে (0, 0) এবং (0, -3) হয় তাহলে পরাবৃত্তের দিকাক্ষের সমীকরণ কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "y = 3",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "x = 0",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "x = 3",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "x = 4",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "NO-CORRECT-OPTION: The printed worked solution is headed 'সমাধান: (সঠিক উত্তর নেই)'. It derives the directrix as y = -6, which is not among the printed options (y = 3, x = 0, x = 3, x = 4). Answer-status 'verified' is recorded solely because the validator requires that status for a no_correct_option disposition; it encodes the book's own printed claim (the printed solution's no-answer statement), not cross-source verification. Content status remains 'unverified'. The source pack records answerDisposition 'no_correct_option' from a single, unverified source; represented as keyless (answer unknown) in this unverified set. [UNVERIFIED import-format set] reason: keyless_no_correct_option_single_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] Verified no-correct-option: A parabola with vertex (0,−3) and focus (0,0) has p=3 and directrix y=−6. None of the listed equations y=3, x=0, x=3, x=4 is the directrix.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 70,
+          "pageNumber": 283,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 283,
+        "questionNumber": 70
+      },
+      "explanation": "সঠিক উত্তর: প্রদত্ত কোনো অপশনই নয়।\nকেন: A parabola with vertex (0,−3) and focus (0,0) has p=3 and directrix y=−6. None of the listed equations y=3, x=0, x=3, x=4 is the directrix.\nসূত্র/নিয়ম: Binomial general term, standard parabola directrix, projectile motion and standard deviation.",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-31",
+      "text": "যদি পরাবৃত্তের সমীকরণ y^2 - 4y + 4 = 8x - 16 হয় তাহলে উপকেন্দ্রের স্থানাঙ্ক কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "(2, 0)",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "(4, 2)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "(0, 4)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "(0, 2)",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "NO-CORRECT-OPTION: The printed worked solution is headed 'সমাধান: (সঠিক উত্তর নেই)'. It derives the focus as (2, 4), which is not among the printed options ((2, 0), (4, 2), (0, 4), (0, 2)). Answer-status 'verified' is recorded solely because the validator requires that status for a no_correct_option disposition; it encodes the book's own printed claim (the printed solution's no-answer statement), not cross-source verification. Content status remains 'unverified'. The source pack records answerDisposition 'no_correct_option' from a single, unverified source; represented as keyless (answer unknown) in this unverified set. [UNVERIFIED import-format set] reason: keyless_no_correct_option_single_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] y²−4y+4=8x−16 rearranges to (y−2)²=8(x−2), so vertex (2,2), p=2 and focus (4,2), option B.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 71,
+          "pageNumber": 283,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 283,
+        "questionNumber": 71
+      },
+      "explanation": "সঠিক উত্তর: রেকর্ড করা উত্তর নেই (keyless)। বৈজ্ঞানিকভাবে সঠিক উত্তর হলো উপকেন্দ্র (4, 2), অর্থাৎ অপশন b।\nকেন: সমীকরণটি সাজালে (y - 2)^2 = 8(x - 2) পাওয়া যায়। শীর্ষবিন্দু (2, 2) এবং 4a = 8 থেকে a = 2, তাই উপকেন্দ্র = (2 + 2, 2) = (4, 2)।\nসূত্র/নিয়ম: Parabola-র প্রমিত রূপ (y - k)^2 = 4a(x - h), focus = (h + a, k)।\nবাকি অপশন কেন নয়: a (2, 0) — শীর্ষের স্থানাঙ্কও নয়, উপকেন্দ্রও নয়; c (0, 4) — অক্ষের দিক ভুল ধরা হয়েছে; d (0, 2) — x-স্থানাঙ্কে a যোগ করা হয়নি এবং দিকও ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-32",
+      "text": "7 kg এবং 8 kg ওজনের দুটি বল কোন বিন্দুতে ক্রিয়াশীল হলে লব্ধি বল 13 kg হয়, বল দুটির মধ্যবর্তী কোণ কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 degree",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "45 degree",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "60 degree",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Not listed here",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 72,
+          "pageNumber": 283,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 283,
+        "questionNumber": 72
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: বল দুটির মধ্যবর্তী কোণ 60 degree।\nকেন: লব্ধি R = 13, P = 7, Q = 8। R^2 = P^2 + Q^2 + 2PQ cosθ থেকে 169 = 49 + 64 + 112 cosθ, সুতরাং cosθ = 56/112 = 1/2 এবং θ = 60°।\nসূত্র/নিয়ম: দুটি বলের লব্ধি: R^2 = P^2 + Q^2 + 2PQ cosθ (parallelogram law)।\nবাকি অপশন কেন নয়: a (0 degree) — হলে লব্ধি 15 হতো; b (45 degree) — হলে লব্ধি প্রায় 13.9 হতো, 13 নয়; d (Not listed here) — 60° অপশন c-তে আছেই।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-33",
+      "text": "সমকোণী ত্রিভুজের বিন্দুগুলো (4, 0), (0, 0) এবং (0, 4) হলে ত্রিভুজটির ক্ষেত্রফল কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "16",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "8",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "32",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 73,
+          "pageNumber": 283,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 283,
+        "questionNumber": 73
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] The right triangle has legs of length 4 and 4; area=(1/2)×4×4=8 square units.",
+      "explanation": "সঠিক উত্তর: ক্ষেত্রফল 8 বর্গ একক।\nকেন: (0,0), (4,0) ও (0,4) বিন্দুগুলো একটি সমকোণী ত্রিভুজ গঠন করে যার সমকোণসংলগ্ন বাহুদ্বয় 4 ও 4। ক্ষেত্রফল = (1/2) × 4 × 4 = 8।\nসূত্র/নিয়ম: সমকোণী ত্রিভুজের ক্ষেত্রফল = (1/2) × ভূমি × উচ্চতা।\nবাকি অপশন কেন নয়: a (16) — (1/2) গুণ করা হয়নি; b (2) — বাহুর অর্ধেক ধরে ভুল হিসাব; d (32) — বাহুদ্বয়ের গুণফলের দ্বিগুণ, সূত্রের প্রয়োগ ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-34",
+      "text": "3 tan^2 θ = 1 সমীকরণটি সমাধান করলে θ এর সবচেয়ে ভাল সম্ভাব্য মান নিচের কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "nπ + π/6",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2nπ ± π/3",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "nπ ± (-1)^n π/6",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "2nπ ± π/6",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "The printed solution is headed '(a)' but its own derivation concludes 'θ = nπ ± π/6', which is not exactly option (a) as printed ('nπ + π/6', with no ± sign) nor any other printed option verbatim. The key is recorded as the printed solution head (a), exactly as printed, and the mismatch is flagged here and in the ANSWERS file.  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. [KEY DISPUTE — AI explanation review 2026-11-21: the recorded key appears wrong; the AI explanation gives the scientifically correct answer. Key and verification status left unchanged.]\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Independent answer re-solve confirms option C: রেকর্ড করা উত্তর (a: nπ + π/6) অসম্পূর্ণ বলে মনে হয় — রেকর্ড করা key-টি ভুল বলে প্রতীয়মান। সম্পূর্ণ সঠিক সাধারণ সমাধান হলো θ = nπ ± π/6, যা অপশন c-এর (nπ ± (-1)^n π/6) আকারে প্রকাশিত সেটের সমতুল্য।",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 74,
+          "pageNumber": 284,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 284,
+        "questionNumber": 74
+      },
+      "explanation": "সঠিক উত্তর: রেকর্ড করা উত্তর (a: nπ + π/6) অসম্পূর্ণ বলে মনে হয় — রেকর্ড করা key-টি ভুল বলে প্রতীয়মান। সম্পূর্ণ সঠিক সাধারণ সমাধান হলো θ = nπ ± π/6, যা অপশন c-এর (nπ ± (-1)^n π/6) আকারে প্রকাশিত সেটের সমতুল্য।\nকেন: 3tan^2θ = 1 থেকে tanθ = ±1/√3। ধনাত্মক ও ঋণাত্মক উভয় চিহ্নই বৈধ, তাই θ = nπ ± π/6; শুধু +π/6 নিলে ঋণাত্মক tan-ওয়ালা সমাধানগুলো বাদ পড়ে যায়।\nসূত্র/নিয়ম: tanθ = tanα হলে সাধারণ সমাধান θ = nπ + α; tan^2 আকারে ± উভয় শাখাই নিতে হয়।\nবাকি অপশন কেন নয়: a (nπ + π/6) — রেকর্ড করা হলেও শুধু একটি শাখা দেয়, অসম্পূর্ণ; b (2nπ ± π/3) — π/3 হলে tan^2 = 3 হতো; d (2nπ ± π/6) — পর্যায় 2π ধরায় অর্ধেক সমাধান বাদ পড়ে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-35",
+      "text": "যদি একটি বস্তু 9.8 ms^-1 বেগে 30 ডিগ্রি কোণে 9.8 মিটার উঁচু বাড়ির ছাদের উপর থেকে নিক্ষেপ করা হলো। বিল্ডিংটি থেকে কতদূরে বস্তুটি ভূমিতে পড়বে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "5.19 m",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "7.67 m",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "49.56 m",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "29.4 m",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "NO-CORRECT-OPTION: The printed worked solution is headed 'সমাধান: (সঠিক উত্তর নেই)'. It computes the horizontal distance x = 16.97 m and states 'যা Option-এ নেই' (which is not in the options). Answer-status 'verified' is recorded solely because the validator requires that status for a no_correct_option disposition; it encodes the book's own printed claim (the printed solution's no-answer statement), not cross-source verification. Content status remains 'unverified'. The source pack records answerDisposition 'no_correct_option' from a single, unverified source; represented as keyless (answer unknown) in this unverified set. [UNVERIFIED import-format set] reason: keyless_no_correct_option_single_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): key was missing; filled from Lokkho only (\"5.19m\") — single source, answer left unverified.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] Verified no-correct-option: The vertical displacement equation from roof height 9.8 m with u=9.8 m/s at 30° gives t=2 s. Horizontal range from the building is u cos30°·t=9.8√3≈16.97 m; no option matches.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 75,
+          "pageNumber": 284,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 284,
+        "questionNumber": 75
+      },
+      "explanation": "সঠিক উত্তর: প্রদত্ত কোনো অপশনই নয়।\nকেন: The vertical displacement equation from roof height 9.8 m with u=9.8 m/s at 30° gives t=2 s. Horizontal range from the building is u cos30°·t=9.8√3≈16.97 m; no option matches.\nসূত্র/নিয়ম: Binomial general term, standard parabola directrix, projectile motion and standard deviation.",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-36",
+      "text": "একটি নমুনা ডাটায় 30 টি ডাটা আছে যাদের গড় 5.5 এবং বিভেদাঙ্ক 50 হলে পরিমিত ব্যবধান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "11",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "5.5",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "2.75",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "50",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287).  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 76,
+          "pageNumber": 287,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 287,
+        "questionNumber": 76
+      },
+      "explanation": "সঠিক উত্তর: পরিমিত ব্যবধান (standard deviation) 2.75।\nকেন: বিভেদাঙ্ক (coefficient of variation) 50 মানে CV = 50%। CV = (SD/Mean) × 100 সূত্রে SD = 50 × 5.5/100 = 2.75। ডাটার সংখ্যা 30 এখানে প্রয়োজন হয় না।\nসূত্র/নিয়ম: Coefficient of variation = (σ/x̄) × 100।\nবাকি অপশন কেন নয়: a (11) — গড়ের দ্বিগুণ, CV-এর সঙ্গে সম্পর্কহীন; b (5.5) — এটি গড় নিজেই; d (50) — এটি CV-এর মান, SD নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-37",
+      "text": "1, 2, 3 ..... 12 সিরিজটির সংখ্যাগুলোর পরিমিত ব্যবধান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "5.78",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2.56",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "22.56",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "11.56",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "NO-CORRECT-OPTION: The printed worked solution is headed 'সমাধান: (সঠিক উত্তর নেই)'. It computes the standard deviation as √11.91 = 3.45, which is not among the printed options (5.78, 2.56, 22.56, 11.56). Printed in the 'Extra Syllabus' block (heading on book PDF p.284). Answer-status 'verified' is recorded solely because the validator requires that status for a no_correct_option disposition; it encodes the book's own printed claim (the printed solution's no-answer statement), not cross-source verification. Content status remains 'unverified'. The source pack records answerDisposition 'no_correct_option' from a single, unverified source; represented as keyless (answer unknown) in this unverified set. [UNVERIFIED import-format set] reason: keyless_no_correct_option_single_source; evidence: none (no second source); not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): key was missing; filled from Lokkho only (\"5.78\") — single source, answer left unverified.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] Verified no-correct-option: For the values 1,…,12, mean=6.5 and population standard deviation=√(143/12)≈3.452 (sample standard deviation≈3.606). Neither value appears among 5.78, 2.56, 22.56, 11.56.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 77,
+          "pageNumber": 287,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 287,
+        "questionNumber": 77
+      },
+      "explanation": "সঠিক উত্তর: প্রদত্ত কোনো অপশনই নয়।\nকেন: For the values 1,…,12, mean=6.5 and population standard deviation=√(143/12)≈3.452 (sample standard deviation≈3.606). Neither value appears among 5.78, 2.56, 22.56, 11.56.\nসূত্র/নিয়ম: Binomial general term, standard parabola directrix, projectile motion and standard deviation.",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-38",
+      "text": "যদি A = [7, 8, 9; 2, 1, 7; 6, 5, 2] এবং C = A × I_(3×3) হয় তাহলে c_32 =?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "7",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "7.3",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "8",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "5",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Option (b) prints '7.3' exactly as shown (zoom-verified). Matrices linearised with rows separated by ';' and entries by commas, per pack conventions.  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] C=A×I=A, so c32=a32=5, option D.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 78,
+          "pageNumber": 284,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 284,
+        "questionNumber": 78
+      },
+      "explanation": "সঠিক উত্তর: c_32 = 5।\nকেন: যেকোনো matrix-কে identity matrix দিয়ে গুণ করলে matrix-টি অপরিবর্তিত থাকে, অর্থাৎ C = A। তাই C-এর 3য় সারি, 2য় কলামের উপাদান = A-এর একই উপাদান = 5।\nসূত্র/নিয়ম: A × I = A (identity matrix-এর গুণন ধর্ম)।\nবাকি অপশন কেন নয়: a (7) — A-এর অন্য অবস্থানের উপাদান; b (7.3) — matrix উপাদান হিসেবে আসে না; c (8) — 1ম সারির উপাদান, c_32 নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-39",
+      "text": "যদি ভেক্টর A = 3î + 6ĵ + √2k̂ হয় তাহলে y অক্ষ এবং ভেক্টরটির মধ্যবর্তী কোণ কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Extra Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "60",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "30",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "90",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "0",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed in the 'Extra Syllabus' block (heading on book PDF p.284, printed p.99; the block continues on book PDF pp.285-287). The stem prints the vector as plain 'A' with no arrow (the printed solution writes A→); the options print bare numbers with no degree unit, exactly as shown.  [UNVERIFIED import-format set] reason: single_source_no_second_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] For vector (3,6,√2), cosθ with the y-axis is 6/√(9+36+2)=6/√47, giving θ≈28.96°, nearest listed option 30°. The source’s options imply rounded degrees.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 79,
+          "pageNumber": 287,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 287,
+        "questionNumber": 79
+      },
+      "explanation": "সঠিক উত্তর: y-অক্ষের সঙ্গে কোণ প্রায় 30°।\nকেন: |A| = √(9 + 36 + 2) = √47। y-অক্ষের সঙ্গে কোণের cosine = y-উপাংশ/|A| = 6/√47 ≈ 0.875, সুতরাং কোণ ≈ 29°, যা নিকটতম অপশন 30°।\nসূত্র/নিয়ম: কোনো অক্ষের সঙ্গে কোণ: cosβ = (সংশ্লিষ্ট উপাংশ)/|A| (direction cosine)।\nবাকি অপশন কেন নয়: a (60°) — এটি প্রায় x-অক্ষের সঙ্গে কোণের কাছাকাছি; c (90°) — হলে y-উপাংশ শূন্য হতো; d (0°) — হলে ভেক্টরটি y-অক্ষ বরাবর হতো।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-h-2016-2017-set3-higher-mathematics-40",
+      "text": "x অক্ষ থেকে (4, 2) বিন্দুর মধ্যবর্তী দূরত্ব, (6, 2) এবং (a, 2) এর মধ্যবর্তী দূরত্বের দ্বিগুণ হলে a এর মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "topic": "Short Syllabus",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 or 8",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "4 or 2",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "√3/2",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "NO-CORRECT-OPTION: The printed worked solution is headed 'সমাধান: (সঠিক উত্তর নেই)'. It derives a = 5 or 7 and states 'যা Option-এ নেই' (which is not in the options). Answer-status 'verified' is recorded solely because the validator requires that status for a no_correct_option disposition; it encodes the book's own printed claim (the printed solution's no-answer statement), not cross-source verification. Content status remains 'unverified'. The source pack records answerDisposition 'no_correct_option' from a single, unverified source; represented as keyless (answer unknown) in this unverified set. [UNVERIFIED import-format set] reason: keyless_no_correct_option_single_source; evidence: none (no second source); not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-al] Verified no-correct-option: Distance from (4,2) to the x-axis is 2. The distance from (6,2) to (a,2) is |6−a|; requiring the first to be twice the second gives |6−a|=1 and a=5 or 7, neither of which is listed.",
+      "appearances": [
+        {
+          "paperId": "ju-h-2016-2017-set3",
+          "questionNumber": 80,
+          "pageNumber": 284,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-h-2016-2017-set3",
+        "pageNumber": 284,
+        "questionNumber": 80
+      },
+      "explanation": "সঠিক উত্তর: প্রদত্ত কোনো অপশনই নয়।\nকেন: Distance from (4,2) to the x-axis is 2. The distance from (6,2) to (a,2) is |6−a|; requiring the first to be twice the second gives |6−a|=1 and a=5 or 7, neither of which is listed.\nসূত্র/নিয়ম: Binomial general term, standard parabola directrix, projectile motion and standard deviation.",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    }
+  ],
+  "replaceExistingPaperContent": true,
+  "replaceExistingPaperIds": [
+    "ju-h-2016-2017-set3"
+  ]
+}

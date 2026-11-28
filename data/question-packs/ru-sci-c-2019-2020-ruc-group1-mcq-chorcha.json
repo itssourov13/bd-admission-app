@@ -278,7 +278,7 @@
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 12
       },
-      "explanation": "OR গেট বাস্তবায়ন NAND গেট থেকে তৈরি দুটি NOT গেটের আউটপুট দুটিকে একটি NAND গেটের ইনপুটের সাথে যুক্ত করলে তা OR গেট হিসেবে কাজকরে। A A (Y = A.B )/(= A.B ) B B = A.B চিত্রের সার্কিটটি একটি OR গেট হিসেবে কাজ করে"
+      "explanation": "NAND গেটের দুই ইনপুট একসঙ্গে যুক্ত করলে সেটি NOT গেট হয়, যার জন্য ১টি করে গেট লাগে। A ও B-কে আলাদা NOT করতে ২টি NAND লাগে। এদের আউটপুট একটি তৃতীয় NAND-এ দিলে ফল (A̅·B̅)̅ = A+B, অর্থাৎ OR। মোট ৩টি NAND প্রয়োজন (c)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q013-110107-ch",
@@ -466,7 +466,7 @@
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 16
       },
-      "explanation": "β = 10 log I/I₀ = 10 log (10⁻⁵)/(10⁻¹²) = 10 (12−5) = 70 dB"
+      "explanation": "I₀ = 10⁻¹² W/m²। তীব্রতা লেভেল β = 10 log(I/I₀) = 10 log(10⁻⁵/10⁻¹²) = 10 log 10⁷ = 70 dB (d)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q017-110098-ch",
@@ -606,7 +606,8 @@
       "source": {
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 19
-      }
+      },
+      "explanation": "ওপরের দিক ধনাত্মক ধরি। পাথর ফেলার মুহূর্তে বেলুনের সাথে একই বেগ u = +10 m/s। 10 s পর ভূমিতে পৌঁছালে সরণ −h = ut − ½gt² = 10 × 10 − ½ × 9.8 × 100 = 100 − 490 = −390। অতএব h = 390 m (b)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q020-110874-ch",
@@ -653,7 +654,7 @@
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 20
       },
-      "explanation": "আমরা জানি, পীড়ন = বল/(ক্ষেত্রফল) = (ভর × ত্বরণ)/((দৈর্ঘ্য)^(২)) [ ] = (MLT⁻²)/L² = [ML⁻¹T⁻²]"
+      "explanation": "পীড়ন = বল/ক্ষেত্রফল। বলের মাত্রা MLT⁻², ক্ষেত্রফলের L²। সুতরাং পীড়নের মাত্রা = MLT⁻²/L² = [ML⁻¹T⁻²] (a)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q021-110902-ch",
@@ -1028,7 +1029,7 @@
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 28
       },
-      "explanation": "θ_(C) = (R_(θ) – R₀)/(R₁₀₀ – R₀)× 100 = (32 – 8)/(20 – 8)× 100 = 24/12× 100 = 200˚C"
+      "explanation": "রোধ তাপমাত্রার সাথে রৈখিকভাবে বদলায় ধরলে θ = (R_θ − R₀)/(R₁₀₀ − R₀) × 100। θ = (32 − 8)/(20 − 8) × 100 = (24/12) × 100 = 200°C (b)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q029-110913-ch",
@@ -1124,7 +1125,7 @@
       },
       "explanation": "অ্যালিফেটিক যৌগের ক্ষেত্রে বন্ধন সংখ্যা =(মোট পরমাণুর সংখ্যা –1), এখানে মোট পরমাণুর সংখ্যা 12 সুতরাং σ বন্ধন সংখ্যা = 12 – 1 = 11 এবং এখানে π বন্ধন 4টি",
       "assetPaths": [
-        "assets/lokkho/6ff456b22679b7a937563ffd.png"
+        "assets/reconstructed/ru-lokkho-2019-20-imine-ketone-alkyne.png"
       ]
     },
     {
@@ -1359,7 +1360,8 @@
       "source": {
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 35
-      }
+      },
+      "explanation": "বোর মডেলে n-তম কক্ষের ব্যাসার্ধ rₙ ∝ n²। তাই প্রথম তিন কক্ষের ব্যাসার্ধ r₁:r₂:r₃ = 1²:2²:3² = 1:4:9 (c)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q036-110855-ch",
@@ -1406,7 +1408,7 @@
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 36
       },
-      "explanation": "2 W/M = (2 X)/(N_(A))এই সূত্র থেকে বোঝা যায় M এর মান যত বৃদ্ধি পায় অণুর সংখ্যা তত হ্রাস পায়।"
+      "explanation": "সমান ভরের গ্যাসে মোলের সংখ্যা n = m/M এবং অণুর সংখ্যা N = nNₐ। তাই মোলার ভর M যত বেশি, অণুর সংখ্যা তত কম। Cl₂-এর মোলার ভর (প্রায় 71 g mol⁻¹) Ar, CO ও SO₂-এর চেয়ে বেশি (b)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q037-110857-ch",
@@ -1734,7 +1736,8 @@
       "source": {
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 44
-      }
+      },
+      "explanation": "–OCH₃ গ্রুপের অক্সিজেনের lone pair বেনজিন বলয়ে resonance donation করে (+M effect), ফলে বলয় সক্রিয় হয়। তাই anisole (মেথক্সিবেনজিন) প্রদত্তগুলোর মধ্যে সবচেয়ে সক্রিয় (b)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q045-110879-ch",
@@ -1780,7 +1783,8 @@
       "source": {
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 45
-      }
+      },
+      "explanation": "Al³⁺ + 3e⁻ → Al। এক মোল Al³⁺ বিজারিত করতে 3 mol electron লাগে, অর্থাৎ 3 Faraday চার্জ (c)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q046-110896-ch",
@@ -1826,7 +1830,8 @@
       "source": {
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 46
-      }
+      },
+      "explanation": "বিউটেন-2,3-ডাইঅলে C-2 ও C-3—দুটি কার্বনই চারটি ভিন্ন গ্রুপের সাথে যুক্ত; তাই দুটি চিরাল কেন্দ্র আছে। 2-hydroxypropanoic acid ও butan-2-ol-এ একটি করে, tert-butanol-এ কোনোটি নেই (b)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q047-110915-ch",
@@ -2295,7 +2300,8 @@
       "source": {
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 56
-      }
+      },
+      "explanation": "A sin θ + B cos θ-এর সর্বোচ্চ মান √(A² + B²)। এখানে A = √3, B = 1: √(3 + 1) = 2 (b)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q057-110847-ch",
@@ -2388,7 +2394,8 @@
       "source": {
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 58
-      }
+      },
+      "explanation": "y = f(x) = (3 + x)/2 ⇒ x = 2y − 3। তাই f⁻¹(y) = 2y − 3, অর্থাৎ f⁻¹(x) = 2x − 3 (d)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q059-110888-ch",
@@ -2435,7 +2442,7 @@
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 59
       },
-      "explanation": "Permutation শব্দটির 11টি বর্ণে 2টি T আছে। এতে 5টি স্বরবর্ণ ও 6টি ব্যঞ্জনবর্ণ আছে। ∴ স্বরবর্ণের অবস্থান পরিবর্তন না করে মোট সাজানো সংখ্যা = (6!)/(2!) = 360 যার মধ্যে Permutation নিজেই একটি সাজানো শব্দ। ∴ পূণর্বিন্যাসের মোট উপায় = 360 − 1 = 359"
+      "explanation": "PERMUTATION-এ 11টি বর্ণ; T দুইবার। স্বরবর্ণ E, U, A, I, O (5টি) স্ব স্ব স্থানে স্থির। বাকি 6টি ব্যঞ্জনবর্ণ P, R, M, T, T, N নিজেদের স্থানে 6!/2! = 360 উপায়ে সাজানো যায়। এর একটি মূল শব্দটি নিজে, তাই পুনরায় সাজানোর উপায় = 360 − 1 = 359 (b)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q060-110893-ch",
@@ -2575,7 +2582,8 @@
       "source": {
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 62
-      }
+      },
+      "explanation": "সাম্যাবস্থায় তৃতীয় বল প্রথম দুই বলের লব্ধির সমান। φ কোণে লব্ধি² = p² + p² + 2p² cos φ = (√3 p)² = 3p² ⇒ 2 + 2cos φ = 3 ⇒ cos φ = 1/2 ⇒ φ = 60° (a)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q063-110060-ch",
@@ -2668,7 +2676,8 @@
       "source": {
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 64
-      }
+      },
+      "explanation": "সাম্যাবস্থায় তৃতীয় বল P প্রথম দুই বলের (P ও √3P) লব্ধির সমান। P² = P² + 3P² + 2·P·√3P cos φ ⇒ 1 = 4 + 2√3 cos φ ⇒ cos φ = −√3/2 ⇒ φ = 150° (d)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q065-110101-ch",
@@ -2715,7 +2724,7 @@
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 65
       },
-      "explanation": "Permutation শব্দটির 11টি বর্ণে 2টি T আছে। এতে 5টি স্বরবর্ণ ও 6টি ব্যঞ্জনবর্ণ আছে। ∴ স্বরবর্ণের অবস্থান পরিবর্তন না করে মোট সাজানো সংখ্যা = (6!)/(2!) = 360 যার মধ্যে Permutation নিজেই একটি সাজানো শব্দ। ∴ পূণর্বিন্যাসের মোট উপায় = 360 − 1 = 359"
+      "explanation": "PERMUTATION-এ 11টি বর্ণ; T দুইবার। স্বরবর্ণ E, U, A, I, O (5টি) স্ব স্ব স্থানে স্থির। বাকি 6টি ব্যঞ্জনবর্ণ P, R, M, T, T, N নিজেদের স্থানে 6!/2! = 360 উপায়ে সাজানো যায়। এর একটি মূল শব্দটি নিজে, তাই পুনরায় সাজানোর উপায় = 360 − 1 = 359 (b)। (প্রশ্নে 'পরিবর্তন করে'-র 'না' বাদ পড়েছে বলে মনে হয়; উত্তর স্বরবর্ণের অবস্থান স্থির রাখার প্রচলিত প্রশ্নের সাথে মেলে।)"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q066-110884-ch",
@@ -2855,7 +2864,8 @@
       "source": {
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 68
-      }
+      },
+      "explanation": "x² − 2 + 1/x² = (x − 1/x)², তাই রাশিটি (x − 1/x)¹²। T_{r+1} = ¹²C_r x^{12−r}(−1/x)^r = (−1)^r ¹²C_r x^{12−2r}। x⁶-এর জন্য 12 − 2r = 6 ⇒ r = 3। সহগ = −¹²C₃ (b)।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q069-110919-ch",
@@ -3794,7 +3804,8 @@
       "source": {
         "documentId": "ru-sci-c-2019-2020-ruc-group1-mcq-chorcha-lokkho-capture",
         "questionNumber": 88
-      }
+      },
+      "explanation": "Hydra-র stenotele বা penetrant nematocyst শিকার/শত্রুর গায়ে সূচালো tubule প্রবেশ করিয়ে বিষাক্ত পদার্থ প্রবেশ করাতে পারে। প্রদত্ত বিকল্পে stenotele (c) সঠিক।"
     },
     {
       "id": "ru-sci-c-2019-2020-ruc-group1-mcq-q089-110869-ch",

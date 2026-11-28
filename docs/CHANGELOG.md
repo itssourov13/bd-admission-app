@@ -1,3 +1,147 @@
+## 2026-11-29 — Android preview v0.1.14 built and owner-verified
+- Upgraded app / brand / package version to `0.1.14` and Android `versionCode` to `14`; retained application ID `com.admissionbd.app`, Expo slug, EAS project and existing Android signing credentials.
+- Local gates on Node 22.23.1 passed: frozen-lockfile install, resolved Expo config, TypeScript, ESLint, full suite 333 passed / 0 failed / 1 skipped (external RU-V ASPECT staging test unavailable), focused Issue Report tests 10/10, and `git diff --check`.
+- EAS Android `preview` / `INTERNAL` APK build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` reached **FINISHED**. Fresh `build:view` confirmed `ANDROID`, app `0.1.14`, build `14`, package `com.admissionbd.app`; completion 2026-11-29 05:17:14 Asia/Dhaka. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508).
+- APK artifact: [download v0.1.14](https://expo.dev/artifacts/eas/h88cTwcEB06zeI78bAEoaKCHha8bKBb0_xzFXQn1PnM.apk); expiry 2026-12-13 04:56 Asia/Dhaka. Archive upload: 38.2 MB; EAS reported 1m20s.
+- Owner installed the APK and reports all performed checks pass, including the Issue Report bottom-gap issue no longer being visible. UI-002 is owner-verified/closed. Handset model/OS and detailed test matrix were not provided; this is recorded as manual smoke QA, not exhaustive device/accessibility testing.
+- Internal preview APK only; no production AAB or Play submission. No push performed.
+
+## 2026-11-29 — Issue Report sheet bottom gap fix (UI-only)
+- Fixed the strip of dimmed screen visible under the Issue Report bottom sheet on Android (form/edit state and saved/updated confirmation), reported from owner screenshots dated 2026-11-24.
+- Root cause: the sheet surface was wrapped in a `KeyboardAvoidingView` (`behavior="padding"`) inside an edge-to-edge transparent `Modal`. RN 0.86 emits keyboard events from the activity window's root view, not the Modal dialog window, so the KAV's bottom padding could be left non-zero (stale/partial keyboard metrics) after the keyboard hid. Because KAV padding sits *outside* the surface, any leftover value lifted the whole sheet and exposed the backdrop between the sheet and the physical bottom edge.
+- Fix (`src/components/common/ReportIssueSheet.tsx` only): removed the KAV; the surface is now a direct child of the full-screen flex-end container, so it always reaches the bottom edge including the gesture-navigation area. Keyboard and safe-area spacing are applied as internal `paddingBottom` (keyboard overlap + 12 when the keyboard is open; `max(insets.bottom, 12)` otherwise, unchanged from before). A small local `useKeyboardOverlap` hook listens to `keyboardDidShow/Hide` (Android) / `keyboardWillShow/Hide` (iOS), adds the navigation-bar inset back on Android (RN reports Android keyboard height without it) and animates with the event duration. The confirmation state ignores keyboard space and the keyboard is dismissed after a successful submit. `maxHeight: "92%"` now resolves against the definite full-screen container instead of an auto-height KAV.
+- Unchanged: rounded top corners, colours, typography, spacing, slide animation, backdrop tap-to-close, close/cancel/delete, submit/report business logic, answer data, app version metadata. No new dependency.
+- Checks at implementation commit: `tsc --noEmit` pass; `eslint` on the touched/consuming files pass (0 problems); `tests/issue-reports.test.ts` 10/10 (Node 22.23.1); `git diff --check` clean. No device/EAS run had been performed at that point; subsequent v0.1.14 build and owner verification are recorded in the entry above. UI-002 is now owner-verified/closed.
+
+## 2026-11-23 — Android preview v0.1.13 submitted to EAS
+- Bumped app/brand/package version to `0.1.13` and Android `versionCode` to `13`; retained the existing application ID, Expo slug, EAS project and Android signing credentials.
+- Submitted the internal Android `preview` APK to EAS. Build `5e0caa26-0b5b-47a5-b511-6a3f6e23d70b` was confirmed `IN_PROGRESS` by one post-submit `build:view`; [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/5e0caa26-0b5b-47a5-b511-6a3f6e23d70b). Per owner instruction, no further cloud status monitoring was performed; this entry does not claim a finished build or available APK.
+- Release preflight passed: 318/318 tests, TypeScript, lint, 230-pack validation (0 errors), 231-pack content build/check (16,407 questions), 67 question assets / 68 refs, Expo dependency/config checks and `git diff --check`.
+- This release packages the latest RU/CU/HSTU explanation content and integrated question figures. Physical Android visual QA remains pending.
+
+## 2026-11-23 — Question artwork reconstruction and integration
+- Generated 43 figure-only vector artworks (17 RU-V, 21 RU Lokkho, 5 CU) and integrated 43 mobile-sized PNGs into the offline question asset tree.
+- Removed 3 RU-V false-positive crop references and separated mixed prompt text from two Lokkho figures; replaced the five CU placeholder descriptions with linked art.
+- Preserved 24 already-clean Lokkho assets and the full original source snapshots in the external visual-asset workspace.
+- No QuestionCard/UI/runtime/scoring logic changes. Asset index, pack validation, content build/check, TypeScript and all 318 automated tests pass. Physical Android visual QA remains outstanding.
+- Details and reproducible mapping: docs/QUESTION_VISUAL_ASSETS.md.
+
+## 2026-11-23 — CU + HSTU verified explanation quality upgrade
+
+- Completed verified explanation review for CU and HSTU. Added explanation-only content to 2,950 of 3,124 verified rows (CU 2,100/2,185; HSTU 850/939). All remaining verified rows are accounted for by 173 unique deferred groups, with original questions and keys preserved. Detailed subject coverage and integrity notes are in docs/implementation/CU_HSTU_EXPLANATION_QUALITY_UPGRADE.md. CU is committed as f1cd865 and HSTU is committed locally. Final validation passed on Node 22.23.1: packs:validate (230 packs / 14,579 questions / 0 errors), content:build/check (231 packs / 16,407 questions / 29.64 MiB seed), TypeScript noEmit, and 318/318 tests. No push or app build was performed.
+
+## 2026-11-22 — RU explanations, checkpoint 29
+
+- Completed the remaining RU Biology explanation queue and all 23 RU Physics rewrite candidates. Added/replaced explanations for 199 unique verified question records after checkpoint 28. Deferred source/key ambiguities without changing source question text, options or answer keys. Reconciled every unique verified question group: all five subject queues are empty and there are zero unresolved groups. Final validation: content build/check passed (231 packs, 16,407 questions, 28.84 MiB seed); bundled question-pack validation passed (230 packs, 14,579 questions, zero errors); TypeScript passed and all 318 tests passed.
+
+## 2026-11-22 — RU explanations, checkpoint 28
+
+- Reviewed and added/replaced RU Biology explanations in batches bio_11–bio_15. 272 authored groups produced 274 unique verified question-record updates after exact-duplicate propagation. Added 27 documented Biology deferrals. No question stems, options, answer keys, verification statuses, source IDs or pack metadata were changed.
+
+## 2026-11-22 — RU explanations, checkpoint 27
+
+- Reviewed and added/replaced RU Biology explanations in batches bio_06–bio_10. 278 authored question groups produced 290 unique verified question-record updates after exact-duplicate propagation. Added 23 documented Biology deferrals. No question stems, options, answer keys, verification statuses, source IDs or pack metadata were changed.
+
+## 2026-11-22 — RU explanations, checkpoint 26
+
+- Reviewed and added/replaced RU Biology explanations in batches bio_01–bio_05. 256 directly authored group explanations produced 274 unique verified question-record updates after exact-duplicate propagation. Added 43 documented Biology deferrals across these batches. No question stems, options, keys, verification states, or pack metadata were changed.
+
+## 2026-11-22 — RU explanations, checkpoint 25
+
+- Completed the remaining eligible RU Chemistry explanation work. Replaced 4 garbled explanations in the 2018-19 D1 VQ book and added 5 updates for the remaining valid unique Chemistry questions (3 authored + 2 exact duplicate propagations). Reconciled all 947 verified Chemistry questions: 905 explained and 42 source/key-issue questions explicitly deferred; no eligible unexplained Chemistry questions remain.
+
+## 2026-11-22 — RU explanations, checkpoint 24
+
+- Added 48 new RU Chemistry explanations and replaced 11 garbled explanations in ch_11 (59 explanation-only pack updates across 6 packs). One physically impossible aqueous electrolysis question was deferred; source/OCR and unit caveats were documented without changing original question data or keys.
+
+## 2026-11-22 — RU explanations, checkpoint 23
+
+- Added 42 new RU Chemistry explanations and replaced 15 garbled explanations in ch_10 (57 explanation-only pack updates across 6 packs). Three underspecified/source-defective questions were deferred; three source images were inspected and original question data and answer keys were preserved.
+
+## 2026-11-22 — RU explanations, checkpoint 22
+
+- Added 53 new RU Chemistry explanations and replaced 3 garbled explanations in ch_09 (56 explanation-only pack updates across 6 packs). Three non-unique/underspecified questions were deferred; source data and answer keys were preserved.
+
+## 2026-11-22 — RU explanations, checkpoint 21
+
+- Added 60 RU Chemistry explanation updates in ch_08 (59 authored explanations plus one exact duplicate propagation across 5 packs); explanation fields only. One condition-dependent aldol-temperature question was deferred; source/convention notes were recorded without changing original question data or keys.
+
+## 2026-11-22 — RU explanations, checkpoint 20
+
+- Added 58 RU Chemistry explanations and replaced 4 garbled explanations in ch_07; five exact-duplicate propagations bring the batch to 62 question-pack updates across 9 packs. Three questions were deferred due to missing/ambiguous standards or a likely wrong stored key; historical/context notes were added without changing source question data.
+
+## 2026-11-22 — RU explanations, checkpoint 19
+
+- Added 62 RU Chemistry explanation updates in ch_06 (55 authored explanations plus 7 identical-text duplicate propagations across 13 packs); explanation fields only. Five ambiguous, garbled or answer-key-conflicting questions were deferred with documented reasons; other wording/convention caveats were noted without changing source questions or answer keys.
+
+## 2026-11-22 — RU explanations, checkpoint 18
+
+- Added 61 RU Chemistry explanation updates in ch_05 (58 authored explanations plus 3 identical-text duplicate propagations across 6 packs); explanation fields only. Two source/key issues were deferred, and OCR/conceptual caveats were recorded without changing question stems or answer keys.
+
+## 2026-11-22 — RU explanations, checkpoint 17
+
+- Added 67 new reviewed Bengali Chemistry explanations and replaced one garbled explanation in ch_04 (68 question-pack updates including 5 duplicate propagations, across 10 packs); explanation fields only. Three source/key problems were documented and deferred with all stored answer keys preserved.
+
+## 2026-11-22 — RU explanations, checkpoint 16
+
+- Added reviewed Bengali explanations for 62 new RU Chemistry questions and replaced 3 garbled ones (ch_03, 11 packs); explanation field only. Five defective, ambiguous or key-conflicting questions deferred with documented reasons; answer keys unchanged.
+
+## 2026-11-22 — RU explanations, checkpoint 15
+
+- Added reviewed Bengali explanations for 77 RU Chemistry questions (ch_02) in 15 packs; explanation field only. Six questions with defective, ambiguous or key-conflicting content were deferred with documented reasons; answer keys unchanged.
+
+## 2026-11-22 — RU explanations, checkpoint 14
+
+- Added reviewed Bengali explanations for 61 RU Chemistry questions (ch_01) in 8 packs; explanation field only. Five questions with stored keys that conflict with the chemistry were deferred with documented reasons; answer keys unchanged.
+
+## 2026-11-22 — RU explanations, checkpoint 13
+
+- Added reviewed Bengali explanations for 61 RU Physics questions (ph_16) in 7 packs; explanation field only. Four defective/ambiguous items deferred with documented reasons. RU Physics explanation work is complete apart from 26 documented deferrals.
+
+## 2026-11-22 — RU explanations, checkpoint 12
+
+- Added reviewed Bengali explanations for 37 RU Physics questions (ph_15: 29 additions + 8 replacements) in 4 packs; explanation field only. Three defective/ambiguous items deferred with documented reasons.
+
+## 2026-11-22 — RU explanations, checkpoint 11
+
+- Added reviewed Bengali explanations for 74 RU Physics questions (ph_13-ph_14) in 4 packs; explanation field only. Six defective/ambiguous items deferred with documented reasons.
+
+## 2026-11-22 — RU explanations, checkpoint 10
+
+- Added reviewed Bengali explanations for 196 RU Physics questions (ph_08-ph_12) across 12 question packs; explanation field only, no answer-key/option/status changes. Five defective or ambiguous items deferred with documented reasons.
+
+## 2026-11-22 — RU explanations, checkpoint 9
+
+- RU Physics: added 42 reviewed Bengali explanations (batch ph_07, 2014-2015 ruc/ruf/rug/ruh packs). Explanation fields only; answer keys, options and verification states unchanged.
+
+## 2026-11-22 — RU explanations, checkpoint 8
+
+- Checkpoint 8: Physics ph_02-ph_06 explanations (explanation field only) plus ICT q006 explanation made precise; 6 questions deferred. No build run.
+
+## 2026-11-22 — RU explanations, checkpoint 7
+
+- Checkpoint 7: ph_01 Physics explanations added to 4 RU packs (23 rows incl. one propagated duplicate); explanation field only; reviewed; 3 questions deferred. No build run.
+
+## 2026-11-22 — RU explanations, checkpoint 6
+
+- RU Science explanations checkpoint 6: Higher Mathematics and ICT queues completed (106 explanation additions/replacements, 627 ledger rows total). Only the `explanation` field of verified questions changed; keys, options, IDs and statuses untouched. Build/validation deferred to the final cycle.
+
+## 2026-11-22 — RU explanations, checkpoint 5
+
+- Added verified Bangla explanations for 62 more RU Higher Mathematics questions and rewrote 20 garbled ones (batch hm_15, spanning 2021-22 through 2024-25). Explanation field only; keys, option order, statuses and provenance unchanged. All 82 independently re-derived with sympy (inverse-trig domains, integrals, limits, complex numbers, matrices, conics); 0 key disagreements. Three unresolved questions stay deferred with documented reasons; one candidate key correction noted but not applied. Regenerated bundled manifest/seed.
+
+## 2026-11-22 — RU explanations, checkpoint 4
+
+- Added verified Bangla explanations for 70 more RU Higher Mathematics questions and rewrote three garbled ones (batches hm_12-hm_14), plus two small precision refinements (fix_02: domain exclusion in a tan-equation, an unstated division step). Explanation field only; keys, option order, statuses and provenance unchanged. Regenerated bundled manifest/seed.
+
+## 2026-11-22 — RU explanations, checkpoint 3
+
+- Added verified Bangla explanations for 79 more RU Higher Mathematics questions and rewrote two garbled ones (explanation field only; keys/statuses unchanged). Regenerated bundled manifest/seed. Doubtful items listed in the external REVIEW_FLAGS.md, not changed.
+
+## 2026-11-22 — RU explanations, checkpoint 2
+
+- Added verified Bangla explanations for 148 more RU Higher Mathematics questions (explanation field only; keys and statuses unchanged). Regenerated bundled manifest/seed. Source-doubtful items listed in the external REVIEW_FLAGS.md, not changed.
+
 ## 2026-11-22 — Complete v0.1.12 Android preview and owner device QA
 
 - EAS Android `preview` / `INTERNAL` build `32339eb3-cef2-45fa-b268-2917fecd82be` completed successfully (**FINISHED**) at 05:52:33 UTC / 11:52:33 Asia/Dhaka. Release metadata: app / brand / package 0.1.12, Android versionCode 12, application ID `com.admissionbd.app`.
@@ -627,3 +771,21 @@
 - Added `scripts/archive-lokkho.mjs` and created the verified external RU Lokkho archive (44 packs / 4,009 questions / 45 assets). No app content removed yet. See docs/implementation/PHASE_12_MULTISELECT_VISUALS_RUV_ASPECT_LOKKHO_ARCHIVE.md.
 
 - Phase B (multi-select): shared `answerSelection` module, type-aware `QuestionCard`, Flash explicit submit for multi-answer questions, Exam/Custom toggle, eligibility now admits verified multiple_choice with >=2 correct options (+11 eligible app-wide). New tests: answer-selection, multi-select-flow. See Phase 12 doc and ADR-034.
+
+## JU final polish & import readiness (2026-11-29, branch feat/ju-final-import-readiness-2026-11-29)
+- Data-side audit and dry-run only; **no app code, DB, version or build change; nothing imported**. Full evidence: `bd-admission-app-data/ju/final-polish/FINAL_JU_IMPORT_READINESS_REPORT_2026-11-29.md` (backup: `/home/kali/gpt-workspace/backups/ju-final-import-readiness-20261128T183552Z/`, checksums verified).
+- Current incoming JU collection: 86 packs / 7,253 Q / 7,253 unique IDs; verified 7,150, unverified 96, unknown 7 (**103 unresolved**, unchanged; earlier "125" not reproducible; external "1,386" is historical). Validator: 0 errors, 138 warnings.
+- `ju-a-2010-2011-set2-chemistry-16` type change multiple_choice -> single_choice is justified (verified key is C only; validator requires 2+ keys for multiple_choice).
+- Corrected dry-run (`ju_import_dry_run_v2.mjs`, Node 22.23.1): CRLF mapping parser fixed; 5,011/5,011 JU-U targets resolve; bookmarks, session questions/answers and issue report remap; FK clean; legacy JU-U retired not deleted; second import is a no-op. Practice-eligible 1,396 -> 6,841; none of the 1,396 current JU practice questions is lost (the "16" is not reproducible).
+- **Blockers (NOT READY):** (1) the three verified JU 2024-25 exam rules arrive `unconfigured` in incoming packs and would be downgraded; (2) current importer rejects 64/86 packs (source-document ownership); (3) extractionNote/explanationSource/explanationVerification not persisted (needs migration v14 + importer change); (4) retirement + remap step not implemented; (5) re-verify steady-state import with pack_signature excluded.
+- Next import procedure: restore the 3 rules in staging (or add no-downgrade guard) -> migration v14 (3 columns, `legacy_question_remap`, retire JU-U) + adoption logic + tests -> swap packs in data/question-packs, run scripts/build-content.mjs and validator -> on first run apply the 5,011-row map in one transaction. Rollback: restore pre-migration SQLite copy; fallback invert `legacy_question_remap` and clear `retired_at`.
+
+## 2026-11-29 — Replace JU/JU-U collection with the new JU bank
+
+- Replaced the old 50-pack JU / 1,526-question plus 84-pack JU-U / 5,011-question source with 86 JU packs / 7,253 questions. Preserved the answer-state distribution: 7,150 verified / 96 unverified / 7 unknown.
+- Added schema v14 provenance and legacy-cutover ledgers, seed format v2 with the 5,011-row bijective mapping, startup gating and transactional cleanup.
+- Restricted question/source owner adoption to the approved JU legacy allowlist; unrelated retired university owners remain conflicts.
+- Added historical-schema importer compatibility, genuine V13-to-V14 tests, rollback/retry/ownership/remap/seed-format coverage, and a real-data rehearsal script.
+- Updated collection regression tests for the current JU/HSTU/RU and seed counts. Full suite: 333 passed / 0 failed / 1 skipped; typecheck, pack validation, content check, lint and diff checks passed.
+- Real-data rehearsal: old JU-U active tables emptied, new 86-pack JU active, synthetic bookmarks/session questions/session answers/issue reports preserved, zero dangling references/FK violations, and second launch was a no-op.
+- Added docs/JU_COLLECTION_MIGRATION.md and updated project context/state/architecture/decision/handoff documentation. No production/device DB, app version, Android build, EAS submission, push or deployment was changed by this task.

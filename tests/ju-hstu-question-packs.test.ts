@@ -30,7 +30,7 @@ function targetPacks() {
 
 test("JU and HSTU packs preserve Muse metadata, statuses, and globally unique references", () => {
   const entries = targetPacks();
-  assert.equal(entries.length, 57);
+  assert.equal(entries.length, 93);
 
   const questions = entries.flatMap(({ pack }) => pack.questions);
   const counts = {
@@ -122,26 +122,26 @@ test("JU and HSTU packs preserve Muse metadata, statuses, and globally unique re
   }
 
   assert.deepEqual(counts, {
-    JU: { packs: 50, questions: 1526, verified: 1414, unverified: 111, unknown: 1, multipleChoice: 6 },
+    JU: { packs: 86, questions: 7253, verified: 7150, unverified: 96, unknown: 7, multipleChoice: 17 },
     HSTU: { packs: 7, questions: 293, verified: 282, unverified: 1, unknown: 10, multipleChoice: 0 }
   });
-  assert.equal(questions.length, 1819);
+  assert.equal(questions.length, 7546);
   assert.ok(questions.every((question) => question.contentVerificationStatus === "verified"));
-  assert.equal(warningCount, 118);
-  assert.equal(duplicateOptionQuestions, 6);
-  assert.equal(normalizedSharedSourceIds, 24);
-  assert.equal(batches.size, 57);
-  assert.equal(papers.size, 57);
-  assert.equal(questionIds.size, 1819);
-  assert.equal(ruleIds.size, 57);
-  assert.equal(sourceIds.size, 120);
+  assert.equal(warningCount, 140);
+  assert.equal(duplicateOptionQuestions, 42);
+  assert.equal(normalizedSharedSourceIds, 40);
+  assert.equal(batches.size, 93);
+  assert.equal(papers.size, 101);
+  assert.equal(questionIds.size, 7546);
+  assert.equal(ruleIds.size, 101);
+  assert.equal(sourceIds.size, 180);
 });
 
-test("all 230 bundled question packs import transactionally, preserve eligibility, and re-import idempotently", async () => {
+test("all current bundled question packs import transactionally, preserve eligibility, and re-import idempotently", async () => {
   const entries = loadAllPacks();
   const additions = targetPacks();
-  assert.equal(entries.length, 230);
-  assert.equal(additions.length, 57);
+  assert.equal(entries.length, 182);
+  assert.equal(additions.length, 93);
 
   const db = await freshDb();
   for (const { filename, pack } of entries) {
@@ -151,7 +151,7 @@ test("all 230 bundled question packs import transactionally, preserve eligibilit
 
   const scalar = async (sql: string): Promise<number> =>
     Number((await db.getFirstAsync<{ n: number }>(sql))?.n ?? 0);
-  assert.deepEqual(await contentTotals(db), { questions: 14579, eligible: 8839, institutions: 7 });
+  assert.deepEqual(await contentTotals(db), { questions: 15295, eligible: 14284, institutions: 6 });
   assert.deepEqual({
     batches: await scalar("SELECT COUNT(*) AS n FROM question_batches"),
     papers: await scalar("SELECT COUNT(*) AS n FROM exam_papers"),
@@ -165,19 +165,19 @@ test("all 230 bundled question packs import transactionally, preserve eligibilit
     unknown: await scalar("SELECT COUNT(*) AS n FROM questions WHERE answer_status = 'unknown'"),
     unverifiedContent: await scalar("SELECT COUNT(*) AS n FROM questions WHERE content_status = 'unverified'")
   }, {
-    batches: 230,
-    papers: 240,
-    rules: 194,
-    unconfiguredRules: 183,
-    sources: 385,
-    appearances: 14579,
-    options: 59481,
-    verified: 8859,
-    unverified: 5512,
-    unknown: 208,
-    unverifiedContent: 5223
+    batches: 182,
+    papers: 200,
+    rules: 154,
+    unconfiguredRules: 143,
+    sources: 358,
+    appearances: 15295,
+    options: 62345,
+    verified: 14595,
+    unverified: 677,
+    unknown: 23,
+    unverifiedContent: 212
   });
-  assert.equal((await countEligible(db, { institutionId: "ju" })), 1396);
+  assert.equal((await countEligible(db, { institutionId: "ju" })), 6841);
   assert.equal((await countEligible(db, { institutionId: "hstu" })), 939);
   assert.equal(await scalar("SELECT COUNT(*) AS n FROM exam_rules WHERE total_marks = 100 AND verification_status = 'verified'"), 6);
   const partialRule = await getPaperRule(db, "hstu-a-2024-2025-shift-1");
@@ -222,7 +222,7 @@ test("all 230 bundled question packs import transactionally, preserve eligibilit
   assert.equal(await scalar("SELECT COUNT(*) AS n FROM exam_rules WHERE paper_id IN (SELECT id FROM exam_papers WHERE institution_id = 'ru')"), 0);
   assert.deepEqual(
     { papers: ju.paperCount, questions: ju.questionCount, eligible: ju.eligibleCount },
-    { papers: 50, questions: 1526, eligible: 1396 }
+    { papers: 94, questions: 7253, eligible: 6841 }
   );
   assert.deepEqual(
     { papers: hstu.paperCount, questions: hstu.questionCount, eligible: hstu.eligibleCount },
@@ -232,7 +232,7 @@ test("all 230 bundled question packs import transactionally, preserve eligibilit
   const juPapers = await listPapers(db, { institutionId: "ju" });
   const hstuPapers = await listPapers(db, { institutionId: "hstu" });
   const cuPapers = await listPapers(db, { institutionId: "cu" });
-  assert.equal(juPapers.length, 50);
+  assert.equal(juPapers.length, 94);
   assert.equal(hstuPapers.length, 17);
   assert.equal(cuPapers.length, 26);
   assert.equal(cuPapers.reduce((sum, paper) => sum + paper.questionCount, 0), 2558);
@@ -241,9 +241,9 @@ test("all 230 bundled question packs import transactionally, preserve eligibilit
   const cu2025Rule = await getPaperRule(db, "cu-a-2025-2026");
   assert.equal(cu2025Rule?.status, "verified");
   assert.equal(planExam("cu-a-2025-2026", cu2025Rule).kind, "unavailable", "partial CU subject-selection/scoring rules must not enable official Standard Exam");
-  assert.equal(juPapers.reduce((sum, paper) => sum + paper.questionCount, 0), 1526);
+  assert.equal(juPapers.reduce((sum, paper) => sum + paper.questionCount, 0), 7253);
   assert.equal(hstuPapers.reduce((sum, paper) => sum + paper.questionCount, 0), 950);
-  assert.equal((await listPaperQuestionIds(db, "ju-a-2010-2011-set1", 100, 0)).length, 14);
+  assert.equal((await listPaperQuestionIds(db, "ju-a-2010-2011-set1", 100, 0)).length, 100);
   assert.equal((await listPaperQuestionIds(db, "hstu-a-2016-2017", 100, 0)).length, 26);
 
   for (const { filename, pack } of additions) {
@@ -267,6 +267,6 @@ test("all 230 bundled question packs import transactionally, preserve eligibilit
     }
   }
 
-  assert.equal(await scalar("SELECT COUNT(*) AS n FROM questions"), 14579);
-  assert.equal(await scalar("SELECT COUNT(*) AS n FROM question_appearances"), 14579);
+  assert.equal(await scalar("SELECT COUNT(*) AS n FROM questions"), 15295);
+  assert.equal(await scalar("SELECT COUNT(*) AS n FROM question_appearances"), 15295);
 });

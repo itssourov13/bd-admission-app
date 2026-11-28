@@ -136,7 +136,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 3
-      }
+      },
+      "explanation": "OR গেটের আউটপুট ১ হয় যদি ইনপুটগুলোর অন্তত একটি ১ হয়। সার্কিটে সুইচ A ও B সমান্তরালে থাকে, তাই যেকোনো একটি সুইচ অন করলেই বাতি জ্বলবে (a)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q004-111267-ch",
@@ -232,7 +233,8 @@
       },
       "assetPaths": [
         "assets/lokkho/b57e163aabcf2cc92d2c1f33.png"
-      ]
+      ],
+      "explanation": "উপরের NOT গেট থেকে \\( \\overline{A} \\)। নিচের NAND গেট থেকে \\( \\overline{AB} = \\overline{A} + \\overline{B} \\)। শেষ NOR গেটে এ দুটি যায়: X = \\( \\overline{\\overline{A} + (\\overline{A} + \\overline{B})} = \\overline{\\overline{A} + \\overline{B}} = AB \\) (c)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q006-111273-ch",
@@ -749,7 +751,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 16
       },
-      "explanation": "B এর সাপেক্ষে A এর আপেক্ষিক বেগ: V⃗_AB = V⃗_A − V⃗_B"
+      "explanation": "B-এর সাপেক্ষে A-এর আপেক্ষিক বেগ = A-এর বেগ − B-এর বেগ, অর্থাৎ V_R = V_A − V_B (a)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q017-111279-ch",
@@ -843,7 +845,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 18
       },
-      "explanation": "m₁ = 40 kg , m₂ = 60kg, v₁ = + 10 ms¹, v₂ = –5ms¹ V = (m₁v₁ + m₂v₂)/(m₁ + m₂) = (40 × 10 + 60 (− 5))/100 = (400 − 300)/100 = + 1ms⁻¹ (+) যেহেতু তাই দিক হবে v₁ অর্থাৎ 10ms⁻¹ বেগের দিকে।"
+      "explanation": "ভরবেগ সংরক্ষণ। 10 m/s বেগের দিক ধনাত্মক ধরলে 40 × 10 − 60 × 5 = (40 + 60)V ⇒ 100 = 100V ⇒ V = +1 m/s। ধনাত্মক, তাই মিলিত বস্তু 10 m/s বেগের দিকে 1 m/s বেগে চলবে (d)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q019-111322-ch",
@@ -936,7 +938,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 20
-      }
+      },
+      "explanation": "একক আয়তনের বায়ুতে উপস্থিত জলীয় বাষ্পের ভরকে পরম আর্দ্রতা বলে (একক kg/m³) (c)। আপেক্ষিক আর্দ্রতা দুটি ভরের অনুপাত।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q021-111329-ch",
@@ -1077,7 +1080,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 23
       },
-      "explanation": "E = nh ⇒ n = E/hυ = (1.28 × 10⁻³)/(4000 × 1.6 × 10⁻¹⁹) [∴ hυ = 4000 ev] = 2 × 10¹¹টি"
+      "explanation": "প্রতি ফোটনের শক্তি = 40000 eV = 4 × 10⁴ × 1.6 × 10⁻¹⁹ = 6.4 × 10⁻¹⁵ J। ফোটনসংখ্যা n = 1.28 × 10⁻³/(6.4 × 10⁻¹⁵) = 2 × 10¹¹ (a)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q024-110701-ch",
@@ -1171,7 +1174,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 25
       },
-      "explanation": "()/(বাবা ) (p-type)/(এল )( অর্ধপরিবাহী মনে রাখার কৌশল: )/(গেল ) (ইন্ডিয়া )/(In ) (থাইলেন্ড )/(Th ) Al (B )/(ত্রিযোজী মৌল: )(Ga )/(B, Al, Ga, In, Th (p-type) )"
+      "explanation": "P-টাইপ অর্ধপরিবাহী বানাতে বিশুদ্ধ Si/Ge-তে ত্রিযোজী অপদ্রব্য (B, Al, Ga, In) মেশানো হয়। এতে সমযোজী বন্ধনে একটি ইলেকট্রনের ঘাটতি (হোল) তৈরি হয়, যা ধনাত্মক বাহক হিসেবে কাজ করে (a)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q026-110749-ch",
@@ -1264,7 +1267,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 27
-      }
+      },
+      "explanation": "বর্তনীতে প্রবাহ I = V/R = 1.6/10 = 0.16 A। অভ্যন্তরীণ রোধে বিভব পতন = E − V = 2.0 − 1.6 = 0.4 V। r = 0.4/0.16 = 2.5 Ω (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q028-111318-ch",
@@ -1359,7 +1363,8 @@
       },
       "assetPaths": [
         "assets/lokkho/b42f48c02ddfd6f8cf266bb1.png"
-      ]
+      ],
+      "explanation": "চিত্রে দুটি ব্যাটারি একই দিকে (দীর্ঘ পাত বাঁয়ে) যুক্ত এবং তিনটি শাখা (2 Ω + E₁, 3 Ω + E₂, 5 Ω) বাম ও ডান নোডের মধ্যে সমান্তরাল। নোডের বিভব V ধরলে (6 − V)/2 + (2 − V)/3 = V/5 ⇒ V ≈ 3.55 V। E₁ ব্যাটারির প্রবাহ (6 − 3.55)/2 > 0, তাই সে ডিসচার্জ করে। E₂ ব্যাটারির প্রবাহ (2 − 3.55)/3 < 0, অর্থাৎ বিপরীতমুখী, তাই E₂ চার্জ হয় (c)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q030-110587-ch",
@@ -1406,7 +1411,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 30
       },
-      "explanation": "Na₂CO₃ + 2HCl 2NaCl + CO₂ + H₂O (n_(Na) CO 2 3)/(n_(HCl)) = 1/2⇒VS/VS = 1/2⇒(100×10⁻³× 0.01)/(n_(HCl) × 0.2) = 1/2 ⇒ HCl = 0.01L = 10 mL"
+      "explanation": "Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂। Na₂CO₃-এর মোল = 0.100 × 0.01 = 0.001 mol; HCl দরকার 0.002 mol। V = n/M = 0.002/0.2 = 0.010 L = 10.0 mL (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q031-110613-ch",
@@ -1499,7 +1504,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 32
-      }
+      },
+      "explanation": "বিক্রিয়ার হার হলো একক সময়ে বিক্রিয়ক/উৎপাদের ঘনমাত্রার পরিবর্তন। ঘনমাত্রার একক mol L⁻¹ এবং সময়ের একক s, তাই rate-এর একক mol L⁻¹ s⁻¹ (c)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q033-110624-ch",
@@ -1639,7 +1645,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 35
-      }
+      },
+      "explanation": "Kp = Kc(RT)^Δn, যেখানে Δn = গ্যাসীয় উৎপাদের মোল − গ্যাসীয় বিক্রিয়কের মোল। H₂ + I₂ ⇌ 2HI-এ Δn = 2 − 2 = 0; তাই Kp = Kc (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q036-110650-ch",
@@ -1733,7 +1740,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 37
       },
-      "explanation": "W/M 25/100 (n_(CaCO) 3)/(n_(CO)) = 1/1 ⇒ (( )_(CaCO) 3)/(W ( )) =1 ⇒ = 1 ⇒ w = 11g 2 CO w/44 2 M"
+      "explanation": "CaCO₃ → CaO + CO₂। 100 g CaCO₃-এর মোল = 25/100 = 0.25 mol। অনুপাত 1:1, তাই CO₂-এর ভর = 0.25 × 44 = 11 g (c)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q038-110691-ch",
@@ -1779,7 +1786,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 38
-      }
+      },
+      "explanation": "50 mL = 0.050 L নমুনায় Ca = 1.5×10⁻³ g = 1.5 mg। প্রতি লিটারে ভর = 1.5/0.050 = 30 mg L⁻¹; dilute aqueous solution-এ 1 mg L⁻¹ ≈ 1 ppm, তাই 30 ppm (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q039-110721-ch",
@@ -1825,7 +1833,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 39
-      }
+      },
+      "explanation": "CH₄ + 2O₂ → CO₂ + 2H₂O। 12 g CH₄ = 12/16 = 0.75 mol; O₂ দরকার 2×0.75 = 1.5 mol। ভর = 1.5×32 = 48 g (a)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q040-111258-ch",
@@ -1872,7 +1881,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 40
       },
-      "explanation": "()/(মহাজগতের )(বিভিন্ন রশ্মির তরঙ্গদৈর্ঘ্য মনে রাখার কৌশল (ছোট থেকে বড়): )/(রঞ্জনকে )()/(অতি বেগুনী ) (গামা )/( গামা রশ্মি ) মহাজাগতিক রশ্মি রঞ্জন রশ্মি অতি বেগুনী রশ্মি ((CR) )/(দৃশ্যে ) ((γ) )/(অবহেলিত করেছে ) ((X-ray) )/(মাইক্রো ) ((UV) )/(রেডিও টেলিভিশন ) দৃশ্যমান রশ্মি অবলোহিত রশ্মি মাইক্রো ওয়েভস রেডিও টেলিভিশন রশ্মি (Visible) Infra-red (IR) (Radio waves) ((Micro waves) )/( বাম পাশে অবস্থিত মহাজাগতিক রশ্মির তরঙ্গদৈর্ঘ্য সবচেয়ে কম হওয়ায় ) কম্পন ও শক্তি সবচেয়ে বেশি। ডান পাশে অবস্থিত রেডিও ও টেলিভিশনের তরঙ্গদৈর্ঘ্য সবচেয়ে বেশি হওয়ায় কম্পন ও শক্তি সবচেয়ে কম।"
+      "explanation": "তড়িৎচুম্বকীয় বর্ণালিতে UV ও X-ray-এর তরঙ্গদৈর্ঘ্য খুব ছোট; infrared আরও বড়, আর TV/radio wave অনেক দীর্ঘ। তাই প্রদত্তগুলোর মধ্যে TV wave-এর তরঙ্গদৈর্ঘ্য সবচেয়ে বেশি (c)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q041-111287-ch",
@@ -1918,7 +1927,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 41
-      }
+      },
+      "explanation": "STP-তে 1 mol গ্যাসের আয়তন 22.4 L। 11.2 L O₂ = 11.2/22.4 = 0.5 mol; অণুর সংখ্যা = 0.5×6.022×10²³ = 3.011×10²³টি (b)। (গ্যাসের আয়তনকে STP-তে ধরা হয়েছে।)"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q042-111331-ch",
@@ -1965,7 +1975,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 42
       },
-      "explanation": "NaOH + HCl NaCl + H₂O ∴ n_(NaOH) = 0.1 V ; n_(HCl) = 0.01 V [∴ উভয় দ্রবণের আয়তন = V] ∴ অবশিষ্ট NaOH এর মোল = (0.1 − 0.01) V = 0.09 V ∴ S_(NaOH) = (0.09 V)/((V + V)) = 0.045 M ∴ pOH = −log[OH⁻] = −log[0.045] = 1.346 ∴ pH = 14 − pOH = 14 − 1.346 = 12.653"
+      "explanation": "সমান আয়তন V করে মেশালে NaOH-এর মোল = 0.1V এবং HCl-এর মোল = 0.01V। অবশিষ্ট OH⁻ = 0.09V mol; মোট আয়তন 2V, তাই [OH⁻] = 0.045 M। pOH = −log(0.045) = 1.35; pH = 14−1.35 = 12.65 (a)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q043-110565-ch",
@@ -2011,7 +2021,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 43
-      }
+      },
+      "explanation": "CH₂=CH–CO–CH₃-এ C=C-তে 1σ+1π, C=O-তে 1σ+1π, এবং দুইটি C–C একক বন্ধনে 2σ থাকে। ছয়টি C–H বন্ধন আরও 6σ দেয়। মোট σ = 10 এবং π = 2 (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q044-110633-ch",
@@ -2198,7 +2209,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 47
-      }
+      },
+      "explanation": "5% (w/v) Na₂CO₃ অর্থ প্রতি 100 mL দ্রবণে 5 g; প্রতি লিটারে 50 g। Na₂CO₃-এর মোলার ভর 106 g mol⁻¹, তাই M = 50/106 = 0.472 M (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q048-110676-ch",
@@ -2434,7 +2446,7 @@
       },
       "explanation": "CH₃ 7 6 5 ⁸ CH₃−CH₂−CH₂−CH₂−⁴C−CH₂−CH₃ CH₂−CH₂−CH₃ 3 2 1 4-ইথাইল-4-মিথাইলঅকটেন",
       "assetPaths": [
-        "assets/lokkho/3d56e26f521140d1f57e77e7.png"
+        "assets/reconstructed/ru-lokkho-2021-22-alkane-structure.png"
       ]
     },
     {
@@ -2767,7 +2779,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 59
       },
-      "explanation": "মূল বিন্দু থেকে 4x + 3y = c রেখার দূরত্ব = = (4.0+3.0−c)/(4² +3²) c/5 এবং মুল বিন্দু থেকে 12x − 5y = 2( c + 3) রেখার দুরত্ব = = প্রশ্নমতে, = ∴c =10 (12.0−5.0− 2(c +3))/(12² +5²) (2(c +3))/13 c/5 (2(c+3))/13"
+      "explanation": "মূলবিন্দু থেকে 4x + 3y − c = 0 রেখার দূরত্ব = c/√(4² + 3²) = c/5 এবং 12x − 5y − 2(c + 3) = 0 রেখার দূরত্ব = 2(c + 3)/√(12² + 5²) = 2(c + 3)/13 (c > 0 ধরে)। সমদূরবর্তী হলে c/5 = 2(c + 3)/13 ⇒ 13c = 10c + 30 ⇒ c = 10 (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q060-110643-ch",
@@ -2813,7 +2825,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 60
-      }
+      },
+      "explanation": "জানা বল P = 9, অজানা বল Q, লব্ধি R = (2/3)Q এবং R ⟂ P। R = P + Q ⇒ Q = R − P; R ও P লম্ব বলে Q² = R² + P² = (4/9)Q² + 81 ⇒ (5/9)Q² = 81 ⇒ Q² = 729/5 ⇒ Q = 27/√5 (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q061-110646-ch",
@@ -2859,7 +2872,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 61
-      }
+      },
+      "explanation": "sin²x = 1 − cos²x বসিয়ে 2(1 − cos²x) + 3cos x − 3 = 0 ⇒ 2cos²x − 3cos x + 1 = 0 ⇒ (2cos x − 1)(cos x − 1) = 0। 0 < x < π এ cos x = 1 সম্ভব নয়, তাই cos x = 1/2 ⇒ x = π/3 (d)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q062-110647-ch",
@@ -2905,7 +2919,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 62
-      }
+      },
+      "explanation": "eˣ = 1 + x + x²/2! + … ⇒ (eˣ − 1)/x = 1 + x/2! + x²/3! + …। x → 0 এ এটি 1-এর দিকে যায়। এটি একটি প্রমিত সীমা: lim (eˣ − 1)/x = 1 (d)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q063-110672-ch",
@@ -2951,7 +2966,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 63
-      }
+      },
+      "explanation": "u = 1 + ln x ধরলে du = dx/x। ∫ dx/[x(1 + ln x)²] = ∫ u⁻² du = −1/u + c = −1/(1 + ln x) + c (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q064-110680-ch",
@@ -3044,7 +3060,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 65
-      }
+      },
+      "explanation": "A = [[j, j],[2j, j]]; |A| = j·j − j·2j = j² − 2j² = −j² = 1। 2×2 ম্যাট্রিক্সের বিপরীত = (1/|A|)·[[d, −b],[−c, a]] = [[j, −j],[−2j, j]] (d)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q066-110685-ch",
@@ -3559,7 +3576,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 76
       },
-      "explanation": "((y − β)²)/b²−((x − α)²)/a² = 1 অধিবৃত্তের অসিমতটদ্বয়ের। সমীকরণ: x − α = ±a/b (y − β) এখন, y²/36−x²/4 = 1 ⇒((y − 0)²)/( ₂ 6)−((x − 0)²)/2² =1 এর অসমীতটদ্বয়ের সমীকরণ। ⇒ x − 0 = ±2/6 (y − 0) ⇒ x = ±1/3 y ∴ y = ± 3x"
+      "explanation": "y²/36 − x²/4 = 1 অধিবৃত্তের অসীমতট পেতে ডানপক্ষ 0 বসাই: y²/36 − x²/4 = 0 ⇒ y² = 9x² ⇒ y = ±3x (c)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q077-111317-ch",
@@ -3606,7 +3623,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 77
       },
-      "explanation": "((x − 3)²)/25−((y − 2)²)/16 = 1 ⇒((x − 3)²)/( ₂ 5)−((y − 2)²)/4² = 1 ∴ শীর্ষবিন্দু (x, y) = (± a,0) এখন, ⇒ x − 3 = ± 5 আবার, y − 2 = 0 ∴ x = ± 5 + 3 ⇒ x = −2, 8 ⇒ y = 2 ∵ শীর্ষ (− 2,2) এবং (8,2) x"
+      "explanation": "(x − 3)²/25 − (y − 2)²/16 = 1 এর কেন্দ্র (3, 2), a = 5। শীর্ষবিন্দু কেন্দ্র থেকে x-অক্ষ বরাবর ±a দূরে: (3 ± 5, 2) = (8, 2) ও (−2, 2) (c)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q078-111343-ch",
@@ -3652,7 +3669,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 78
-      }
+      },
+      "explanation": "A = sin⁻¹x, B = sin⁻¹y হলে sin A = x, cos A = √(1 − x²), sin B = y, cos B = √(1 − y²)। রাশিটি = sin A cos B + cos A sin B = sin(A + B) = sin(π/2) = 1 (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q079-111356-ch",
@@ -3746,7 +3764,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 80
       },
-      "explanation": "lim(1 − 2x − 1)/x = lim(( 1 − 2x − 1 ) ( 1 − 2x + 1))/(x ( 1 − 2x + 1)) x→ 0 _(x→ 0) = lim(1 − 2x − 1)/(x ( 1 − 2x + 1)) = (− 2)/(1 − 0 + 1) = (−2)/2 = – 1 x→ 0"
+      "explanation": "লব-হরকে (√(1 − 2x) + 1) দিয়ে গুণ করলে লব হয় (1 − 2x) − 1 = −2x। সীমা = lim −2x/[x(√(1 − 2x) + 1)] = lim −2/(√(1 − 2x) + 1) = −2/2 = −1 (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q081-110634-ch",
@@ -3793,7 +3811,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 81
       },
-      "explanation": "1 (1 dx)/(x + 1 + x 0) = (x + 1 − x)/(( x + 1 + x ) ( x + 1 − x)) dx 0 1 1 = (x + 1 − x)/(d + 1 − x) dx= ( x + 1 − x dx ) 0 0 1 1 1 1 [ 1/2 ] [ 1/2 ] [ 3/2] [ 3/2] = ( + 1 (x + 1) )/1 − ( + 1 x )/1 = ((x + 1) )/3 − (x )/3 + 1 + 1 2 0 2 0 2 0 2 0 3 2/3−1 −1 = 2/3[2 ]= 2/3[( 2) − 2 = ] 2/3(2 2 − 2 )"
+      "explanation": "∫₀^π (sin x + 2cos x) dx = [−cos x + 2 sin x]₀^π = (−cos π + 2 sin π) − (−cos 0 + 2 sin 0) = (1 + 0) − (−1 + 0) = 2 (c)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q082-110652-ch",
@@ -3933,7 +3951,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 84
-      }
+      },
+      "explanation": "1/(1 + sin x) = (1 − sin x)/(1 − sin²x) = (1 − sin x)/cos²x = sec²x − sec x tan x। ∫₀^{π/4} = [tan x − sec x]₀^{π/4} = (1 − √2) − (0 − 1) = 2 − √2 (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q085-111298-ch",
@@ -3979,7 +3998,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 85
-      }
+      },
+      "explanation": "u = 1 + x² ধরলে du = 2x dx, অর্থাৎ x dx = du/2। ∫ x dx/√(1 + x²) = ½∫ u^{−1/2} du = √u + c = √(1 + x²) + c (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q086-111300-ch",
@@ -4072,7 +4092,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 87
-      }
+      },
+      "explanation": "z = (1 − cos x)/(1 + cos x) = 2sin²(x/2)/(2cos²(x/2)) = tan²(x/2)। 0 < x < π এ √z = tan(x/2), তাই tan⁻¹√z = x/2। অন্তরজ = 1/2 (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q088-111324-ch",
@@ -4306,7 +4327,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 92
-      }
+      },
+      "explanation": "u = √x ধরলে du = dx/(2√x), অর্থাৎ dx/√x = 2 du। ∫ e^{√x}/√x dx = 2∫ eᵘ du = 2eᵘ + c = 2e^{√x} + c (a)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q093-110594-ch",
@@ -4399,7 +4421,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 94
-      }
+      },
+      "explanation": "Nucleoside গঠিত হয় nitrogenous base (purine বা pyrimidine) ও pentose sugar দিয়ে; phosphate group যুক্ত হলে সেটি nucleotide হয় (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q095-110637-ch",
@@ -4586,7 +4609,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 98
       },
-      "explanation": "()/(প্রোটোডার্ম )(কাজ অনুসারে ভাজক টিস্যুর শ্রেণিবিভাগ: )/(মূল, কাণ্ড ও এদের শাখা-প্রশাখার ত্বক সৃষ্টি করে। ) ক্যাম্বিয়াম জাইলেম ও ফ্লোয়েম সৃষ্টির মাধ্যমে পরিবহন প্রোক্যাম্বিয়াম (টিস্যু তৈরি করে। )/(শীর্ষস্থ ভাজক টিস্যুর বিভাজিত অংশ যা কর্টেক্স, মজ্জা ও ) গ্রাউন্ড মেরিস্টেম মজ্জা রশ্মি সৃষ্টি করে।"
+      "explanation": "Protoderm হলো shoot/root apical meristem থেকে উৎপন্ন primary meristem; এটি epidermis বা বহিঃত্বক তৈরি করে। Function-based classification-এ protoderm, procambium ও ground meristem আলাদা করা হয় (d)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q099-110706-ch",
@@ -4633,7 +4656,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 99
       },
-      "explanation": "( বিভিন্ন বর্ণ কণিকা: )/(রঞ্জক পদার্থ ) (রং )/(কমলা ) (β-ক্যারোটিন (গাজর) )/(অ্যান্থোসায়ানিন (জবা) ) (লাল )/(লাল-বেগুনী ) (বিটাসায়ানিন )/(বিটাজ্যান্থিন ) (হলুদ )/(লাল ) (লাইকোপিন (টমেটো) )/(ফাইকোসায়ানিন ) (নীল )/(লাল ) (ফাইকোইরেথ্রিন )/(জ্যান্থোফিল ) হলুদ"
+      "explanation": "Xanthophyll হলো oxygen-containing carotenoid pigment; এটি সাধারণত হলুদ রঙের এবং chloroplast/chromoplast-এ থাকে। উদাহরণ lutein ও zeaxanthin (c)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q100-110735-ch",
@@ -4726,7 +4749,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 101
-      }
+      },
+      "explanation": "Plasmolysis ঘটে যখন কোষকে hypertonic দ্রবণে রাখলে osmosis-এর মাধ্যমে পানি কোষ থেকে বাইরে বেরিয়ে যায়; এ water loss-কে exosmosis বলে (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q102-111253-ch",
@@ -4914,7 +4938,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 105
       },
-      "explanation": "()/(আলোচ্য ) (Poaceae গোত্রের বৈশিষ্ট্য:)/(Poaceae (Graminae)-একবীজপত্রী ) (বিষয় )/(মূল ) (গুচ্ছমূল )/(একবর্ষ, দ্বিবর্ষ বা বহুবর্ষজীবী বীরুৎ, গুল্ম বা কাষ্ঠল ) স্বরূপ নলাকার, সুস্পষ্ট পর্বসন্ধিযুক্ত, মধ্যপর্ব ফাঁপা (Culm)। কান্ড ((ইক্ষু, ভূট্টা ব্যতিক্রম) )/(সরল, একান্তর, লিগিউম বিশিষ্ট (ব্যতিক্রম- ) পাতা (Echinochloa) )/(স্পাইকলেট ) (পুষ্পবিন্যাস )/(অমরাবিন্যাস ) (মূলীয় )/(ক্যারিঅপসিস ) (ফল )/(ফুল ) (ট্রাইমেরাস )/()"
+      "explanation": "Poaceae বা grass family-তে সাধারণত fibrous root system থাকে; culm নলাকার, স্পষ্ট node ও internode-যুক্ত এবং অনেক ক্ষেত্রে internode ফাঁপা। তাই taproot হলো গোত্রটির সাধারণ বৈশিষ্ট্য নয় (c)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q106-111314-ch",
@@ -4961,7 +4985,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 106
       },
-      "explanation": "()/(ধাপের নাম )(মাইটোসিসের বিভিন্ন ধাপের ঘটনা: )/(ঘটনা ) প্রোফেজ বা আদ্য ক্রোমোসোমগুলোতে জলবিয়োজন শুরু হয়। পর্যায় (দীর্ঘস্থায়ী প্রতিটি ক্রোমোসোম হতে দুইটি করে সূত্রকে (পর্যায়) )/(প্রো-মেটাফেজ বা ) (বিভক্ত হয় এদেরকে েক্রামাটিড বলে। )/( স্পিন্ডল যন্ত্রের সৃষ্টি হয়। ) প্রাক-মধ্যপর্যায় ( ক্রোমোসমীয় নৃত্য দেখা যায়। )/( মেটাকাইনেসিস ঘটে অর্থাৎ ক্রোমোসোমগুলি ) মেটাফেজ বা মধ্য কোষের বিষুবীয় অঞ্চলে অবস্থান করে। পর্যায় সেন্ট্রোমিয়ার বিভাজিত হয়। ( ক্রোমোসোমগুলোকে সবচেয়ে খাটো ও মোটা দেখায়। )/( ক্রোমোসোমসমূহের মেরুমুখী চলন ঘটে। ) অ্যানাফেজ বা মেরুমুখী গমনে ক্রোমোসোম V, L, J, I গতিপর্যায় (আকৃতি ধারণ করে। )/( মাকুযন্ত্র ধীরে ধীরে অদৃশ্য হয়ে যায়। ) টেলোফেজ বা ক্রোমোসোমগুলোতে জলযোজন ঘটে। অন্তপর্যায় সাইটোকাইনেসিস ঘটে।"
+      "explanation": "Mitosis-এর telophase-এ দুই মেরুতে পৌঁছানো chromosome-এর চারপাশে nuclear envelope পুনর্গঠিত হয় এবং nucleolus ফিরে আসে (d)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q107-111336-ch",
@@ -5008,7 +5032,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 107
       },
-      "explanation": "( বিভিন্ন প্রকার অমরাবিন্যাস: )/(নাম )()/(উদাহরণ ) (মার্জিনাল বা একপ্রান্তীয় )/(এ্যাপিকাল বা শীর্ষক ) (মটরশুটি, শিম, অপরাজিতা )/(ধনিয়া, লালপাতা, ক্রোটন ) (অ্যাক্সাইল বা অক্ষীয় )/(সুপারফিশিয়াল বা গাত্রীয় ) (জবা, ধুতুরা, রজনীগন্ধা, ঢেঁড়স, বেগুন )/(শাপলা, শালুক, পদ্ম, শিয়াল কাটা ) (প্যারাইটাল বা বহুপ্রান্তীয় )/(ফ্রিসেন্ট্রাল বা মুক্তমধ্য ) (লাউ, শসা, পেঁপে, কুমড়া, সরিষা )/(তুঁতে, নুনিয়া শাক, বনধনিয়া, ডায়ান্থাস ) বেসাল বা মূলীয় ত্রিধারা, সূর্যমুখী, ধান, গাঁদা"
+      "explanation": "ধানের মতো Poaceae উদ্ভিদে একক ovule ovary-র base-এ যুক্ত থাকে; একে basal placentation বলা হয় (a)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q108-111348-ch",
@@ -5055,7 +5079,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 108
       },
-      "explanation": "()/(বিজ্ঞানীর নাম )(উদ্ভিদ শারীরবিজ্ঞানে বিভিন্ন বিজ্ঞানীর অবদান: )/(অবদান ) (ক্যালভিন )/(হ্যাচ ও স্লাক ) (C₃ চক্রের আবিষ্কারক )/(C₄ চক্রের আবিষ্কারক ) (বার্নেস )/(স্টিফেন হেলস্্ ) (ফটোসিনথেসিস শব্দের প্রবর্তক )/(উদ্ভিদ শারীরতত্ত্বের জনক ) আর্নন ফটোফসফরাইলেশনের আবিষ্কারক"
+      "explanation": "Frederick Frost Blackman ১৯০৫ সালে limiting-factor ধারণা ও photosynthesis-এর দুই পর্যায়—আলোক-নির্ভর photochemical এবং তাপমাত্রা-নির্ভর chemical reaction—ব্যাখ্যা করেন। তাই প্রচলিত textbook attribution Blackman, 1905 (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q109-111352-ch",
@@ -5195,7 +5219,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 111
-      }
+      },
+      "explanation": "যকৃত ammonia-কে urea cycle-এর মাধ্যমে কম বিষাক্ত urea-তে রূপান্তর করে; এছাড়া বহু drug, hormone ও metabolic compound biotransformation-এর মাধ্যমে detoxify করে (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q112-110600-ch",
@@ -5336,7 +5361,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 114
       },
-      "explanation": "()/(ভিত্তি )(ক্লিভেজের প্রকারভেদ: )/(প্রকারভেদ ) (উদাহরণ )/() কোষের পরিস্ফূটন (অনির্দিষ্ট ক্লিভেজ )/(নির্দিষ্ট ক্লিভেজ ) ()/(আর্থ্রোপোডা ) (অরীয় ক্লিভেজ )/(দ্বি-পার্শীয় ক্লিভেজ ) বিভাজন তল (কর্ডাটা )/(এনিলিডা ও মলাস্কা ) সর্পিল ক্লিভেজ"
+      "explanation": "Spiral cleavage হলো embryonic cleavage pattern যেখানে পরপর cleavage plane সামান্য তির্যকভাবে বিন্যস্ত হয়; এটি Annelida ও Mollusca-র অনেক সদস্যে দেখা যায়। প্রদত্ত বিকল্পে Mollusca সঠিক (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q115-110667-ch",
@@ -5382,7 +5407,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 115
-      }
+      },
+      "explanation": "*Taenia* হলো Platyhelminthes পর্বের tapeworm; এদের true coelom নেই এবং mesodermal parenchyma দেহের অভ্যন্তর পূরণ করে। তাই এটি acoelomate (c)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q116-110669-ch",
@@ -5429,7 +5455,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 116
       },
-      "explanation": "()/(পরীক্ষার নাম )(হৃৎপিণ্ডের বিভিন্ন রোগ শনাক্তকারী পরীক্ষা: )/(ব্যবহার ) (X-ray )/(ইসিজি ) (হৃৎপিন্ডের অবস্থা জানার জন্য )/(হৃৎপিন্ডের প্রাথমিক ভাবে রোগ নির্ণয় ) (ইটিটি ও ইকোকার্ডিওগ্রাম )/(রক্তের BNP ) (হৃৎপিন্ডের অবস্থা বা কার্যক্ষমতা জানার জন্য )/(হার্ট ফেইলিউর সম্পর্কে নিশ্চিত হওয়া। ) করোনারি এনজিওগ্রাম হৃৎপিন্ডের রক্তনালীতে কোনা ব্লক আছে ((ঝুকিপূর্ণ ও ব্যয়বহুল) )/(MRI ) (কিনা দেখা হয় )/(হৃৎপিন্ডের পেশীর অবস্থা জানার জন্যে ) কার্ডিয়াক এনজাইমস রোগীর হার্ট অ্যাটাক আছে কি না। ((ট্রোপোনিন সিকে এম বি) )/(Troponion-I ) হার্ট অ্যাটাক নিশ্চিত হওয়া যায়।"
+      "explanation": "Coronary angiography-তে contrast dye coronary artery-তে প্রবেশ করিয়ে X-ray fluoroscopy-র মাধ্যমে narrowing বা blockage দেখা হয়। ECG/CRP সরাসরি coronary lumen-এর obstruction দেখায় না (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q117-110683-ch",
@@ -5569,7 +5595,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 119
-      }
+      },
+      "explanation": "*Archaeopteryx* হলো Late Jurassic-এর transitional fossil, বর্তমানে জীবিত কোনো lineage নয়। Latimeria, platypus ও Limulus-কে প্রায়ই living fossil বলা হয়; তাই Archaeopteryx-ই living fossil নয় (a)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q120-110738-ch",
@@ -5663,7 +5690,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 121
       },
-      "explanation": "()/(স্থান )(বিভিন্ন প্রকার খাদ্যের পরিপাক ও শোষণ:)/(খাবারের ধরন ) (এনজাইমের নাম )/(টায়ালিন, মল্টেজ ) (মুখ গহ্বর )/(অগ্ন্যাশয় রস ) (শর্করা )/(শর্করা পরিপাককারী ) অ্যামাইলেজ, মল্টেজ (ক্ষুদ্রান্ত্র) এনজাইম অ্যামাইলেজ, আন্ত্রিক রস শর্করা আইসোমলটেজ, মলটেজ, (ক্ষুদ্রান্ত্র) সুক্রেজ, ল্যাক্টেজ"
+      "explanation": "শর্করা পরিপাকের শুরুতে মুখের লালায় থাকা salivary amylase বা ptyalin starch-এর α-1,4 glycosidic bond ভেঙে maltose ও ছোট dextrin তৈরি করে। তাই টায়ালিন (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q122-111254-ch",
@@ -5757,7 +5784,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 123
       },
-      "explanation": "()/(কোষের নাম )(অগ্নাশয়ের আইলেটস অব ল্যাঙ্গারহ্যান্সের বিভিন্ন কোষ নিঃসৃত হরমোন:)/(হরমোন ) (আলফা কোষ (α) )/(বিটা কোষ (β) ) (গ্লুকাগন )/(ইনসুলিন ) (ডেল্টা কোষ (δ) )/(PP কোষ/γ ) (সোমাটোস্ট্যাটিন )/(প্যানক্রিয়েটিক পলিপেপটাইড )"
+      "explanation": "মানব pancreas-এর Islets of Langerhans-এ প্রধানত চার ধরনের endocrine cell থাকে—α (glucagon), β (insulin), δ (somatostatin) ও PP/F (pancreatic polypeptide) cell। তাই প্রচলিত textbook count চার (c)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q124-111256-ch",
@@ -5803,7 +5830,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 124
-      }
+      },
+      "explanation": "মানুষের erythrocyte বা লোহিত রক্তকণিকা গড়ে প্রায় ১২০ দিন রক্তসঞ্চালনে থাকে; এরপর spleen ও liver-এর macrophage পুরোনো RBC অপসারণ করে (b)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q125-111283-ch",
@@ -5850,7 +5878,7 @@
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 125
       },
-      "explanation": "রবার্ট চার্লস ডারউইন 1809 সালে 12 জানুয়ারি ইংল্যান্ডের শ্রুসবেরিতে জন্মগ্রহণ করেন। তিনি বিগল (H.M.S Beagle) নামের জাহাজে চড়ে প্রায় ৫ বছর ধরে আটলান্টিক মহাসাগরের কতগুলো দ্বীপপুঞ্জ, বিশেষ করে গ্যালাপ্যাগোজ দ্বীপপুঞ্জে পরিভ্রমণ করেন এবং জরিপ কাজ চালান (1831-1836)। এ সমুদ্র মাত্রায় ডারউইন যেসব এলাকা পরিদর্শন করেন সেসব এলাকা থেকে অসংখ্য ভূতত্ত্ব, উদ্ভিদবিদ্যা ও প্রাণিবিদ্যার মূল্যবান তথ্য ও নমুনা সংগ্রহ করে দেশে নিয়ে আসেন। সংগৃহীত এসব নমুনা ও তথ্যকে ভিত্তি করেই পরবর্তীকালে তিনি কয়েকটি পুস্তক প্রকাশ করেন। 1882 সালে 19 এপ্রিল 71 বছর বয়সে এ প্রকৃতিবিজ্ঞানী মারা যান। ওয়েস্টমিনিস্টার অ্যাবেতে নিউটনের কবরের নিকটে তাঁকে সমাহিত করা হয়। ল্যামার্কের পর বিবর্তন সম্পর্কিত সুচিস্তিত এবং জোড়ানো মতবাদ প্রকাশ করেন চার্লস ডারউনি (1809-1882)। তাঁর মতবাদটি প্রাকৃতিক নির্বাচন মতবাদ নামে পরিচিত এবং বিখ্যাত গ্রন্থ \"On the Orgin of Species by Means of Natural Selection\" এ 1859 সালে প্রকাশিত হয়। তাঁর মতবাদকে ডারউইনিজম নামে অভিহিত করা হয়।"
+      "explanation": "Charles Darwin-এর *On the Origin of Species by Means of Natural Selection* প্রথম প্রকাশিত হয় ২৪ নভেম্বর ১৮৫৯ সালে। বইটিতে natural selection-এর মাধ্যমে evolution-এর তত্ত্ব বিস্তারিতভাবে ব্যাখ্যা করা হয় (c)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q126-111290-ch",
@@ -6037,7 +6065,8 @@
       "source": {
         "documentId": "ru-sci-c-2021-2022-ruc-group2-mcq-chorcha-lokkho-capture",
         "questionNumber": 129
-      }
+      },
+      "explanation": "Diploblastic প্রাণীর epidermis ও gastrodermis-এর মাঝখানে থাকা জেলির মতো, non-cellular layer-কে mesoglea বলা হয়। এটি দুই germ layer-এর মধ্যে support ও flexibility দেয় (c)।"
     },
     {
       "id": "ru-sci-c-2021-2022-ruc-group2-mcq-q130-111335-ch",

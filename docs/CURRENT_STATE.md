@@ -1,3 +1,142 @@
+## Android preview v0.1.14 — built, installed and owner-checked (2026-11-29)
+
+- Release metadata: app / brand / package `0.1.14`, Android `versionCode 14`; `com.admissionbd.app`; existing Expo slug, EAS project and signing credentials retained.
+- EAS build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` is **FINISHED**: Android / `preview` / `INTERNAL` / app `0.1.14` / build `14`. Fresh `build:view` check confirmed completion at 2026-11-29 05:17:14 Asia/Dhaka. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508).
+- APK artifact: [download v0.1.14 internal preview](https://expo.dev/artifacts/eas/h88cTwcEB06zeI78bAEoaKCHha8bKBb0_xzFXQn1PnM.apk); EAS expiry 2026-12-13 04:56 Asia/Dhaka.
+- Local release gates passed on Node 22.23.1: frozen-lockfile install, resolved Expo config, TypeScript, lint, full tests 333 passed / 0 failed / 1 skipped, and `git diff --check`. The skip is the unavailable external RU-V ASPECT staging test.
+- Scope is the Issue Report bottom-sheet layout fix plus version metadata. Existing EAS Android Keystore was reused. No production AAB or Play submission.
+- Owner installed the v0.1.14 APK and reports all checks performed pass; the Issue Report bottom-gap issue is no longer observed. UI-002 is owner-verified and closed. Handset model / OS and detailed case matrix were not supplied, so this is manual smoke QA rather than exhaustive testing.
+
+## Question visual assets — generated and integrated (2026-11-23)
+
+- Generated 43 source-mapped artworks (17 RU-V, 21 selected RU Lokkho replacements, 5 CU placeholders); 43 editable SVG masters and 43 app-compatible PNGs are preserved in the external visual-asset workspace.
+- RU-V now has 17 true diagram-only assets; 3 PDF crops that contained no separate figure (p55/Q3, p89/Q13, p79/Q20) have their misleading asset references removed.
+- 21 selected Lokkho weak/mixed/rough assets were replaced; the 24 remaining clean digital artworks were retained. All five CU image placeholders now have figure-only assets. No HSTU placeholder or asset reference was found; no speculative HSTU drawings were added.
+- 41 replaced source PNGs were removed from the app asset tree only after reference checks. Their original bytes remain in the immutable external snapshot workspace.
+- Mobile exports: 900–1,150 px wide, all under 100 KB; combined PNGs about 1.47 MB. Existing QuestionCard/QuestionFigures UI and app logic were not changed.
+- Semantic question-pack diff: 26 records changed only in assetPaths and seven text fields used to separate image-embedded prompts/remove placeholders. No option, answer, explanation, source, topic or verification field changed. RU-V Library changes were assetPaths-only.
+- Validation: asset check 67 files / 68 refs / 0 missing; packs 230 / 14,579 / 0 errors / 5,536 warnings; content build/check 231 packs / 16,407 questions / 29.64 MiB; TypeScript PASS; tests 318/318 PASS. Original snapshots 65/65 hashes verified.
+- Final external mapping, SVG masters, PNG exports, mobile-preview sheets and source notes are indexed in the external visual-asset workspace. See docs/QUESTION_VISUAL_ASSETS.md.
+- Physical Android QuestionCard screenshot QA remains pending; current 320 dp / 3× previews are simulated, not device screenshots.
+
+## CU + HSTU explanation upgrade — content complete (2026-11-23)
+
+- Completed verified explanation review for CU and HSTU packs. CU: 2,100/2,185 verified rows explained; HSTU: 850/939. Combined: 2,950/3,124 verified rows explained. Subject-level coverage and deferred-review handling are documented in docs/implementation/CU_HSTU_EXPLANATION_QUALITY_UPGRADE.md.
+- Only explanation fields were added to already-verified records. Question stems, options, keys, verification statuses, metadata and app logic were not changed. All remaining verified rows are accounted for by deferred groups with evidence; CU has 84 deferred groups (85 rows, one duplicate member), HSTU 89 groups.
+- CU content commit: f1cd865. HSTU content is committed locally in the current feature branch. Final Node 22.23.1 validation passed: packs:validate (230 packs / 14,579 questions / 0 errors / 5,536 warnings), content:build and content:check (231 packs / 16,407 questions / 29.64 MiB SQLite seed), TypeScript noEmit, and pnpm test (318 passed / 0 failed). No push or app build was performed.
+
+## RU explanation content — checkpoint 29 (completed)
+
+- RU explanation upgrade — checkpoint 29 (2026-11-22): RU content explanation quality work is complete. All five RU subject queues are empty. Since checkpoint 28, 199 unique verified question records were updated (Biology batches bio_16–bio_19 plus the final Physics rewrite batch); every update is explanation-only, remains verified, and matches the latest ledger row. Final verified coverage is 3,929/4,144 (94.8%); overall question explanation coverage is 3,979/4,249 (93.6%). 219 unique question IDs are documented as deferred; five Higher Mathematics heuristic false positives are documented in reviewed_ok.txt. Group-level reconciliation reports zero unresolved items. Ledger 2,962 rows / 2,957 unique IDs. CU/HSTU untouched. Final generated-content validation also passed on Node 22.23.1: packs:validate (230 packs / 14,579 questions, 0 errors; 5,536 warnings), content:build/content:check (231 packs / 16,407 questions; 28.84 MiB seed), TypeScript noEmit, and all 318 tests (0 failures).
+
+## RU explanation content — checkpoint 28 (in progress)
+
+- RU explanation upgrade — checkpoint 28 (2026-11-22): RU Biology batches bio_11–bio_15 applied after checkpoint 27. 272 authored groups produced 274 unique verified record updates (incl. exact-duplicate propagation). Biology explanation coverage 1,199/1,416; overall RU verified coverage 3,819/4,144 (92.2%). All changes limited to explanation fields, every updated record remains verified, and source/key ambiguities are documented as deferred. Ledger 2,763 rows / 2,758 unique IDs; deferred list 202. Remaining eligible queue: 193 Biology groups and 23 Physics rewrites. CU/HSTU not started.
+
+## RU explanation content — checkpoint 27 (in progress)
+
+- RU explanation upgrade — checkpoint 27 (2026-11-22): RU Biology batches bio_06–bio_10 applied after checkpoint 26. 278 authored groups produced 290 unique verified record updates (incl. exact-duplicate propagation). Biology explanation coverage 946/1,416; overall RU verified coverage 3,566/4,144 (86.0%). Only explanation fields changed, all updates remain verified, and answer/source ambiguities were deferred. Ledger 2,489 rows / 2,484 unique IDs; deferred list 175. Remaining queue: 492 Biology groups and 23 Physics rewrites. CU/HSTU not started.
+
+## RU explanation content — checkpoint 26 (in progress)
+
+- RU explanation upgrade — checkpoint 26 (2026-11-22): Five RU Biology batches reviewed and applied (274 unique verified records updated incl. exact-duplicate propagation); Biology explanation coverage 657/1,416, overall RU verified coverage 3,277/4,144 (79.1%). All changes limited to explanation fields, all remain verified, and source/key ambiguities are recorded as deferred. Ledger 2,199 rows / 2,194 unique IDs; deferred list 152. Remaining eligible queue: 792 Biology groups plus 23 Physics garbled-explanation rewrites. CU/HSTU not started.
+
+## RU explanation content — checkpoint 25 (in progress)
+
+- RU explanation upgrade — checkpoint 25 (2026-11-22): Final RU Chemistry reconciliation: ch_12 replaced 4 garbled explanations in the 2018-19 D1 VQ book; ch_13 added 3 authored explanations plus 2 exact duplicate propagations = 5 ledger additions across 5 Varsity packs. Combined checkpoint delta: 9 question updates (4 replacements + 5 additions) across 6 packs. Total explanations 3,055/4,249 (71.9%); verified explained 3,005/4,144 (72.5%). RU Chemistry 905/947; its remaining 42 verified questions are all explicitly documented in deferred.txt (no unreviewed eligible gaps; live q2.py Chemistry queue empty). Other coverage: Physics 819/845, Biology 385/1,416, Higher Mathematics 799/838, ICT 97/98. Five repeated 3.2% Na2CO3 pH copies were added to the existing deferral record. Ledger 1,925 rows / 1,920 unique IDs; deferred.txt = 109 rows. verify_final.py 1916 passed: 9/9 tree changes match the ledger, final text matches, zero non-explanation field changes, all changed questions remain verified. No full build/tests run; generated manifest and seed remain untouched.
+
+## RU explanation content — checkpoint 24 (in progress)
+
+- RU explanation upgrade — checkpoint 24 (2026-11-22): ch_11 applied (59 ledger rows across 6 packs: 48 additions + 11 garbled-text replacements; no duplicate propagation). Coverage 3,050/4,249 (71.8%); verified explained 3,000/4,144 (72.4%); Physics 819/845, Chemistry 900/947, Biology 385/1,416, Higher Mathematics 799/838, ICT 97/98. One question deferred (RU 2025-26 ruc Group 2 q054-112166; aqueous CaCl2 cannot plate Ca metal; deferred.txt = 103). Three organic reaction/structure images inspected. Additional OCR, unit, equilibrium and convention notes recorded. Ledger 1,916 rows / 1,911 unique IDs. verify_final.py 1857 passed: 59/59 tree changes match ledger, final text matches, zero non-explanation field changes, all changed questions remain verified. No full build or tests run; manifest and SQLite seed remain untouched.
+
+## RU explanation content — checkpoint 23 (in progress)
+
+- RU explanation upgrade — checkpoint 23 (2026-11-22): ch_10 applied (57 ledger rows across 6 packs: 42 additions + 15 garbled-text replacements; no duplicate propagation). Coverage 3,002/4,249 (70.7%); verified explained 2,952/4,144 (71.2%); Physics 819/845, Chemistry 852/947, Biology 385/1,416, Higher Mathematics 799/838, ICT 97/98. Three questions deferred (RU 2021-22 ruc Group 1 q056-111202; RU 2021-22 ruc Group 2 q051-110726; RU 2022-23 ruc Group 1 q049-110662; deferred.txt = 102). Three images were inspected: one scheme deferred due to absent reagents/conditions; nitration image confirmed meta-nitroaniline; substituted benzene image confirmed 1-butyl-2,4-dimethylbenzene. Source/OCR/convention notes recorded. Ledger 1,857 rows / 1,852 unique IDs. verify_final.py 1800 passed: 57/57 tree changes match ledger, final text matches, zero non-explanation field changes, all changed questions remain verified. No full build or tests run; manifest and SQLite seed remain untouched.
+
+## RU explanation content — checkpoint 22 (in progress)
+
+- RU explanation upgrade — checkpoint 22 (2026-11-22): ch_09 applied (56 ledger rows across 6 packs: 53 additions + 3 garbled-text replacements; no duplicate propagation). Coverage 2,960/4,249 (69.7%); verified explained 2,910/4,144 (70.2%); Physics 819/845, Chemistry 810/947, Biology 385/1,416, Higher Mathematics 799/838, ICT 97/98. Three questions deferred (RU 2017-18 ruh q044-109841; RU 2020-21 ruc Group 1 q036-110309; RU 2021-22 ruc Group 1 q043-111225; deferred.txt = 99). Additional source/convention notes recorded. Ledger 1,800 rows / 1,795 unique IDs. verify_final.py 1744 passed: 56/56 tree changes match ledger, final text matches, zero non-explanation field changes, all changed questions remain verified. No full build or tests run; manifest and SQLite seed remain untouched.
+
+## RU explanation content — checkpoint 21 (in progress)
+
+- RU explanation upgrade — checkpoint 21 (2026-11-22): ch_08 applied (60 ledger rows: 59 authored explanations + 1 intentional identical-text duplicate propagation; all 60 additions across 5 packs). Coverage 2,907/4,249 (68.4%); verified explained 2,857/4,144 (69.0%); Physics 819/845, Chemistry 757/947, Biology 385/1,416, Higher Mathematics 799/838, ICT 97/98. One question deferred (RU 2017-18 rug q043-110423; deferred.txt = 96). Several source/convention notes recorded without source edits. Ledger 1,744 rows / 1,739 unique IDs. verify_final.py 1684 passed: 60/60 tree changes match ledger, final text matches, zero non-explanation field changes, all changed questions remain verified. No full build or tests run; manifest and SQLite seed remain untouched.
+
+## RU explanation content — checkpoint 20 (in progress)
+
+- RU explanation upgrade — checkpoint 20 (2026-11-22): ch_07 applied (62 ledger rows: 57 authored explanations + 5 intentional identical-text duplicate propagations; 58 additions and 4 replacements across 9 packs). Coverage 2,847/4,249 (67.0%); verified explained 2,797/4,144 (67.5%); Physics 819/845, Chemistry 697/947, Biology 385/1,416, Higher Mathematics 799/838, ICT 97/98. Three questions deferred (RU 2015-16 rug q044-109904, rug q049-109337, ruh q049-109986; deferred.txt = 95). Historical/context and source-convention notes were added without editing source questions or keys. Ledger 1,684 rows / 1,679 unique IDs. verify_final.py 1622 passed: 62/62 tree changes match ledger, final text matches, zero non-explanation field changes, all changed questions remain verified. No full build or tests run; manifest and SQLite seed remain untouched.
+
+## RU explanation content — checkpoint 19 (in progress)
+
+- RU explanation upgrade — checkpoint 19 (2026-11-22): ch_06 applied (62 ledger rows: 55 authored explanations + 7 intentional identical-text duplicate propagations; all 62 additions across 13 packs). Coverage 2,789/4,249 (65.6%); verified explained 2,739/4,144 (66.1%); Physics 819/845, Chemistry 639/947, Biology 385/1,416, Higher Mathematics 799/838, ICT 97/98. Five questions deferred (RU 2012-13 ruh q027, q028, q036; RU 2013-14 ruh q046; RU 2014-15 ruf q042; deferred.txt = 92). Additional typo/convention notes recorded without source/key edits. Ledger 1,622 rows / 1,617 unique IDs. verify_final.py 1560 passed: 62/62 tree changes match ledger, final text matches, zero non-explanation field changes, all changed questions remain verified. No full build or tests run; manifest and SQLite seed remain untouched.
+
+## RU explanation content — checkpoint 18 (in progress)
+
+- RU explanation upgrade — checkpoint 18 (2026-11-22): ch_05 applied (61 ledger rows: 58 authored explanations + 3 intentional identical-text duplicate propagations; 61 additions across 6 packs). Coverage 2,727/4,249 (64.2%); verified explained 2,677/4,144 (64.6%); Physics 819/845, Chemistry 577/947, Biology 385/1,416, Higher Mathematics 799/838, ICT 97/98. Two questions deferred (RU 2014-15 ruh q032-109591, RU 2015-16 ruc q043-109716; deferred.txt = 87). Additional notes record source variability, OCR and conceptual nuances without editing stems or keys. Ledger 1,560 rows / 1,555 unique IDs. verify_final.py 1499 passed: 61/61 changes match ledger, final text matches, zero non-explanation field changes, all changed questions remain verified. No full build or tests run; manifest and SQLite seed remain untouched.
+
+## RU explanation content — checkpoint 17 (in progress)
+
+- RU explanation upgrade — checkpoint 17 (2026-11-22): ch_04 applied (68 ledger rows: 63 authored explanations plus 5 intentional identical-text duplicate propagations; 67 additions and 1 replacement; RU Chemistry 2012-13 rug/ruh through 2013-14 ruc/ruf/rug, 10 packs). Coverage 2,666/4,249 (62.7%); verified explained 2,616/4,144 (63.1%); Physics 819/845, Chemistry 516/947, Biology 385/1,416, Higher Mathematics 799/838, ICT 97/98. Three new questions deferred (ruc 2013-14 q027-108431 and q039-108561; rug q024-108993; deferred.txt = 85); a source spelling issue in rug q031-109123 was noted without changing the question. Ledger 1,499 rows / 1,494 unique IDs. verify_final.py 1431 passed: 68/68 tree changes match the ledger, final text matches, zero non-explanation field changes, all changed questions remain verified. No full build or tests run; manifest and SQLite seed remain untouched.
+
+## RU explanation content — checkpoint 16 (in progress)
+
+- RU explanation upgrade — checkpoint 16 (2026-11-22): ch_03 applied (65 ledger rows: 57 authored + 8 duplicate propagations; 62 additions + 3 replacement of a garbled explanation; RU Chemistry 2011-12 ruh and 2012-13 ruc/ruf/rug, 11 packs). Coverage 2,599/4,249 (61.2%); verified explained 2,549/4,144 (61.5%); Physics 819/845, Chemistry 450/947, Biology 384/1,416, HM 799/838, ICT 97/98. 5 new deferrals documented (ruc 2012-13 q020-108872, q021-108457, q027-108539, q035-108874; ruf 2012-13 q032-108053; deferred.txt = 82), reasons in REVIEW_FLAGS.md. Ledger 1,431 rows / 1,426 unique IDs. verify_final.py 1366 passed (65/65 match, 0 non-explanation changes, all still verified). No build or test run by design.
+
+## RU explanation content — checkpoint 15 (in progress)
+
+- RU explanation upgrade — checkpoint 15 (2026-11-22): ch_02 applied (77 explanation additions: 64 authored + 13 duplicate propagations; RU Chemistry 2010-11 ruh and 2011-12 ruc/ruf/rug/ruh, 15 packs). Coverage 2,537/4,249 (59.7%); verified explained 2,487/4,144 (60.0%); Physics 819/845, Chemistry 388/947, Biology 384/1,416, HM 799/838, ICT 97/98. 6 new deferrals documented (ruh 2010-11 q038; ruf 2011-12 q027, q029, q031; rug 2011-12 q025; ruh 2011-12 q032; deferred.txt = 77), reasons in REVIEW_FLAGS.md. Ledger 1,366 rows / 1,361 unique IDs. verify_final.py 1289 passed (77/77 match, 0 non-explanation changes, all still verified). No build or test run by design.
+
+## RU explanation content — checkpoint 14 (in progress)
+
+- RU explanation upgrade — checkpoint 14 (2026-11-22): ch_01 applied (61 explanation additions: 55 authored + 6 duplicate propagations; RU Chemistry 2010-11 plus later-year duplicates, 8 packs). Coverage 2,460/4,249 (57.9%); verified explained 2,410/4,144 (58.2%); Physics 819/845, Chemistry 311/947, Biology 384/1,416, HM 799/838, ICT 97/98. 5 new deferrals documented (stored key conflicts with the chemistry; deferred.txt = 71). Ledger 1,289 rows / 1,284 unique IDs. verify_final.py 1228 passed (61/61 match, 0 non-explanation changes, all still verified). No build or test run by design.
+
+## RU explanation content — checkpoint 13 (in progress)
+
+- RU explanation upgrade — checkpoint 13 (2026-11-22): ph_16 applied (61 ledger rows, all additions; 1,228 rows total / 1,223 unique). RU explanations 2,399/4,249; verified explained 2,349/4,144; Physics 819/845 (26 remaining, all documented deferrals); Chemistry 250/947; Biology 384/1,416; HM 799/838; ICT 97/98. Four new Physics deferrals (ruc g1 2025-26 q009-111184, q019-111788; ruc g2 2025-26 q010-111594, q011-111600), reasons in REVIEW_FLAGS.md; deferred.txt = 66 entries. verify_final.py 1167: 61/61 changes match the ledger, 0 non-explanation changes, all still verified. Source images inspected for two circuit questions. No build run; manifest and seed untouched. RU Physics done. Next: RU Chemistry (ch_01).
+
+## RU explanation content — checkpoint 12 (in progress)
+
+- RU explanation upgrade — checkpoint 12 (2026-11-22): ph_15 applied (37 ledger rows: 29 additions + 8 replacements; 1,167 rows total / 1,162 unique). RU explanations 2,338/4,249; verified explained 2,288/4,144; Physics 758/845 (87 remaining, of which 22 are documented deferrals, so 65 eligible); Chemistry 250/947; Biology 384/1,416; HM 799/838; ICT 97/98. Three new Physics deferrals (ruc 2021-22 g2 q028-111318, ruc 2022-23 g2 q016-111370, q032-111389), each with a reason in REVIEW_FLAGS.md; deferred.txt = 62 entries. verify_final.py 1130: 37/37 changes match the ledger, 0 non-explanation changes, all still verified. Targeted re-check of uncertain items (force triangle, node-voltage circuit, pump HP, escape velocity, unit ordering) passed. No build run; manifest and seed untouched. Next: ph_16.
+
+## RU explanation content — checkpoint 11 (in progress)
+
+- RU explanation upgrade — checkpoint 11 (2026-11-22): ph_13-ph_14 applied (74 ledger rows: 39 + 35; 1,130 rows total / 1,125 unique). RU explanations 2,309/4,249; verified explained 2,259/4,144; Physics 729/845 (116 remaining incl. ~20 documented deferrals); Chemistry 250/947; Biology 384/1,416; HM 799/838; ICT 97/98. Six new Physics deferrals (ph_13: ruc 2020-21 g1 q021-110413; ph_14: ruc 2020-21 g1 q030-110428, g2 q024-110996, 2021-22 g1 q008-110536, q009-110537, q022-110531), each with a reason in REVIEW_FLAGS.md; deferred.txt = 59 entries. verify_final.py 860: 74/74 changes vs HEAD match the ledger, 0 non-explanation changes, all still verified. Six source images inspected. No build run; manifest and seed untouched. Next: ph_15.
+
+## RU explanation content — checkpoint 10 (in progress)
+
+- RU explanation upgrade — checkpoint 10 (2026-11-22): ph_08-ph_12 applied (196 ledger rows: 40/39/40/39/38; 1,056 rows total / 1,051 unique; one intentional duplicate propagation, ru-sci-c-2015-2016-ruh-mcq-q017-109954-ch, in ph_09). RU explanations 2,246/4,249; verified explained 2,196/4,144; Physics 666/845 (179 remaining incl. deferrals); Chemistry 250/947 (697 remaining); Biology 384/1,416 (1,032 remaining); HM 799/838 (39 documented deferrals); ICT 97/98. Five new Physics deferrals (ph_09: rug q012-109344, rug q020-109900; ph_11: ruh q031-110341; ph_12: ruc q016-109755, rug q025-110801), each with a reason in REVIEW_FLAGS.md; deferred.txt now 53 entries. verify_final.py 860: 196/196 changed ids match the ledger, 0 non-explanation changes, all still verified. No build run; manifest and seed untouched (last full cycle: checkpoint 5). Next: ph_13.
+
+## RU explanation content — checkpoint 9 (in progress)
+
+- RU explanation upgrade — checkpoint 9 (2026-11-22): ph_07 applied (42 ledger rows, 860 total / 855 unique): Physics 476/845 (369 remaining); Chemistry 250/947; Biology 384/1,416; HM 799/838; ICT 97/98. RU verified explained 2,006/4,144; 2,056/4,249 total. No deferrals in ph_07. Full build/validation intentionally deferred to the end of all RU/CU/HSTU content work (last full cycle: checkpoint 5).
+
+## RU explanation content — checkpoint 8 (in progress)
+
+- RU explanation upgrade — checkpoint 8 (2026-11-22): ph_02-ph_06 + fix_03 (ICT gate image verified) applied: 168 ledger rows (818 total / 813 unique). 2,014/4,249 explanations; verified explained 1,964/4,144; Physics 434/845 (411 remaining incl. deferrals), Chemistry 250/947, Biology 384/1,416, HM 799/838, ICT 97/98. Six more Physics deferrals recorded. No build run; manifest and seed untouched. Next: ph_07.
+
+## RU explanation content — checkpoint 7 (in progress)
+
+- RU explanation upgrade — checkpoint 7 (2026-11-22): ph_01 applied (22 authored + 1 duplicate-propagated = 23 ledger rows; 650 rows / 646 unique IDs total) and mathematically reviewed (0 errors, 0 key disagreements). 1,847/4,249 explanations; verified explained 1,797/4,144; Physics 267/845 (578 remaining), Chemistry 250/947 (697), Biology 384/1,416 (1,032), HM 799/838 (39 deferred), ICT 97/98. Three Physics deferrals recorded (q004-108134, q006-108142, q015-108171). Full build/validation deferred to the final cycle; manifest and seed untouched. Next: ph_02.
+
+## RU explanation content — checkpoint 6 (in progress)
+
+- RU explanation upgrade — checkpoint 6 (2026-11-22): Higher Mathematics batches hm_16–hm_19 and ICT batch ict_03 close out the Higher Mathematics and ICT queues: 106 ledger entries (hm_16: 23, hm_17: 29, hm_18: 28, hm_19: 16 rewrites of OCR-garbled vq explanations, ict_03: 9 logic-circuit items written after viewing the circuit images + 1 C-programming rewrite), 627 ledger rows total. Every answer was recomputed independently (sympy/numeric); 6 more questions with keys or stems that do not check out were deferred, not explained (see REVIEW_FLAGS.md). Totals: 1,824 / 4,249 explanations; verified questions explained 1,774 / 4,144 (Higher Mathematics 799 / 838, the 39 left are deferred; ICT 97 / 98). Remaining RU work: Physics, Chemistry, Biology. Content build/check/typecheck/tests intentionally NOT rerun (deferred to the final cycle); bundledManifest.ts is unchanged since checkpoint 5 and is stale relative to the packs until that final build.
+
+## RU explanation content — checkpoint 5 (in progress)
+
+- RU explanation upgrade — checkpoint 5 (2026-11-22): 521 ledger rows / 517 unique question IDs (82 explanations in hm_15: 62 add, 20 replace); coverage 1,740/4,249 (41.0%), verified 1,690/4,144 (40.8%), 2,454 verified still unexplained; Higher Mathematics 724/838 verified explained (114 remaining). All 82 explanations independently re-derived with sympy, 0 key disagreements. Pack validation PASS (0 errors), content:check OK, typecheck clean, 318/318 tests pass. Unfinished; see docs/implementation/RU_EXPLANATION_QUALITY_UPGRADE.md. No push, no APK.
+
+## RU explanation content — checkpoint 4 (in progress)
+
+- RU explanation upgrade — checkpoint 4 (2026-11-22): 439 ledger rows / 435 unique question IDs (73 explanations authored in hm_12-hm_14 plus 2 precision refinements); coverage 1,678/4,249 (39.5%), verified 1,628/4,144 (39.3%), 2,516 verified still unexplained; Higher Mathematics 662/838 verified explained. Pack validation PASS (0 errors), content:check OK, typecheck clean, 318/318 tests pass. Unfinished; see docs/implementation/RU_EXPLANATION_QUALITY_UPGRADE.md. No push, no APK.
+
+## RU explanation content — checkpoint 3 (in progress)
+
+- RU explanation upgrade — checkpoint 3 (2026-11-22): 364 explanations authored in total; coverage 1,608/4,249 (37.8%), verified 1,558/4,144 (37.6%), 2,586 verified still unexplained. Unfinished; see docs/implementation/RU_EXPLANATION_QUALITY_UPGRADE.md. No push, no APK.
+
+## RU explanation content (in progress)
+
+- RU explanation upgrade — checkpoint 2 (2026-11-22): 280 explanations authored in total; RU coverage 1,529/4,249 (36.0%), verified 1,479/4,144 (35.7%), 2,665 verified still unexplained. Work is unfinished; details and resume steps in docs/implementation/RU_EXPLANATION_QUALITY_UPGRADE.md. Tooling/ledger: bd-admission-app-data/ru-quality-upgrade/. No push, no APK.
+
 ## Android preview v0.1.12 — built, installed and owner-checked — 2026-11-22
 
 **Release metadata:** app / brand / package 0.1.12, Android versionCode 12, application ID `com.admissionbd.app`. EAS target: `preview` / `INTERNAL` Android APK. Existing Expo slug, EAS project ID and EAS-managed Android signing identity are unchanged.
@@ -479,3 +618,22 @@ Library UI, importer, validator and SVG logo system are implemented. **No book o
 - Actual app importer dry-run into fresh in-memory SQLite: all 26 packs accepted; 2,558 questions / 11,397 options / 68 source docs; foreign-key check zero; second import inserted/updated zero and skipped all 2,558. Practice predicates in the dry-run: 2,185 verified-eligible; 307 answer-review candidates.
 - CU 2025–26 official exam rule remains incomplete in the app schema; other 25 rules remain unconfigured. No exact CU exam Standard Exam is enabled by this package.
 - **Not imported into active app source/seed/device DB.** The owner must approve the flat copy to `data/question-packs/`; no APK, push or deployment occurred. Final third-pass evidence: package `reports/THIRD_PASS_AI_KEY_REVIEW.md` and `review/third_pass_review.csv`. Promotion means answer-key correctness under the owner-approved review standard, not university official-key authentication or full page-by-page transcription verification.
+
+## JU final polish & import readiness (2026-11-29, branch feat/ju-final-import-readiness-2026-11-29)
+- Data-side audit and dry-run only; **no app code, DB, version or build change; nothing imported**. Full evidence: `bd-admission-app-data/ju/final-polish/FINAL_JU_IMPORT_READINESS_REPORT_2026-11-29.md` (backup: `/home/kali/gpt-workspace/backups/ju-final-import-readiness-20261128T183552Z/`, checksums verified).
+- Current incoming JU collection: 86 packs / 7,253 Q / 7,253 unique IDs; verified 7,150, unverified 96, unknown 7 (**103 unresolved**, unchanged; earlier "125" not reproducible; external "1,386" is historical). Validator: 0 errors, 138 warnings.
+- `ju-a-2010-2011-set2-chemistry-16` type change multiple_choice -> single_choice is justified (verified key is C only; validator requires 2+ keys for multiple_choice).
+- Corrected dry-run (`ju_import_dry_run_v2.mjs`, Node 22.23.1): CRLF mapping parser fixed; 5,011/5,011 JU-U targets resolve; bookmarks, session questions/answers and issue report remap; FK clean; legacy JU-U retired not deleted; second import is a no-op. Practice-eligible 1,396 -> 6,841; none of the 1,396 current JU practice questions is lost (the "16" is not reproducible).
+- **Blockers (NOT READY):** (1) the three verified JU 2024-25 exam rules arrive `unconfigured` in incoming packs and would be downgraded; (2) current importer rejects 64/86 packs (source-document ownership); (3) extractionNote/explanationSource/explanationVerification not persisted (needs migration v14 + importer change); (4) retirement + remap step not implemented; (5) re-verify steady-state import with pack_signature excluded.
+- Next import procedure: restore the 3 rules in staging (or add no-downgrade guard) -> migration v14 (3 columns, `legacy_question_remap`, retire JU-U) + adoption logic + tests -> swap packs in data/question-packs, run scripts/build-content.mjs and validator -> on first run apply the 5,011-row map in one transaction. Rollback: restore pre-migration SQLite copy; fallback invert `legacy_question_remap` and clear `retired_at`.
+
+## JU collection replacement — implementation complete / source gates passed — 2026-11-29
+
+This section supersedes the earlier audit-only JU readiness checkpoint below. The old checkpoint is retained as historical evidence; it no longer describes the current implementation state.
+
+- Current source: 86 JU packs / 7,253 questions; answer states unchanged at 7,150 verified, 96 unverified, 7 unknown. Legacy mapping is 5,011 unique old IDs to 5,011 unique new IDs; every target exists.
+- Replacement/cutover: schema v14, seed format v2, startup gating, allowlist-scoped adoption, transactional reference remapping/conflict archival, JU-U cleanup, retry and idempotency are implemented. Full details: docs/JU_COLLECTION_MIGRATION.md.
+- Source counts: 182 question packs / 15,295 questions / 0 validation errors / 709 warnings. Full generated seed: 183 entries / 17,123 question rows / 41.88 MiB (includes the separate Library entry).
+- Automated verification (Node 22.23.1): full suite 334 tests / 333 passed / 0 failed / 1 skipped. The skipped test is the isolated RU-V ASPECT staging test because its external staging pack is not present. Typecheck, lint, pack validation, content check and git diff check passed.
+- Real-data rehearsal: genuine V13 fixture from the old packs committed at Git HEAD, then V14, current bundled seed and cutover. Before: 50 JU + 84 JU-U packs, 6,537 questions; 674 synthetic bookmarks, 400 session questions, 400 session answers, 225 issue reports. After: 86 active JU packs / 7,253 questions; JU-U batches/questions/papers/institution/options/appearances all zero; all synthetic student counts unchanged; missing references 0; FK violations 0; quick_check=ok; second launch no-op.
+- Boundary: rehearsal student data is synthetic, and no production/device database was accessed or modified. No Android build, version change, EAS submission, push or deployment was performed. Source implementation is READY FOR APP BUILD; device install/update smoke testing remains a separate release check.

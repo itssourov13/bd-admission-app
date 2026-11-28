@@ -172,3 +172,15 @@ Statuses: Not Started → In Progress → Implemented → Pending Owner Verifica
 7. Physical device/emulator, TalkBack, dark-theme and narrow-width visual QA were not performed. No APK was built/installed for this content/schema change.
 8. Current evidence and follow-up: docs/CURRENT_STATE.md, docs/QA_CHECKLIST.md, ADR-037, and docs/audits/RU_PACK_EXTERNAL_ARCHIVE_AND_APP_REMOVAL_HANDOFF_2026-11-17.md.
 
+## 2026-11-29 — Issue Report sheet bottom gap (targeted UI fix)
+1. Inspected the two owner screenshots (form/edit state ~73 dp gap; "Report updated" state ~24 dp gap). The strip below the sheet is dimmed like the rest of the backdrop, so the Modal root and backdrop do reach the screen bottom; only the surface was lifted.
+2. Traced RN 0.86 sources: `KeyboardAvoidingView` padding = frame bottom − `endCoordinates.screenY`; keyboard events come from `ReactRootView.checkForKeyboardEvents` on the activity window (height excludes the nav bar; `screenY` from the activity's visible display frame). In the edge-to-edge dialog the KAV padding can stay stale after the IME hides, and it is applied outside the surface → visible gap. Gap sizes match a nav-bar-only or partial keyboard frame.
+3. Replaced the KAV with internal keyboard/safe-area padding on the surface (`useKeyboardOverlap`), dismissed the keyboard on successful submit, confirmation state uses safe-area padding only.
+4. Checks actually run: `tsc --noEmit` pass; targeted `eslint` pass (0 problems); `node --test tests/issue-reports.test.ts` 10/10 on Node 22.23.1 (default Node 24 here cannot load `.ts` tests); `git diff --check` clean. Not run: full suite, device/emulator, EAS (per owner instruction).
+5. Device QA was pending at implementation time; subsequent v0.1.14 owner verification is recorded in the 2026-11-29 follow-up below.
+
+## 2026-11-29 — v0.1.14 physical Android verification follow-up
+1. EAS build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` was rechecked with `build:view` and returned `FINISHED`; the internal preview APK artifact is available.
+2. Owner installed v0.1.14 / Android versionCode 14 and reports all performed checks pass, including the Issue Report bottom sheet no longer showing the previously reported bottom gap.
+3. UI-002 moved to Resolved / closed in `docs/RUNTIME_ISSUES.md`. Record is owner-reported manual smoke QA; handset model/Android version and a detailed case-by-case test matrix were not supplied.
+4. QA, release, current-state, task-state, handoff, changelog, build guide and README release status were reconciled. No app source, data, dependency, build configuration or version changes were made in this documentation follow-up; no push performed.

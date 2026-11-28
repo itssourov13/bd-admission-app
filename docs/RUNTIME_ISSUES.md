@@ -27,8 +27,12 @@ This is the canonical log for owner-observed runtime behavior that needs follow-
 
 ## Resolved / closed
 
-No items have been moved to this section yet.
+### UI-002 — Gap under the Issue Report bottom sheet (resolved; owner-verified 2026-11-29)
+- **First reported:** 2026-11-24 owner screenshots (Android, gesture navigation), form/edit state and "Report updated" confirmation.
+- **Cause:** `KeyboardAvoidingView` padding outside the sheet surface inside an edge-to-edge Modal could remain non-zero after the keyboard hid (keyboard events are measured on the activity window, not the dialog).
+- **Fix:** 2026-11-29, keyboard and safe-area spacing moved inside the sheet surface; the surface is anchored to the physical bottom. See CHANGELOG 2026-11-29 and commit `ad56158`.
+- **Verification:** owner installed Android preview v0.1.14 (versionCode 14) and reports all checks pass; the bottom-gap symptom is no longer observed. EAS build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` is FINISHED. This is owner-reported manual smoke QA; handset/OS and detailed test matrix were not supplied.
 
 ---
 
-Last updated: 2026-11-22.
+Last updated: 2026-11-29.

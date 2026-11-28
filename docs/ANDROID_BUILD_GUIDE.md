@@ -2,21 +2,21 @@
 
 This is the canonical, repeatable procedure for preparing and submitting Android builds from this repository. It captures the host-specific EAS upload issue found on 2026-11-22 and the pseudo-terminal workflow that resolved it.
 
-## Current submitted build
+## Current completed build
 
-- App version: `0.1.12`
-- Android versionCode: `12`
+- App version: `0.1.14`
+- Android versionCode: `14`
 - Application ID: `com.admissionbd.app`
 - Expo slug: `bd-admission-app`
 - EAS project: `16ba69b8-96d7-4856-a197-77acddebe1ec` (`@sk_king13/bd-admission-app`)
 - Profile / distribution / artifact: `preview` / `INTERNAL` / APK
 - EAS CLI used: `27.11.0`; Node: `22.23.1`; pnpm: `11.10.0`
-- Build ID: `32339eb3-cef2-45fa-b268-2917fecd82be`
-- Build page: [v0.1.12 Android preview](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/32339eb3-cef2-45fa-b268-2917fecd82be)
-- Final EAS status: **FINISHED**, completed 2026-11-22 at 05:52:33 UTC / 11:52:33 Asia/Dhaka.
-- APK artifact: [Download v0.1.12 APK](https://expo.dev/artifacts/eas/TMGMPfAQMCOrlZ4hKHmZSx-iDDCLjN57_FwM5zGA66Y.apk) (internal preview; artifact expiry 2026-12-06 at approximately 11:37 Asia/Dhaka).
-- Owner installed the APK and completed on-device checks, confirming the question-report feature works as expected. See [QA_CHECKLIST.md](QA_CHECKLIST.md).
-- The uploaded project archive was 36.6 MB. EAS reported `Uploaded to EAS 1m 4s`.
+- Build ID: `dccfc882-d3f2-4c94-92b6-7685cdfd4508`
+- Build page: [v0.1.14 Android preview](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508)
+- EAS status: **FINISHED**. Fresh `build:view` verification on 2026-11-29 confirmed the build finished at 05:17:14 Asia/Dhaka with the expected Android / preview / INTERNAL / package / version tuple.
+- APK: [Download v0.1.14 internal preview APK](https://expo.dev/artifacts/eas/h88cTwcEB06zeI78bAEoaKCHha8bKBb0_xzFXQn1PnM.apk). EAS artifact expiry: 2026-12-13 at approximately 04:56 Asia/Dhaka.
+- Uploaded project archive: 38.2 MB; EAS reported `Uploaded to EAS 1m 20s`.
+- Release scope: Issue Report bottom-sheet bottom-gap fix (`ad56158`) plus version metadata only. Owner installed the APK and reports all checks pass, including the bottom-gap issue no longer being observed; this is owner-reported manual smoke QA, not exhaustive device/accessibility coverage.
 
 For the complete release history and owner QA evidence, see [ANDROID_RELEASE.md](ANDROID_RELEASE.md), [HANDOFF.md](HANDOFF.md) and [QA_CHECKLIST.md](QA_CHECKLIST.md).
 

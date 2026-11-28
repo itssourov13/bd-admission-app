@@ -2,6 +2,7 @@ import type { SqlDb } from "../db/types.ts";
 import type { QuestionPack, QuestionPackItem } from "../types/question-pack.ts";
 import { validateQuestionPack } from "./questionPackValidator.mjs";
 import { NOOP_METRICS, type StartupMetrics } from "./perf.ts";
+import { JU_CUTOVER, isApprovedLegacyOwnerOfAny, type LegacyCutoverSpec } from "./legacyCutover.ts";
 
 export interface EntityCounts {
   inserted: number;
@@ -21,6 +22,8 @@ export interface ImportReport {
   examRules: EntityCounts;
   questions: EntityCounts;
   appearances: EntityCounts;
+  /** Records taken over from a retired legacy batch (set only when something was adopted). */
+  adopted?: { questions: number; sourceDocuments: number };
 }
 
 const zero = (): EntityCounts => ({ inserted: 0, updated: 0, skipped: 0 });
@@ -36,6 +39,10 @@ export function contentHash(q: QuestionPackItem): string {
   ];
   const optionAssets = q.options.slice().sort((a, b) => a.order - b.order).map((o) => (o.assetPaths ?? []).slice());
   if ((q.explanationAssetPaths?.length ?? 0) > 0 || optionAssets.some((a) => a.length > 0)) parts.push([(q.explanationAssetPaths ?? []).slice(), optionAssets]);
+  // Appended only when present (same pattern as asset paths) so packs without these fields keep their existing hashes.
+  if (q.extractionNote != null || q.explanationSource != null || q.explanationVerification != null) {
+    parts.push(["meta", q.extractionNote ?? null, q.explanationSource ?? null, q.explanationVerification ?? null]);
+  }
   const payload = JSON.stringify(parts);
   let h1 = 0x811c9dc5;
   let h2 = 0x01000193;
@@ -49,7 +56,14 @@ export function contentHash(q: QuestionPackItem): string {
 
 /** Fingerprint of a whole pack; lets startup skip packs whose content is unchanged. */
 export function packSignature(pack: unknown): string {
-  const payload = JSON.stringify(pack);
+  // Operational replacement flags describe HOW a pack is applied, not what it contains: they never change the signature,
+  // so toggling them cannot make an unchanged pack look changed (and a pack without them keeps its existing signature).
+  let signed: unknown = pack;
+  if (pack !== null && typeof pack === "object" && !Array.isArray(pack)) {
+    const { replaceExistingPaperContent: _c, replaceExistingPaperIds: _i, ...content } = pack as Record<string, unknown>;
+    signed = content;
+  }
+  const payload = JSON.stringify(signed);
   let h1 = 0x811c9dc5;
   let h2 = 0x01000193;
   for (let i = 0; i < payload.length; i++) {
@@ -72,8 +86,16 @@ function emptyReport(): ImportReport {
  * changes nothing the second time. Optional paper-content replacement clears only active appearances
  * for the pack's paper IDs; question rows and every user-owned record are retained for history.
  * Questions are never merged by text similarity; identity is the pack's stable question id.
+ * Ownership: a question / source document owned by ANOTHER batch is a conflict, except when that owner is an approved legacy owner
+ * of one of `adoptFrom` (default: the JU replacement, see isApprovedLegacyOwner); such an owner is retired and hands its records
+ * over in this same transaction. Retired batches of any other university are never adopted from.
  */
-export async function importQuestionPack(db: SqlDb, pack: unknown, now: number = Date.now(), metrics: StartupMetrics = NOOP_METRICS): Promise<ImportReport> {
+async function tableColumns(tx: SqlDb, table: string): Promise<Set<string>> {
+  const rows = await tx.getAllAsync<{ name: string }>(`PRAGMA table_info(${table})`);
+  return new Set(rows.map((row) => row.name));
+}
+
+export async function importQuestionPack(db: SqlDb, pack: unknown, now: number = Date.now(), metrics: StartupMetrics = NOOP_METRICS, adoptFrom: readonly LegacyCutoverSpec[] = [JU_CUTOVER]): Promise<ImportReport> {
   const report = emptyReport();
   const validation = metrics.time("import.validate", () => validateQuestionPack(pack));
   report.warnings = validation.warnings;
@@ -87,7 +109,14 @@ export async function importQuestionPack(db: SqlDb, pack: unknown, now: number =
   report.batchId = p.batch.id;
 
   try {
+    const adopted = { questions: 0, sourceDocuments: 0 };
     await metrics.span("import.tx", () => db.withTransactionAsync(async (tx) => {
+      // The app migrates before importing at runtime, but the importer also supports historical schema fixtures and
+      // maintenance tools. Optional columns are written only when that schema version actually contains them.
+      const batchColumns = await tableColumns(tx, "question_batches");
+      const questionColumns = await tableColumns(tx, "questions");
+      const optionColumns = await tableColumns(tx, "question_options");
+      const retiredAtSql = batchColumns.has("retired_at") ? "b.retired_at" : "NULL";
       const existingBatch = await tx.getFirstAsync<{ id: string }>("SELECT id FROM question_batches WHERE id = ?", [p.batch.id]);
       if (existingBatch) {
         await tx.runAsync("UPDATE question_batches SET description = ?, updated_at = ?, import_count = import_count + 1 WHERE id = ?", [p.batch.description ?? null, now, p.batch.id]);
@@ -101,11 +130,20 @@ export async function importQuestionPack(db: SqlDb, pack: unknown, now: number =
       await tx.runAsync("UPDATE question_batches SET pack_signature = ? WHERE id = ?", [metrics.time("import.signature", () => packSignature(pack)), p.batch.id]);
 
       for (const s of p.sourceDocuments) {
-        const owner = await tx.getFirstAsync<{ batch_id: string }>("SELECT batch_id FROM source_documents WHERE id = ?", [s.id]);
-        if (owner && owner.batch_id !== p.batch.id) throw new Error(`Source document ${s.id} belongs to another batch (${owner.batch_id}).`);
+        // A source document may only move from a RETIRED owner batch (legacy content being replaced) to this batch.
+        const owner = await tx.getFirstAsync<{ batch_id: string; retired_at: number | null }>(
+          `SELECT d.batch_id AS batch_id, ${retiredAtSql} AS retired_at FROM source_documents d JOIN question_batches b ON b.id = d.batch_id WHERE d.id = ?`, [s.id]
+        );
+        if (owner && owner.batch_id !== p.batch.id) {
+          if (!isApprovedLegacyOwnerOfAny(adoptFrom, owner.batch_id)) throw new Error(`Source document ${s.id} belongs to another batch (${owner.batch_id}).`);
+          if (batchColumns.has("retired_at") && owner.retired_at === null) {
+            await tx.runAsync("UPDATE question_batches SET retired_at = ? WHERE id = ? AND retired_at IS NULL", [now, owner.batch_id]);
+          }
+          adopted.sourceDocuments++;
+        }
         await tx.runAsync(
           `INSERT INTO source_documents (id, batch_id, filename, title, sha256, source_type, notes) VALUES (?, ?, ?, ?, ?, ?, ?)
-           ON CONFLICT(id) DO UPDATE SET filename = excluded.filename, title = excluded.title, sha256 = excluded.sha256, source_type = excluded.source_type, notes = excluded.notes`,
+           ON CONFLICT(id) DO UPDATE SET batch_id = excluded.batch_id, filename = excluded.filename, title = excluded.title, sha256 = excluded.sha256, source_type = excluded.source_type, notes = excluded.notes`,
           [s.id, p.batch.id, s.filename, s.title ?? null, s.sha256 ?? null, s.sourceType, s.notes ?? null]
         );
       }
@@ -139,7 +177,13 @@ export async function importQuestionPack(db: SqlDb, pack: unknown, now: number =
       }
 
       for (const rule of p.examRules) {
-        const row = await tx.getFirstAsync<{ id: string }>("SELECT id FROM exam_rules WHERE id = ?", [rule.id]);
+        const row = await tx.getFirstAsync<{ id: string; verification_status: string }>("SELECT id, verification_status FROM exam_rules WHERE id = ?", [rule.id]);
+        if (row && rule.verificationStatus === "unconfigured" && (row.verification_status === "verified" || row.verification_status === "illustrative")) {
+          // An incoming unconfigured rule never downgrades an existing verified/illustrative rule.
+          report.examRules.skipped++;
+          report.warnings.push(`Kept ${row.verification_status} exam rule ${rule.id}; the incoming unconfigured rule was ignored.`);
+          continue;
+        }
         const params = [rule.correctMarks ?? null, rule.incorrectPenalty ?? null, rule.unansweredMarks ?? null, rule.durationSeconds ?? null, rule.totalQuestions ?? null, rule.totalMarks ?? null, rule.verificationStatus, rule.sourceNote ?? null, rule.selectionConfig ? JSON.stringify(rule.selectionConfig) : null];
         if (!row) {
           await tx.runAsync(
@@ -172,31 +216,71 @@ export async function importQuestionPack(db: SqlDb, pack: unknown, now: number =
 
       for (const q of p.questions) {
         const hash = contentHash(q);
-        const existing = await tx.getFirstAsync<{ batch_id: string; content_hash: string }>("SELECT batch_id, content_hash FROM questions WHERE id = ?", [q.id]);
+        const existing = await tx.getFirstAsync<{ batch_id: string; content_hash: string; retired_at: number | null }>(
+          `SELECT q.batch_id AS batch_id, q.content_hash AS content_hash, ${retiredAtSql} AS retired_at FROM questions q JOIN question_batches b ON b.id = q.batch_id WHERE q.id = ?`, [q.id]
+        );
         if (existing && existing.batch_id !== p.batch.id) {
-          throw new Error(`Question ${q.id} already exists in batch ${existing.batch_id}; ids must be unique across batches.`);
+          // Only a question owned by an APPROVED legacy owner may be adopted; ids stay unique and user references stay valid.
+          if (isApprovedLegacyOwnerOfAny(adoptFrom, existing.batch_id)) {
+            if (batchColumns.has("retired_at") && existing.retired_at === null) {
+              await tx.runAsync("UPDATE question_batches SET retired_at = ? WHERE id = ? AND retired_at IS NULL", [now, existing.batch_id]);
+            }
+            await tx.runAsync("UPDATE questions SET batch_id = ? WHERE id = ?", [p.batch.id, q.id]);
+            adopted.questions++;
+          } else {
+            throw new Error(`Question ${q.id} already exists in batch ${existing.batch_id}; ids must be unique across batches.`);
+          }
         }
         if (!existing || existing.content_hash !== hash) {
           const correct = new Set(q.correctOptionIds ?? []);
+          const questionRow: Record<string, string | number | null> = {
+            id: q.id,
+            batch_id: p.batch.id,
+            category: q.category,
+            text: q.text,
+            type: q.type,
+            subject: q.subject ?? null,
+            topic: q.topic ?? null,
+            answer_status: q.answerVerificationStatus,
+            content_status: q.contentVerificationStatus,
+            explanation: q.explanation ?? null,
+            asset_paths: q.assetPaths?.length ? JSON.stringify(q.assetPaths) : null,
+            explanation_asset_paths: q.explanationAssetPaths?.length ? JSON.stringify(q.explanationAssetPaths) : null,
+            content_hash: hash,
+            extraction_note: q.extractionNote ?? null,
+            explanation_source: q.explanationSource ?? null,
+            explanation_verification: q.explanationVerification ?? null
+          };
+          const fields = Object.keys(questionRow).filter((column) => questionColumns.has(column));
           if (!existing) {
             await tx.runAsync(
-              `INSERT INTO questions (id, batch_id, category, text, type, subject, topic, answer_status, content_status, explanation, asset_paths, explanation_asset_paths, content_hash)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-              [q.id, p.batch.id, q.category, q.text, q.type, q.subject ?? null, q.topic ?? null, q.answerVerificationStatus, q.contentVerificationStatus, q.explanation ?? null, q.assetPaths?.length ? JSON.stringify(q.assetPaths) : null, q.explanationAssetPaths?.length ? JSON.stringify(q.explanationAssetPaths) : null, hash]
+              `INSERT INTO questions (${fields.join(", ")}) VALUES (${fields.map(() => "?").join(", ")})`,
+              fields.map((column) => questionRow[column]!)
             );
             report.questions.inserted++;
           } else {
+            const updateFields = fields.filter((column) => column !== "id");
             await tx.runAsync(
-              `UPDATE questions SET category = ?, text = ?, type = ?, subject = ?, topic = ?, answer_status = ?, content_status = ?, explanation = ?, asset_paths = ?, explanation_asset_paths = ?, content_hash = ? WHERE id = ?`,
-              [q.category, q.text, q.type, q.subject ?? null, q.topic ?? null, q.answerVerificationStatus, q.contentVerificationStatus, q.explanation ?? null, q.assetPaths?.length ? JSON.stringify(q.assetPaths) : null, q.explanationAssetPaths?.length ? JSON.stringify(q.explanationAssetPaths) : null, hash, q.id]
+              `UPDATE questions SET ${updateFields.map((column) => `${column} = ?`).join(", ")} WHERE id = ?`,
+              [...updateFields.map((column) => questionRow[column]!), q.id]
             );
             await tx.runAsync("DELETE FROM question_options WHERE question_id = ?", [q.id]);
             report.questions.updated++;
           }
+          const optionFields = ["question_id", "option_key", "text", "sort_order", "is_correct"];
+          if (optionColumns.has("asset_paths")) optionFields.push("asset_paths");
           for (const o of q.options) {
+            const optionRow: Record<string, string | number | null> = {
+              question_id: q.id,
+              option_key: o.id,
+              text: o.text,
+              sort_order: o.order,
+              is_correct: correct.has(o.id) ? 1 : 0,
+              asset_paths: o.assetPaths?.length ? JSON.stringify(o.assetPaths) : null
+            };
             await tx.runAsync(
-              "INSERT INTO question_options (question_id, option_key, text, sort_order, is_correct, asset_paths) VALUES (?, ?, ?, ?, ?, ?)",
-              [q.id, o.id, o.text, o.order, correct.has(o.id) ? 1 : 0, o.assetPaths?.length ? JSON.stringify(o.assetPaths) : null]
+              `INSERT INTO question_options (${optionFields.join(", ")}) VALUES (${optionFields.map(() => "?").join(", ")})`,
+              optionFields.map((column) => optionRow[column]!)
             );
           }
         } else {
@@ -219,6 +303,7 @@ export async function importQuestionPack(db: SqlDb, pack: unknown, now: number =
       }
     }));
     report.ok = true;
+    if (adopted.questions > 0 || adopted.sourceDocuments > 0) report.adopted = adopted;
     return report;
   } catch (error) {
     // The transaction rolled back: nothing from this pack was written.

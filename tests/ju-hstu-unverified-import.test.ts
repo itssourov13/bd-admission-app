@@ -39,13 +39,15 @@ function loadRuSciencePacks() {
   );
 }
 
-test("JU/HSTU unverified packs preserve statuses and are isolated from verified-bank identities", () => {
+test("HSTU-U remains review-only while the replaced JU-U collection is absent", () => {
   const allEntries = loadAllPacks();
   const entries = loadUnverifiedPacks();
   const ruEntries = loadRuSciencePacks();
-  assert.equal(allEntries.length, 230);
-  assert.equal(entries.length, 99);
+  assert.equal(allEntries.length, 182);
+  assert.equal(entries.length, 15);
   assert.equal(ruEntries.length, 46);
+  assert.ok(allEntries.every(({ pack }) => !pack.institutions.some((institution) => institution.code === "JU-U")),
+    "the replaced JU-U collection must not be present in the import source");
 
   const ruStats = { questions: 0, verified: 0, unresolved: 0, sources: 0, options: 0, appearances: 0 };
   const ruUnits: Record<string, number> = {};
@@ -79,17 +81,6 @@ test("JU/HSTU unverified packs preserve statuses and are isolated from verified-
   assert.deepEqual(ruSubjects, { Biology: 1439, Chemistry: 968, "Higher Mathematics": 887, ICT: 98, Physics: 857 });
 
   const expected = {
-    "JU-U": {
-      id: "ju-unverified-bank",
-      name: "UNVERIFIED — Jahangirnagar University",
-      packs: 84,
-      questions: 5011,
-      unverifiedAnswers: 4820,
-      unknownAnswers: 191,
-      multipleChoice: 12,
-      provisionalCandidates: 4780,
-      duplicateOptionQuestions: 28
-    },
     "HSTU-U": {
       id: "hstu-unverified-bank",
       name: "UNVERIFIED — Hajee Mohammad Danesh Science and Technology University",
@@ -104,7 +95,6 @@ test("JU/HSTU unverified packs preserve statuses and are isolated from verified-
   } as const;
 
   const counts = {
-    "JU-U": { packs: 0, questions: 0, unverifiedAnswers: 0, unknownAnswers: 0, multipleChoice: 0, provisionalCandidates: 0, duplicateOptionQuestions: 0 },
     "HSTU-U": { packs: 0, questions: 0, unverifiedAnswers: 0, unknownAnswers: 0, multipleChoice: 0, provisionalCandidates: 0, duplicateOptionQuestions: 0 }
   };
   const ids = {
@@ -233,15 +223,6 @@ test("JU/HSTU unverified packs preserve statuses and are isolated from verified-
   }
 
   assert.deepEqual(counts, {
-    "JU-U": {
-      packs: expected["JU-U"].packs,
-      questions: expected["JU-U"].questions,
-      unverifiedAnswers: expected["JU-U"].unverifiedAnswers,
-      unknownAnswers: expected["JU-U"].unknownAnswers,
-      multipleChoice: expected["JU-U"].multipleChoice,
-      provisionalCandidates: expected["JU-U"].provisionalCandidates,
-      duplicateOptionQuestions: expected["JU-U"].duplicateOptionQuestions
-    },
     "HSTU-U": {
       packs: expected["HSTU-U"].packs,
       questions: expected["HSTU-U"].questions,
@@ -252,22 +233,22 @@ test("JU/HSTU unverified packs preserve statuses and are isolated from verified-
       duplicateOptionQuestions: expected["HSTU-U"].duplicateOptionQuestions
     }
   });
-  assert.equal(ids.batch.size, 99);
-  assert.equal(ids.paper.size, 114);
-  assert.equal(ids.rule.size, 109);
-  assert.equal(ids.question.size, 5773);
-  assert.equal(ids.source.size, 105);
+  assert.equal(ids.batch.size, 15);
+  assert.equal(ids.paper.size, 30);
+  assert.equal(ids.rule.size, 25);
+  assert.equal(ids.question.size, 762);
+  assert.equal(ids.source.size, 18);
 
   const institutions = new Set(allEntries.flatMap(({ pack }) => pack.institutions.map((institution) => institution.id)));
-  assert.equal(institutions.has("ju-unverified-bank"), true);
+  assert.equal(institutions.has("ju-unverified-bank"), false);
   assert.equal(institutions.has("hstu-unverified-bank"), true);
-  assert.equal(institutions.size, 7);
+  assert.equal(institutions.size, 6);
   assert.equal(institutions.has("ru"), true, "curated RU Science packs use the normal varsity institution");
   assert.equal(institutions.has("ru-verified-bank"), false, "legacy RU-V identity remains retired");
   assert.equal(entries.some(({ filename }) => filename.startsWith("gst-")), false, "GST_CLUSTER packs must remain excluded");
 });
 
-test("all bundled varsity packs import idempotently and keep RU Science separate from JU/HSTU candidate banks", async () => {
+test("all current varsity packs import idempotently; JU-U is absent and HSTU-U stays review-only", async () => {
   const entries = loadAllPacks();
   const additions = loadUnverifiedPacks();
   const ruEntries = loadRuSciencePacks();
@@ -281,7 +262,7 @@ test("all bundled varsity packs import idempotently and keep RU Science separate
   const scalar = async (sql: string): Promise<number> =>
     Number((await db.getFirstAsync<{ n: number }>(sql))?.n ?? 0);
 
-  assert.deepEqual(await contentTotals(db), { questions: 14579, eligible: 8839, institutions: 7 });
+  assert.deepEqual(await contentTotals(db), { questions: 15295, eligible: 14284, institutions: 6 });
   assert.deepEqual({
     batches: await scalar("SELECT COUNT(*) AS n FROM question_batches"),
     papers: await scalar("SELECT COUNT(*) AS n FROM exam_papers"),
@@ -295,21 +276,21 @@ test("all bundled varsity packs import idempotently and keep RU Science separate
     unknown: await scalar("SELECT COUNT(*) AS n FROM questions WHERE answer_status = 'unknown'"),
     unverifiedContent: await scalar("SELECT COUNT(*) AS n FROM questions WHERE content_status = 'unverified'")
   }, {
-    batches: 230,
-    papers: 240,
-    rules: 194,
-    unconfiguredRules: 183,
-    sources: 385,
-    appearances: 14579,
-    options: 59481,
-    verified: 8859,
-    unverified: 5512,
-    unknown: 208,
-    unverifiedContent: 5223
+    batches: 182,
+    papers: 200,
+    rules: 154,
+    unconfiguredRules: 143,
+    sources: 358,
+    appearances: 15295,
+    options: 62345,
+    verified: 14595,
+    unverified: 677,
+    unknown: 23,
+    unverifiedContent: 212
   });
 
   // Existing verified banks remain unchanged and separate from the new provisional banks.
-  assert.equal(await countEligible(db, { institutionId: "ju" }), 1396);
+  assert.equal(await countEligible(db, { institutionId: "ju" }), 6841);
   assert.equal(await countEligible(db, { institutionId: "hstu" }), 939);
   assert.equal(await countEligible(db, { institutionId: "ru" }), 4144);
   assert.equal(await countReviewCandidates(db, { institutionId: "ru" }), 86);
@@ -318,11 +299,11 @@ test("all bundled varsity packs import idempotently and keep RU Science separate
   assert.equal(await scalar("SELECT COUNT(*) AS n FROM exam_rules WHERE paper_id IN (SELECT id FROM exam_papers WHERE institution_id = 'ru')"), 0);
   assert.equal(await countEligible(db, { institutionId: "ju-unverified-bank" }), 0);
   assert.equal(await countEligible(db, { institutionId: "hstu-unverified-bank" }), 0);
-  assert.equal(await countReviewCandidates(db, { institutionId: "ju-unverified-bank" }), 4780);
+  assert.equal(await countReviewCandidates(db, { institutionId: "ju-unverified-bank" }), 0);
   assert.equal(await countReviewCandidates(db, { institutionId: "hstu-unverified-bank" }), 87);
   assert.equal((await practiceQuestionIds(db, { institutionId: "ju-unverified-bank" })).length, 0);
   assert.equal((await practiceQuestionIds(db, { institutionId: "hstu-unverified-bank" })).length, 0);
-  assert.equal((await practiceQuestionIds(db, { institutionId: "ju-unverified-bank" }, true)).length, 4780);
+  assert.equal((await practiceQuestionIds(db, { institutionId: "ju-unverified-bank" }, true)).length, 0);
   assert.equal((await practiceQuestionIds(db, { institutionId: "hstu-unverified-bank" }, true)).length, 87);
 
   const institutions = await listInstitutions(db, "varsity");
@@ -331,10 +312,11 @@ test("all bundled varsity packs import idempotently and keep RU Science separate
   const ru = institutions.find((institution) => institution.id === "ru");
   const juUnverified = institutions.find((institution) => institution.id === "ju-unverified-bank");
   const hstuUnverified = institutions.find((institution) => institution.id === "hstu-unverified-bank");
-  assert.ok(ju && hstu && ru && juUnverified && hstuUnverified);
+  assert.ok(ju && hstu && ru && hstuUnverified);
+  assert.equal(juUnverified, undefined, "the old JU-U institution must be absent after replacement");
   assert.deepEqual(
     { papers: ju.paperCount, questions: ju.questionCount, eligible: ju.eligibleCount },
-    { papers: 50, questions: 1526, eligible: 1396 }
+    { papers: 94, questions: 7253, eligible: 6841 }
   );
   assert.deepEqual(
     { papers: hstu.paperCount, questions: hstu.questionCount, eligible: hstu.eligibleCount },
@@ -345,23 +327,19 @@ test("all bundled varsity packs import idempotently and keep RU Science separate
     { papers: 46, questions: 4249, eligible: 4144, candidates: 86 }
   );
   assert.deepEqual(
-    { papers: juUnverified.paperCount, questions: juUnverified.questionCount, eligible: juUnverified.eligibleCount, candidates: juUnverified.reviewCandidateCount },
-    { papers: 84, questions: 5011, eligible: 0, candidates: 4780 }
-  );
-  assert.deepEqual(
     { papers: hstuUnverified.paperCount, questions: hstuUnverified.questionCount, eligible: hstuUnverified.eligibleCount, candidates: hstuUnverified.reviewCandidateCount },
     { papers: 15, questions: 105, eligible: 0, candidates: 87 }
   );
 
-  const juPapers = await listPapers(db, { institutionId: "ju-unverified-bank" });
+  const juPapers = await listPapers(db, { institutionId: "ju" });
   const hstuPapers = await listPapers(db, { institutionId: "hstu-unverified-bank" });
   const ruPapers = await listPapers(db, { institutionId: "ru" });
-  assert.equal(juPapers.length, 84);
+  assert.equal(juPapers.length, 94);
   assert.equal(hstuPapers.length, 15);
   assert.equal(ruPapers.length, 46);
   assert.equal(ruPapers.reduce((sum, paper) => sum + paper.questionCount, 0), 4249);
   assert.ok(ruPapers.every((paper) => paper.ruleStatus === null), "RU papers have no inferred marking/exam rule");
-  assert.equal(juPapers.reduce((sum, paper) => sum + paper.questionCount, 0), 5011);
+  assert.equal(juPapers.reduce((sum, paper) => sum + paper.questionCount, 0), 7253);
   assert.equal(hstuPapers.reduce((sum, paper) => sum + paper.questionCount, 0), 105);
 
   for (const { filename, pack } of additions) {
@@ -393,6 +371,6 @@ test("all bundled varsity packs import idempotently and keep RU Science separate
     assert.equal(report.appearances.inserted, 0, filename);
     assert.equal(report.appearances.skipped, pack.questions.length, filename);
   }
-  assert.equal(await scalar("SELECT COUNT(*) AS n FROM questions"), 14579);
-  assert.equal(await scalar("SELECT COUNT(*) AS n FROM question_appearances"), 14579);
+  assert.equal(await scalar("SELECT COUNT(*) AS n FROM questions"), 15295);
+  assert.equal(await scalar("SELECT COUNT(*) AS n FROM question_appearances"), 15295);
 });

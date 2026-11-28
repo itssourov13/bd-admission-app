@@ -505,6 +505,51 @@ CREATE TABLE question_issue_reports (
 );
 CREATE INDEX idx_question_issue_reports_updated ON question_issue_reports(updated_at DESC);
 `
+  },
+  {
+    version: 14,
+    name: "ju_collection_replacement_prepare",
+    sql: `
+-- Explanation / extraction provenance that question packs already carry but earlier schemas dropped. NULL = none
+-- (every existing row). Written by the importer and the bundled-seed copy; part of contentHash only when present.
+ALTER TABLE questions ADD COLUMN extraction_note TEXT;
+ALTER TABLE questions ADD COLUMN explanation_source TEXT;
+ALTER TABLE questions ADD COLUMN explanation_verification TEXT;
+
+-- Audit trail for legacy question-id replacement (see docs/JU_COLLECTION_MIGRATION.md). legacy_question_remap keeps the
+-- old->new mapping that was applied (applied_at NULL = not yet applied); legacy_remap_conflicts keeps the full payload of
+-- any user row that could not be moved because the target already had one (nothing is silently dropped);
+-- legacy_cutover_runs records each completed replacement with its measured counts. Content tables never reference these.
+CREATE TABLE legacy_question_remap (
+  remap_set TEXT NOT NULL,
+  old_question_id TEXT NOT NULL,
+  new_question_id TEXT NOT NULL,
+  applied_at INTEGER,
+  PRIMARY KEY (remap_set, old_question_id)
+);
+CREATE INDEX idx_legacy_remap_new ON legacy_question_remap(new_question_id);
+
+CREATE TABLE legacy_remap_conflicts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  remap_set TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  old_question_id TEXT,
+  new_question_id TEXT,
+  payload_json TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+
+CREATE TABLE legacy_cutover_runs (
+  remap_set TEXT PRIMARY KEY NOT NULL,
+  completed_at INTEGER NOT NULL,
+  summary_json TEXT NOT NULL
+);
+
+-- Deliberately NO retirement here. The superseded JU / JU-U content stays fully active until the new collection is imported:
+-- the seed sync retires a legacy JU batch only inside the same transaction that hands its records to the new batch, and the
+-- cutover (services/legacyCutover.ts) retires and removes the rest only after every new JU pack is present and every
+-- student reference has been moved. A v13 install therefore never loses access to its old collection early.
+`
   }
 ];
 

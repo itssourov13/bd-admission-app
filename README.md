@@ -1,8 +1,38 @@
 <div align="center">
-  <img src="docs/assets/brand/readme-banner.png" alt="BD Admission — Prepare smarter. Move forward." width="100%" />
-  <p><strong>Offline-first admission preparation for Bangladesh.</strong><br />Practice university and medical admission questions in Bangla or English, with or without an internet connection.</p>
-  <p><a href="https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/32339eb3-cef2-45fa-b268-2917fecd82be">v0.1.12 EAS build</a> · <a href="docs/APP_OVERVIEW.md">Product overview</a> · <a href="docs/ANDROID_RELEASE.md">Release details</a></p>
+
+<img src="docs/assets/brand/readme-banner.png" alt="BD Admission — Prepare smarter. Move forward." width="100%" />
+
+# BD Admission
+
+**Offline-first admission preparation for Bangladesh.**<br />
+Practice university and medical admission questions in Bangla or English — with or without an internet connection.
+
+[![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)](docs/ANDROID_RELEASE.md)
+[![Expo SDK](https://img.shields.io/badge/Expo_SDK-57-000020?logo=expo&logoColor=white)](https://docs.expo.dev/)
+[![React Native](https://img.shields.io/badge/React_Native-0.86-61DAFB?logo=react&logoColor=black)](https://reactnative.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![SQLite](https://img.shields.io/badge/storage-SQLite_offline-003B57?logo=sqlite&logoColor=white)](docs/ARCHITECTURE.md)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
+[Product overview](docs/APP_OVERVIEW.md) · [Current state](docs/CURRENT_STATE.md) · [Architecture](docs/ARCHITECTURE.md) · [Releases](docs/ANDROID_RELEASE.md) · [Changelog](docs/CHANGELOG.md)
+
 </div>
+
+---
+
+## Contents
+
+- [App preview](#app-preview)
+- [Features](#features)
+- [Content coverage](#content-coverage)
+- [Content integrity](#content-integrity)
+- [Android preview releases](#android-preview-releases)
+- [Tech stack](#tech-stack)
+- [Architecture](#architecture)
+- [Getting started](#getting-started)
+- [Quality gates](#quality-gates)
+- [Documentation](#documentation)
+- [License](#license)
 
 ## App preview
 
@@ -12,39 +42,162 @@
   <img src="docs/assets/showcase/03-flash-screen.jpg" alt="Timed Flash Question practice screen" width="24%" />
   <img src="docs/assets/showcase/04-custom-practice-screen.jpg" alt="Scrollable subject-based Custom Practice screen" width="24%" />
 </p>
+<p align="center"><sub>Home · Varsity catalogue · Flash Questions · Custom Practice</sub></p>
 
-## Highlights
+## Features
 
-- **Offline-first:** question banks, practice, bookmarks, profile and history are stored locally.
-- **University + Medical:** browse institution-based question banks, papers and subjects.
-- **Flexible practice:** Flash Questions, paper-specific exam patterns where configured, and Custom Practice for other scopes.
-- **Bilingual experience:** Bangla and English interface with support for mathematical notation and question figures.
-- **Question issue reporting:** save content corrections locally, review/edit reports in Profile, and share a privacy-bounded JSON export.
+| | |
+|---|---|
+| **📴 Offline-first** | Question banks, practice sessions, bookmarks, profile and history live in a local SQLite database. No account or connection required. |
+| **🏛️ University + Medical** | Institution-based catalogues with papers, sessions, units and subject filters. |
+| **⚡ Flash Questions** | Timed, one-question-at-a-time practice with instant feedback and persistent history. |
+| **📝 Standard Exam** | Paper-specific exam patterns where a complete, sourced configuration exists; configurable marking profiles; review flags and result summaries. |
+| **🎯 Custom Practice** | Build sessions from any subject or scope without pretending to follow an official pattern. |
+| **📚 Publications & Books** | A separate library for standalone question-bank publications, kept apart from university exam rules. |
+| **🌐 Bilingual** | Bangla and English interface, mathematical notation and bundled question figures. |
+| **🌙 Light & dark themes** | Shared design tokens across both themes. |
+| **🚩 Issue reporting** | Report content problems on any question, edit them later in Profile, and share a privacy-bounded JSON export. |
 
-## Current Android preview
+## Content coverage
 
-**v0.1.12 available** · Android versionCode 12 · `com.admissionbd.app` · EAS preview / INTERNAL APK. [Download the Android APK](https://expo.dev/artifacts/eas/TMGMPfAQMCOrlZ4hKHmZSx-iDDCLjN57_FwM5zGA66Y.apk) · [EAS build details](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/32339eb3-cef2-45fa-b268-2917fecd82be). EAS reports the build FINISHED on 2026-11-22; the owner installed it and completed device checks, confirming the question-report feature works. This is an internal preview APK, not a Google Play release. A small WhatsApp share-target preparation delay is tracked as an open observation in [RUNTIME_ISSUES.md](docs/RUNTIME_ISSUES.md).
+Question content ships as versioned JSON packs under `data/question-packs/` and is compiled into a bundled SQLite seed at build time.
 
-## License
+| Collection | Scope |
+|---|---|
+| **Rajshahi University (RU)** | Science units with source provenance, figures and explanation coverage |
+| **University of Chittagong (CU)** | A Unit — Science historical collection |
+| **Jahangirnagar University (JU)** | Consolidated JU question bank |
+| **HSTU** | Admission question bank with explanations |
+| **University of Dhaka (DU)** | Admission question bank |
+| **ASPECT Library** | RU-V printed sets as a standalone publication in Publications & Books |
 
-Original application source code and project-authored materials are licensed under [Apache-2.0](LICENSE). Admission question content, institutional marks and other third-party materials retain their own rights; see [NOTICE](NOTICE) and [licensing notes](docs/LICENSING.md).
+Exact per-collection paper, question, option and verification counts change as content is imported, so they are kept in [CURRENT_STATE.md](docs/CURRENT_STATE.md) and [APP_OVERVIEW.md](docs/APP_OVERVIEW.md) rather than here.
 
-## Documentation
+## Content integrity
 
-- [Product overview and content coverage](docs/APP_OVERVIEW.md)
-- [Current implementation state](docs/CURRENT_STATE.md) · [Architecture](docs/ARCHITECTURE.md)
-- [Question data schema](docs/QUESTION_DATA_SCHEMA.md) · [Import workflow](docs/QUESTION_IMPORT_WORKFLOW.md)
-- [Exam-rule research](docs/EXAM_RULE_RESEARCH.md) · [QA checklist](docs/QA_CHECKLIST.md)
-- [Android build guide](docs/ANDROID_BUILD_GUIDE.md) · [Release history](docs/ANDROID_RELEASE.md) · [Runtime issues](docs/RUNTIME_ISSUES.md) · [Development preview guide](docs/EXPO_LOCAL_PREVIEW.md)
+Accuracy matters more than volume for exam preparation. The project follows a few firm rules:
 
-## Development
+- **Verification states are explicit.** Answer verification and content verification are tracked separately. Unverified or candidate keys are never presented as official.
+- **No invented exam rules.** Question quotas, durations, subject distributions and marking values come from sources. When a paper has no usable configuration, the app offers Custom Practice instead.
+- **Provenance is preserved.** Every question keeps its source, paper, session and unit metadata.
+- **User data is protected.** Content updates never overwrite bookmarks, profile settings, practice history or issue reports.
 
-Use Node.js **22.23.1** and pnpm from the project root:
+See [EXAM_RULE_RESEARCH.md](docs/EXAM_RULE_RESEARCH.md), [QUESTION_DATA_SCHEMA.md](docs/QUESTION_DATA_SCHEMA.md) and [QUESTION_IMPORT_WORKFLOW.md](docs/QUESTION_IMPORT_WORKFLOW.md).
+
+## Android preview releases
+
+Builds are internal EAS **preview APKs** for `com.admissionbd.app`. They are not Google Play releases.
+
+| Version | Status | Link |
+|---|---|---|
+| **v0.1.14** (versionCode 14) | Built, installed and owner-checked | [Download APK](https://expo.dev/artifacts/eas/h88cTwcEB06zeI78bAEoaKCHha8bKBb0_xzFXQn1PnM.apk) · [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508) |
+| **v0.1.12** (versionCode 12) | Built, installed and owner-checked | [Download APK](https://expo.dev/artifacts/eas/TMGMPfAQMCOrlZ4hKHmZSx-iDDCLjN57_FwM5zGA66Y.apk) · [Build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/32339eb3-cef2-45fa-b268-2917fecd82be) |
+
+EAS artifacts expire. The v0.1.14 APK link is valid until about 2026-12-13 04:56 Asia/Dhaka. Full release history, scope and verification notes are in [ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md). Open runtime observations are tracked in [RUNTIME_ISSUES.md](docs/RUNTIME_ISSUES.md).
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| App framework | React Native 0.86 · React 19 · Expo SDK 57 |
+| Navigation | Expo Router (file-based) |
+| Language | TypeScript |
+| Styling | NativeWind with shared theme and brand tokens |
+| Storage | `expo-sqlite`, the local source of truth |
+| Content pipeline | Node.js build scripts that validate packs and generate the seed |
+| Builds | EAS Build (Android preview / internal distribution) |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["data/question-packs/*.json<br/>versioned source packs"] --> B["scripts/build-content.mjs<br/>validate + compile"]
+    B --> C["Bundled SQLite seed<br/>+ compact manifest"]
+    C --> D["Startup seed sync<br/>transactional · idempotent"]
+    D --> E[("On-device SQLite")]
+    E --> F["Repositories &amp; services"]
+    F --> G["Expo Router screens<br/>Varsity · Medical · Flash · Exam · Library · Profile"]
+    U["User data<br/>bookmarks · history · reports"] --- E
+```
+
+Content sync is recoverable and never touches user-owned tables. Details are in [ARCHITECTURE.md](docs/ARCHITECTURE.md), [DECISIONS.md](docs/DECISIONS.md) and [STARTUP_PERFORMANCE.md](docs/STARTUP_PERFORMANCE.md).
+
+<details>
+<summary><strong>Project structure</strong></summary>
+
+```text
+bd-admission-app/
+├── app/                    # Expo Router routes
+├── src/
+│   ├── components/         # Shared UI and common components
+│   ├── features/           # Feature modules (reports, practice, …)
+│   ├── db/                 # SQLite schema, migrations and seed sync
+│   ├── repositories/       # Data access
+│   ├── services/           # Domain logic
+│   ├── content/            # Content manifest and helpers
+│   ├── i18n/               # Bangla / English translations
+│   ├── settings/           # Theme, haptics and preferences
+│   └── types/              # Shared types (question-pack schema, …)
+├── data/question-packs/    # Canonical versioned question packs
+├── scripts/                # Content build, validation and asset tooling
+├── tests/                  # Node test runner suites
+└── docs/                   # Product, engineering and release documentation
+```
+
+</details>
+
+## Getting started
+
+**Prerequisites:** Node.js **22.23.1** and pnpm **11.10.0**. Running the TypeScript test files needs Node 22.23.1.
 
 ```sh
 nvm use 22.23.1
 pnpm install
-pnpm start
+pnpm start          # builds the content seed if needed, then starts Expo
+pnpm android        # native Android run
 ```
 
-Run the automated checks with `pnpm test`, `pnpm typecheck`, and `pnpm lint`. See the [development and verification notes](docs/APP_OVERVIEW.md) before preparing content or a release.
+| Script | Purpose |
+|---|---|
+| `pnpm test` | Run the automated test suites |
+| `pnpm typecheck` | TypeScript `--noEmit` |
+| `pnpm lint` | Expo ESLint configuration |
+| `pnpm content:build` / `content:check` | Generate / verify the bundled SQLite seed |
+| `pnpm packs:validate` | Validate question packs against the schema |
+| `pnpm question-assets:check` | Verify question figure references |
+| `pnpm doctor` | Expo Doctor project health check |
+
+Before preparing content or a release, read the [development notes](docs/APP_OVERVIEW.md), the [Android build guide](docs/ANDROID_BUILD_GUIDE.md) and the [local preview guide](docs/EXPO_LOCAL_PREVIEW.md).
+
+## Quality gates
+
+A release candidate must pass all of the following on Node 22.23.1:
+
+1. `pnpm typecheck`
+2. `pnpm lint`
+3. `pnpm test`
+4. `pnpm packs:validate` and `pnpm content:check`
+5. `pnpm question-assets:check`
+6. `git diff --check`
+
+Manual device checks are recorded in [QA_CHECKLIST.md](docs/QA_CHECKLIST.md). Features stay *Implemented — Pending Owner Verification* until they are checked on a physical device.
+
+## Documentation
+
+| Area | Documents |
+|---|---|
+| Product | [App overview](docs/APP_OVERVIEW.md) · [Project context](docs/PROJECT_CONTEXT.md) · [Current state](docs/CURRENT_STATE.md) · [Branding](docs/BRANDING.md) |
+| Engineering | [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md) · [Startup performance](docs/STARTUP_PERFORMANCE.md) · [Implementation log](docs/implementation/IMPLEMENTATION_LOG.md) |
+| Content | [Data schema](docs/QUESTION_DATA_SCHEMA.md) · [Import workflow](docs/QUESTION_IMPORT_WORKFLOW.md) · [Visual assets](docs/QUESTION_VISUAL_ASSETS.md) · [Quality audit](docs/QUESTION_QUALITY_AUDIT.md) · [Exam-rule research](docs/EXAM_RULE_RESEARCH.md) · [JU migration](docs/JU_COLLECTION_MIGRATION.md) · [ASPECT import](docs/RUV_ASPECT_IMPORT.md) |
+| Release & QA | [Android releases](docs/ANDROID_RELEASE.md) · [Build guide](docs/ANDROID_BUILD_GUIDE.md) · [QA checklist](docs/QA_CHECKLIST.md) · [Runtime issues](docs/RUNTIME_ISSUES.md) · [Changelog](docs/CHANGELOG.md) |
+| Handoff | [Task state](docs/TASK_STATE.md) · [Handoff](docs/HANDOFF.md) |
+
+## License
+
+Original application source code and project-authored materials are licensed under [Apache-2.0](LICENSE).
+
+Admission question content, institutional names and logos, and other third-party materials keep their own rights. See [NOTICE](NOTICE) and the [licensing notes](docs/LICENSING.md).
+
+<div align="center">
+<sub>Built for students preparing for admission in Bangladesh.</sub>
+</div>

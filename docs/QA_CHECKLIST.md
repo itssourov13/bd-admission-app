@@ -1,3 +1,32 @@
+## Android preview v0.1.14 — built, installed and owner-checked — 2026-11-29
+
+| Check | Result | Evidence |
+|---|---|---|
+| Release metadata | [x] Pass | App / brand / package `0.1.14`; Android `versionCode 14`; `com.admissionbd.app`; existing Expo slug and EAS project retained. |
+| Local automated gates | [x] Pass | Node 22.23.1: frozen-lockfile install, resolved Expo config, typecheck, lint, full suite 334 total / 333 passed / 0 failed / 1 skipped, `git diff --check`; focused Issue Report tests 10/10. |
+| EAS Android preview build | [x] FINISHED | Build `dccfc882-d3f2-4c94-92b6-7685cdfd4508`; fresh `build:view` returned `FINISHED`, ANDROID, `preview`, `INTERNAL`, app `0.1.14`, build `14`, package `com.admissionbd.app`. Completed 2026-11-29 05:17:14 Asia/Dhaka. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508). |
+| APK artifact | [x] Available | [Download v0.1.14 APK](https://expo.dev/artifacts/eas/h88cTwcEB06zeI78bAEoaKCHha8bKBb0_xzFXQn1PnM.apk); EAS artifact expiry: 2026-12-13 04:56 Asia/Dhaka. |
+| Existing signing credentials | [x] Reused | EAS-managed Android Keystore `Build Credentials 594v98UCsW`; no credential mutation. |
+| Physical Android install / Issue Report UI-002 | [x] Owner-reported PASS | Owner installed v0.1.14 and reports all checks performed are working; the bottom-gap issue is no longer observed. Handset model, Android version and a case-by-case test matrix were not supplied; record this as a successful manual smoke check, not exhaustive QA. |
+| Google Play production release | [ ] Not requested | Internal preview APK only; no production AAB or Play submission. |
+
+---
+
+## Android preview v0.1.13 — submitted to EAS; device QA pending — 2026-11-23
+
+| Check | Result | Evidence |
+|---|---|---|
+| Release metadata | [x] Pass | App / brand / package `0.1.13`; Android versionCode `13`; `com.admissionbd.app`; existing Expo slug and EAS project retained. |
+| Automated implementation gates | [x] Pass | Node 22.23.1: tests 318/318; TypeScript; lint; pack validation 230 / 14,579 / 0 errors; content build/check 231 / 16,407; assets 67 / 68 refs; Expo dependency check; resolved Expo config; `git diff --check`. |
+| EAS preview upload | [x] Accepted | 36.5 MB archive uploaded; EAS CLI exit code 0. Build `5e0caa26-0b5b-47a5-b511-6a3f6e23d70b`. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/5e0caa26-0b5b-47a5-b511-6a3f6e23d70b). |
+| EAS build status | [x] Verified once | `build:view` returned `IN_PROGRESS`, ANDROID / `preview` / `INTERNAL`, app version `0.1.13`, build version `13`, application ID `com.admissionbd.app`. Cloud status was not monitored after this snapshot, per owner instruction. |
+| APK artifact | [ ] Pending | Not available at submission verification; obtain it from the EAS build page after cloud completion. |
+| Physical Android install / update | [ ] Pending | No v0.1.13 device installation was performed or claimed. |
+| QuestionCard figure visual QA | [ ] Pending | Check representative RU-V, RU Lokkho and CU figure cards on a physical Android device. |
+| Google Play production release | [ ] Not requested | This is an internal preview APK, not a production AAB or Play submission. |
+
+---
+
 ## Android preview v0.1.12 — built, installed and owner-checked — 2026-11-22
 
 | Check | Result | Evidence |
