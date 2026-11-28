@@ -1,10 +1,11 @@
-## Next handoff — Android preview v0.1.14 accepted (2026-11-29)
+## Next handoff — Android preview v0.1.14 built and owner-checked (2026-11-29)
 
-- Current branch: `feat/ju-final-import-readiness-2026-11-29`; release metadata commit `d7d45f7` (`0.1.14` / Android `versionCode 14`).
-- EAS accepted Android `preview` / `INTERNAL` APK build `dccfc882-d3f2-4c94-92b6-7685cdfd4508`; one `build:view` confirmed `IN_PROGRESS`, package `com.admissionbd.app`, app version `0.1.14`, build version `14`. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508). Stop monitoring here per owner instruction; no APK artifact was available at submission verification.
-- Local checks: TypeScript and ESLint pass; full suite 333 passed / 0 failed / 1 skipped (external RU-V ASPECT staging dependency not present); `git diff --check` clean.
-- Next owner step after EAS finishes: install the v0.1.14 APK and verify Issue Report form + confirmation bottom edge, keyboard open/close, save/cancel/delete reachability, backdrop tap and close button. Keep UI-002 pending until checked.
-- Do not submit another build for this version. Do not claim build completion, APK availability, physical QA or production release until evidenced. No push was performed.
+- Current branch: `feat/ju-final-import-readiness-2026-11-29`; release metadata commit `d7d45f7`; documentation/README commit `6de0cb6`; version `0.1.14` / Android `versionCode 14`.
+- EAS Android `preview` / `INTERNAL` APK build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` is **FINISHED**. Fresh `build:view` confirmed Android, package `com.admissionbd.app`, app version `0.1.14`, build version `14`; completed 2026-11-29 05:17:14 Asia/Dhaka. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508).
+- APK: [download v0.1.14](https://expo.dev/artifacts/eas/h88cTwcEB06zeI78bAEoaKCHha8bKBb0_xzFXQn1PnM.apk); EAS artifact expires 2026-12-13 04:56 Asia/Dhaka.
+- Owner installed v0.1.14 and reports all checks performed pass, including the Issue Report bottom-gap symptom no longer appearing. UI-002 is owner-verified/closed. Exact handset/Android version and case-by-case checklist were not supplied; retain the owner-reported/manual-smoke limitation.
+- Local checks from release preparation: TypeScript, ESLint, diff hygiene and full suite 333 passed / 0 failed / 1 skipped (external RU-V ASPECT staging dependency unavailable).
+- No further action is pending for this bottom-gap fix. Do not create another build for v0.1.14. This remains an internal preview APK, not a production AAB or Play release. No push was performed by this work.
 
 ## Question artwork integration — 2026-11-23
 

@@ -1,10 +1,11 @@
-## Android preview v0.1.14 — submitted to EAS (2026-11-29)
+## Android preview v0.1.14 — built, installed and owner-checked (2026-11-29)
 
 - Release metadata: app / brand / package `0.1.14`, Android `versionCode 14`; `com.admissionbd.app`; existing Expo slug, EAS project and signing credentials retained.
-- EAS build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` is accepted and verified once as `IN_PROGRESS`: Android / `preview` / `INTERNAL` / app `0.1.14` / build `14`. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508). Per owner instruction, no further cloud monitoring was performed; no APK artifact was available at the verification snapshot.
+- EAS build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` is **FINISHED**: Android / `preview` / `INTERNAL` / app `0.1.14` / build `14`. Fresh `build:view` check confirmed completion at 2026-11-29 05:17:14 Asia/Dhaka. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508).
+- APK artifact: [download v0.1.14 internal preview](https://expo.dev/artifacts/eas/h88cTwcEB06zeI78bAEoaKCHha8bKBb0_xzFXQn1PnM.apk); EAS expiry 2026-12-13 04:56 Asia/Dhaka.
 - Local release gates passed on Node 22.23.1: frozen-lockfile install, resolved Expo config, TypeScript, lint, full tests 333 passed / 0 failed / 1 skipped, and `git diff --check`. The skip is the unavailable external RU-V ASPECT staging test.
-- Scope is the Issue Report bottom-sheet layout fix plus version metadata. Existing EAS Android Keystore was reused. No push, production AAB or Play submission.
-- Physical Android verification remains pending. Check both Issue Report states and keyboard interaction after installing the completed APK; UI-002 is not yet owner-verified.
+- Scope is the Issue Report bottom-sheet layout fix plus version metadata. Existing EAS Android Keystore was reused. No production AAB or Play submission.
+- Owner installed the v0.1.14 APK and reports all checks performed pass; the Issue Report bottom-gap issue is no longer observed. UI-002 is owner-verified and closed. Handset model / OS and detailed case matrix were not supplied, so this is manual smoke QA rather than exhaustive testing.
 
 ## Question visual assets — generated and integrated (2026-11-23)
 

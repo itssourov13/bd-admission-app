@@ -1,9 +1,11 @@
-## Current delivery state — v0.1.14 EAS submission accepted (2026-11-29)
+## Current delivery state — v0.1.14 built and owner-verified (2026-11-29)
 
 - Version: Expo/package/brand `0.1.14`; Android `versionCode 14`; package `com.admissionbd.app`.
-- EAS Android `preview` / `INTERNAL` APK build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` verified `IN_PROGRESS` by `build:view`. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508). Per owner instruction monitoring stopped after acceptance; cloud completion and APK artifact remain pending.
+- EAS Android `preview` / `INTERNAL` APK build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` is **FINISHED**. Fresh `build:view` confirms the matching version/package tuple and completion at 2026-11-29 05:17:14 Asia/Dhaka. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508).
+- APK: [download v0.1.14](https://expo.dev/artifacts/eas/h88cTwcEB06zeI78bAEoaKCHha8bKBb0_xzFXQn1PnM.apk); EAS expiry 2026-12-13 04:56 Asia/Dhaka.
 - Validation: typecheck, lint and `git diff --check` pass; tests 333/334 pass with one unavailable external RU-V ASPECT staging test skipped. Node `22.23.1` / pnpm `11.10.0` / EAS CLI `27.11.0`.
-- Pending owner QA: install the completed APK and verify Issue Report form/confirmation bottom edge and keyboard interactions. UI-002 remains pending verification.
+- Owner installed the APK and reports all performed checks pass; the Report Issue bottom-gap issue is no longer observed. UI-002 is owner-verified and closed. Device model/OS and granular test matrix were not reported, so this records manual smoke QA, not exhaustive device/accessibility coverage.
+- No further work is pending for this fix. The build is internal preview only, not a production AAB or Play submission.
 
 ## Android preview v0.1.13 — EAS submission accepted (2026-11-23)
 

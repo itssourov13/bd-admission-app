@@ -90,10 +90,10 @@ Builds are internal EAS **preview APKs** for `com.admissionbd.app`. They are not
 
 | Version | Status | Link |
 |---|---|---|
-| **v0.1.14** (versionCode 14) | Submitted to EAS; device verification pending | [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508) |
+| **v0.1.14** (versionCode 14) | Built, installed and owner-checked | [Download APK](https://expo.dev/artifacts/eas/h88cTwcEB06zeI78bAEoaKCHha8bKBb0_xzFXQn1PnM.apk) · [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508) |
 | **v0.1.12** (versionCode 12) | Built, installed and owner-checked | [Download APK](https://expo.dev/artifacts/eas/TMGMPfAQMCOrlZ4hKHmZSx-iDDCLjN57_FwM5zGA66Y.apk) · [Build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/32339eb3-cef2-45fa-b268-2917fecd82be) |
 
-EAS artifacts expire. The v0.1.12 APK link is valid until about 2026-12-06. Full release history, scope and verification notes are in [ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md). Open runtime observations are tracked in [RUNTIME_ISSUES.md](docs/RUNTIME_ISSUES.md).
+EAS artifacts expire. The v0.1.14 APK link is valid until about 2026-12-13 04:56 Asia/Dhaka. Full release history, scope and verification notes are in [ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md). Open runtime observations are tracked in [RUNTIME_ISSUES.md](docs/RUNTIME_ISSUES.md).
 
 ## Tech stack
 

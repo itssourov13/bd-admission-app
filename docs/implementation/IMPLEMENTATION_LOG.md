@@ -177,4 +177,10 @@ Statuses: Not Started → In Progress → Implemented → Pending Owner Verifica
 2. Traced RN 0.86 sources: `KeyboardAvoidingView` padding = frame bottom − `endCoordinates.screenY`; keyboard events come from `ReactRootView.checkForKeyboardEvents` on the activity window (height excludes the nav bar; `screenY` from the activity's visible display frame). In the edge-to-edge dialog the KAV padding can stay stale after the IME hides, and it is applied outside the surface → visible gap. Gap sizes match a nav-bar-only or partial keyboard frame.
 3. Replaced the KAV with internal keyboard/safe-area padding on the surface (`useKeyboardOverlap`), dismissed the keyboard on successful submit, confirmation state uses safe-area padding only.
 4. Checks actually run: `tsc --noEmit` pass; targeted `eslint` pass (0 problems); `node --test tests/issue-reports.test.ts` 10/10 on Node 22.23.1 (default Node 24 here cannot load `.ts` tests); `git diff --check` clean. Not run: full suite, device/emulator, EAS (per owner instruction).
-5. Owner device checks pending: bottom edge in form and confirmation states, gesture area blending, keyboard open/close with scrolling to the Submit/Cancel/Delete buttons, backdrop tap and close button, iOS if available.
+5. Device QA was pending at implementation time; subsequent v0.1.14 owner verification is recorded in the 2026-11-29 follow-up below.
+
+## 2026-11-29 — v0.1.14 physical Android verification follow-up
+1. EAS build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` was rechecked with `build:view` and returned `FINISHED`; the internal preview APK artifact is available.
+2. Owner installed v0.1.14 / Android versionCode 14 and reports all performed checks pass, including the Issue Report bottom sheet no longer showing the previously reported bottom gap.
+3. UI-002 moved to Resolved / closed in `docs/RUNTIME_ISSUES.md`. Record is owner-reported manual smoke QA; handset model/Android version and a detailed case-by-case test matrix were not supplied.
+4. QA, release, current-state, task-state, handoff, changelog, build guide and README release status were reconciled. No app source, data, dependency, build configuration or version changes were made in this documentation follow-up; no push performed.

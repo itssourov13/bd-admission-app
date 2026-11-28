@@ -1,12 +1,13 @@
-## Current Android preview — 2026-11-29 (v0.1.14; submitted to EAS, IN_PROGRESS)
+## Current Android preview — 2026-11-29 (v0.1.14; FINISHED, installed and owner-checked)
 
 - Release metadata: app / brand / package `0.1.14`, Android `versionCode 14`; application ID `com.admissionbd.app`; existing Expo slug, EAS project ID `16ba69b8-96d7-4856-a197-77acddebe1ec` and EAS-managed Android signing identity are retained.
 - Release scope: targeted Issue Report bottom-sheet bottom-gap fix from `ad56158` (UI-only) and version metadata bump. No question content, database/schema, scoring logic or dependencies changed for this release-preparation step.
 - Automated source gates on Node 22.23.1: frozen-lockfile install, resolved Expo config, TypeScript, full ESLint, `git diff --check`; full test suite **334 total / 333 passed / 0 failed / 1 skipped** (the unavailable external RU-V ASPECT staging test). The focused Issue Report tests also pass 10/10.
-- EAS Android preview build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` was accepted. A single `build:view` verification confirmed **IN_PROGRESS**, platform `ANDROID`, profile `preview`, distribution `INTERNAL`, app version `0.1.14`, build version `14`, and application ID `com.admissionbd.app`. [Open EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508).
+- EAS Android preview build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` reached **FINISHED**. Fresh `build:view` verification on 2026-11-29 confirmed platform `ANDROID`, profile `preview`, distribution `INTERNAL`, app version `0.1.14`, build version `14`, and application ID `com.admissionbd.app`. Completed at 05:17:14 Asia/Dhaka. [Open EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508).
 - Archive upload: 38.2 MB; EAS reported `Uploaded to EAS 1m 20s`. Existing EAS-managed Android Keystore `Build Credentials 594v98UCsW` was reused; no credentials were created, reset or rotated.
-- Cloud build completion was intentionally not monitored further, per owner instruction. No APK artifact was available at the submission snapshot (`artifacts` empty); download it from the EAS page after completion.
-- Physical Android install / visual QA has not been performed or claimed. In particular, Issue Report UI-002 remains **Implemented — Pending Owner Verification**: check form and confirmation bottom edge, keyboard open/close and action reachability on the target device. This is an internal preview APK submission, not a production AAB or Google Play release.
+- **[Download the v0.1.14 APK](https://expo.dev/artifacts/eas/h88cTwcEB06zeI78bAEoaKCHha8bKBb0_xzFXQn1PnM.apk)**. EAS artifact expiry: 2026-12-13 at approximately 04:56 Asia/Dhaka. This is an internal preview APK, not a production AAB.
+- Owner installed the APK and reports all checks performed pass, including the Issue Report bottom-gap issue no longer being observed. UI-002 is owner-verified/closed. Handset model/OS and detailed test matrix were not supplied; record this as manual smoke QA, not exhaustive visual/accessibility coverage.
+- This internal preview is not a Google Play release.
 
 ---
 

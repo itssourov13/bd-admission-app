@@ -2,7 +2,7 @@
 
 This is the canonical, repeatable procedure for preparing and submitting Android builds from this repository. It captures the host-specific EAS upload issue found on 2026-11-22 and the pseudo-terminal workflow that resolved it.
 
-## Current submitted build
+## Current completed build
 
 - App version: `0.1.14`
 - Android versionCode: `14`
@@ -13,10 +13,10 @@ This is the canonical, repeatable procedure for preparing and submitting Android
 - EAS CLI used: `27.11.0`; Node: `22.23.1`; pnpm: `11.10.0`
 - Build ID: `dccfc882-d3f2-4c94-92b6-7685cdfd4508`
 - Build page: [v0.1.14 Android preview](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508)
-- EAS status at the single post-submit verification: **IN_PROGRESS** (2026-11-29 04:56 Asia/Dhaka). `build:view` confirmed the matching Android / preview / INTERNAL / package / version tuple. Per owner instruction, cloud completion was not monitored further.
-- APK artifact: not available at submission verification (`artifacts` was empty); obtain it from the EAS page after the cloud build finishes.
+- EAS status: **FINISHED**. Fresh `build:view` verification on 2026-11-29 confirmed the build finished at 05:17:14 Asia/Dhaka with the expected Android / preview / INTERNAL / package / version tuple.
+- APK: [Download v0.1.14 internal preview APK](https://expo.dev/artifacts/eas/h88cTwcEB06zeI78bAEoaKCHha8bKBb0_xzFXQn1PnM.apk). EAS artifact expiry: 2026-12-13 at approximately 04:56 Asia/Dhaka.
 - Uploaded project archive: 38.2 MB; EAS reported `Uploaded to EAS 1m 20s`.
-- Release scope: Issue Report bottom-sheet bottom-gap fix (`ad56158`) plus version metadata only. Device verification of the UI fix remains pending.
+- Release scope: Issue Report bottom-sheet bottom-gap fix (`ad56158`) plus version metadata only. Owner installed the APK and reports all checks pass, including the bottom-gap issue no longer being observed; this is owner-reported manual smoke QA, not exhaustive device/accessibility coverage.
 
 For the complete release history and owner QA evidence, see [ANDROID_RELEASE.md](ANDROID_RELEASE.md), [HANDOFF.md](HANDOFF.md) and [QA_CHECKLIST.md](QA_CHECKLIST.md).
 
