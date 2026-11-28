@@ -1,9 +1,10 @@
-## Android preview v0.1.13 — submitted to EAS (2026-11-23)
+## Next handoff — Android preview v0.1.14 accepted (2026-11-29)
 
-- Version metadata is `0.1.13` / Android `versionCode 13`; application ID `com.admissionbd.app`; existing Expo slug, EAS project and EAS-managed signing credentials retained.
-- Internal EAS Android `preview` APK submission was accepted: build `5e0caa26-0b5b-47a5-b511-6a3f6e23d70b`, verified once as `IN_PROGRESS`. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/5e0caa26-0b5b-47a5-b511-6a3f6e23d70b). Owner requested no monitoring after submission, so completion/artifact availability is intentionally unknown.
-- All local release gates passed: 318/318 tests, typecheck, lint, content/pack/assets validation, Expo dependency/config checks and diff check. Full summary: docs/ANDROID_RELEASE.md and docs/QA_CHECKLIST.md.
-- Do not claim APK install/device QA for v0.1.13 yet. Physical Android QuestionCard figure inspection remains pending.
+- Current branch: `feat/ju-final-import-readiness-2026-11-29`; release metadata commit `d7d45f7` (`0.1.14` / Android `versionCode 14`).
+- EAS accepted Android `preview` / `INTERNAL` APK build `dccfc882-d3f2-4c94-92b6-7685cdfd4508`; one `build:view` confirmed `IN_PROGRESS`, package `com.admissionbd.app`, app version `0.1.14`, build version `14`. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508). Stop monitoring here per owner instruction; no APK artifact was available at submission verification.
+- Local checks: TypeScript and ESLint pass; full suite 333 passed / 0 failed / 1 skipped (external RU-V ASPECT staging dependency not present); `git diff --check` clean.
+- Next owner step after EAS finishes: install the v0.1.14 APK and verify Issue Report form + confirmation bottom edge, keyboard open/close, save/cancel/delete reachability, backdrop tap and close button. Keep UI-002 pending until checked.
+- Do not submit another build for this version. Do not claim build completion, APK availability, physical QA or production release until evidenced. No push was performed.
 
 ## Question artwork integration — 2026-11-23
 

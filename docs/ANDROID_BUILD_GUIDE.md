@@ -4,19 +4,19 @@ This is the canonical, repeatable procedure for preparing and submitting Android
 
 ## Current submitted build
 
-- App version: `0.1.13`
-- Android versionCode: `13`
+- App version: `0.1.14`
+- Android versionCode: `14`
 - Application ID: `com.admissionbd.app`
 - Expo slug: `bd-admission-app`
 - EAS project: `16ba69b8-96d7-4856-a197-77acddebe1ec` (`@sk_king13/bd-admission-app`)
 - Profile / distribution / artifact: `preview` / `INTERNAL` / APK
 - EAS CLI used: `27.11.0`; Node: `22.23.1`; pnpm: `11.10.0`
-- Build ID: `5e0caa26-0b5b-47a5-b511-6a3f6e23d70b`
-- Build page: [v0.1.13 Android preview](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/5e0caa26-0b5b-47a5-b511-6a3f6e23d70b)
-- EAS status at the single post-submit verification: **IN_PROGRESS** (2026-11-23 03:52:37 Asia/Dhaka). The build was accepted; cloud completion was not monitored further, per owner instruction.
-- APK artifact: not available at submission verification; obtain it from the EAS page after the cloud build finishes.
-- Uploaded project archive: 36.5 MB; EAS reported `Uploaded to EAS 2m 1s`.
-- The v0.1.12 completed APK and owner QA remain in [ANDROID_RELEASE.md](ANDROID_RELEASE.md) and [QA_CHECKLIST.md](QA_CHECKLIST.md) as historical evidence.
+- Build ID: `dccfc882-d3f2-4c94-92b6-7685cdfd4508`
+- Build page: [v0.1.14 Android preview](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508)
+- EAS status at the single post-submit verification: **IN_PROGRESS** (2026-11-29 04:56 Asia/Dhaka). `build:view` confirmed the matching Android / preview / INTERNAL / package / version tuple. Per owner instruction, cloud completion was not monitored further.
+- APK artifact: not available at submission verification (`artifacts` was empty); obtain it from the EAS page after the cloud build finishes.
+- Uploaded project archive: 38.2 MB; EAS reported `Uploaded to EAS 1m 20s`.
+- Release scope: Issue Report bottom-sheet bottom-gap fix (`ad56158`) plus version metadata only. Device verification of the UI fix remains pending.
 
 For the complete release history and owner QA evidence, see [ANDROID_RELEASE.md](ANDROID_RELEASE.md), [HANDOFF.md](HANDOFF.md) and [QA_CHECKLIST.md](QA_CHECKLIST.md).
 

@@ -1,3 +1,10 @@
+## Current delivery state — v0.1.14 EAS submission accepted (2026-11-29)
+
+- Version: Expo/package/brand `0.1.14`; Android `versionCode 14`; package `com.admissionbd.app`.
+- EAS Android `preview` / `INTERNAL` APK build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` verified `IN_PROGRESS` by `build:view`. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508). Per owner instruction monitoring stopped after acceptance; cloud completion and APK artifact remain pending.
+- Validation: typecheck, lint and `git diff --check` pass; tests 333/334 pass with one unavailable external RU-V ASPECT staging test skipped. Node `22.23.1` / pnpm `11.10.0` / EAS CLI `27.11.0`.
+- Pending owner QA: install the completed APK and verify Issue Report form/confirmation bottom edge and keyboard interactions. UI-002 remains pending verification.
+
 ## Android preview v0.1.13 — EAS submission accepted (2026-11-23)
 
 - Bumped `package.json` and `brand.config.json` to `0.1.13`; `app.config.js` Android `versionCode` to `13`. Resolved Expo config confirms package ID `com.admissionbd.app`, slug and EAS project ID are unchanged.

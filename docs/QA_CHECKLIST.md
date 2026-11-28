@@ -1,3 +1,18 @@
+## Android preview v0.1.14 — submitted to EAS — 2026-11-29
+
+| Check | Result | Evidence |
+|---|---|---|
+| Release metadata | [x] Pass | App / brand / package `0.1.14`; Android `versionCode 14`; `com.admissionbd.app`; existing Expo slug and EAS project retained. |
+| Local automated gates | [x] Pass | Node 22.23.1: frozen-lockfile install, resolved Expo config, typecheck, lint, full suite 333 passed / 0 failed / 1 skipped, `git diff --check`; Issue Report focused tests 10/10. |
+| EAS preview submission | [x] Accepted | Build `dccfc882-d3f2-4c94-92b6-7685cdfd4508`; `build:view` confirms `IN_PROGRESS`, ANDROID, `preview`, `INTERNAL`, app `0.1.14`, build `14`. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508). |
+| Existing signing credentials | [x] Reused | EAS-managed Android Keystore `Build Credentials 594v98UCsW`; no credential mutation. |
+| APK artifact | [ ] Pending | Not available at submission verification (`artifacts` empty); retrieve from EAS after cloud completion. |
+| Physical Android install / Issue Report UI-002 | [ ] Pending owner verification | Verify form + confirmation bottom edge, keyboard open/close, Submit/Cancel/Delete reachability, backdrop tap and close button. |
+| Cloud build completion | [ ] Not monitored | Owner requested monitoring only until EAS submission confirmation; status at stop was `IN_PROGRESS`. |
+| Google Play production release | [ ] Not requested | Internal preview APK only; no production AAB or Play submission. |
+
+---
+
 ## Android preview v0.1.13 — submitted to EAS; device QA pending — 2026-11-23
 
 | Check | Result | Evidence |

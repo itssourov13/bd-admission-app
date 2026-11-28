@@ -1,3 +1,9 @@
+## 2026-11-29 — Android preview v0.1.14 submitted to EAS
+- Upgraded app / brand / package version to `0.1.14` and Android `versionCode` to `14`; retained application ID `com.admissionbd.app`, Expo slug, EAS project and existing Android signing credentials.
+- Local gates on Node 22.23.1 passed: frozen-lockfile install, resolved Expo config, TypeScript, ESLint, full suite 333 passed / 0 failed / 1 skipped (external RU-V ASPECT staging test unavailable), focused Issue Report tests 10/10, and `git diff --check`.
+- EAS Android `preview` / `INTERNAL` APK build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` was uploaded and accepted; a single `build:view` confirmed **IN_PROGRESS**, `ANDROID`, app `0.1.14`, build `14`, package `com.admissionbd.app`. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508). Archive 38.2 MB; upload reported 1m20s.
+- Per owner instruction, monitoring stopped after submission confirmation. No APK artifact was available at that snapshot; cloud completion, APK install and physical-device verification are not claimed. Issue Report UI-002 remains pending owner verification. No production AAB, Play submission or Git push.
+
 ## 2026-11-29 — Issue Report sheet bottom gap fix (UI-only)
 - Fixed the strip of dimmed screen visible under the Issue Report bottom sheet on Android (form/edit state and saved/updated confirmation), reported from owner screenshots dated 2026-11-24.
 - Root cause: the sheet surface was wrapped in a `KeyboardAvoidingView` (`behavior="padding"`) inside an edge-to-edge transparent `Modal`. RN 0.86 emits keyboard events from the activity window's root view, not the Modal dialog window, so the KAV's bottom padding could be left non-zero (stale/partial keyboard metrics) after the keyboard hid. Because KAV padding sits *outside* the surface, any leftover value lifted the whole sheet and exposed the backdrop between the sheet and the physical bottom edge.

@@ -1,9 +1,10 @@
-## Android preview v0.1.13 — submitted to EAS (2026-11-23)
+## Android preview v0.1.14 — submitted to EAS (2026-11-29)
 
-- Release version metadata: app / brand / package `0.1.13`, Android `versionCode 13`; `com.admissionbd.app`; existing Expo slug, EAS project ID and signing credentials retained.
-- EAS build `5e0caa26-0b5b-47a5-b511-6a3f6e23d70b`: internal Android `preview` APK; single post-submit verification returned `IN_PROGRESS` with the expected platform/profile/distribution/version/package tuple. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/5e0caa26-0b5b-47a5-b511-6a3f6e23d70b). Per owner instruction, no further status polling was done; APK artifact/finished status is not yet known.
-- All local release gates passed: 318/318 tests, TypeScript, lint, pack validation (230 / 14,579 / 0 errors), content build/check (231 / 16,407 / 29.64 MiB), assets (67 / 68 refs), Expo dependency check, resolved Expo config and `git diff --check`.
-- The build includes current RU/CU/HSTU explanation improvements and the reconstructed question-figure assets. No physical Android visual QA for v0.1.13 has been performed; representative QuestionCard figure inspection remains pending.
+- Release metadata: app / brand / package `0.1.14`, Android `versionCode 14`; `com.admissionbd.app`; existing Expo slug, EAS project and signing credentials retained.
+- EAS build `dccfc882-d3f2-4c94-92b6-7685cdfd4508` is accepted and verified once as `IN_PROGRESS`: Android / `preview` / `INTERNAL` / app `0.1.14` / build `14`. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508). Per owner instruction, no further cloud monitoring was performed; no APK artifact was available at the verification snapshot.
+- Local release gates passed on Node 22.23.1: frozen-lockfile install, resolved Expo config, TypeScript, lint, full tests 333 passed / 0 failed / 1 skipped, and `git diff --check`. The skip is the unavailable external RU-V ASPECT staging test.
+- Scope is the Issue Report bottom-sheet layout fix plus version metadata. Existing EAS Android Keystore was reused. No push, production AAB or Play submission.
+- Physical Android verification remains pending. Check both Issue Report states and keyboard interaction after installing the completed APK; UI-002 is not yet owner-verified.
 
 ## Question visual assets — generated and integrated (2026-11-23)
 
