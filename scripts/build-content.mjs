@@ -15,7 +15,7 @@ import { validateLibraryPack } from "../src/services/libraryPackValidator.ts";
 import { packSignature } from "../src/services/importer.ts";
 import { LATEST_VERSION } from "../src/db/schema.ts";
 import { buildSeedDatabase } from "../src/services/seedBuilder.ts";
-import { computeSeedId, SEED_FORMAT } from "../src/content/seedFormat.ts";
+import { computeSeedId, legacyRemapSignature, SEED_FORMAT } from "../src/content/seedFormat.ts";
 import { openNodeDb } from "./lib/node-sqlite-db.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -24,7 +24,9 @@ const DEFAULTS = {
   manifestFile: resolve(here, "../src/content/bundledManifest.ts"),
   seedFile: resolve(here, "../assets/content/content_seed.db"),
   // Bundled LibraryPacks (publisher books / question banks). Their figures live in data/question-packs/assets/** like every other asset.
-  libraryDir: resolve(here, "../data/library-packs")
+  libraryDir: resolve(here, "../data/library-packs"),
+  // Old->new question-id mappings applied by the startup cutover after a collection replacement (services/legacyCutover.ts).
+  remapDir: resolve(here, "../data/legacy-remap")
 };
 
 export function renderManifest(manifest) {
@@ -37,7 +39,11 @@ export function renderManifest(manifest) {
     'import type { ContentManifest } from "./seedFormat.ts";\n\n' +
     "export const BUNDLED_MANIFEST: ContentManifest = {\n" +
     "  seedFormat: " + manifest.seedFormat + ",\n  seedId: " + JSON.stringify(manifest.seedId) + ",\n" +
-    "  packs: [" + (rows.length ? "\n" + rows.join(",\n") + "\n  " : "") + "]\n};\n"
+    "  packs: [" + (rows.length ? "\n" + rows.join(",\n") + "\n  " : "") + "]" +
+    (manifest.legacyRemaps?.length
+      ? ",\n  legacyRemaps: [\n" + manifest.legacyRemaps.map((r) => "    { id: " + JSON.stringify(r.id) + ", rows: " + r.rows + ", signature: " + JSON.stringify(r.signature) + " }").join(",\n") + "\n  ]"
+      : "") +
+    "\n};\n"
   );
 }
 
@@ -79,6 +85,39 @@ function readLibraryPacks(libraryDir) {
     packs.push(pack);
   }
   return { files, packs, problems };
+}
+
+/** Reads and validates legacy question-id remap sets. A missing directory simply means none are bundled. */
+export function readLegacyRemaps(remapDir) {
+  if (!remapDir || !existsSync(remapDir)) return { files: [], remaps: [], problems: [] };
+  const files = readdirSync(remapDir).filter((f) => f.endsWith(".json")).sort();
+  const problems = [];
+  const remaps = [];
+  for (const file of files) {
+    let doc;
+    try {
+      doc = JSON.parse(readFileSync(join(remapDir, file), "utf8"));
+    } catch (error) {
+      problems.push(file + ": not valid JSON (" + error.message + ")");
+      continue;
+    }
+    if (typeof doc?.id !== "string" || !doc.id || !Array.isArray(doc.rows)) { problems.push(file + ": expected { id, rows: [[old, new], ...] }"); continue; }
+    const olds = new Set();
+    const news = new Set();
+    let bad = false;
+    for (const row of doc.rows) {
+      if (!Array.isArray(row) || row.length !== 2 || typeof row[0] !== "string" || typeof row[1] !== "string" || !row[0] || !row[1]) { problems.push(file + ": malformed mapping row " + JSON.stringify(row)); bad = true; break; }
+      if (olds.has(row[0]) || news.has(row[1])) { problems.push(file + ": mapping is not one-to-one at " + row[0] + " -> " + row[1]); bad = true; break; }
+      olds.add(row[0]);
+      news.add(row[1]);
+    }
+    if (bad) continue;
+    for (const o of olds) if (news.has(o)) { problems.push(file + ": old id " + o + " is also a target id"); bad = true; break; }
+    if (!bad) remaps.push({ id: doc.id, rows: doc.rows.map((r) => [r[0], r[1]]) });
+  }
+  const ids = new Set();
+  for (const r of remaps) { if (ids.has(r.id)) problems.push("Duplicate legacy remap id " + r.id); ids.add(r.id); }
+  return { files, remaps, problems };
 }
 
 function countRows(db, table) {
@@ -153,7 +192,7 @@ function expectedContentCounts(packs, libraryPacks = []) {
 }
 
 /** Validate physical SQLite integrity and logical agreement with the source JSON/manifest. */
-export function inspectSeed(seedFile, manifest, packs, libraryPacks = []) {
+export function inspectSeed(seedFile, manifest, packs, libraryPacks = [], remaps = []) {
   if (!existsSync(seedFile)) return { ok: false, problems: ["seed file is missing"] };
   let db;
   try {
@@ -221,6 +260,19 @@ export function inspectSeed(seedFile, manifest, packs, libraryPacks = []) {
       }
     }
 
+    // Legacy remap sets: the seed carries exactly the manifest's sets, rows and fingerprints.
+    const expectedRemaps = manifest.legacyRemaps ?? [];
+    if (expectedRemaps.length !== remaps.length) return { ok: false, problems: ["manifest lists " + expectedRemaps.length + " legacy remap set(s); sources have " + remaps.length] };
+    const seedRemapRows = db.prepare("SELECT remap_set, old_question_id, new_question_id FROM seed_legacy_remap").all();
+    const expectedRemapRows = remaps.reduce((sum, r) => sum + r.rows.length, 0);
+    if (seedRemapRows.length !== expectedRemapRows) return { ok: false, problems: ["seed_legacy_remap has " + seedRemapRows.length + " rows; sources expect " + expectedRemapRows] };
+    for (const set of remaps) {
+      const entry = expectedRemaps.find((r) => r.id === set.id);
+      if (!entry || entry.rows !== set.rows.length || entry.signature !== legacyRemapSignature(set.rows)) return { ok: false, problems: ["manifest entry for legacy remap " + set.id + " does not match its source"] };
+      const stored = new Map(seedRemapRows.filter((r) => r.remap_set === set.id).map((r) => [r.old_question_id, r.new_question_id]));
+      if (stored.size !== set.rows.length || set.rows.some(([o, nw]) => stored.get(o) !== nw)) return { ok: false, problems: ["seed_legacy_remap does not contain every pair of " + set.id] };
+    }
+
     // The distributable seed must never contain a student's local records.
     for (const table of ["user_profile", "bookmarks", "practice_sessions", "session_questions", "session_answers"]) {
       const rows = countRows(db, table);
@@ -236,7 +288,7 @@ export function inspectSeed(seedFile, manifest, packs, libraryPacks = []) {
 }
 
 /** Builds (or checks) the manifest and seed. Returns { ok, problems, files, manifest, seedBuilt, stale }. */
-export async function buildContent({ packDir = DEFAULTS.packDir, manifestFile = DEFAULTS.manifestFile, seedFile = DEFAULTS.seedFile, libraryDir, ensure = false, check = false } = {}) {
+export async function buildContent({ packDir = DEFAULTS.packDir, manifestFile = DEFAULTS.manifestFile, seedFile = DEFAULTS.seedFile, libraryDir, remapDir, ensure = false, check = false } = {}) {
   // A custom packDir (tests) does not silently pull in the repository's real LibraryPacks.
   const libDir = libraryDir === undefined ? (packDir === DEFAULTS.packDir ? DEFAULTS.libraryDir : null) : libraryDir;
   const { files, packs, problems } = readPacks(packDir);
@@ -251,12 +303,15 @@ export async function buildContent({ packDir = DEFAULTS.packDir, manifestFile = 
     if (ids.has(entry.batchId)) return { ok: false, problems: ["Duplicate batch id " + entry.batchId], files, manifest: null, seedBuilt: false, stale: [] };
     ids.add(entry.batchId);
   }
-  const manifest = { seedFormat: SEED_FORMAT, seedId: computeSeedId(entries), packs: entries };
+  const legacy = readLegacyRemaps(remapDir === undefined ? (packDir === DEFAULTS.packDir ? DEFAULTS.remapDir : null) : remapDir);
+  if (legacy.problems.length) return { ok: false, problems: legacy.problems, files, manifest: null, seedBuilt: false, stale: [] };
+  const remapEntries = legacy.remaps.map((r) => ({ id: r.id, rows: r.rows.length, signature: legacyRemapSignature(r.rows) }));
+  const manifest = { seedFormat: SEED_FORMAT, seedId: computeSeedId(entries, SEED_FORMAT, remapEntries), packs: entries, ...(remapEntries.length ? { legacyRemaps: remapEntries } : {}) };
   const manifestText = renderManifest(manifest);
   const stale = [];
   if (!existsSync(manifestFile) || readFileSync(manifestFile, "utf8") !== manifestText) stale.push(manifestFile);
 
-  const seedInspection = inspectSeed(seedFile, manifest, packs, library.packs);
+  const seedInspection = inspectSeed(seedFile, manifest, packs, library.packs, legacy.remaps);
   if (!seedInspection.ok) stale.push(seedFile);
   if (check) {
     const checkProblems = stale.map((file) => {
@@ -279,7 +334,7 @@ export async function buildContent({ packDir = DEFAULTS.packDir, manifestFile = 
     for (const suffix of ["", "-journal", "-wal", "-shm"]) rmSync(tmp + suffix, { force: true });
     const db = openNodeDb(tmp);
     try {
-      const built = await buildSeedDatabase(db, packs, 0, library.packs);
+      const built = await buildSeedDatabase(db, packs, 0, library.packs, legacy.remaps);
       if (built.seedId !== manifest.seedId) throw new Error("Seed id mismatch between manifest and built seed.");
       db.raw.exec("PRAGMA journal_mode = DELETE");
       db.raw.exec("VACUUM");

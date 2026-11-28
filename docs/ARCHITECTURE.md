@@ -193,3 +193,9 @@ contentManager.ts layers manifest validation, planning and integrity-verified in
 ## Question text rendering (Phase C)
 `MathText` -> `parseMathLayout` (pure, `src/services/mathLayout.ts`) -> `MathBlock` (View/Text) when structure exists, else the Unicode sup/sub path (`mathText.ts`). Figures: `QuestionFigures` + generated `questionAssets.ts` index over `data/question-packs/assets/**` (stem, option and explanation assets). Stored text is never modified.
 
+
+## JU legacy collection cutover (schema v14 / seed format 2)
+
+The JU replacement is a startup seed-sync migration, not a source-file-only swap. Schema v14 adds provenance columns and durable remap/conflict/run ledgers without retiring existing collections. Seed format 2 carries the JU-U-to-JU mapping. Seed sync imports the replacement packs first, then executes the transactional legacy cutover only when the entire required collection has succeeded. Failed imports block cleanup and leave startup pending for retry.
+
+Ownership transfer is restricted to the JU-specific allowlist (37 exact legacy JU batch IDs plus the batch-ju-unverified-% prefix). The final transaction remaps supported student references, archives collisions, verifies there are no dangling references, and removes the old JU-U active content. A completed run is idempotent. See docs/JU_COLLECTION_MIGRATION.md for the schema, startup sequence, table coverage, rollback and acceptance tests.

@@ -764,3 +764,13 @@
 - Corrected dry-run (`ju_import_dry_run_v2.mjs`, Node 22.23.1): CRLF mapping parser fixed; 5,011/5,011 JU-U targets resolve; bookmarks, session questions/answers and issue report remap; FK clean; legacy JU-U retired not deleted; second import is a no-op. Practice-eligible 1,396 -> 6,841; none of the 1,396 current JU practice questions is lost (the "16" is not reproducible).
 - **Blockers (NOT READY):** (1) the three verified JU 2024-25 exam rules arrive `unconfigured` in incoming packs and would be downgraded; (2) current importer rejects 64/86 packs (source-document ownership); (3) extractionNote/explanationSource/explanationVerification not persisted (needs migration v14 + importer change); (4) retirement + remap step not implemented; (5) re-verify steady-state import with pack_signature excluded.
 - Next import procedure: restore the 3 rules in staging (or add no-downgrade guard) -> migration v14 (3 columns, `legacy_question_remap`, retire JU-U) + adoption logic + tests -> swap packs in data/question-packs, run scripts/build-content.mjs and validator -> on first run apply the 5,011-row map in one transaction. Rollback: restore pre-migration SQLite copy; fallback invert `legacy_question_remap` and clear `retired_at`.
+
+## 2026-11-29 — Replace JU/JU-U collection with the new JU bank
+
+- Replaced the old 50-pack JU / 1,526-question plus 84-pack JU-U / 5,011-question source with 86 JU packs / 7,253 questions. Preserved the answer-state distribution: 7,150 verified / 96 unverified / 7 unknown.
+- Added schema v14 provenance and legacy-cutover ledgers, seed format v2 with the 5,011-row bijective mapping, startup gating and transactional cleanup.
+- Restricted question/source owner adoption to the approved JU legacy allowlist; unrelated retired university owners remain conflicts.
+- Added historical-schema importer compatibility, genuine V13-to-V14 tests, rollback/retry/ownership/remap/seed-format coverage, and a real-data rehearsal script.
+- Updated collection regression tests for the current JU/HSTU/RU and seed counts. Full suite: 333 passed / 0 failed / 1 skipped; typecheck, pack validation, content check, lint and diff checks passed.
+- Real-data rehearsal: old JU-U active tables emptied, new 86-pack JU active, synthetic bookmarks/session questions/session answers/issue reports preserved, zero dangling references/FK violations, and second launch was a no-op.
+- Added docs/JU_COLLECTION_MIGRATION.md and updated project context/state/architecture/decision/handoff documentation. No production/device DB, app version, Android build, EAS submission, push or deployment was changed by this task.

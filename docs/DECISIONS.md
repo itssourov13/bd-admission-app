@@ -323,3 +323,15 @@ Decision:
 Consequences: current Varsity source has 204 question-pack files / 12,021 questions. The combined seed includes 205 entries / 13,849 question rows and the separate ASPECT Library. Existing installs receive the new RU Science papers through their next app content-seed sync; this data import itself does not update an already installed APK.
 
 Evidence: `docs/QUESTION_IMPORT_WORKFLOW.md`, `docs/CURRENT_STATE.md`, `tests/ju-hstu-unverified-import.test.ts`, `tests/ju-hstu-question-packs.test.ts`, and `tests/ru-retirement-migration.test.ts`.
+
+## JU collection replacement and legacy cutover — 2026-11-29
+
+Decision:
+- Replace the old 50-pack JU / 1,526-question plus 84-pack JU-U / 5,011-question source with the new 86-pack / 7,253-question JU collection. Preserve the accepted 7,150 / 96 / 7 answer-state distribution.
+- Use schema v14 as a non-destructive preparation migration. Do not retire or delete the previous JU/JU-U content merely because v14 has been applied.
+- Use seed format v2 to carry the bijective 5,011-row mapping and its signature.
+- Adopt existing question/source identities only from the approved JU legacy scope: 37 exact old JU batch IDs and the batch-ju-unverified-% prefix. A retired timestamp alone never authorizes adoption from RU/HSTU/CU/DU or any unrelated owner.
+- Run final reference remapping, conflict archival and JU-U deletion in one transaction only after all required replacement packs have imported successfully. Keep failure retryable; a completed cutover must be idempotent.
+- Preserve unresolved answer states. Do not infer or force answer verification as part of this data migration.
+
+Consequences: the 86 incoming JU packs become the active JU bank; the previous JU-U bank is removed from the active Varsity database after successful cutover. Student references are remapped or explicitly archived on conflicts. The old collection remains active until the import gate is met. See docs/JU_COLLECTION_MIGRATION.md and its real-data rehearsal for implementation and verification.

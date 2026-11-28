@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "batch": {
-    "id": "ju-d-2022-2023-setu",
+    "id": "batch-ju-d-2022-2023-setu",
     "category": "varsity",
-    "description": "Jahangirnagar University D Unit (Biological Sciences), academic session 2022-2023, Set-U — full 80-question paper transcribed from publisher compilation ju-a-unit-question-solution-2022-2023.pdf, PDF pages 25-29 (book pages 25-29): Short Syllabus questions on pp.25-28 plus Extra Syllabus questions on p.29 together complete Q1-80. Printed publisher answer keys ([Ans: x] / printed solutions) preserved as-is; NOT official JU keys. All contentVerificationStatus=unverified pending cross-source verification. Q05 and Q66: printed solution states no correct option exists among the printed options, recorded as no_correct_option. IQ questions keep source subject label 'IQ' per REPO_FINDINGS (non-canonical subjects keep source label); Botany/Zoology mapped to canonical Biology with split kept in topic. Cross-source verification 2026-10-31 vs Satt Academy: 57 of 80 questions publicly comparable; 54 content-verified and included in the import-ready copy. TWO key conflicts — Q3 (compilation key a vs Satt b) and Q76 (compilation key b vs Satt c): following the JU A Set-I precedent, the independent source's values are recorded and both answers are marked unverified. Q34-Q36 show truncated combination options in Satt's text layer and remain content-unverified (their keys agree). Figure questions Q32 and Q73 were additionally confirmed against the figures embedded in Satt's cards. 23 questions were not publicly readable on Satt (including both no-correct-option items Q5 and Q66, which rest on the compilation's printed solutions alone) and remain unverified; those 26 are excluded from the import-ready copy and remain in the archived full pack. Detail: VERIFICATION/SOURCE_EVIDENCE/ju-d-2022-2023-setu.VERIFICATION.md.",
+    "description": "JU Science full collection — assembled pack (2026-11-21). Merged from: ju-d-2022-2023-setu.json, ju-d-2022-2023-setu.json. Backlog questions keep their original records; questions that passed cross-source verification in the IMPORT_READY subset carry their verified content/answer status (see per-question notes). JU publishes no past papers, so no status here is verified against an original paper.",
     "sourceDocumentIds": [
       "src-ju-d-2022-2023-setu-targetpdf",
       "src-ju-d-2022-2023-setu-satt"
@@ -58,6 +58,1356 @@
   ],
   "questions": [
     {
+      "id": "ju-d-2022-2023-setu-biology-01",
+      "text": "মুখবিবরে কাইটিন নির্মিত র‍্যাডুলা থাকে কোন পর্বের প্রাণীতে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "topic": "Zoology",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mollusca",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Echinodermata",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Nematoda",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Porifera",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 1,
+          "pageNumber": 25,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 25,
+        "questionNumber": 1
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Exact normalized stem + complete four-option multiset + keyed option-text agreement with Aspect Master JU solution data; answer-risk flags absent. Secondary-source agreement only, not official JU paper authentication.",
+      "explanation": "সঠিক উত্তর: Mollusca (a)\nকেন: Radula হলো Mollusca (শামুক ইত্যাদি)-র মুখবিবরের কাইটিন নির্মিত রেতি-সদৃশ খাদ্য-চর্বণ অঙ্গ।\nসূত্র/নিয়ম: Radula = Mollusca-র স্বতন্ত্র বৈশিষ্ট্য।\nবাকি অপশন কেন নয়:\nb) Echinodermata — Aristotle's lantern থাকে, radula নয়।\nc) Nematoda — radula নেই।\nd) Porifera — মুখবিবরই নেই।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-biology-02",
+      "text": "হাইড্রার দেহে মুকুল সৃষ্টি হয় কোন ঋতুতে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "topic": "Zoology",
+      "options": [
+        {
+          "id": "a",
+          "text": "হেমন্তে",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "শীতে",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "গ্রীষ্মে",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "বসন্তে",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 2,
+          "pageNumber": 25,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 25,
+        "questionNumber": 2
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Exact normalized stem + complete four-option multiset + keyed option-text agreement with Aspect Master JU solution data; answer-risk flags absent. Secondary-source agreement only, not official JU paper authentication.",
+      "explanation": "সঠিক উত্তর: গ্রীষ্মে (c)\nকেন: পাঠ্যবই অনুযায়ী Hydra-র দেহে অনুকূল গ্রীষ্ম ঋতুতে budding (মুকুলোদগম) ঘটে।\nসূত্র/নিয়ম: Hydra: অনুকূল পরিবেশে (গ্রীষ্মে) অযৌন প্রজনন = budding।\nবাকি অপশন কেন নয়:\na) হেমন্তে — পাঠ্যবইয়ের সময় নয়।\nb) শীতে — প্রতিকূল, যৌন প্রজনন ঘটে।\nd) বসন্তে — নির্দিষ্ট সময় নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-biology-05",
+      "text": "মানবদেহে সোমাটোস্টাটিন ক্ষরণ করে কোন কোষ?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "topic": "Zoology",
+      "options": [
+        {
+          "id": "a",
+          "text": "α cell",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "β cell",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "μ cell",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "PP cell",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 5,
+          "pageNumber": 25,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 25,
+        "questionNumber": 5
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "The source pack records answerDisposition 'no_correct_option' from a single, unverified source; represented as keyless (answer unknown) in this unverified set. [UNVERIFIED import-format set] reason: keyless_no_correct_option_single_source; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION REVIEW 2026-11-28-bc] VERIFIED NO CORRECT OPTION: Somatostatin is secreted by pancreatic islet δ (delta/D) cells. The options are α, β, μ and PP cells; μ is not δ, and no δ/D-cell option is supplied. Therefore none of the printed options is correct.",
+      "explanation": "সঠিক উত্তর: প্রদত্ত কোনো অপশনই সঠিক নয়।\nকেন: Somatostatin is secreted by pancreatic islet δ (delta/D) cells. The options are α, β, μ and PP cells; μ is not δ, and no δ/D-cell option is supplied. Therefore none of the printed options is correct.\nব্যবহৃত সূত্র/নিয়ম: গঠনগত/শারীরবৃত্তীয় সংজ্ঞার সঙ্গে প্রদত্ত option set মিলিয়ে দেখা হয়েছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-biology-10",
+      "text": "মানবদেহের চোখ কোন ভ্রূণীয় স্তর থেকে গঠিত হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "topic": "Zoology",
+      "options": [
+        {
+          "id": "a",
+          "text": "এক্টোডার্ম",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "মেসোডার্ম",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "এন্ডোডার্ম",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটি নয়",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 10,
+          "pageNumber": 29,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 29,
+        "questionNumber": 10
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-cg] The eye develops from multiple tissues, but its principal embryological origins are ectoderm: neural ectoderm forms retina/optic structures and surface ectoderm forms lens/corneal epithelium. For the offered germ-layer choices, option A.",
+      "explanation": "সঠিক উত্তর: এক্টোডার্ম (a)\nকেন: চোখের lens, retina-র স্নায়বিক অংশ ইত্যাদি ectoderm (neuroectoderm/surface ectoderm) থেকে গঠিত হয়।\nসূত্র/নিয়ম: Ectoderm → স্নায়ুতন্ত্র ও চোখ, কানসহ সংবেদী অঙ্গ।\nবাকি অপশন কেন নয়:\nb) মেসোডার্ম — চোখের কিছু আবরণী অংশ দিলেও মূল গঠন ectodermal।\nc) এন্ডোডার্ম — পৌষ্টিকতন্ত্রের স্তর।\nd) কোনোটি নয় — ectoderm-ই সঠিক।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-biology-14",
+      "text": "আণুবীক্ষণিক সৈনিক বলা হয় কোন রক্তকণিকাকে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "topic": "Zoology",
+      "options": [
+        {
+          "id": "a",
+          "text": "বেসোফিল",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ইওসিনোফিল",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "মনোসাইট",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "লিম্ফোসাইট",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 14,
+          "pageNumber": 25,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 25,
+        "questionNumber": 14
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-cg] Lymphocytes are commonly described as the “microscopic soldiers” of the immune system because they recognize and respond to pathogens. Option D.",
+      "explanation": "সঠিক উত্তর: লিম্ফোসাইট (d)\nকেন: Lymphocyte (B ও T cell) নির্দিষ্ট antigen চিনে antibody/কোষীয় প্রতিরোধ গড়ে — তাই একে ‘আণুবীক্ষণিক সৈনিক’ বলা হয়।\nসূত্র/নিয়ম: Adaptive immunity-র প্রধান কোষ = lymphocyte।\nবাকি অপশন কেন নয়:\na) বেসোফিল — allergy-তে কাজ করে।\nb) ইওসিনোফিল — parasite/allergy।\nc) মনোসাইট — phagocyte, ‘সৈনিক’ উপাধি lymphocyte-এর।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-biology-18",
+      "text": "মানবদেহে বক্ষ অস্থিচক্র গঠনকারী অস্থির সংখ্যা কতটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "topic": "Zoology",
+      "options": [
+        {
+          "id": "a",
+          "text": "৪",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "৬",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "২",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "৫",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 18,
+          "pageNumber": 25,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 25,
+        "questionNumber": 18
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-cg] The pectoral (shoulder) girdle has four bones in total: two clavicles and two scapulae. Option A.",
+      "explanation": "সঠিক উত্তর: ৪টি (a)\nকেন: বক্ষ/pectoral girdle গঠিত 2টি scapula + 2টি clavicle = মোট 4টি অস্থি দিয়ে।\nসূত্র/নিয়ম: Pectoral girdle = 2×(scapula + clavicle) = 4 bones।\nবাকি অপশন কেন নয়:\nb) ৬টি — বেশি গণনা।\nc) ২টি — শুধু এক পাশের সংখ্যা।\nd) ৫টি — মেলে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-biology-21",
+      "text": "রক্তে ক্যালসিয়ামের মাত্রা নিয়ন্ত্রণ করে কোন গ্রন্থি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "topic": "Zoology",
+      "options": [
+        {
+          "id": "a",
+          "text": "পিটুইটারি",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "থাইরয়েড",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "প্যারাথাইরয়েড",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "থাইমাস",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 21,
+          "pageNumber": 29,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 29,
+        "questionNumber": 21
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Exact normalized stem + complete four-option multiset + keyed option-text agreement with Aspect Master JU solution data; answer-risk flags absent. Secondary-source agreement only, not official JU paper authentication.",
+      "explanation": "সঠিক উত্তর: প্যারাথাইরয়েড (c)\nকেন: Parathyroid gland-এর parathormone (PTH) রক্তে Ca2+-এর মাত্রা নিয়ন্ত্রণ করে।\nসূত্র/নিয়ম: PTH → রক্তে Ca বৃদ্ধি; Calcitonin (thyroid) → Ca হ্রাস।\nবাকি অপশন কেন নয়:\na) পিটুইটারি — Ca নিয়ন্ত্রণ করে না।\nb) থাইরয়েড — calcitonin গৌণ ভূমিকা রাখলেও প্রধান নিয়ন্ত্রক parathyroid।\nd) থাইমাস — রোগ প্রতিরোধ-সংক্রান্ত।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-chemistry-26",
+      "text": "কোন কোষ তড়িৎ শক্তিকে রাসায়নিক শক্তিতে রূপান্তর করে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "topic": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "তড়িৎ বিশ্লেষ্য কোষ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "গ্যালভানিক কোষ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "জ্বালানি কোষ",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ডেনিয়েল কোষ",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 26,
+          "pageNumber": 26,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 26,
+        "questionNumber": 26
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bq] An electrolytic cell uses an external electrical energy source to drive a nonspontaneous chemical reaction; electrical energy is converted into chemical energy. Option A.",
+      "explanation": "সঠিক উত্তর: তড়িৎ বিশ্লেষ্য কোষ / Electrolytic cell (a)\nকেন: Electrolytic cell-এ বাইরের উৎস থেকে তড়িৎ শক্তি দিয়ে অ-স্বতঃস্ফূর্ত রাসায়নিক বিক্রিয়া (electrolysis) ঘটানো হয়।\nসূত্র/নিয়ম: Electrolytic: electrical → chemical; Galvanic: chemical → electrical।\nবাকি অপশন কেন নয়:\nb) গ্যালভানিক কোষ — রাসায়নিক → তড়িৎ (বিপরীত)।\nc) জ্বালানি কোষ — রাসায়নিক → তড়িৎ।\nd) ডেনিয়েল কোষ — galvanic কোষের উদাহরণ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-chemistry-30",
+      "text": "প্রমাণ তাপমাত্রা ও চাপে CO2 গ্যাসের ঘনত্ব হলো 22 kgm^-3 চাপ স্থির রেখে 11°C তাপমাত্রায় ঐ গ্যাসের ঘনত্ব কত হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "topic": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "25.52 kgm^-3",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "25.52 gm^-3",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "21.15 kgm^-3",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "21.15 gm^-3",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 30,
+          "pageNumber": 26,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 26,
+        "questionNumber": 30
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-ca] At constant pressure, gas density is inversely proportional to absolute temperature. If ρ₁=22 kg m⁻³ at 273 K, then at 11°C (284 K), ρ₂=22×273/284≈21.15 kg m⁻³. Option C.",
+      "explanation": "সঠিক উত্তর: 21.15 kgm^-3 (c)\nকেন: স্থির চাপে ঘনত্ব তাপমাত্রার (K) ব্যস্তানুপাতিক: d2 = d1×T1/T2। STP-তে T1=273 K ধরে T2=284 K (11°C) হলে d2 = 22×273/284 ≈ 21.15 kg/m³। (প্রশ্নের STP মান নিয়ে পাঠ্যবইয়ের হিসাব অনুসরণ করা হয়েছে।)\nসূত্র/নিয়ম: d ∝ 1/T (স্থির P); d2 = 22×273/284 ≈ 21.15।\nবাকি অপশন কেন নয়:\na) 25.52 kgm^-3 — অনুপাত উল্টো করলে পাওয়া যায়।\nb) 25.52 gm^-3 — মান ও একক দুটোই ভুল।\nd) 21.15 gm^-3 — মান ঠিক হলেও একক ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-chemistry-31",
+      "text": "বর্তমানে ট্রপোস্ফিয়ারের বায়ুতে বিভিন্ন স্থানে O3 গ্যাসের বার্ষিক গড় বৃদ্ধির হার কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "topic": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 - 2%",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "0.2 - 0.3%",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "0.1 - 0.3%",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "0.4 - 1.0%",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 31,
+          "pageNumber": 29,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 29,
+        "questionNumber": 31
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION REVIEW 2026-11-28-cg] VERIFIED NO CORRECT/UNIQUE OPTION: Tropospheric ozone growth varies by region, altitude, precursor emissions, season and period. Long-term global studies report trends in ppb/decade or %/decade and substantial geographic heterogeneity; the question supplies no region or observation interval for one annual percentage. No universal listed value (1–2%, 0.2–0.3%, 0.1–0.3%, 0.4–1.0%) can be selected. https://repository.library.noaa.gov/view/noaa/58045",
+      "explanation": "সঠিক উত্তর: প্রদত্ত option set-এ কোনো সঠিক/একক option নেই।\nকেন: Tropospheric ozone growth varies by region, altitude, precursor emissions, season and period. Long-term global studies report trends in ppb/decade or %/decade and substantial geographic heterogeneity; the question supplies no region or observation interval for one annual percentage. No universal listed value (1–2%, 0.2–0.3%, 0.1–0.3%, 0.4–1.0%) can be selected. https://repository.library.noaa.gov/view/noaa/58045",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-chemistry-33",
+      "text": "কোনটি অ্যারোমাটিক যৌগ নয়? (options are printed ring structures)",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "topic": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "[figure: benzene ring]",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "[figure: furan ring]",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "[figure: naphthalene - two fused benzene rings]",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "[figure: cyclohexane ring]",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 33,
+          "pageNumber": 26,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 26,
+        "questionNumber": 33
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bq] The cyclohexane ring is saturated and lacks a conjugated cyclic π system, so it is nonaromatic. Benzene, furan and naphthalene are aromatic. Option D.",
+      "explanation": "সঠিক উত্তর: Cyclohexane ring (d)\nকেন: Benzene, furan ও naphthalene-এ conjugated π-system ও Hückel rule (4n+2) মেনে aromaticity আছে; cyclohexane সম্পৃক্ত বলয়, কোনো π-bond নেই — aromatic নয়।\nসূত্র/নিয়ম: Aromaticity: cyclic + planar + conjugated + (4n+2) π e-।\nবাকি অপশন কেন নয়:\na) Benzene — আদর্শ aromatic।\nb) Furan — heteroaromatic (6 π e-)।\nc) Naphthalene — fused aromatic।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-chemistry-34",
+      "text": "নিচের কোনটি সঠিক? (i) SN1 বিক্রিয়ায় ১ম ধাপে RX ধীর গতিতে বিয়োজিত হয় (ii) RX বিয়োজিত হয়ে অস্থায়ী কার্বোনিয়াম আয়ন উৎপন্ন করে (iii) নিউক্লিওফাইল ঐ কার্বোনিয়াম আয়নে দ্রুত গতিতে যুক্ত হয়",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "topic": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "i, ii",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ii",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "সবগুলো",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 34,
+          "pageNumber": 26,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 26,
+        "questionNumber": 34
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "The archive pack marks this answer 'verified' (its key agrees with the second source) but the question content is unverified; shown 'unverified' in this set. [UNVERIFIED import-format set] reason: content_differs_from_second_source; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set. JU STAGE-2 SATT RE-MATCH (2026-11-21): verified — pack key (printed compilation/book source) and Satt Academy question bank agree on the same option (text match; Satt file satt-jud-setu-all.html, stem containment 1.00).",
+      "explanation": "সঠিক উত্তর: সবগুলো (c)\nকেন: SN1 দুই ধাপে ঘটে: প্রথম ধাপে RX ধীরে বিয়োজিত হয়ে carbocation (rate-determining), দ্বিতীয় ধাপে nucleophile দ্রুত যুক্ত হয় — তিনটি বিবৃতিই সঠিক।\nসূত্র/নিয়ম: SN1: RX → R+ + X- (slow, RDS); R+ + Nu- → product (fast)।\nবাকি অপশন কেন নয়:\na) i, ii — iii-ও সঠিক, তাই অসম্পূর্ণ।\nb) ii — বাকিগুলোও সঠিক।\nd) কোনোটিই নয় — সবই সঠিক।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-chemistry-35",
+      "text": "নিচের কোনটি সঠিক? (i) বিক্রিয়ক পদার্থগুলোর ঘনমাত্রা বাড়ালে বিক্রিয়া সম্মুখ দিকে অগ্রসর হয় (ii) বিক্রিয়াজাত পদার্থের ঘনমাত্রা কমালে বিক্রিয়া সম্মুখ দিকে অগ্রসর হয় (iii) হেবার পদ্ধতিতে NH3 উৎপন্ন হওয়ার সঙ্গে সঙ্গে বিক্রিয়ার প্রকোষ্ঠ থেকে সরিয়ে ফেলা হয়",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "topic": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "i, ii",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ii, iii",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "সবগুলো",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 35,
+          "pageNumber": 26,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 26,
+        "questionNumber": 35
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "The archive pack marks this answer 'verified' (its key agrees with the second source) but the question content is unverified; shown 'unverified' in this set. [UNVERIFIED import-format set] reason: content_differs_from_second_source; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set. JU STAGE-2 SATT RE-MATCH (2026-11-21): verified — pack key (printed compilation/book source) and Satt Academy question bank agree on the same option (text match; Satt file satt-jud-setu-chemistry.html, stem containment 1.00).",
+      "explanation": "সঠিক উত্তর: সবগুলো (c)\nকেন: Le Chatelier নীতি অনুযায়ী বিক্রিয়কের ঘনমাত্রা বাড়ালে বা উৎপাদের ঘনমাত্রা কমালে সাম্য সম্মুখে সরে; Haber পদ্ধতিতে NH3 সরিয়ে ফেলাও একই নীতির প্রয়োগ — তিনটিই সঠিক।\nসূত্র/নিয়ম: Le Chatelier principle: ঘনমাত্রা পরিবর্তনে সাম্যের সরণ।\nবাকি অপশন কেন নয়:\na) i, ii — iii-ও সঠিক।\nb) ii, iii — i-ও সঠিক।\nd) কোনোটিই নয় — সবই সঠিক।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-chemistry-36",
+      "text": "বাফার দ্রবণের ক্ষেত্রে কোনটি সঠিক? (i) দ্রবণের pH ও এসিডের pKa এর পার্থক্য যত বেশি হয় বাফার দ্রবণের কার্যকারিতা ততো কমে যায় (ii) অম্লীয় বাফার দ্রবণের ক্ষমতা সর্বোচ্চ হয় যখন pH = pKa হয় (iii) ক্ষারীয় বাফার দ্রবণের ক্ষমতা সর্বোচ্চ হয় যখন pH = pKb হয়",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "topic": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "i",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ii, iii",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "সবগুলো",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 36,
+          "pageNumber": 26,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 26,
+        "questionNumber": 36
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "The archive pack marks this answer 'verified' (its key agrees with the second source) but the question content is unverified; shown 'unverified' in this set. [UNVERIFIED import-format set] reason: content_differs_from_second_source; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set. JU STAGE-2 SATT RE-MATCH (2026-11-21): verified — pack key (printed compilation/book source) and Satt Academy question bank agree on the same option (text match; Satt file satt-jud-setu-chemistry.html, stem containment 0.97).",
+      "explanation": "সঠিক উত্তর: সবগুলো (c)\nকেন: Buffer capacity তখনই সর্বোচ্চ যখন pH = pKa (অম্লীয় buffer) হয়, pH–pKa পার্থক্য বাড়লে কার্যকারিতা কমে; ক্ষারীয় buffer-এর ক্ষেত্রেও পাঠ্যবইয়ের বিবৃতি অনুযায়ী তিনটিই সঠিক ধরা হয়েছে।\nসূত্র/নিয়ম: Buffer capacity সর্বোচ্চ: [acid]=[salt] অর্থাৎ pH = pKa।\nবাকি অপশন কেন নয়:\na) i — ii, iii-ও সঠিক।\nb) ii, iii — i-ও সঠিক।\nd) কোনোটিই নয় — বিবৃতিগুলো সঠিক।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-chemistry-38",
+      "text": "কোনটি কোল্ড ক্রিম তৈরির উপাদান নয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "topic": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "পেট্রোলিয়াম জেলি",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "অ্যালকোহল",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "বোরাক্স",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "স্টিয়ারিক এসিড",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 38,
+          "pageNumber": 29,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 29,
+        "questionNumber": 38
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Exact normalized stem + complete four-option multiset + keyed option-text agreement with Aspect Master JU solution data; answer-risk flags absent. Secondary-source agreement only, not official JU paper authentication.",
+      "explanation": "সঠিক উত্তর: স্টিয়ারিক এসিড (d)\nকেন: Stearic acid vanishing cream-এর প্রধান উপাদান; cold cream তৈরি হয় beeswax, borax, petroleum jelly/তরল প্যারাফিন ইত্যাদি দিয়ে।\nসূত্র/নিয়ম: Cold cream: wax + borax + oil; Vanishing cream: stearic acid-ভিত্তিক।\nবাকি অপশন কেন নয়:\na) পেট্রোলিয়াম জেলি — cold cream-এ ব্যবহৃত হয়।\nb) অ্যালকোহল — প্রসাধনী মিশ্রণে ব্যবহৃত উপাদান।\nc) বোরাক্স — cold cream-এর emulsifier হিসেবে ব্যবহৃত।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-chemistry-40",
+      "text": "কোনটি সোডা ফেলস্পার?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "topic": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "Na2O.Al2O3.6SiO2",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Na2O.Al2O3.5SiO2",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "CaO.Al2O3.6SiO2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "CaO.Al2O3.5SiO2",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 40,
+          "pageNumber": 29,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 29,
+        "questionNumber": 40
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Exact normalized stem + complete four-option multiset + keyed option-text agreement with Aspect Master JU solution data; answer-risk flags absent. Secondary-source agreement only, not official JU paper authentication.",
+      "explanation": "সঠিক উত্তর: Na2O.Al2O3.6SiO2 (a)\nকেন: Soda feldspar (albite)-এর সংকেত Na2O·Al2O3·6SiO2 (NaAlSi3O8-এর দ্বিগুণ রূপ)।\nসূত্র/নিয়ম: Albite = NaAlSi3O8 ≡ Na2O·Al2O3·6SiO2।\nবাকি অপশন কেন নয়:\nb) 5SiO2 — SiO2-এর সংখ্যা ভুল।\nc) CaO যুক্ত — সেটি lime feldspar (anorthite) জাতীয়।\nd) CaO ও 5SiO2 — দুটোই ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-chemistry-41",
+      "text": "যদি বস্তুকণা অন্য ফেজে বন্টিত হয়ে কলয়েড গঠন না করে তাকে বলে-",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "topic": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "জেল",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "সল",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "ক্রিস্টালয়েড",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ইমালসন",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 41,
+          "pageNumber": 29,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 29,
+        "questionNumber": 41
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bq] A substance that dissolves as small molecules/ions and does not form a colloidal dispersion is classified as a crystalloid, option C.",
+      "explanation": "সঠিক উত্তর: ক্রিস্টালয়েড (c)\nকেন: যেসব পদার্থ দ্রবণে সত্য দ্রবণ তৈরি করে ও parchment পর্দা ভেদ করতে পারে, colloid গঠন করে না — তারা crystalloid।\nসূত্র/নিয়ম: Crystalloid: কণা <1 nm, সত্য দ্রবণ; Colloid: 1–1000 nm।\nবাকি অপশন কেন নয়:\na) জেল — অর্ধকঠিন colloid।\nb) সল — তরল মাধ্যমে colloid।\nd) ইমালসন — তরল-তরল colloid।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-chemistry-42",
+      "text": "কোয়ান্টামের ধারণার প্রবর্তক কে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "topic": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "ম্যাক্স প্ল্যাঙ্ক",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "রাদারফোর্ড",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "থমসন",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ফ্যারাডে",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 42,
+          "pageNumber": 27,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 27,
+        "questionNumber": 42
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Exact normalized stem + complete four-option multiset + keyed option-text agreement with Aspect Master JU solution data; answer-risk flags absent. Secondary-source agreement only, not official JU paper authentication.",
+      "explanation": "সঠিক উত্তর: ম্যাক্স প্ল্যাঙ্ক (a)\nকেন: 1900 সালে Max Planck শক্তির quantum ধারণা (E = hν) প্রবর্তন করেন।\nসূত্র/নিয়ম: Quantum theory-র প্রবর্তক Planck; E = hν।\nবাকি অপশন কেন নয়:\nb) রাদারফোর্ড — nucleus আবিষ্কারক।\nc) থমসন — electron আবিষ্কারক।\nd) ফ্যারাডে — তড়িৎ বিশ্লেষণের সূত্রের প্রবক্তা।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-chemistry-43",
+      "text": "কোনটি P এর সঠিক ইলেকট্রন বিন্যাস?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "topic": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "1s^2 2s^2 2p^6 3s^2 2p^6 4s^1",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "1s^2 2s^2 2p^6 3s^2 3p^3",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1s^2 2s^2 2p^6 3s^2 3p^6 4s^2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "1s^2 2s^2 2p^6 3s^2 3p^2",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 43,
+          "pageNumber": 27,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 27,
+        "questionNumber": 43
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bq] Phosphorus has atomic number 15 and ground-state electron configuration 1s²2s²2p⁶3s²3p³, option B.",
+      "explanation": "সঠিক উত্তর: 1s^2 2s^2 2p^6 3s^2 3p^3 (b)\nকেন: P-এর পারমাণবিক সংখ্যা 15; Aufbau নীতি অনুযায়ী ইলেকট্রন বিন্যাস 1s2 2s2 2p6 3s2 3p3।\nসূত্র/নিয়ম: মোট ইলেকট্রন = 2+2+6+2+3 = 15 = Z(P)।\nবাকি অপশন কেন নয়:\na) ক্রম ভুল (2p/3p গুলিয়ে) ও মোট সংখ্যা মেলে না।\nc) মোট 20টি ইলেকট্রন — Ca-এর বিন্যাস।\nd) মোট 14টি — Si-এর বিন্যাস।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-biology-54",
+      "text": "Pithophora এর স্পোর-",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "topic": "Botany",
+      "options": [
+        {
+          "id": "a",
+          "text": "অ্যাপ্ল্যানোস্পোর",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "হিপনোস্পোর",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "অক্সোস্পোর",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "অ্যাকাইনিটি",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 54,
+          "pageNumber": 29,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 29,
+        "questionNumber": 54
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-cg] Pithophora commonly forms thick-walled resting spores called akinetes. Option D.",
+      "explanation": "সঠিক উত্তর: অ্যাকাইনিটি / Akinete (d)\nকেন: Pithophora-তে পুরু প্রাচীরযুক্ত akinete নামক বিশ্রামরত স্পোর/কোষ তৈরি হয়, যার মাধ্যমে প্রতিকূল অবস্থা কাটায়।\nসূত্র/নিয়ম: Akinete = পুরু প্রাচীরের vegetative resting cell (শৈবালে)।\nবাকি অপশন কেন নয়:\na) অ্যাপ্ল্যানোস্পোর — অন্য শৈবালের অচল স্পোর।\nb) হিপনোস্পোর — ভিন্ন ধরনের বিশ্রাম স্পোর।\nc) অক্সোস্পোর — diatom-এর স্পোর।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-biology-55",
+      "text": "কোনটি ফোলিয়োজ লাইকেন?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "topic": "Botany",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cryprothecia rubrocinta",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Ciadonia leporina",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Flavoparmelia caperaia",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Diploicia canescens",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 55,
+          "pageNumber": 29,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 29,
+        "questionNumber": 55
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-cn] Flavoparmelia caperata is a foliose lichen; the British Lichen Society identifies it as a broad, lobed Parmelia-type thallus. Option C.",
+      "explanation": "সঠিক উত্তর: Flavoparmelia caperata (c) [অপশনে caperaia বানানে ছাপা]\nকেন: Foliose lichen-এর পাতাসদৃশ (leaf-like) thallus থাকে; Flavoparmelia caperata একটি পরিচিত foliose lichen।\nসূত্র/নিয়ম: Lichen রূপ: crustose (খোসাসদৃশ), foliose (পাতাসদৃশ), fruticose (ঝোপসদৃশ)।\nবাকি অপশন কেন নয়:\na) Cryprothecia rubrocinta — crustose জাতীয়।\nb) Cladonia leporina — fruticose জাতীয়।\nd) Diploicia canescens — crustose জাতীয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-biology-56",
+      "text": "স্টোন মাশরুম কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "topic": "Botany",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cetraria islandica",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Endocarpon miniatum",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Rocella montaignei",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Cladonia rangiferina",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 56,
+          "pageNumber": 29,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 29,
+        "questionNumber": 56
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-cu] The textbook common name “stone mushroom” is used for the crustose lichen Endocarpon miniatum (now often treated as Dermatocarpon miniatum). Option B.",
+      "explanation": "সঠিক উত্তর: Endocarpon miniatum (b)\nকেন: Endocarpon miniatum পাথরের ওপর জন্মানো lichen, ‘stone mushroom’ নামে পরিচিত।\nসূত্র/নিয়ম: পাঠ্যবইয়ের lichen উদাহরণ তালিকা অনুসারে stone mushroom = Endocarpon।\nবাকি অপশন কেন নয়:\na) Cetraria islandica — Iceland moss।\nc) Rocella montaignei — litmus উৎস।\nd) Cladonia rangiferina — reindeer moss।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-biology-59",
+      "text": "কোনটিকে সুইসাইডাল স্কোয়াড বলা হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "topic": "Botany",
+      "options": [
+        {
+          "id": "a",
+          "text": "লাইসোজোম",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "রাইবোজোম",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "সেন্ট্রোসোম",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "নিউক্লিওজোম",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 59,
+          "pageNumber": 27,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 27,
+        "questionNumber": 59
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Exact normalized stem + complete four-option multiset + keyed option-text agreement with Aspect Master JU solution data; answer-risk flags absent. Secondary-source agreement only, not official JU paper authentication.",
+      "explanation": "সঠিক উত্তর: লাইসোজোম (a)\nকেন: Lysosome-এর hydrolytic enzyme নিজের কোষকেই হজম করতে পারে (autolysis), তাই একে ‘suicidal bag/squad’ বলা হয়।\nসূত্র/নিয়ম: Lysosome = suicidal bag (Christian de Duve)।\nবাকি অপশন কেন নয়:\nb) রাইবোজোম — প্রোটিন সংশ্লেষণ করে।\nc) সেন্ট্রোসোম — spindle গঠনে সাহায্য করে।\nd) নিউক্লিওজোম — DNA packaging একক।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-biology-63",
+      "text": "কোন উদ্ভিদের ফুলে গর্ভাশয় নাই?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "topic": "Botany",
+      "options": [
+        {
+          "id": "a",
+          "text": "কলা",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "গম",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "কাঁঠাল",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "সাইকাস",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 63,
+          "pageNumber": 27,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 27,
+        "questionNumber": 63
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Exact normalized stem + complete four-option multiset + keyed option-text agreement with Aspect Master JU solution data; answer-risk flags absent. Secondary-source agreement only, not official JU paper authentication.",
+      "explanation": "সঠিক উত্তর: সাইকাস (d)\nকেন: Cycas একটি gymnosperm (নগ্নবীজী); এদের ovule উন্মুক্ত, ovary (গর্ভাশয়) থাকে না, তাই ফলও হয় না।\nসূত্র/নিয়ম: Gymnosperm: ovary অনুপস্থিত → বীজ উন্মুক্ত।\nবাকি অপশন কেন নয়:\na) কলা — angiosperm, গর্ভাশয় আছে।\nb) গম — angiosperm।\nc) কাঁঠাল — angiosperm।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-biology-66",
+      "text": "উদ্ভিদে কোন আয়নটি সর্বাপেক্ষা মন্থর গতিতে শোষিত হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "topic": "Botany",
+      "options": [
+        {
+          "id": "a",
+          "text": "Na+",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Fe2+",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "SO4^2+",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "NO3^-",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 66,
+          "pageNumber": 28,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 28,
+        "questionNumber": 66
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "The source pack records answerDisposition 'no_correct_option' from a single, unverified source; represented as keyless (answer unknown) in this unverified set. [UNVERIFIED import-format set] reason: keyless_no_correct_option_single_source; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-cb] Among the listed nutrients, iron is a micronutrient required in trace amounts, whereas sulfate and nitrate are macronutrient ions generally taken up in much greater quantities. Fe²⁺ is the intended slowest-uptake choice, option B. The sulfate option is also malformed as SO₄²⁺; the correct sulfate ion is SO₄²⁻.",
+      "explanation": "সঠিক উত্তর: রেকর্ড করা উত্তর নেই (keyless) — পাঠ্যবইয়ের শোষণ-গতির ক্রম অনুযায়ী সবচেয়ে মন্থর SO4^2- (c) বলে নির্ণয় করা যায়।\nকেন: আয়ন শোষণের গতিতে NO3- দ্রুততম এবং সালফেট (SO4^2-) সর্বাপেক্ষা মন্থর — এটাই পাঠ্যবইয়ের ক্রম (অপশনে আধান 2+ ছাপা হলেও উদ্দিষ্ট আয়ন SO4^2-)। রেকর্ড করা key অনুপস্থিত, তাই এটি বৈজ্ঞানিক নির্ণয়, রেকর্ড করা উত্তর নয়।\nসূত্র/নিয়ম: শোষণ গতি: NO3- (দ্রুততম) > ... > SO4^2- (মন্থরতম)।\nবাকি অপশন কেন নয়:\na) Na+ — সালফেটের চেয়ে দ্রুত শোষিত।\nb) Fe2+ — মন্থর হলেও সালফেটের চেয়ে দ্রুত।\nd) NO3^- — দ্রুততম, মন্থরতম নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2022-2023-setu-biology-68",
+      "text": "মোম কোন ধরনের লিপিড?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "topic": "Botany",
+      "options": [
+        {
+          "id": "a",
+          "text": "যৌগিক",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "সরল",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "উদ্ভূত লিপিড",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটি নয়",
+          "order": 4
+        }
+      ],
+      "appearances": [
+        {
+          "paperId": "ju-d-2022-2023-setu",
+          "questionNumber": 68,
+          "pageNumber": 29,
+          "sourceDocumentId": "src-ju-d-2022-2023-setu-targetpdf"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2022-2023-setu-targetpdf",
+        "pageNumber": 29,
+        "questionNumber": 68
+      },
+      "contentVerificationStatus": "verified",
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-d-2022-2023-setu.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-cl] Waxes are simple (neutral) lipids, commonly esters of long-chain fatty acids and long-chain monohydric alcohols. Option B.",
+      "explanation": "সঠিক উত্তর: সরল লিপিড (b)\nকেন: মোম (wax) হলো fatty acid ও দীর্ঘ-শৃঙ্খল alcohol-এর ester — সরল লিপিডের (simple lipid) অন্তর্ভুক্ত।\nসূত্র/নিয়ম: Simple lipid = fat ও wax (শুধু fatty acid + alcohol/glycerol)।\nবাকি অপশন কেন নয়:\na) যৌগিক — phospholipid ইত্যাদি (অতিরিক্ত group যুক্ত)।\nc) উদ্ভূত লিপিড — steroid ইত্যাদি।\nd) কোনোটি নয় — সরলই সঠিক।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
       "id": "ju-d-2022-2023-setu-biology-03",
       "text": "ঘাসফড়িং- এর শ্বসনের গতিপথের ক্রম কোনটি?",
       "type": "single_choice",
@@ -101,9 +1451,13 @@
       },
       "contentVerificationStatus": "verified",
       "correctOptionIds": [
-        "b"
+        "a"
       ],
-      "answerVerificationStatus": "unverified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": "JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-cu] Air enters the grasshopper through spiracles, passes into the atrium, then tracheae and finally tracheoles. The printed key B omits the atrium; option A gives the complete sequence.",
+      "explanation": "সঠিক উত্তর: O2 → শ্বাসরন্ধ্র → ট্রাকিয়া → ট্রাকিওল (b)\nকেন: ঘাসফড়িংয়ে বায়ু spiracle (শ্বাসরন্ধ্র) দিয়ে ঢুকে trachea হয়ে সূক্ষ্ম tracheole দিয়ে সরাসরি কোষে পৌঁছায়।\nসূত্র/নিয়ম: Tracheal system: spiracle → trachea → tracheole → cell।\nবাকি অপশন কেন নয়:\na) অ্যাট্রিয়াম মাঝে — ক্রম ভুল।\nc) ক্রম সম্পূর্ণ উল্টো।\nd) বায়ুথলি/অ্যাট্রিয়াম — এই পথ নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-04",
@@ -151,7 +1505,11 @@
       "correctOptionIds": [
         "b"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: সাবক্ল্যাভিয়ান (b)\nকেন: Subclavian artery রুই মাছের pectoral girdle ও বক্ষ-পাখনা অঞ্চলে রক্ত সরবরাহ করে।\nসূত্র/নিয়ম: Subclavian → pectoral অঞ্চলের ধমনি।\nবাকি অপশন কেন নয়:\na) প্যারাইটাল — দেহপ্রাচীরে সরবরাহ করে।\nc) সিলিয়াকো-মেসেন্টারিক — পৌষ্টিক অঙ্গে সরবরাহ করে।\nd) ইলিয়াক — শ্রোণি অঞ্চলের ধমনি।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-06",
@@ -199,7 +1557,11 @@
       "correctOptionIds": [
         "d"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: Porifera (d)\nকেন: Porifera (স্পঞ্জ)-এ কোনো সত্য পৌষ্টিকনালি নেই; পানি ostia দিয়ে ঢুকে osculum দিয়ে বের হয় ও choanocyte খাদ্য ধরে।\nসূত্র/নিয়ম: Porifera: cellular মাত্রার সংগঠন, alimentary canal অনুপস্থিত।\nবাকি অপশন কেন নয়:\na) Chordata — সম্পূর্ণ পৌষ্টিকনালি আছে।\nb) Mollusca — পৌষ্টিকনালি আছে।\nc) Cnidaria — অসম্পূর্ণ হলেও gastrovascular গহ্বর আছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-07",
@@ -247,7 +1609,11 @@
       "correctOptionIds": [
         "b"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ২য় সপ্তাহে (b)\nকেন: পাঠ্যবই অনুযায়ী ২য় সপ্তাহে bilaminar ভ্রূণীয় স্তর (epiblast ও hypoblast) গঠিত হয়, যা থেকে পরবর্তীতে তিনটি germ layer তৈরি হয়।\nসূত্র/নিয়ম: ভ্রূণ বিকাশ: ২য় সপ্তাহ = bilaminar disc গঠন।\nবাকি অপশন কেন নয়:\na) ১ম সপ্তাহে — implantation পর্যায়।\nc) ৩য় সপ্তাহে — gastrulation-এ trilaminar রূপ পায়, সূত্রপাত ২য় সপ্তাহে।\nd) ৪র্থ সপ্তাহে — অঙ্গ গঠনের পর্যায়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-08",
@@ -295,7 +1661,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: কোয়াটারনারী (a)\nকেন: আধুনিক মানুষ (Homo sapiens) ও মানব সভ্যতার উদ্ভব Quaternary period-এ (Pleistocene/Holocene)।\nসূত্র/নিয়ম: Quaternary = মানব যুগ (Age of Man)।\nবাকি অপশন কেন নয়:\nb) টারশিয়ারি — স্তন্যপায়ীর বিকাশ, আধুনিক মানুষ নয়।\nc) ক্রিটেসিয়াস — ডাইনোসরের শেষ যুগ।\nd) জুরাসিক — ডাইনোসরের যুগ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-09",
@@ -343,7 +1713,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: Tropotaxis।\nকেন: মাছের উকুন (Argulus) পোষকের দিকে দুই পাশের উদ্দীপনার তীব্রতা তুলনা করে একসঙ্গে অভিমুখ ঠিক করে অগ্রসর হয়; দুটি গ্রাহক অঙ্গের যুগপৎ তুলনামূলক সাড়াই tropotaxis-এর বৈশিষ্ট্য।\nসূত্র/নিয়ম: Taxis হলো উদ্দীপনার দিকে/বিপরীতে দিকনির্দেশিত চলন; tropotaxis-এ দুই গ্রাহকের উদ্দীপনার ভারসাম্য দিয়ে দিক নির্ণয় হয়।\nবাকি অপশন কেন নয়: Telotaxis — একটিমাত্র লক্ষ্য বেছে নিয়ে সরাসরি অগ্রসর হওয়া, এখানে প্রযোজ্য নয়। Menotaxis — উদ্দীপনার সঙ্গে নির্দিষ্ট কোণ বজায় রেখে চলা, তা নয়। Klinotaxis — মাথা দুলিয়ে পর্যায়ক্রমে তুলনা করে চলা, মাছের উকুনে দেখা যায় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-11",
@@ -391,7 +1765,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: IgE।\nকেন: সিরামে IgE-এর ঘনত্ব সবচেয়ে কম (প্রায় 0.002%), তাই এটি দুর্লভ প্রকৃতির antibody; এটি মূলত allergy ও পরজীবী-প্রতিরোধে কাজ করে।\nসূত্র/নিয়ম: Antibody-এর প্রাচুর্যের ক্রম: IgG > IgA > IgM > IgD > IgE।\nবাকি অপশন কেন নয়: IgA — লালা, দুধ ইত্যাদি ক্ষরণে প্রচুর থাকে। IgG — সিরামে সর্বাধিক (~75%) antibody। IgM — প্রথম সাড়ায় উৎপন্ন হলেও IgE-এর চেয়ে অনেক বেশি থাকে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-12",
@@ -439,7 +1817,11 @@
       "correctOptionIds": [
         "d"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: A+, B+, AB+, O+ — অর্থাৎ সব Rh-positive গ্রুপকে।\nকেন: O+ দাতার RBC-তে A/B antigen নেই, তাই যেকোনো গ্রুপের গ্রহীতায় দেওয়া যায়; কিন্তু plasma-তে anti-D নেই হলেও RBC-তে Rh (D) antigen থাকায় Rh-negative গ্রহীতায় দিলে sensitization হবে, তাই শুধু Rh-positive গ্রহীতারাই পাবেন।\nসূত্র/নিয়ম: দানের নিয়ম — দাতার RBC antigen ও গ্রহীতার plasma antibody-র মধ্যে বিক্রিয়া ঘটলেই agglutination হয়; Rh+ রক্ত Rh− গ্রহীতাকে দেওয়া যায় না।\nবাকি অপশন কেন নয়: O+, O- — O− গ্রহীতা Rh+ রক্ত নিতে পারে না, আবার A+/B+/AB+ বাদ পড়েছে। A+, O+ — B+ ও AB+ গ্রহীতা বাদ পড়েছে। A+, AB+, O+ — B+ গ্রহীতা বাদ পড়েছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-13",
@@ -487,7 +1869,11 @@
       "correctOptionIds": [
         "b"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: রক্তসংবহনতন্ত্রে।\nকেন: ঘাসফড়িংয়ের পৃষ্ঠীয় রক্তনালি/হৃৎপিণ্ডের সঙ্গে যুক্ত পাখার মতো alary muscle হৃৎপিণ্ডের প্রসারণে (diastole) সাহায্য করে রক্তপ্রবাহ বজায় রাখে; এগুলো সংবহনতন্ত্রের অংশ।\nসূত্র/নিয়ম: Alary muscle = হৃৎপিণ্ডকে pericardial septum-এর সঙ্গে যুক্তকারী জোড়া ত্রিভুজাকার পেশী।\nবাকি অপশন কেন নয়: পৌষ্টিকতন্ত্রে — পরিপাকনালির নিজস্ব পেশীস্তর থাকে, alary muscle নয়। শ্বসনতন্ত্রে — trachea দিয়ে গ্যাস বিনিময় হয়, পেশীটি সেখানে নেই। রেচনতন্ত্রে — Malpighian নালিকা রেচন করে, alary muscle যুক্ত নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-15",
@@ -535,7 +1921,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ধমনির লুমেন ৯০-৯৯% সংকীর্ণ হয়ে গেলে।\nকেন: Coronary ধমনিতে atherosclerotic plaque জমে lumen চরমভাবে সংকীর্ণ হলে বিশ্রামকালীন রক্তপ্রবাহও ব্যাহত হয়, ফলে unstable angina ত্বরান্বিত/তীব্র হয়।\nসূত্র/নিয়ম: Angina হলো myocardial oxygen চাহিদা ও সরবরাহের ভারসাম্যহীনতাজনিত বুকের ব্যথা; stenosis যত বেশি, ischemia তত গুরুতর।\nবাকি অপশন কেন নয়: ৫০-৭০% সংকীর্ণতা — সাধারণত পরিশ্রমকালীন stable angina-র পর্যায়, ত্বরান্বিত রূপ নয়। লুমেন স্বাভাবিক থাকলে — ischemia-র কারণই থাকে না। কোনোটি নয় — সঠিক মাত্রা অপশনে আছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-16",
@@ -583,7 +1973,11 @@
       "correctOptionIds": [
         "c"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ৩০০ মিলিয়ন।\nকেন: জন্মের সময় alveolus প্রায় ২০-৫০ মিলিয়ন থাকে এবং শৈশবে দ্রুত বাড়তে থাকে; পাঠ্যপুস্তক অনুযায়ী ৮ বছর বয়সে সংখ্যা প্রায় ৩০০ মিলিয়নে পৌঁছায়।\nসূত্র/নিয়ম: Alveolus হলো ফুসফুসের গ্যাস-বিনিময়ের একক; বয়সের সঙ্গে এর সংখ্যা বৃদ্ধি পেয়ে প্রাপ্তবয়স্কে সর্বোচ্চ হয়।\nবাকি অপশন কেন নয়: ২০ মিলিয়ন — নবজাতকের কাছাকাছি মাত্রা। ২০০ মিলিয়ন — ৮ বছরের প্রতিষ্ঠিত মানের কম। ৭০০ মিলিয়ন — প্রাপ্তবয়স্কের ঊর্ধ্বসীমার কাছাকাছি, ৮ বছরে নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-17",
@@ -631,7 +2025,11 @@
       "correctOptionIds": [
         "c"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ০.০৭%।\nকেন: পাঠ্যপুস্তকের মূত্রের রাসায়নিক উপাদান তালিকা অনুযায়ী creatinine-এর হার প্রায় ০.০৭%; creatinine পেশীর creatine ভাঙনের বর্জ্য যা glomerular filtration-এ নির্গত হয়।\nসূত্র/নিয়ম: মূত্রের প্রধান উপাদান: পানি ~৯৫%, urea ~২%, এবং creatinine, uric acid ইত্যাদি স্বল্প পরিমাণে থাকে।\nবাকি অপশন কেন নয়: ০.০৩% — তালিকাভুক্ত মানের চেয়ে কম। ০.০৫% — সঠিক মান নয়। ০.০৯% — সঠিক মানের চেয়ে বেশি।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-19",
@@ -679,7 +2077,11 @@
       "correctOptionIds": [
         "b"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ৩টি পেশী।\nকেন: Hamstring দল গঠিত biceps femoris, semitendinosus ও semimembranosus — এই তিনটি পেশী নিয়ে, যা উরুর পেছনে অবস্থিত ও হাঁটু ভাঁজ করে।\nসূত্র/নিয়ম: Hamstring = উরুর posterior compartment-এর তিন পেশীর সমষ্টি, সবগুলোর উৎপত্তি ischial tuberosity থেকে।\nবাকি অপশন কেন নয়: ২টি — একটি পেশী বাদ পড়ে। ৪টি — quadriceps দলে ৪টি পেশী থাকে, hamstring-এ নয়। ৬টি — কোনোভাবেই প্রযোজ্য নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-20",
@@ -727,7 +2129,11 @@
       "correctOptionIds": [
         "c"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ল্যারিঞ্জিয়াল স্নায়ু।\nকেন: স্বরযন্ত্রের (larynx) পেশী ও স্বরতন্ত্রীর কাজ নিয়ন্ত্রণ করে vagus স্নায়ুর শাখা superior ও recurrent laryngeal nerve; তাই কার্যকারিতা নিয়ন্ত্রণকারী স্নায়ু laryngeal।\nসূত্র/নিয়ম: Recurrent laryngeal nerve (CN X-এর শাখা) larynx-এর প্রায় সব intrinsic পেশীতে motor সরবরাহ দেয়।\nবাকি অপশন কেন নয়: পালমোনারি — ফুসফুস-সংক্রান্ত গঠন, স্বরযন্ত্র নিয়ন্ত্রণ করে না। হাইপোগ্লোসাল — জিহ্বার পেশী নিয়ন্ত্রণ করে। ম্যান্ডিবুলার — চোয়াল/চর্বণ পেশীর স্নায়ু (trigeminal-এর শাখা)।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-22",
@@ -775,7 +2181,11 @@
       "correctOptionIds": [
         "d"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper. [KEY DISPUTE — AI explanation review 2026-11-21: the recorded key appears wrong; the AI explanation gives the scientifically correct answer. Key and verification status left unchanged.]",
+      "explanation": "সঠিক উত্তর: রেকর্ড করা উত্তর ল্যামার্ক — তবে তা ভুল বলে মনে হয়; বৈজ্ঞানিকভাবে সঠিক উত্তর ওয়ালেস।\nকেন: প্রকৃতির নির্বাচন (natural selection) দিয়ে প্রজাতির উৎপত্তি ও বিবর্তন ব্যাখ্যা করেন Darwin ও Wallace যৌথভাবে; Lamarck-এর মতবাদ ছিল অর্জিত বৈশিষ্ট্যের বংশগতি ও ব্যবহার-অব্যবহার, প্রকৃতির নির্বাচন নয়। তাই রেকর্ড করা key ভুল বলে মনে হয়।\nসূত্র/নিয়ম: Natural selection = পরিবেশে অনুকূল প্রকরণধারীদের বেঁচে থেকে বংশবৃদ্ধি; প্রবক্তা Darwin ও Wallace (1858)।\nবাকি অপশন কেন নয়: ক্যুভিয়ে — catastrophism-এর প্রবক্তা, বিবর্তনবাদী নন। মেন্ডেল — বংশগতির সূত্র দেন, প্রজাতির উৎপত্তি ব্যাখ্যা করেননি। ল্যামার্ক — রেকর্ড করা উত্তর, কিন্তু তাঁর ব্যাখ্যা অর্জিত বৈশিষ্ট্যের বংশগতি, প্রাকৃতিক নির্বাচন নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-chemistry-23",
@@ -823,7 +2233,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: KMnO4।\nকেন: পাঠ্যপুস্তক অনুযায়ী potassium permanganate শক্তিশালী জারক ও বিষাক্ত; এর প্রভাবে kidney মারাত্মকভাবে ক্ষতিগ্রস্ত/বিনষ্ট হতে পারে বলে উল্লেখ আছে।\nসূত্র/নিয়ম: শক্তিশালী জারক পদার্থ দেহকলাকে জারিত করে ধ্বংস করে; KMnO4 একটি শক্তিশালী oxidizing agent।\nবাকি অপশন কেন নয়: K2Cr2O7 — এটিও বিষাক্ত জারক, তবে প্রশ্নের পাঠ্যভিত্তিক নির্দিষ্ট উত্তর KMnO4। K4[Fe(CN)6] — স্থিতিশীল জটিল যৌগ, তুলনামূলক কম বিষাক্ত। H2O2 — মৃদু জারক, সচরাচর antiseptic হিসেবে ব্যবহৃত হয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-chemistry-24",
@@ -871,7 +2285,11 @@
       "correctOptionIds": [
         "b"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: MgSO4 দ্রবণ।\nকেন: অব্যবহৃত LiAlH4 অত্যন্ত সক্রিয় বিজারক, পানির সংস্পর্শে বিস্ফোরকভাবে H2 উৎপন্ন করে; পাঠ্যপুস্তকের lab safety নির্দেশনা অনুযায়ী নির্দিষ্ট লবণ দ্রবণ দিয়ে সতর্কভাবে নিষ্ক্রিয়/পরিশোধন করা হয়, যার মধ্যে MgSO4 দ্রবণ উল্লেখিত।\nসূত্র/নিয়ম: LiAlH4 + 4H2O → LiOH + Al(OH)3 + 4H2↑ — তাই সরাসরি পানি নয়, নিয়ন্ত্রিত quenching প্রয়োজন।\nবাকি অপশন কেন নয়: NaHCO3 — এই উদ্দেশ্যে নির্দিষ্ট নয়। Na2CO3 — LiAlH4 পরিশোধনে ব্যবহৃত হয় না। Ca(OH)2 — ক্ষারীয় হলেও নির্দিষ্ট পরিশোধক নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-chemistry-25",
@@ -919,7 +2337,11 @@
       "correctOptionIds": [
         "c"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: 1544 সেকেন্ড।\nকেন: Fe2(SO4)3-এর মোল = 0.080 L × 0.1 M = 0.008 mol; এতে Fe3+ আছে 0.016 mol। প্রতিটি Fe3+ → Fe2+ হতে 1 e− লাগে, তাই মোট চার্জ = 0.016 × 96500 = 1544 C; 1.0 A প্রবাহে সময় = 1544 s।\nসূত্র/নিয়ম: Faraday-র প্রথম সূত্র: Q = It = n(e−) × F, F = 96500 C mol−1।\nবাকি অপশন কেন নয়: 7720 — চার্জ পাঁচগুণ বেশি ধরা হয়েছে। 772 — Fe3+-এর মোল অর্ধেক ধরা হয়েছে। 1233 — হিসাবের সঠিক মান নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-chemistry-27",
@@ -967,7 +2389,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ত্রিকোণাকার দ্বিপিরামিডীয় (trigonal bipyramidal)।\nকেন: PF5-এ কেন্দ্রীয় P পরমাণুর 5টি bond pair ও কোনো lone pair নেই; VSEPR অনুযায়ী 5 জোড়া ইলেকট্রন সর্বাধিক দূরত্বে থেকে trigonal bipyramidal গঠন দেয় (sp3d সংকরণ)।\nসূত্র/নিয়ম: VSEPR: steric number 5 + lone pair 0 → trigonal bipyramidal, বন্ধন কোণ 120° ও 90°।\nবাকি অপশন কেন নয়: পঞ্চকোণীয় দ্বিপিরামিডীয় — 7টি bond pair লাগে (যেমন IF7)। অষ্টতলকীয় — 6টি bond pair লাগে (যেমন SF6)। ত্রিকোণাকার সমতলীয় — 3টি bond pair-এর গঠন (যেমন BF3)।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-chemistry-28",
@@ -1015,7 +2441,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: 1.732 B.M.\nকেন: [Fe(CN)6]3−-এ Fe-এর জারণ অবস্থা +3 (d5); CN− শক্তিশালী ligand হওয়ায় spin-pairing ঘটে, ফলে অযুগ্ম ইলেকট্রন থাকে মাত্র 1টি; μ = √[n(n+2)] = √3 = 1.732 B.M.\nসূত্র/নিয়ম: Spin-only magnetic moment μ = √[n(n+2)] B.M., যেখানে n = অযুগ্ম ইলেকট্রন সংখ্যা।\nবাকি অপশন কেন নয়: 2.828 B.M. — n=2 হলে হতো। 3.873 B.M. — n=3 হলে হতো। 4.700 B.M. — কোনো পূর্ণসংখ্যক n-এর spin-only মান নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-chemistry-29",
@@ -1063,7 +2493,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ট্রপোস্ফিয়ার।\nকেন: বায়ুমণ্ডলের সর্বনিম্ন স্তর troposphere-এই আবহাওয়ার সব ঘটনা — মেঘ, বৃষ্টি, ঝড়, বায়ুপ্রবাহ — ঘটে, তাই একে ক্ষুব্ধমণ্ডল বলা হয়।\nসূত্র/নিয়ম: Troposphere ভূপৃষ্ঠ থেকে প্রায় 12-18 km পর্যন্ত বিস্তৃত; উচ্চতা বাড়লে তাপমাত্রা কমে।\nবাকি অপশন কেন নয়: স্ট্রাটোস্ফিয়ার — শান্ত স্তর, ozone স্তর এখানে থাকে। ট্রপোপাউজ — troposphere ও stratosphere-এর সীমানা, কোনো স্তর নয়। মেসোপাউস — mesosphere-এর ঊর্ধ্বসীমানা।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-chemistry-32",
@@ -1111,7 +2545,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: 3-মিথাইল সাইক্লোহেক্সিন।\nকেন: ছাপানো কাঠামোতে cyclohexene বলয়ে double bond-এর কার্বনকে 1,2 ধরে নম্বর দিলে methyl গ্রুপ 3 নম্বর কার্বনে পড়ে; IUPAC-এ double bond সর্বনিম্ন নম্বর পায়, তারপর substituent-এর অবস্থান সর্বনিম্ন রাখা হয়।\nসূত্র/নিয়ম: IUPAC নিয়ম: মূল শৃঙ্খলে functional group/double bond-কে সর্বনিম্ন locant দিতে হয়।\nবাকি অপশন কেন নয়: 1-মিথাইল সাইক্লোহেক্স-2-ইন — নম্বরায়ণে double bond 1 পায়নি, নিয়মবিরুদ্ধ। 6-মিথাইল — একই অবস্থানের বড় locant, গৃহীত হয় না। 1-মিথাইল সাইক্লোহেক্স-5-ইন — double bond-এর locant 5 অগ্রহণযোগ্য।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-chemistry-37",
@@ -1159,7 +2597,11 @@
       "correctOptionIds": [
         "d"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper. [KEY DISPUTE — AI explanation review 2026-11-21: the recorded key appears wrong; the AI explanation gives the scientifically correct answer. Key and verification status left unchanged.]",
+      "explanation": "সঠিক উত্তর: রেকর্ড করা উত্তর রক্তশূন্যতা — তবে পাঠ্যপুস্তক অনুযায়ী সঠিক উত্তর জিহ্বায় প্রদাহ।\nকেন: Riboflavin (vitamin B2)-এর অভাবজনিত রোগ ariboflavinosis-এর প্রধান লক্ষণ glossitis (জিহ্বায় প্রদাহ), cheilosis ও মুখের ঘা; রক্তশূন্যতা প্রধানত iron, B12 বা folate-এর অভাবে হয়। তাই রেকর্ড করা key ভুল বলে মনে হয়।\nসূত্র/নিয়ম: Vitamin B2-এর অভাব → ariboflavinosis: জিহ্বা ও ঠোঁটের প্রদাহ, আলোকভীতি।\nবাকি অপশন কেন নয়: বেরিবেরি — thiamine (B1)-এর অভাবে হয়। রিকেটস — vitamin D-এর অভাবে হয়। রক্তশূন্যতা — রেকর্ড করা উত্তর হলেও B2-অভাবের প্রধান রোগ নয়; সঠিকটি জিহ্বায় প্রদাহ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-chemistry-39",
@@ -1207,7 +2649,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ফসফেট সার।\nকেন: Phosphorus মূলের বৃদ্ধি, মূলের শাখা-প্রশাখা গঠন ও শক্তিশালী root system তৈরিতে প্রধান ভূমিকা রাখে, তাই মূল বৃদ্ধিতে phosphate সার ব্যবহৃত হয়।\nসূত্র/নিয়ম: N-P-K ভূমিকা: N — কাণ্ড-পাতা বৃদ্ধি, P — মূল ও ফুল-ফল, K — সামগ্রিক দৃঢ়তা ও রোগ প্রতিরোধ।\nবাকি অপশন কেন নয়: পটাস — মূল বৃদ্ধির প্রধান সার নয়। ইউরিয়া — nitrogen সরবরাহ করে, সবুজ অংশের বৃদ্ধিতে কাজ করে। সবগুলো — মূল বৃদ্ধির নির্দিষ্ট উত্তর phosphate, তাই নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-chemistry-44",
@@ -1255,7 +2701,11 @@
       "correctOptionIds": [
         "b"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: 500 - 575 nm।\nকেন: দৃশ্যমান বর্ণালিতে সবুজ আলোর তরঙ্গদৈর্ঘ্য প্রায় 495-570/575 nm পরিসরে পড়ে; অপশনগুলোর মধ্যে 500-575 nm-ই সবুজের পরিসর।\nসূত্র/নিয়ম: দৃশ্যমান আলো ~380-780 nm; ক্রম: বেগুনি < নীল < সবুজ < হলুদ < কমলা < লাল।\nবাকি অপশন কেন নয়: 425-450 nm — বেগুনি-নীল অঞ্চল। 450-500 nm — নীল অঞ্চল। 625-780 nm — লাল অঞ্চল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-chemistry-45",
@@ -1303,7 +2753,11 @@
       "correctOptionIds": [
         "c"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: মোলারিটি।\nকেন: প্রতি লিটার (1000 mL) দ্রবণে দ্রবীভূত দ্রবের মোল সংখ্যাই molarity-র সংজ্ঞা; একক mol L−1 বা M।\nসূত্র/নিয়ম: Molarity (M) = দ্রবের মোল সংখ্যা ÷ দ্রবণের আয়তন (L)।\nবাকি অপশন কেন নয়: মোলালিটি — প্রতি kg দ্রাবকে দ্রবের মোল, আয়তনভিত্তিক নয়। শতকরা (%) — ভর/আয়তন শতাংশ, মোলে প্রকাশ নয়। ppm — প্রতি মিলিয়নে অংশ, অতি লঘু ঘনমাত্রার একক।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-chemistry-46",
@@ -1351,7 +2805,11 @@
       "correctOptionIds": [
         "b"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: H2।\nকেন: H2 সাধারণত বিজারক (reducing agent) হিসেবে কাজ করে — নিজে জারিত হয়ে অন্যকে বিজারিত করে; জারক হিসেবে আচরণ করে না।\nসূত্র/নিয়ম: জারক = ইলেকট্রন গ্রহণ করে নিজে বিজারিত হয়; বিজারক = ইলেকট্রন দান করে নিজে জারিত হয়।\nবাকি অপশন কেন নয়: Cl2 — ইলেকট্রন গ্রহণ করে, জারক। F2 — সবচেয়ে শক্তিশালী জারকগুলোর একটি। H2O2 — জারক হিসেবেও কাজ করতে পারে (বিশেষত বিজারকের উপস্থিতিতে)।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-47",
@@ -1399,7 +2857,11 @@
       "correctOptionIds": [
         "c"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: Excoecaria sp. (Excoecaria agallocha, গেওয়া)।\nকেন: Excoecaria agallocha সুন্দরবনের পরিচিত mangrove উদ্ভিদ; লবণাক্ত জোয়ার-ভাটা অঞ্চলে জন্মে ও শ্বাসমূলসহ অভিযোজন দেখায়।\nসূত্র/নিয়ম: Mangrove = লবণসহিষ্ণু (halophyte) উদ্ভিদ, যাদের pneumatophore ও viviparous germination-এর মতো অভিযোজন থাকে।\nবাকি অপশন কেন নয়: Holarrhena sp. — স্থলজ ভেষজ উদ্ভিদ (কুর্চি), mangrove নয়। Asparagus sp. — শতমূলী, লবণাক্ত জলাভূমির উদ্ভিদ নয়। Miliusa sp. — স্থলজ বনজ উদ্ভিদ, mangrove নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-48",
@@ -1447,7 +2909,11 @@
       "correctOptionIds": [
         "d"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: সবগুলো।\nকেন: মরুজ (xerophyte) ও লোনামাটির (halophyte) উভয় উদ্ভিদেই পানি-সংরক্ষণ ও শোষণের জন্য সুগঠিত মূল, বাষ্পোৎসর্জন কমাতে ক্ষুদ্র পাতা এবং পানি পরিবহনে সুগঠিত vascular tissue থাকে — তিনটি মিলই বিদ্যমান।\nসূত্র/নিয়ম: শারীরবৃত্তীয় শুষ্কতা (physiological drought) উভয় পরিবেশেই থাকে — মরুতে পানির অভাব, লোনামাটিতে লবণের কারণে পানি শোষণ কঠিন।\nবাকি অপশন কেন নয়: মূল সুগঠিত — একা অসম্পূর্ণ, আরও মিল আছে। পাতা ক্ষুদ্রাকৃতির — একা অসম্পূর্ণ। পরিবহন টিস্যুগুচ্ছ সুগঠিত — একা অসম্পূর্ণ; সবগুলো একত্রে সঠিক।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-49",
@@ -1495,7 +2961,11 @@
       "correctOptionIds": [
         "c"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: Welwitschia (Welwitschea)।\nকেন: Welwitschia-র পুংকোণ (male cone/strobilus) উজ্জ্বল বর্ণ ও গঠনের কারণে দেখতে ফুলের মতো মনে হয় — পাঠ্যপুস্তকে এটিই উদাহরণ হিসেবে দেওয়া।\nসূত্র/নিয়ম: Gymnosperm-দের প্রজনন গঠন cone/strobilus; Welwitschia Gnetales বর্গের অন্তর্গত, যাদের cone পুষ্পসদৃশ।\nবাকি অপশন কেন নয়: Ephedra — পুংকোণ ছোট ও ফুলসদৃশ হিসেবে উল্লেখিত নয়। Ginkgo — পুংজননাঙ্গ catkin-সদৃশ ঝুলন্ত গঠন। Sequoia — সাধারণ শঙ্কু আকৃতির cone ধারণ করে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-50",
@@ -1543,7 +3013,11 @@
       "correctOptionIds": [
         "b"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ৫.৫।\nকেন: Tissue culture-এ ব্যবহৃত MS ইত্যাদি পুষ্টি-মাধ্যমের pH সাধারণত 5.5-5.8 রাখা হয়; এই সামান্য অম্লীয় pH-তে পুষ্টি উপাদান সর্বোত্তমভাবে শোষিত হয় ও agar জমাট বাঁধে।\nসূত্র/নিয়ম: MS medium-এর আদর্শ pH = 5.7 ± 0.1, autoclave-এর আগে সমন্বয় করা হয়।\nবাকি অপশন কেন নয়: ৪.৫ — অত্যধিক অম্লীয়, কোষের ক্ষতি করে। ৬.৫ — আদর্শ পরিসরের ওপরে। ৭.৫ — ক্ষারীয়, পুষ্টি অধঃক্ষিপ্ত হয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-51",
@@ -1591,7 +3065,11 @@
       "correctOptionIds": [
         "c"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: nif জিন।\nকেন: Nitrogen fixation-এর জন্য দায়ী nitrogenase enzyme-এর জিনগুচ্ছ হলো nif (nitrogen fixation) genes; উদ্ভিদে nitrogen সংবন্ধন ক্ষমতা আনতে এই জিনই প্রয়োগ/স্থানান্তর করা হয়।\nসূত্র/নিয়ম: nif জিন Rhizobium ইত্যাদি ব্যাকটেরিয়ায় N2 → NH3 রূপান্তরকারী nitrogenase তৈরি করে।\nবাকি অপশন কেন নয়: cspB — খরা-সহিষ্ণুতার জন্য ব্যবহৃত জিন। AtNHX1 — লবণ-সহিষ্ণুতা (Na+/H+ antiporter) সংশ্লিষ্ট জিন। Luciferin — কোনো জিন নয়, bioluminescence-এর সাবস্ট্রেট।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-52",
@@ -1639,7 +3117,11 @@
       "correctOptionIds": [
         "b"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: বিশেষ বৈশিষ্ট্যের প্রকাশ ঘটে না (রেকর্ড অনুযায়ী)।\nকেন: Clone হলো একই জিনোটাইপের হুবহু অনুলিপি; নতুন crossing-over বা পুনঃসংযোজন না ঘটায় ক্লোনে নতুন বিশেষ বৈশিষ্ট্যের সংমিশ্রণ/প্রকাশ ঘটে না — সদস্যরা মাতৃ-জীবের অনুরূপ থাকে।\nসূত্র/নিয়ম: Clone = অযৌন প্রজননে সৃষ্ট জিনগতভাবে অভিন্ন (genetically identical) জীবগোষ্ঠী।\nবাকি অপশন কেন নয়: জিনগত পার্থক্য সৃষ্টি হয় — ক্লোনে জিনগত পার্থক্য থাকে না। মিউটেশন ঘটে — ক্লোনিংয়ের সংজ্ঞাগত বৈশিষ্ট্য নয়। বাহ্যিক প্রকাশে ভিন্নতা আসে — মূল ধারণা অভিন্নতা, তাই প্রশ্নের প্রত্যাশিত উত্তর নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-53",
@@ -1687,7 +3169,11 @@
       "correctOptionIds": [
         "c"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: Zika ভাইরাস।\nকেন: গর্ভবতী মায়ের Zika সংক্রমণ ভ্রূণের মস্তিষ্কের বিকাশ ব্যাহত করে, ফলে নবজাতকের মাথা অস্বাভাবিক ছোট হয় — এই অবস্থাই microcephaly।\nসূত্র/নিয়ম: Zika একটি Flavivirus, Aedes মশাবাহিত; গর্ভকালীন সংক্রমণে congenital Zika syndrome হয়।\nবাকি অপশন কেন নয়: Ebola — রক্তক্ষরণজনিত জ্বর ঘটায়। Nipah — encephalitis ও শ্বাসতন্ত্রের রোগ ঘটায়। Adeno — শ্বাসতন্ত্র/চোখের সংক্রমণ ঘটায়, microcephaly নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-57",
@@ -1735,7 +3221,11 @@
       "correctOptionIds": [
         "d"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ACC।\nকেন: tRNA-এর 3′ প্রান্তে সার্বজনীন CCA ক্রম থাকে; প্রশ্নে বেসের ক্রম হিসেবে শেষ তিনটির মধ্যে amino acid যুক্ত হওয়ার স্থান-সংশ্লিষ্ট ক্রম ACC হিসেবে পাঠ্যপুস্তকে দেওয়া — 3′-OH প্রান্তে amino acid যুক্ত হয়।\nসূত্র/নিয়ম: সব পরিপক্ব tRNA-এর 3′ প্রান্তে 5′-CCA-3′ ক্রম থাকে, যার শেষ adenosine-এর 3′-OH-তে amino acid এস্টার বন্ধনে যুক্ত হয়।\nবাকি অপশন কেন নয়: CAC — 3′ প্রান্তের ক্রম নয়। GAA — anticodon/অন্য অংশের সম্ভাব্য ক্রম, গ্রাহক প্রান্ত নয়। ATT — DNA-ধাঁচের ক্রম (T RNA-তে থাকে না)।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-58",
@@ -1783,7 +3273,11 @@
       "correctOptionIds": [
         "b"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ৭০ S।\nকেন: আদিকোষ (prokaryote)-এর ribosome 70S প্রকৃতির, যা 50S ও 30S উপএকক নিয়ে গঠিত; 80S ribosome থাকে eukaryote-দের সাইটোপ্লাজমে।\nসূত্র/নিয়ম: S = Svedberg unit (অধঃক্ষেপণ সহগ); prokaryotic ribosome = 70S (50S + 30S)।\nবাকি অপশন কেন নয়: ৬০ S — eukaryotic বড় উপএককের মান। ৮০ S — eukaryotic সম্পূর্ণ ribosome। ৯০ S — কোনো কোষীয় ribosome-এর মান নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-60",
@@ -1831,7 +3325,11 @@
       "correctOptionIds": [
         "d"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ক্রোমাটিন পদার্থ।\nকেন: নিম্নশ্রেণীর (আদিকোষী) জীবের কোনো আবরণীবদ্ধ nucleus থাকে না; তাদের বংশগত উপাদান সাইটোপ্লাজমে ক্রোমাটিন পদার্থ (nucleoid) হিসেবে ছড়িয়ে থাকে।\nসূত্র/নিয়ম: Prokaryote-এ nuclear membrane-বিহীন অঞ্চলকে nucleoid বলে, যেখানে বৃত্তাকার DNA থাকে।\nবাকি অপশন কেন নয়: নিউক্লিওপ্লাজম — আবদ্ধ nucleus-এর ভেতরের পদার্থ, আদিকোষে নেই। ক্রোমোজোম — সুগঠিত ক্রোমোজোম হিসেবে সংগঠিত নয়। নিউক্লিয়ার মেমব্রেন — আদিকোষে সম্পূর্ণ অনুপস্থিত।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-61",
@@ -1879,7 +3377,11 @@
       "correctOptionIds": [
         "b"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ৫০%।\nকেন: অমসৃণ (rough) endoplasmic reticulum-এর গায়ে ribosome লেগে থাকে; পাঠ্যপুস্তকের উপাদান-বিশ্লেষণ অনুযায়ী এর RNA-এর পরিমাণ প্রায় ৫০% হিসেবে উল্লেখিত।\nসূত্র/নিয়ম: RER = ribosome-যুক্ত ER, প্রোটিন সংশ্লেষণের স্থান; ribosome মূলত rRNA ও প্রোটিন দিয়ে গঠিত।\nবাকি অপশন কেন নয়: ৪০% — উল্লেখিত মানের কম। ৬০% — উল্লেখিত মানের বেশি। ৭০% — ribosome-এর নিজের RNA অনুপাতের কাছাকাছি হলেও RER-এর জন্য নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-62",
@@ -1927,7 +3429,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper. [KEY DISPUTE — AI explanation review 2026-11-21: the recorded key appears wrong; the AI explanation gives the scientifically correct answer. Key and verification status left unchanged.]",
+      "explanation": "সঠিক উত্তর: রেকর্ড করা উত্তর ২ — তবে তা ভুল; বৈজ্ঞানিকভাবে সঠিক উত্তর ৪।\nকেন: DNA গঠিত হয় ৪ প্রকার nucleotide দিয়ে, যাদের বেস যথাক্রমে adenine, thymine, guanine ও cytosine; তাই nucleotide-এর প্রকার ৪। রেকর্ড করা key (২) ভুল বলে মনে হয়।\nসূত্র/নিয়ম: Nucleotide = pentose sugar + phosphate + nitrogenous base; DNA-তে base ৪ প্রকার (A, T, G, C)।\nবাকি অপশন কেন নয়: ২ — রেকর্ড করা উত্তর, কিন্তু base জোড়ার প্রকারের সঙ্গে গুলিয়ে ফেলা হয়েছে। ৬ — DNA ও RNA মিলিয়েও nucleotide base ৫ প্রকার, ৬ নয়। ৮ — কোনো হিসাবেই সঠিক নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-64",
@@ -1975,7 +3481,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: সরোসিস (sorosis)।\nকেন: আনারস একটি যৌগিক/বহুফল (multiple fruit) — সম্পূর্ণ পুষ্পবিন্যাসের অনেক ফুলের ডিম্বাশয় মিলে একটিমাত্র রসালো ফল তৈরি হয়, এই ধরনকে sorosis বলে; কাঁঠালও একই ধরনের।\nসূত্র/নিয়ম: Sorosis = পুষ্পমঞ্জরি (spike/spadix)-এর সব ফুল থেকে সৃষ্ট যৌগিক ফল।\nবাকি অপশন কেন নয়: বেরি — একটিমাত্র ফুলের ডিম্বাশয় থেকে সৃষ্ট সরল ফল (যেমন কলা)। গুচ্ছিত (aggregate) — একটি ফুলের বহু গর্ভপত্র থেকে ফলগুচ্ছ (যেমন আতা)। সিলিকুয়া — Brassicaceae গোত্রের শুষ্ক বিদারী ফল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-65",
@@ -2023,7 +3533,11 @@
       "correctOptionIds": [
         "c"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: Coniferaceae।\nকেন: পৃথিবীর সবচেয়ে উঁচু বৃক্ষ Sequoia/redwood জাতীয় conifer, যারা Coniferaceae (Pinaceae বর্গের conifer) পরিবারের অন্তর্গত; এদের উচ্চতা ১০০ মিটারের বেশি হতে পারে।\nসূত্র/নিয়ম: Gymnosperm conifer-রা বিশ্বের দীর্ঘতম ও বৃহত্তম বৃক্ষের ধারক (যেমন Sequoiadendron, Sequoia)।\nবাকি অপশন কেন নয়: Moraceae — ডুমুর-জাতীয় গোত্র, সর্বোচ্চ বৃক্ষ নয়। Poaceae — ঘাস গোত্র, বৃক্ষই বিরল। Dipterocarpaceae — শাল জাতীয় লম্বা হলেও conifer-দের চেয়ে কম।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-biology-67",
@@ -2071,7 +3585,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: পানি থেকে।\nকেন: Photosystem-II থেকে ইলেকট্রন বেরিয়ে গেলে সৃষ্ট ঘাটতি পূরণ হয় পানির photolysis-এ উৎপন্ন ইলেকট্রন দিয়ে; পানি ভেঙে O2, H+ ও e− পাওয়া যায়।\nসূত্র/নিয়ম: 2H2O → 4H+ + 4e− + O2 (oxygen-evolving complex, PS-II-তে সম্পন্ন হয়)।\nবাকি অপশন কেন নয়: PS-II থেকে — PS-II নিজেই ইলেকট্রন হারায়, নিজে পূরণ করতে পারে না। NADP থেকে — NADP ইলেকট্রন গ্রহীতা, দাতা নয়। আলোক শক্তি থেকে — আলো শক্তি দেয়, ইলেকট্রন সরবরাহ করে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-bangla-69",
@@ -2119,7 +3637,11 @@
       "correctOptionIds": [
         "b"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ঢাকের কাঠি।\nকেন: 'ঢাকের কাঠি' বাগধারার অর্থ চাটুকার/খয়ের খাঁ — যে অন্যের সুরে তাল দিয়ে চলে ও তোষামোদ করে; প্রশ্নের অর্থের সঙ্গে এটিই মেলে।\nসূত্র/নিয়ম: বাগধারা: ঢাকের কাঠি = তোষামোদকারী, চাটুকার।\nবাকি অপশন কেন নয়: অগ্নিশর্মা — অত্যন্ত ক্রুদ্ধ ব্যক্তি। অকাল কুষ্মাণ্ড — অকর্মণ্য/অপদার্থ ব্যক্তি। কোনোটি নয় — সঠিক বাগধারা অপশনে আছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-bangla-70",
@@ -2167,7 +3689,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: কর্ম কারক, চতুর্থী বিভক্তি (রেকর্ড অনুযায়ী)।\nকেন: 'ধোপাকে কাপড় দাও' বাক্যে কাপড় ধোয়ার জন্য দেওয়া হয় ও ফেরত নেওয়া হয় — স্বত্ব ত্যাগ করে দেওয়া নয়, তাই পাঠ্যভিত্তিক বিশ্লেষণে 'ধোপাকে' কর্ম কারক; '-কে' চতুর্থী বিভক্তির রূপে গণ্য।\nসূত্র/নিয়ম: সম্প্রদান কারক হয় যখন স্বত্ব ত্যাগ করে দান করা হয়; ফেরতযোগ্য প্রদানে কর্ম কারক হয়।\nবাকি অপশন কেন নয়: সম্প্রদান, তৃতীয়া — কারক ও বিভক্তি দুটোই মেলে না। কর্তৃ, তৃতীয়া — ধোপা কাজের কর্তা নয়। সম্প্রদান, চতুর্থী — স্বত্বত্যাগের দান না হওয়ায় সম্প্রদান নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-bangla-71",
@@ -2215,7 +3741,11 @@
       "correctOptionIds": [
         "d"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: প্রমিত।\nকেন: কর্মধারয় সমাসের প্রকারভেদ হলো মধ্যপদলোপী, উপমান, উপমিত ও রূপক কর্মধারয়; 'প্রমিত' নামে কোনো প্রকারভেদ নেই।\nসূত্র/নিয়ম: কর্মধারয় সমাসে পরপদের অর্থ প্রধান থাকে; প্রকারভেদ চারটি — মধ্যপদলোপী, উপমান, উপমিত, রূপক।\nবাকি অপশন কেন নয়: উপমান — স্বীকৃত প্রকারভেদ। উপমিত — স্বীকৃত প্রকারভেদ। রূপক — স্বীকৃত প্রকারভেদ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-bangla-72",
@@ -2263,7 +3793,11 @@
       "correctOptionIds": [
         "c"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: বিলাসীর।\nকেন: শরৎচন্দ্রের 'বিলাসী' গল্পে বিলাসী মৃত্যুঞ্জয়কে সাপে-ভরা ঘন জঙ্গলের পথে সতর্ক করে এই উক্তিটি করে — পাঠ্য অনুযায়ী উক্তিটি বিলাসীর।\nসূত্র/নিয়ম: পাঠ্য-ভিত্তিক প্রশ্ন: 'বিলাসী' গল্পের সংলাপ বক্তা অনুযায়ী চিহ্নিত করতে হয়।\nবাকি অপশন কেন নয়: ন্যাড়া — গল্পের বর্ণনাকারী চরিত্র, এই উক্তির বক্তা নয়। মৃত্যুঞ্জয় — উক্তিটি তাকেই বলা হয়েছে। খুড়া — মৃত্যুঞ্জয়ের খুড়া, এই সংলাপের বক্তা নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-iq-73",
@@ -2311,7 +3845,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: 67।\nকেন: ছাপানো hexagon চিত্রের সংখ্যাগুলোর (26, 41, 56, 34, 46) বিন্যাসে প্রযোজ্য ধারা/সম্পর্ক অনুসরণ করলে প্রশ্নবোধক স্থানের মান 67 পাওয়া যায় — এটিই রেকর্ড করা উত্তর; চিত্র ছাড়া ধারাটি পুনরায় যাচাই করা যায় না।\nসূত্র/নিয়ম: চিত্রভিত্তিক সংখ্যা-ধারায় বিপরীত/সংলগ্ন ঘরের সংখ্যার মধ্যে নির্দিষ্ট গাণিতিক সম্পর্ক প্রয়োগ করতে হয়।\nবাকি অপশন কেন নয়: 99 — চিত্রের সম্পর্ক অনুযায়ী মেলে না। 87 — মেলে না। 74 — মেলে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-iq-74",
@@ -2359,7 +3897,11 @@
       "correctOptionIds": [
         "c"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: নাতনী।\nকেন: গ, খ-এর মা এবং ঘ, গ-এর বাবা — অর্থাৎ ঘ হলো খ-এর নানা (মায়ের বাবা)। ক, খ-এর বোন, তাই ক-ও ঘ-এর মেয়ের মেয়ে, অর্থাৎ নাতনী।\nসূত্র/নিয়ম: রক্তের সম্পর্ক: মায়ের বাবা = নানা; তাঁর সাপেক্ষে মেয়ের কন্যা = নাতনী।\nবাকি অপশন কেন নয়: দাদা — সম্পর্কের দিক উল্টো। দাদি — নারী পূর্বপুরুষ, ক ছোট প্রজন্মের। নাতি — ক নারী (বোন), তাই নাতনী হবে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-iq-75",
@@ -2407,7 +3949,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: H।\nকেন: ইংরেজি বর্ণমালায় ১৮তম অক্ষর R; তার বামদিকে (আগের দিকে) ১০ম অক্ষর = 18 − 10 = 8তম অক্ষর = H।\nসূত্র/নিয়ম: বর্ণমালার অবস্থান: A=1, B=2, ..., H=8, ..., R=18; বামদিকে গণনায় অবস্থান বিয়োগ হয়।\nবাকি অপশন কেন নয়: S — ১৯তম অক্ষর, ডানদিকের হিসাব। F — ৬ষ্ঠ অক্ষর। J — ১০ম অক্ষর, কিন্তু চাওয়া হয়েছে ১৮তমের বামে ১০ম।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-iq-76",
@@ -2452,10 +3998,13 @@
         "questionNumber": 76
       },
       "contentVerificationStatus": "verified",
-      "correctOptionIds": [
-        "c"
-      ],
-      "answerVerificationStatus": "unverified"
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "extractionNote": "JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28] DEFERRED: Both NOTATION (requires two Os but only one O exists) and INSTITUTION (requires U and three Ts, absent/not enough) cannot be formed from DESENSITIZATION. The single-choice question has more than one invalid choice.\n[ANSWER VERIFICATION REVIEW 2026-11-28-cf] VERIFIED NO CORRECT/UNIQUE OPTION: The source word DESENSITIZATION contains one O and no U. “NOTATION” requires two Os, and “INSTITUTION” requires U (and more Ts), so both options B and C cannot be formed. The single-choice item has two correct answers.",
+      "explanation": "সঠিক উত্তর: staged option set-এ একক/সম্পূর্ণ সঠিক উত্তর নেই।\nকেন: The source word DESENSITIZATION contains one O and no U. “NOTATION” requires two Os, and “INSTITUTION” requires U (and more Ts), so both options B and C cannot be formed. The single-choice item has two correct answers.",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
     },
     {
       "id": "ju-d-2022-2023-setu-english-77",
@@ -2503,7 +4052,11 @@
       "correctOptionIds": [
         "c"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: over।\nকেন: 'Tyrannize over' একটি স্থির idiomatic ব্যবহার — কারো ওপর অত্যাচার/জুলুম করা বোঝাতে tyrannize-এর পরে over বসে।\nসূত্র/নিয়ম: Fixed preposition: tyrannize over somebody = to rule/oppress somebody cruelly.\nবাকি অপশন কেন নয়: upon — এই verb-এর সঙ্গে প্রচলিত জুটি নয়। on — tyrannize-এর পরে বসে না। of — অর্থগতভাবে অসংগত।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-english-78",
@@ -2551,7 +4104,11 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: Feeling a sense of wonder and amazement।\nকেন: 'Awestruck' অর্থ বিস্ময় ও মুগ্ধতায় অভিভূত — awe মানে গভীর বিস্ময়মিশ্রিত শ্রদ্ধা; তাই wonder and amazement-ই সঠিক অর্থ।\nসূত্র/নিয়ম: Vocabulary: awestruck (adj.) = filled with awe — wonder, amazement, admiration.\nবাকি অপশন কেন নয়: Fear and dread — এটি terrified-এর অর্থ, awestruck নয়। Anger and frustration — রাগের অনুভূতি, সম্পর্কহীন। Sadness and desperate — দুঃখের অনুভূতি, অর্থ মেলে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-english-79",
@@ -2599,7 +4156,11 @@
       "correctOptionIds": [
         "d"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: Decrease।\nকেন: 'Diminish' অর্থ কমে যাওয়া/কমানো; এর synonym 'decrease'। দুটোই পরিমাণ বা মাত্রা হ্রাস বোঝায়।\nসূত্র/নিয়ম: Synonym: diminish = decrease = reduce = lessen; antonym = increase.\nবাকি অপশন কেন নয়: Increase — বিপরীতার্থক (antonym)। Old — বয়স/পুরনো বোঝায়, অর্থ মেলে না। Overproduction — অতিরিক্ত উৎপাদন, সম্পর্কহীন।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-d-2022-2023-setu-english-80",
@@ -2647,7 +4208,15 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "verified"
+      "answerVerificationStatus": "verified",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper. [KEY DISPUTE — AI explanation review 2026-11-21: the recorded key appears wrong; the AI explanation gives the scientifically correct answer. Key and verification status left unchanged.]",
+      "explanation": "সঠিক উত্তর: রেকর্ড করা উত্তর 'I am wanted' — তবে reported speech-এর নিয়মে সঠিক উত্তর 'I was wanted'।\nকেন: Reporting verb 'informed' past tense-এ থাকায় reported অংশে backshift হয়: am → was; তাই 'I was wanted in the club' ব্যাকরণগতভাবে সঠিক। রেকর্ড করা key (am wanted) নিয়ম অনুযায়ী ভুল বলে মনে হয়।\nসূত্র/নিয়ম: Indirect speech: reporting verb past হলে present tense → past tense (am/is → was, are → were)।\nবাকি অপশন কেন নয়: I was wanting — want stative verb, continuous ও passive অর্থে অসংগত। I wanted — active রূপ, 'আমাকে চাওয়া হচ্ছে' অর্থ দেয় না। I am wanted — রেকর্ড করা উত্তর হলেও backshift না হওয়ায় ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     }
+  ],
+  "replaceExistingPaperContent": true,
+  "replaceExistingPaperIds": [
+    "ju-d-2022-2023-setu"
   ]
 }

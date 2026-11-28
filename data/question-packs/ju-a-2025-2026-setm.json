@@ -1,0 +1,4143 @@
+{
+  "schemaVersion": 1,
+  "batch": {
+    "id": "batch-ju-a-2025-2026-setm",
+    "category": "varsity",
+    "description": "JU Science full collection — FINAL increment Part A (2026-11-22). New pack: JU A Unit 2025-2026 Set M, collected fresh from Lokkho (full content, no login) and cross-checked against Chorcha keys (eye-button reveal). Statuses follow the two-source option-TEXT agreement standard. JU publishes no past papers, so no status here is verified against an original paper.",
+    "sourceDocumentIds": [
+      "src-ju-a-2025-2026-setm-lokkho",
+      "src-ju-a-2025-2026-setm-chorcha"
+    ]
+  },
+  "sourceDocuments": [
+    {
+      "id": "src-ju-a-2025-2026-setm-lokkho",
+      "filename": "lokkho-2025-2026-a-setm.tsv",
+      "title": "Lokkho — JU A Unit 2025-2026 Set M (full content + click-revealed keys)",
+      "sha256": "a4624d31e1c90d2ef13d27f1ad443b33c47a0b56bc54f038072e9dcd5ed38bac",
+      "sourceType": "structured-data",
+      "notes": "Collected 2026-11-21/22 via browser, no login. Source page: https://lokkho.org/ju-a-2025-2026-ju2025-setm-mcq. Four columns: position, full stem, options joined by ' | ', correct option TEXT (green highlight after clicking). Explanations on Lokkho are login-locked and were not collected."
+    },
+    {
+      "id": "src-ju-a-2025-2026-setm-chorcha",
+      "filename": "chorcha-2025-2026-a-setm.keys.tsv",
+      "title": "Chorcha — JU A Unit 2025-2026 Set M (eye-button keys)",
+      "sha256": "e7083429cbd497682a7e79716dcdf3b2e33f524f651abe8040ac49e4566f6365",
+      "sourceType": "structured-data",
+      "notes": "Collected 2026-11-21/22 via browser (signed in as the collection account; eye-button reveal only — the 5/day explanation quota was not used). Source page: https://chorcha.net/read/IP543pcUcow8cERy. Three columns: position, stem snippet, correct option TEXT."
+    }
+  ],
+  "institutions": [
+    {
+      "id": "ju",
+      "code": "JU",
+      "name": "Jahangirnagar University"
+    }
+  ],
+  "papers": [
+    {
+      "id": "ju-a-2025-2026-setm",
+      "institutionId": "ju",
+      "category": "varsity",
+      "year": 2026,
+      "academicSession": "2025-2026",
+      "unit": "A",
+      "title": "JU A Unit 2025-2026 — Set M (Lokkho/Chorcha collection)"
+    }
+  ],
+  "examRules": [
+    {
+      "id": "rule-ju-a-2025-2026-setm",
+      "paperId": "ju-a-2025-2026-setm",
+      "verificationStatus": "unconfigured",
+      "sourceDocumentIds": [
+        "src-ju-a-2025-2026-setm-lokkho"
+      ],
+      "sourceNote": "Set size and timing as displayed on the Lokkho set page; not confirmed against an official JU circular — left unconfigured."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ju-a-2025-2026-setm-english-01",
+      "text": "What does the idiom/phrase \"Bed of roses\" mean?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pleasant",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Hardship",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Inconvenient",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Restless",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 1,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 1
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: Pleasant।\nকেন: \"Bed of roses\" একটি idiom, যার অর্থ গোলাপের বিছানার মতো আরামদায়ক ও সুখকর অবস্থা বা সহজ জীবন। তাই এর অর্থ Pleasant-এর সঙ্গে মিলে যায়।\nসূত্র/নিয়ম: Idiom: bed of roses = a comfortable, pleasant situation.\nবাকি অপশন কেন নয়: Hardship মানে কষ্ট, যা বিপরীত অর্থ; Inconvenient মানে অসুবিধাজনক, তাও নেতিবাচক; Restless মানে অস্থির, এই idiom-এর অর্থ নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-english-02",
+      "text": "Which of the following is a synonym of \"Mammoth\"?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enlarge",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Mouthful",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Tiny",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Huge",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 2,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 2
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: Huge।\nকেন: Mammoth শব্দের অর্থ বিশাল বা অতিকায় (মূলত বিলুপ্ত বিশাল হাতির নাম থেকে এসেছে)। Huge-ও অর্থ বিশাল, তাই এটিই synonym।\nসূত্র/নিয়ম: Vocabulary: mammoth (adjective) = huge, enormous.\nবাকি অপশন কেন নয়: Enlarge একটি verb, অর্থ বড় করা; Mouthful মানে এক মুখভর্তি পরিমাণ; Tiny মানে ক্ষুদ্র, যা বিপরীত অর্থ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-bangla-01",
+      "text": "কোনটি অব্যয়ীভাব সমাস নয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Bangla",
+      "options": [
+        {
+          "id": "a",
+          "text": "অনুধাবন",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "আনত",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "অকাতর",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "আমরণ",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 3,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 3
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: অকাতর।\nকেন: অনুধাবন, আনত ও আমরণ শব্দে পূর্বপদ অব্যয় (অনু, আ) প্রধান এবং সমস্তপদ অব্যয়ের অর্থ বহন করে, তাই এগুলো অব্যয়ীভাব সমাস। কিন্তু অকাতর = ন কাতর, এখানে নঞ্ (না-বাচক) পূর্বপদ হওয়ায় এটি নঞ্ তৎপুরুষ সমাস।\nসূত্র/নিয়ম: অব্যয়ীভাব সমাসে পূর্বপদ অব্যয় এবং তার অর্থই প্রধান; নঞ্-পূর্বপদ হলে নঞ্ তৎপুরুষ হয়।\nবাকি অপশন কেন নয়: অনুধাবন (অনু+ধাবন), আনত (আ+নত) ও আমরণ (আ+মরণ) — তিনটিতেই অব্যয় পূর্বপদ প্রধান, তাই এগুলো অব্যয়ীভাব সমাস, প্রশ্নে 'নয়' চাওয়া হয়েছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-bangla-02",
+      "text": "নিচের কোন বানানটি শুদ্ধ?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Bangla",
+      "options": [
+        {
+          "id": "a",
+          "text": "উত্তোলিত",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "আয়ত্তাধীন",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "কেবলমাত্র",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "সমৃদ্ধশালী",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 4,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 4
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: উত্তোলিত।\nকেন: 'উত্তোলিত' শব্দটি উদ্‌+তোলিত গঠনে শুদ্ধভাবে লেখা হয়। বাকি শব্দগুলোর বানানে প্রচলিত ভুল রয়েছে।\nসূত্র/নিয়ম: বাংলা বানানরীতি অনুযায়ী শুদ্ধ রূপ: উত্তোলিত; 'আয়ত্তাধীন' নয়, শুদ্ধ 'আয়ত্তাধীন'-এর পরিবর্তে প্রমিত রূপ নিয়ে বিভ্রান্তি থাকলেও 'কেবলমাত্র' ও 'সমৃদ্ধশালী' অশুদ্ধ।\nবাকি অপশন কেন নয়: আয়ত্তাধীন অশুদ্ধ বানান; কেবলমাত্র লেখা হয় না, 'কেবল' ও 'মাত্র' পৃথক শব্দ; সমৃদ্ধশালী অশুদ্ধ, শুদ্ধ রূপ 'সমৃদ্ধিশালী'।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-bangla-03",
+      "text": "\"কাকভূশুণ্ডি\" বাগধারাটির অর্থ কী?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Bangla",
+      "options": [
+        {
+          "id": "a",
+          "text": "ক্ষণজীবী",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "দীর্ঘজীবী",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "শ্রমজীবী",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "শ্রমবিমুখ",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 5,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 5
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: দীর্ঘজীবী।\nকেন: 'কাকভূশুণ্ডি' পুরাণকথিত এক কাকের নাম, যে বহু যুগ ধরে বেঁচে আছে বলে কথিত। তাই বাগধারাটি দীর্ঘজীবী ব্যক্তি বোঝাতে ব্যবহৃত হয়।\nসূত্র/নিয়ম: বাগধারা: কাকভূশুণ্ডি = দীর্ঘজীবী লোক।\nবাকি অপশন কেন নয়: ক্ষণজীবী মানে স্বল্পায়ু, বিপরীত অর্থ; শ্রমজীবী মানে শ্রম করে জীবিকা নির্বাহকারী; শ্রমবিমুখ মানে কাজে অনিচ্ছুক — কোনোটিই এই বাগধারার অর্থ নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-ict-01",
+      "text": "ওয়েবসাইটকে আকর্ষণীয় ও সুন্দরভাবে উপস্থাপন করার জন্য কী ব্যবহার করা হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "ICT",
+      "options": [
+        {
+          "id": "a",
+          "text": "HTML",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "CSS",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "JAVA",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "PHP",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 6,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 6
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: CSS।\nকেন: HTML দিয়ে ওয়েবপেজের কাঠামো তৈরি হয়, কিন্তু পেজকে রঙ, ফন্ট, লেআউট দিয়ে আকর্ষণীয় ও সুন্দরভাবে সাজানোর কাজটি CSS (Cascading Style Sheets) করে। তাই উপস্থাপনার জন্য CSS ব্যবহৃত হয়।\nসূত্র/নিয়ম: HTML = structure, CSS = presentation/style, JavaScript/PHP = behaviour ও server-side logic।\nবাকি অপশন কেন নয়: HTML শুধু কাঠামো দেয়, স্টাইল নয়; JAVA সাধারণ programming language, ওয়েব ডিজাইনের স্টাইলিং টুল নয়; PHP server-side scripting, উপস্থাপনার জন্য নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-ict-02",
+      "text": "স্মার্ট ফ্রিজ কীসের উদাহরণ?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "ICT",
+      "options": [
+        {
+          "id": "a",
+          "text": "IoT",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "GPS",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Bioinformatics",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Nanotechnology",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 7,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 7
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: IoT।\nকেন: স্মার্ট ফ্রিজ ইন্টারনেটের সঙ্গে সংযুক্ত থেকে তথ্য আদান-প্রদান ও স্বয়ংক্রিয় নিয়ন্ত্রণ করতে পারে। ইন্টারনেট-সংযুক্ত দৈনন্দিন যন্ত্রপাতির এই ধারণাই Internet of Things (IoT)।\nসূত্র/নিয়ম: IoT = internet-connected smart devices that sense, communicate and act.\nবাকি অপশন কেন নয়: GPS শুধু অবস্থান নির্ণয়ের প্রযুক্তি; Bioinformatics জীববিজ্ঞান ও ডেটার সমন্বিত শাখা; Nanotechnology ন্যানো-স্কেলের প্রযুক্তি — কোনোটিই স্মার্ট ফ্রিজের শ্রেণি নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-ict-03",
+      "text": "x=4 এবং y=10 হলে x % y এর মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "ICT",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.25",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2.5",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "4",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 8,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 8
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 4।\nকেন: % হলো modulus operator, যা ভাগশেষ দেয়। 4 কে 10 দিয়ে ভাগ করলে ভাগফল 0 এবং ভাগশেষ 4 থাকে, তাই 4 % 10 = 4।\nসূত্র/নিয়ম: a % b = a − b×⌊a/b⌋; এখানে 4 − 10×0 = 4।\nবাকি অপশন কেন নয়: 0.25 হলো 4/10-এর আসন্ন ভগ্নাংশ রূপ নয় বরং 1/4; 2.5 ও 2 কোনোভাবেই এই ভাগের ভাগশেষ নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-ict-04",
+      "text": "কোন পদ্ধতিতে ডেটার গোপনীয়তা রক্ষা করা হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "ICT",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data sorting",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Data query",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Data subscription",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Data encryption",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 9,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 9
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: Data encryption।\nকেন: Encryption-এ ডেটাকে নির্দিষ্ট key/অ্যালগরিদম দিয়ে অপাঠ্য রূপে (ciphertext) রূপান্তর করা হয়, যাতে অনুমোদিত ব্যক্তি ছাড়া কেউ তা পড়তে না পারে। এভাবেই ডেটার গোপনীয়তা রক্ষা পায়।\nসূত্র/নিয়ম: Encryption: plaintext → ciphertext; সঠিক key ছাড়া decryption সম্ভব নয়।\nবাকি অপশন কেন নয়: Data sorting ডেটা সাজায়, গোপন করে না; Data query ডেটা খুঁজে বের করে; Data subscription ডেটা সরবরাহের ব্যবস্থা — কোনোটিই গোপনীয়তা রক্ষার পদ্ধতি নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-ict-05",
+      "text": "Y=AB+ĀB, এখানে A=0, B=1 হলে Y=?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "ICT",
+      "options": [
+        {
+          "id": "a",
+          "text": "0",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "1",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 10,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 10
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 1।\nকেন: A=0 হলে Ā=1। Y = AB + ĀB = (0×1) + (1×1) = 0 + 1 = 1। সাধারণভাবেও Y = B(A+Ā) = B = 1 পাওয়া যায়।\nসূত্র/নিয়ম: Boolean algebra: A+Ā=1, তাই AB+ĀB = B।\nবাকি অপশন কেন নয়: 0 পেতে হলে দুটি পদই 0 হতে হতো, কিন্তু ĀB=1; 2 বুলিয়ান আউটপুটে সম্ভব নয়; 'কোনোটিই নয়' ভুল, কারণ 1 অপশনে আছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-ict-06",
+      "text": "Cache Memory (ক্যাশ মেমোরি) হিসেবে নিচের কোনটি ব্যবহৃত হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "ICT",
+      "options": [
+        {
+          "id": "a",
+          "text": "ফ্লিপ-ফ্লপ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "রেজিস্টার",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "কাউন্টার",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "গেট",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 11,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 11
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: ফ্লিপ-ফ্লপ।\nকেন: Cache memory তৈরি হয় SRAM দিয়ে, আর SRAM-এর প্রতিটি bit-cell একেকটি flip-flop ভিত্তিক সার্কিট দিয়ে গঠিত, যা বিদ্যুৎ থাকা পর্যন্ত ডেটা ধরে রাখে। তাই cache memory-তে ফ্লিপ-ফ্লপ ব্যবহৃত হয়।\nসূত্র/নিয়ম: SRAM cell = flip-flop based; DRAM cell = capacitor based; cache memory সাধারণত SRAM।\nবাকি অপশন কেন নয়: রেজিস্টার CPU-এর ভেতরের ক্ষুদ্র ধারণক্ষম storage, cache হিসেবে ব্যবহৃত হয় না; কাউন্টার pulse গণনা করে; গেট logic operation করে, memory হিসেবে নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-ict-07",
+      "text": "নিচের কোনটি Wi-Fi Standard?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "ICT",
+      "options": [
+        {
+          "id": "a",
+          "text": "IEEE 802.15",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "IEEE 802.11",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "IEEE 802.16",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "IEEE 802.20",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 12,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 12
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: IEEE 802.11।\nকেন: Wi-Fi প্রযুক্তির আন্তর্জাতিক মান নির্ধারণ করে IEEE 802.11 স্ট্যান্ডার্ড পরিবার (যেমন 802.11a/b/g/n/ac/ax)। তাই Wi-Fi Standard হলো 802.11।\nসূত্র/নিয়ম: IEEE 802.11 = WLAN/Wi-Fi; 802.15 = WPAN (Bluetooth), 802.16 = WiMAX।\nবাকি অপশন কেন নয়: IEEE 802.15 Bluetooth-এর মতো স্বল্প-দূরত্বের WPAN-এর জন্য; IEEE 802.16 WiMAX-এর জন্য; IEEE 802.20 mobile broadband-এর জন্য — কোনোটিই Wi-Fi নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-ict-08",
+      "text": "ইন্টারনেটের মাধ্যমে কাজের সুযোগ তৈরি করাকে কী বলে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "ICT",
+      "options": [
+        {
+          "id": "a",
+          "text": "E-leaning",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "E-commerce",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "E-marketing",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Outsourcing",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 13,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 13
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: Outsourcing।\nকেন: ইন্টারনেটের মাধ্যমে দেশ-বিদেশের ক্লায়েন্টের কাজ অনলাইনে করে আয়ের সুযোগ তৈরি করাকেই outsourcing (অনলাইনভিত্তিক কাজের ক্ষেত্রে freelancing-ও বলা হয়)। প্রশ্নে কাজের সুযোগ তৈরির কথা বলা হয়েছে, যা outsourcing-এর সংজ্ঞা।\nসূত্র/নিয়ম: Outsourcing = ইন্টারনেটের মাধ্যমে বাইরের প্রতিষ্ঠান/ক্লায়েন্টের কাজ সম্পাদন করে আয়।\nবাকি অপশন কেন নয়: E-learning অনলাইনে শিক্ষা; E-commerce অনলাইনে কেনাবেচা; E-marketing অনলাইনে প্রচার — কোনোটিই কাজের সুযোগ তৈরির নাম নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-01",
+      "text": "বৃষ্টি উলম্বভাবে নিচে 3 ms^-1 বেগে পড়ছে। বাতাস উত্তর থেকে দক্ষিণে √3 ms^-1 বেগে বইছে। ছাতা উলম্ব দিকের সাথে কত কোণে ধরে চলতে হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "30°",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "45°",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "60°",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "120°",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 14,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 14
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 30°।\nকেন: বৃষ্টি উলম্বভাবে 3 ms⁻¹ বেগে পড়ছে এবং বাতাস অনুভূমিকভাবে √3 ms⁻¹ বেগে বইছে, ফলে বৃষ্টির লব্ধি বেগ উলম্বের সঙ্গে কোণ করে পড়ে। ছাতা লব্ধি বেগের দিক বরাবর ধরতে হবে, যেখানে tanθ = √3/3 = 1/√3, অর্থাৎ θ = 30°।\nসূত্র/নিয়ম: tanθ = v_বাতাস / v_বৃষ্টি = √3/3 ⇒ θ = 30°।\nবাকি অপশন কেন নয়: 45° হতো দুই বেগ সমান হলে; 60° হতো অনুপাত √3 হলে; 120° উলম্বের সঙ্গে স্থূলকোণ, এই পরিস্থিতিতে প্রযোজ্য নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-02",
+      "text": "2 kg ভরের একটি বস্তুকে 1 cm দীর্ঘ একটি দড়ির এক প্রান্তে বেঁধে অপর প্রান্তে হাত দিয়ে ধরে বস্তুটিকে প্রতি সেকেন্ডে 1 rads^-1 সুষম কৌণিক বেগে ঘোরানো হচ্ছে। বস্তুটির উপর অভিকেন্দ্র বল কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "80 N",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "8π^2 N",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "2π^2 N",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "252.4 N",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 15,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 15
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Key from Lokkho only (no Chorcha key for this question) — single source, answer unverified. [KEY DISPUTE — AI explanation review 2026-11-22: the recorded key appears wrong; the AI explanation gives the scientifically correct answer. Key and verification status left unchanged.]\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Independent calculation confirms none of the four supplied options is valid; encode explicit no_correct_option disposition.",
+      "explanation": "সঠিক উত্তর: 80 N।\nকেন: প্রতি সেকেন্ডে একবার ঘূর্ণনের ক্ষেত্রে কৌণিক বেগ ω = 2π rad s⁻¹ এবং ব্যাসার্ধ প্রায় 1 m ধরলে অভিকেন্দ্র বল F = mrω² = 2×1×(2π)² = 8π² ≈ 79 N ≈ 80 N। উল্লেখ্য, 8π² N অপশনটিও একই মান নির্দেশ করে, তাই দুটি অপশনই সমতুল্য।\nসূত্র/নিয়ম: অভিকেন্দ্র বল F = mrω² = mv²/r।\nবাকি অপশন কেন নয়: 2π² N অনেক কম; 252.4 N এই হিসাবের প্রায় তিনগুণ বেশি; তবে 8π² N অপশনটি 80 N-এরই গাণিতিক রূপ, ফলে প্রশ্নটিতে দুটি সমমান অপশন রয়েছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-03",
+      "text": "সরলরেখায় সমত্বরণে চলমান বস্তুর গতিরসূত্র কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "v=u+ft",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "s=ut-(1/2)ft^2",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "v^2=u^2-2fs",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "v=u-ft",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 16,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 16
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: v=u+ft।\nকেন: সমত্বরণে (ত্বরণ f ধ্রুবক) চলমান বস্তুর শেষ বেগ আদি বেগ ও ত্বরণ×সময়ের যোগফল। তাই v = u + ft-ই সঠিক গতিসূত্র।\nসূত্র/নিয়ম: সমত্বরণের সূত্রসমূহ: v = u + ft, s = ut + ½ft², v² = u² + 2fs।\nবাকি অপশন কেন নয়: s=ut−½ft²-তে চিহ্ন ভুল (মন্দনের ক্ষেত্র ছাড়া); v²=u²−2fs-তেও চিহ্ন ভুল; v=u−ft সমত্বরণের নয়, সমমন্দনের সূত্র।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-04",
+      "text": "একটি গ্রহাণুর কক্ষপথে অর্ধবৃত্তাকার দৈর্ঘ্য 3.5 জ্যোতির্বিদ্যার একক, এর আবর্তন কাল কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "6.5 বছর",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "7 বছর",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "11.2 বছর",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "17.5 বছর",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 17,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 17
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 6.5 বছর।\nকেন: গ্রহাণুটির কক্ষপথের অর্ধ-মুখ্য অক্ষ a = 3.5 AU। কেপলারের তৃতীয় সূত্র অনুযায়ী T² = a³, তাই T = √(3.5³) = √42.875 ≈ 6.55 ≈ 6.5 বছর।\nসূত্র/নিয়ম: কেপলারের তৃতীয় সূত্র: T² ∝ a³; AU ও বছরে T = a^(3/2)।\nবাকি অপশন কেন নয়: 7 বছর আসন্ন হলেও সঠিক মান 6.5-এর কাছাকাছি নয় যথেষ্ট নয়; 11.2 ও 17.5 বছর পেতে হলে a অনেক বড় হতে হতো।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-05",
+      "text": "একটি স্প্রিং 10 m দৈর্ঘ্য থেকে 6 m দৈর্ঘ্যে সংকুচিত করা হলে কাজের পরিমাণ কত? (স্প্রিং এর ধ্রুবক 2.5 Nm^-1)",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "25 J",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "20 Nm",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "24 J",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "16 Nm",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 18,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 18
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Key from Lokkho only (no Chorcha key for this question) — single source, answer unverified. [KEY DISPUTE — AI explanation review 2026-11-22: the recorded key appears wrong; the AI explanation gives the scientifically correct answer. Key and verification status left unchanged.]\n[ANSWER VERIFICATION CONTINUATION 2026-11-27] Spring compression is 4m; work stored is 1/2 kx²=1/2·2.5·16=20J=20N·m (B).",
+      "explanation": "সঠিক উত্তর: 20 Nm।\nকেন: স্প্রিংটিকে 10 m থেকে 6 m দৈর্ঘ্যে আনা মানে সংকোচন Δx = 4 m। সংকোচনে কৃতকাজ স্প্রিংয়ে সঞ্চিত স্থিতিশক্তির সমান: W = ½k(Δx)² = ½×2.5×4² = 20 J = 20 Nm। রেকর্ড করা 25 J কোনো সঠিক হিসাব থেকে পাওয়া যায় না।\nসূত্র/নিয়ম: স্প্রিংয়ের স্থিতিশক্তি U = ½kx², যেখানে x = সাম্যাবস্থা থেকে সরণ/সংকোচন।\nবাকি অপশন কেন নয়: 25 J ভুল হিসাবের ফল; 24 J ও 16 Nm — কোনোটিই ½k(Δx)² সূত্রে পাওয়া যায় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-06",
+      "text": "একটি তরঙ্গের সমীকরণ y=0.5sin(100t-0.4x+π/2); x=0 বিন্দুতে t=0 সময়ে কণার দশা নির্ণয় কর।",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "π/2",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "π",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "3π/2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 19,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 19
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 0.94) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: π/2।\nকেন: তরঙ্গ সমীকরণ y = 0.5 sin(100t − 0.4x + π/2)-এ কণার দশা হলো sin-এর আর্গুমেন্ট (100t − 0.4x + π/2)। x = 0 ও t = 0 বসালে দশা = π/2।\nসূত্র/নিয়ম: দশা φ = ωt − kx + φ₀; এখানে প্রাথমিক দশা φ₀ = π/2।\nবাকি অপশন কেন নয়: π বা 3π/2 পেতে হলে t বা x-এর মান ভিন্ন হতে হতো; 'কোনোটিই নয়' ভুল, কারণ π/2 অপশনে আছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-07",
+      "text": "2×10^-4 m^2 প্রস্থচ্ছেদের ক্ষেত্রফল বিশিষ্ট একটি ইস্পাতের তারে কত বল প্রয়োগ করলে এর দৈর্ঘ্য দ্বিগুণ হবে? ইস্পাতের ইয়ং-এর গুণাঙ্ক Y=2×10^11 Nm^-2",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "8×10^5 N",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2×10^7 N",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "5×10^6 N",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "4×10^7 N",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 20,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 20
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 0.96) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 4×10^7 N।\nকেন: দৈর্ঘ্য দ্বিগুণ মানে প্রসারণ ΔL = L, অর্থাৎ বিকৃতি ΔL/L = 1। ইয়ং-এর গুণাঙ্ক Y = (F/A)/(ΔL/L) থেকে F = YA×1 = 2×10¹¹ × 2×10⁻⁴ = 4×10⁷ N।\nসূত্র/নিয়ম: Y = FL/(AΔL) ⇒ F = YA(ΔL/L)।\nবাকি অপশন কেন নয়: 8×10⁵, 2×10⁷ ও 5×10⁶ N — কোনোটিই YA-এর গুণফলের সঙ্গে মেলে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-08",
+      "text": "একটি স্প্রিংকে এমনভাবে কাটা হলো যেন l1:l2=2:1। এদের স্প্রিং ধ্রুবকের অনুপাত কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "2:1",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "4:1",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1:4",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "1:2",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 21,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 21
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 1:2।\nকেন: স্প্রিং ধ্রুবক দৈর্ঘ্যের ব্যস্তানুপাতিক, k ∝ 1/l। l₁:l₂ = 2:1 হলে k₁:k₂ = 1/l₁ : 1/l₂ = 1:2। অর্থাৎ ছোট টুকরোটির ধ্রুবক বড় হয়।\nসূত্র/নিয়ম: একই স্প্রিংয়ের অংশের জন্য k×l = ধ্রুবক।\nবাকি অপশন কেন নয়: 2:1 দৈর্ঘ্যের অনুপাতকে সরাসরি নেওয়ার ভুল; 4:1 ও 1:4 বর্গের অনুপাত, এখানে প্রযোজ্য নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-09",
+      "text": "একটি বাসায় 250 W টিভি 1 h চলে এবং একটি 2000 W ওভেন 15 min চললে কোনটি সঠিক?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "টিভির শক্তি =2× ওভেনের শক্তি",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ওভেনের শক্তি =2× টিভির শক্তি",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "টিভির শক্তি =4× ওভেনের শক্তি",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ওভেনের শক্তি =4× টিভির শক্তি",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 22,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 22
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: ওভেনের শক্তি =2× টিভির শক্তি।\nকেন: টিভির ব্যবহৃত শক্তি = 250 W × 1 h = 250 Wh। ওভেনের শক্তি = 2000 W × 0.25 h = 500 Wh। 500 = 2×250, তাই ওভেনের শক্তি টিভির দ্বিগুণ।\nসূত্র/নিয়ম: শক্তি E = P×t।\nবাকি অপশন কেন নয়: টিভির শক্তি বেশি হওয়ার দাবিগুলো (প্রথম ও তৃতীয়) হিসাবের বিপরীত; চারগুণ হওয়ার দাবিটিও ভুল, অনুপাত ঠিক 2।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-10",
+      "text": "পৃথিবীকে R=6400 km ব্যাসার্ধের একটি গোলক ধরলে ভূপৃষ্ঠ হতে h উচ্চতায় অভিকর্ষীয় ত্বরণের মান ভূপৃষ্ঠের অভিকর্ষীয় ত্বরণের মানের 1/64 অংশ হবে। h এর মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "h=7R",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "h=8R",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "h=10R",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "h=16R",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 23,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 23
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: h=7R।\nকেন: h উচ্চতায় g' = g[R/(R+h)]²। g'/g = 1/64 বসালে [R/(R+h)]² = 1/64 ⇒ R/(R+h) = 1/8 ⇒ R+h = 8R ⇒ h = 7R।\nসূত্র/নিয়ম: g' = GM/(R+h)² = g[R/(R+h)]²।\nবাকি অপশন কেন নয়: h=8R হলে অনুপাত 1/81 হতো; h=10R হলে 1/121; h=16R হলে 1/289 — কোনোটিই 1/64 নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-11",
+      "text": "স্থির চাপে মোলার আপেক্ষিক তাপ Cp=5R/2, স্থির আয়তনে মোলার আপেক্ষিক তাপ কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "R/2",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2/R",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "3R/2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "7R/2",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 24,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 24
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 3R/2।\nকেন: মেয়ারের সম্পর্ক অনুযায়ী Cp − Cv = R। Cp = 5R/2 হলে Cv = 5R/2 − R = 3R/2।\nসূত্র/নিয়ম: Cp − Cv = R (প্রতি মোলে)।\nবাকি অপশন কেন নয়: R/2 পেতে Cp−Cv = 2R হতে হতো; 2/R মাত্রাগতভাবেই ভুল; 7R/2 হলো Cp + R, বিয়োগ নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-12",
+      "text": "একই উপাদানের দুটি রোধকের রোধ সমান এবং তাদের দৈর্ঘ্যের অনুপাত 4 : 1। তাদের ব্যাসের অনুপাত কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 : 2",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2 : 1",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1 : 4",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "4 : 1",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 25,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 25
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 2 : 1।\nকেন: R = ρL/A এবং একই উপাদান ও সমান রোধ হলে A ∝ L। দৈর্ঘ্যের অনুপাত 4:1 হলে প্রস্থচ্ছেদের অনুপাতও 4:1, আর ব্যাস ক্ষেত্রফলের বর্গমূলের সমানুপাতিক বলে ব্যাসের অনুপাত = √4:√1 = 2:1।\nসূত্র/নিয়ম: R = ρL/A, A = πd²/4 ⇒ d ∝ √A ∝ √L (R ধ্রুবক হলে)।\nবাকি অপশন কেন নয়: 1:2 অনুপাতটি উল্টো; 1:4 ও 4:1 ক্ষেত্রফলের অনুপাত, ব্যাসের নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-13",
+      "text": "একটি বিশেষ ধরনের পানি ও বিশেষ ধরনের কাচের প্রতিসরাঙ্ক যথাক্রমে 1.2 এবং 1.8 হলে, ঐ কাচে আলোর বেগ কত? (বিশেষ ধরনের পানিতে আলোর বেগ 2.4×10^8 ms^-1)",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.6×10^8 ms^-1",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "0.9×10^8 ms^-1",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1.5×10^8 ms^-1",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "1.6×10^8 ms^-1",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 26,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 26
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 1.6×10^8 ms^-1।\nকেন: পানিতে আলোর বেগ থেকে শূন্যে আলোর বেগ c = n_পানি × v_পানি = 1.2 × 2.4×10⁸ = 2.88×10⁸ ms⁻¹। কাচে বেগ v = c/n_কাচ = 2.88×10⁸/1.8 = 1.6×10⁸ ms⁻¹।\nসূত্র/নিয়ম: প্রতিসরাঙ্ক n = c/v ⇒ v = c/n।\nবাকি অপশন কেন নয়: 3.6×10⁸ শূন্যে আলোর বেগের চেয়েও বেশি, অসম্ভব; 0.9×10⁸ ও 1.5×10⁸ সঠিক ভাগফল নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-14",
+      "text": "নিউট্রনের ভর ইলেকট্রনের ভরের x/y গুণ, ইলেকট্রনের কম্পটন তরঙ্গদৈর্ঘ্য নিউট্রনের কম্পটন তরঙ্গদৈর্ঘ্যের কত গুণ?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "x/y",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "y/x",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "x^2/y",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "y^2/x^2",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 27,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 27
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: x/y।\nকেন: কম্পটন তরঙ্গদৈর্ঘ্য λc = h/(mc), অর্থাৎ ভরের ব্যস্তানুপাতিক। নিউট্রনের ভর ইলেকট্রনের ভরের x/y গুণ হলে নিউট্রনের তরঙ্গদৈর্ঘ্য ইলেকট্রনের y/x গুণ হবে, সুতরাং ইলেকট্রনের তরঙ্গদৈর্ঘ্য নিউট্রনের x/y গুণ।\nসূত্র/নিয়ম: λc = h/(mc) ⇒ λ ∝ 1/m।\nবাকি অপশন কেন নয়: y/x হলো বিপরীত অনুপাত (নিউট্রনেরটি ইলেকট্রনের সাপেক্ষে); x²/y ও y²/x²-তে বর্গের সম্পর্ক নেই।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-15",
+      "text": "একটি বৃত্তাকার কুণ্ডলীর ব্যাসার্ধ দ্বিগুণ করা হলো, N এবং I অপরিবর্তিত থাকলে কেন্দ্রের চৌম্বক ক্ষেত্র কতগুণ হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "দ্বিগুণ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "অর্ধেক",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "চারগুণ",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "π/4 গুণ",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 28,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 28
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: অর্ধেক।\nকেন: বৃত্তাকার কুণ্ডলীর কেন্দ্রে চৌম্বক ক্ষেত্র B = μ₀NI/(2r), অর্থাৎ ব্যাসার্ধের ব্যস্তানুপাতিক। N ও I অপরিবর্তিত রেখে r দ্বিগুণ করলে B অর্ধেক হয়ে যায়।\nসূত্র/নিয়ম: B = μ₀NI/(2r) ⇒ B ∝ 1/r।\nবাকি অপশন কেন নয়: দ্বিগুণ বা চারগুণ হতে হলে B ব্যাসার্ধের সমানুপাতিক হতে হতো; π/4 গুণ এই সূত্র থেকে আসে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-16",
+      "text": "একটি AC বর্তনীর প্রবাহমাত্রার শীর্ষমান 16 A। প্রবাহমাত্রার গড় বর্গের বর্গমূল মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 A",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "8 A",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "11.3 A",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "14.14 A",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 29,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 29
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 11.3 A।\nকেন: AC প্রবাহের rms মান শীর্ষমানের 1/√2 গুণ। Irms = 16/√2 = 16/1.414 ≈ 11.31 ≈ 11.3 A।\nসূত্র/নিয়ম: Irms = I₀/√2 ≈ 0.707×I₀।\nবাকি অপশন কেন নয়: 4 A ও 8 A অনেক কম; 14.14 A হলো 16/√2 নয়, বরং প্রায় 20/√2-এর মান।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-17",
+      "text": "মহাবিশ্বের গড় ঘনত্ব সংকট ঘনত্বের কম হলে, এর আকৃতি কেমন হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "সমতল",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "রুদ্ধ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "উন্মুক্ত",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "দ্বিখাকার",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 30,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 30
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: উন্মুক্ত।\nকেন: মহাবিশ্বের গড় ঘনত্ব সংকট ঘনত্বের (critical density) চেয়ে কম হলে মহাকর্ষ প্রসারণ থামাতে পারে না এবং জ্যামিতি হয় ঋণাত্মক বক্রতার উন্মুক্ত (hyperbolic) প্রকৃতির। ফলে মহাবিশ্ব চিরকাল প্রসারিত হতে থাকে।\nসূত্র/নিয়ম: ρ > ρc ⇒ রুদ্ধ (closed); ρ = ρc ⇒ সমতল (flat); ρ < ρc ⇒ উন্মুক্ত (open)।\nবাকি অপশন কেন নয়: সমতল হয় ঘনত্ব সংকট ঘনত্বের সমান হলে; রুদ্ধ হয় ঘনত্ব বেশি হলে; 'দ্বিখাকার' মহাজাগতিক আকৃতির কোনো শ্রেণি নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-18",
+      "text": "কোনো একটি পরমাণুর প্রথম কক্ষপথের শক্তি −16 eV হলে তার দ্বিতীয় কক্ষপথের শক্তি কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "-1",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "-32",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "-8",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "-4",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 31,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 31
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: -4।\nকেন: বোর মডেলে কক্ষপথের শক্তি En = E₁/n²। প্রথম কক্ষপথের শক্তি −16 eV হলে দ্বিতীয় কক্ষপথে (n=2) E₂ = −16/4 = −4 eV।\nসূত্র/নিয়ম: En = E₁/n²; হাইড্রোজেনের ক্ষেত্রে En = −13.6/n² eV।\nবাকি অপশন কেন নয়: −1 হতো n=4 হলে; −32 দ্বিগুণ, দিকটাই ভুল; −8 হলো অর্ধেক, কিন্তু শক্তি n² অনুযায়ী কমে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-19",
+      "text": "টেলিভিশনের রিমোট কন্ট্রোলে কোন ধরনের তরঙ্গ ব্যবহার করা হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "Infrared",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Microwave",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "X-ray",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Radio wave",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 32,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 32
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: Infrared।\nকেন: টেলিভিশনের রিমোট কন্ট্রোল সাধারণত infrared (IR) LED দিয়ে অদৃশ্য অবলোহিত সংকেত পাঠায়, যা টিভির IR receiver গ্রহণ করে। এটি স্বল্প দূরত্বে নিরাপদ ও সস্তা পদ্ধতি।\nসূত্র/নিয়ম: IR তরঙ্গদৈর্ঘ্য প্রায় 700 nm – 1 mm; রিমোটে সাধারণত ~940 nm IR ব্যবহৃত হয়।\nবাকি অপশন কেন নয়: Microwave রান্না ও যোগাযোগে ব্যবহৃত হয়, রিমোটে নয়; X-ray আয়নাইজিং ও ক্ষতিকর; Radio wave কিছু আধুনিক রিমোটে থাকলেও প্রচলিত রিমোটের মানক উত্তর infrared।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-20",
+      "text": "লেন্সের সামনে খুব কাছাকাছি আঙুল রেখে অপরদিক থেকে দেখলে যদি আঙুলের সোজা ও বিবর্ধিত বিম্ব গঠিত হয় তবে লেন্সটি কোন প্রকারের?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "উত্তল লেন্স",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "অবতল লেন্স",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "সমতল লেন্স",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "সবগুলোই সঠিক",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 33,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 33
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: উত্তল লেন্স।\nকেন: বস্তুকে উত্তল লেন্সের ফোকাস দূরত্বের ভেতরে খুব কাছে রাখলে সোজা (সমশীর্ষ), বিবর্ধিত ও অসদ বিম্ব গঠিত হয় — এটিই বিবর্ধক কাচের নীতি। আঙুলকে বড় দেখানোর ঘটনাটি ঠিক এর সঙ্গে মেলে।\nসূত্র/নিয়ম: উত্তল লেন্সে বস্তু f-এর ভেতরে থাকলে বিম্ব সোজা, বিবর্ধিত ও অসদ হয়; অবতল লেন্সে বিম্ব সবসময় খর্বিত হয়।\nবাকি অপশন কেন নয়: অবতল লেন্স খর্বিত বিম্ব দেয়; সমতল লেন্সে বিবর্ধন হয় না; তাই 'সবগুলোই সঠিক' ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-21",
+      "text": "একটি মহাশূন্যযান কত দ্রুত ভ্রমণ করলে, মহাশূন্যে 1 দিন অতিবাহিত হলে, পৃথিবীতে 2 দিন অতিবাহিত হওয়ার সমান হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "(√3/2)c ms^-1",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "(2/√3)c ms^-1",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "2c ms^-1",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "(1/2)c ms^-1",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 34,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 34
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Chorcha key text \"√3/2 c\" did not resolve to an option of this question; Lokkho key kept, answer unverified (single usable source).\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bt] The moving-clock interval is half the Earth-frame interval, so γ=Δt/Δτ=2. Then v/c=√(1−1/γ²)=√3/2, option A.",
+      "explanation": "সঠিক উত্তর: (√3/2)c ms^-1।\nকেন: সময় প্রসারণে পৃথিবীর সময় Δt = γΔt₀। Δt = 2 দিন ও Δt₀ = 1 দিন হলে γ = 2। γ = 1/√(1−v²/c²) = 2 থেকে v²/c² = 3/4, অর্থাৎ v = (√3/2)c।\nসূত্র/নিয়ম: Δt = Δt₀/√(1−v²/c²)।\nবাকি অপশন কেন নয়: (2/√3)c ও 2c আলোর বেগের চেয়ে বেশি, অসম্ভব; (1/2)c হলে γ = 1.15, অনুপাত 2 হতো না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-physics-22",
+      "text": "দুইটি চার্জের মধ্যে বিকর্ষণ বল 400 N। চার্জ দুইটির মধ্যবর্তী দূরত্ব দ্বিগুণ করলে বল কত হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "20 N",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "200 N",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "100 N",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "10 N",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 35,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 35
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 100 N।\nকেন: কুলম্বের সূত্রে বল দূরত্বের বর্গের ব্যস্তানুপাতিক। দূরত্ব দ্বিগুণ করলে বল আগের 1/4 গুণ হয়: 400/4 = 100 N।\nসূত্র/নিয়ম: F = kq₁q₂/r² ⇒ F ∝ 1/r²।\nবাকি অপশন কেন নয়: 200 N হতো বল অর্ধেক হলে (শুধু ব্যস্তানুপাতিক ধরে ভুল হিসাব); 20 N ও 10 N অত্যধিক কম।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-01",
+      "text": "কোনটি চার্লসের সূত্র নির্দেশ করে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "P∝1/V (constant T)",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "V∝1/T (constant P)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "P∝1/T (constant V)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "V∝T (constant P)",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 36,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 36
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: V∝T (constant P)।\nকেন: চার্লসের সূত্রে স্থির চাপে নির্দিষ্ট ভরের গ্যাসের আয়তন পরম তাপমাত্রার (Kelvin) সমানুপাতিক। তাই V ∝ T (স্থির P-তে) সম্পর্কটিই চার্লসের সূত্র।\nসূত্র/নিয়ম: চার্লসের সূত্র: V₁/T₁ = V₂/T₂ (স্থির P); বয়েলের সূত্র: P ∝ 1/V (স্থির T)।\nবাকি অপশন কেন নয়: P∝1/V বয়েলের সূত্র; V∝1/T ব্যস্ত সম্পর্ক, ভুল; P∝1/T স্থির আয়তনে চাপের সূত্রেরও সঠিক রূপ নয় (সেখানে P∝T)।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-02",
+      "text": "কোন অ্যাসিডটির বিয়োজন ধ্রুবকের মান সবচেয়ে বেশি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "HNO3",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "HNO2",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "H2SO4",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "HClO4",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 37,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 37
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: HClO4।\nকেন: পারক্লোরিক অ্যাসিড (HClO4) পরিচিত শক্তিশালী অ্যাসিডগুলোর মধ্যে সবচেয়ে শক্তিশালী; এটি পানিতে প্রায় সম্পূর্ণ বিয়োজিত হয়, ফলে এর বিয়োজন ধ্রুবক Ka সবচেয়ে বেশি। Cl-এর কেন্দ্রীয় পরমাণুর উচ্চ জারণ অবস্থা ও অ্যানায়নের resonance স্থিতিশীলতা এর কারণ।\nসূত্র/নিয়ম: অ্যাসিডের শক্তির ক্রম (প্রায়): HClO4 > H2SO4 (প্রথম বিয়োজন) > HNO3 > HNO2 (দুর্বল)।\nবাকি অপশন কেন নয়: HNO3 শক্তিশালী হলেও HClO4-এর চেয়ে কম; H2SO4-এর দ্বিতীয় বিয়োজন আংশিক; HNO2 দুর্বল অ্যাসিড, Ka অনেক ছোট।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-03",
+      "text": "কোনটি সাধারণত খাদ্য সংরক্ষণে প্রাকৃতিক প্রিজারভেটিভ হিসেবে ধরা হয় না?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "বেনজোয়িক অ্যাসিড",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "চিনি",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "লবণ",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "সাইট্রিক অ্যাসিড",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 38,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 38
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: বেনজোয়িক অ্যাসিড।\nকেন: চিনি, লবণ ও সাইট্রিক অ্যাসিড ঐতিহ্যগতভাবে প্রাকৃতিক উপায়ে খাদ্য সংরক্ষণে ব্যবহৃত হয়ে আসছে (আসমোটিক চাপ ও অম্লতা দ্বারা)। বেনজোয়িক অ্যাসিড সাধারণত কৃত্রিমভাবে প্রস্তুত রাসায়নিক প্রিজারভেটিভ হিসেবে ব্যবহৃত হয়, তাই একে প্রাকৃতিক প্রিজারভেটিভ ধরা হয় না।\nসূত্র/নিয়ম: প্রাকৃতিক প্রিজারভেটিভ: লবণ, চিনি, ভিনেগার, সাইট্রিক অ্যাসিড; কৃত্রিম: বেনজোয়েট, সরবেট ইত্যাদি।\nবাকি অপশন কেন নয়: চিনি ও লবণ পানি শোষণ করে অণুজীবের বৃদ্ধি রোধ করে; সাইট্রিক অ্যাসিড ফলজাত প্রাকৃতিক অ্যাসিড — তিনটিই প্রাকৃতিক প্রিজারভেটিভ হিসেবে গণ্য।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-04",
+      "text": "একটি পরমাণুতে যেকোনো ইলেকট্রনের জন্য কোন অরবিটাল সেটটি সম্ভব নয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1,0,0,±1/2)",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "(3,1,-1,±1/2)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "(2,2,-2,±1/2)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "(3,2,-2,±1/2)",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 39,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 39
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: (2,2,-2,±1/2)।\nকেন: কোয়ান্টাম সংখ্যার সেটে (n, l, m, s) থাকলে l-এর মান অবশ্যই 0 থেকে n−1 পর্যন্ত হতে হয়। n=2 হলে l সর্বোচ্চ 1 হতে পারে, কিন্তু এখানে l=2 দেওয়া আছে, যা অসম্ভব।\nসূত্র/নিয়ম: 0 ≤ l ≤ n−1; −l ≤ m ≤ +l; s = ±1/2।\nবাকি অপশন কেন নয়: (1,0,0,±1/2)-তে l=0 < 1, বৈধ; (3,1,−1,±1/2)-তে l=1, m=−1 বৈধ; (3,2,−2,±1/2)-তে l=2, m=−2 বৈধ — সবগুলোই সম্ভব।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-05",
+      "text": "কোনটিতে আয়নিক ও সমযোজী উভয় ধরনের বন্ধনই বিদ্যমান?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "BaCO3",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "MgCl2",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "CH4",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "NH4+",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 40,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 40
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: BaCO3।\nকেন: BaCO3-তে Ba²⁺ ও CO3²⁻ আয়নের মধ্যে আয়নিক বন্ধন আছে, আবার কার্বনেট আয়নের ভেতরে C ও O পরমাণুর মধ্যে সমযোজী বন্ধন আছে। তাই এতে উভয় ধরনের বন্ধনই বিদ্যমান।\nসূত্র/নিয়ম: বহুপরমাণুক আয়নযুক্ত লবণে আয়নসমূহের মধ্যে আয়নিক ও আয়নের অভ্যন্তরে সমযোজী বন্ধন থাকে।\nবাকি অপশন কেন নয়: MgCl2 শুধু আয়নিক; CH4 শুধু সমযোজী; NH4+ আয়নের ভেতরে শুধু সমযোজী (ও সন্নিবেশ) বন্ধন, কোনো পৃথক আয়নিক জোড় নেই।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-06",
+      "text": "তড়িৎ রাসায়নিক তুল্যাঙ্ক কোনটির সবচেয়ে বেশি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ag",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Cu",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Fe",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Ca",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 41,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 41
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: Ag।\nকেন: তড়িৎ রাসায়নিক তুল্যাঙ্ক Z = M/(nF), অর্থাৎ তুল্য ভরের সমানুপাতিক। Ag-এর তুল্য ভর = 108/1 = 108, যা Cu (63.5/2≈31.8), Fe (56/2=28 বা 56/3) ও Ca (40/2=20)-এর চেয়ে অনেক বেশি।\nসূত্র/নিয়ম: ফ্যারাডের প্রথম সূত্র: W = ZQ; Z = M/(n×96500) g/C।\nবাকি অপশন কেন নয়: Cu, Fe ও Ca প্রত্যেকের তুল্য ভর Ag-এর তুল্য ভরের চেয়ে কম, তাই তাদের Z-ও কম।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-07",
+      "text": "কোন ধরনের অরবিটাল অধিক্রমণের ফলে সিগমা (σ) ও পাই (π) দুই ধরনের বন্ধনই গঠন হতে পারে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "s-s",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "sp-s",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "p-p",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "sp^2-s",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 42,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 42
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: p-p।\nকেন: দুটি p অরবিটাল অক্ষ বরাবর মুখোমুখি (head-on) অধিক্রমণে σ বন্ধন এবং পাশাপাশি (sideways) অধিক্রমণে π বন্ধন গঠন করতে পারে। তাই p-p অধিক্রমণেই দুই ধরনের বন্ধন সম্ভব।\nসূত্র/নিয়ম: σ বন্ধন = অক্ষীয় অধিক্রমণ (s-s, s-p, p-p); π বন্ধন = পার্শ্বীয় অধিক্রমণ (শুধু p-p)।\nবাকি অপশন কেন নয়: s-s অধিক্রমণে শুধু σ হয়, s গোলকীয় বলে π হয় না; sp-s ও sp²-s অধিক্রমণেও শুধু σ বন্ধন গঠিত হয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-08",
+      "text": "একটি মৌলের পরমাণুর ইলেকট্রন বিন্যাস 1s^2 2s^2 2p^6 3s^2 3p^2 দেওয়া আছে। আধুনিক পর্যায় সারণিতে মৌলটির অবস্থান নির্ধারণ করো।",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "পর্যায় 3, গ্রুপ 14",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "পর্যায় 3, গ্রুপ 4",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "পর্যায় 4, গ্রুপ 14",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "পর্যায় 4, গ্রুপ 4",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 43,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 43
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 0.97) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: পর্যায় 3, গ্রুপ 14।\nকেন: ইলেকট্রন বিন্যাস 1s²2s²2p⁶3s²3p²-এ সর্বোচ্চ প্রধান কোয়ান্টাম সংখ্যা n=3, তাই পর্যায় 3। শেষ ইলেকট্রন p উপস্তরে গেছে এবং যোজ্যতা ইলেকট্রন = 2+2 = 4, তাই p-ব্লকের গ্রুপ = 10+4 = 14 (মৌলটি সিলিকন, Si)।\nসূত্র/নিয়ম: পর্যায় = সর্বোচ্চ n; p-ব্লকে গ্রুপ নম্বর = 10 + যোজ্যতা ইলেকট্রন সংখ্যা।\nবাকি অপশন কেন নয়: গ্রুপ 4 হতো d-ব্লকের ক্ষেত্রে; পর্যায় 4 হতো n=4 হলে — দুটোই এখানে প্রযোজ্য নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-09",
+      "text": "BCl3 অণুতে B পরমাণুর সংকরায়ণ অবস্থা কী?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "sp^2",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "sp^2d",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "sp^3d",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "dp^3",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 44,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 44
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: sp^2।\nকেন: BCl3-তে B পরমাণু তিনটি Cl-এর সঙ্গে তিনটি σ বন্ধন গঠন করে এবং কোনো নিঃসঙ্গ ইলেকট্রন জোড় নেই। তিনটি বন্ধন জোড়ের জন্য তিনটি সংকর অরবিটাল দরকার, অর্থাৎ sp² সংকরায়ণ, এবং অণুটি সমতলীয় ত্রিভুজাকার।\nসূত্র/নিয়ম: সংকরায়ণ = σ বন্ধন জোড় + নিঃসঙ্গ জোড়; 3 হলে sp², 4 হলে sp³।\nবাকি অপশন কেন নয়: sp²d ও sp³d পাঁচ বা ছয়টি অরবিটালের ক্ষেত্রে আসে; dp³ বলে কোনো প্রচলিত সংকরায়ণ B-এর ক্ষেত্রে প্রযোজ্য নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-10",
+      "text": "^16_8O ও ^17_8O আইসোটোপের ক্ষেত্রে নিচের কোনটি সত্য?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "উভয়েরই আধান বিদ্যমান",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "উভয়েরই প্রাকৃতিক আধিক্য সমান",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "উভয়ের ভরই সমান",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "উভয়ই আধান নিরপেক্ষ",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 45,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 45
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 0.89) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: উভয়ই আধান নিরপেক্ষ।\nকেন: ¹⁶₈O ও ¹⁷₈O উভয়ই অক্সিজেনের পরমাণু, যাদের প্রোটন সংখ্যা 8 এবং ইলেকট্রন সংখ্যাও 8। প্রোটন ও ইলেকট্রন সমান হওয়ায় উভয়ই তড়িৎ নিরপেক্ষ; পার্থক্য শুধু নিউট্রন সংখ্যায় (8 বনাম 9)।\nসূত্র/নিয়ম: আইসোটোপ: প্রোটন সংখ্যা সমান, নিউট্রন সংখ্যা ভিন্ন; নিরপেক্ষ পরমাণুতে প্রোটন = ইলেকট্রন।\nবাকি অপশন কেন নয়: পরমাণু দুটি আয়ন নয়, তাই 'আধান বিদ্যমান' ভুল; প্রাকৃতিক আধিক্য সমান নয় (¹⁶O প্রায় 99.76%); ভরও সমান নয় (16 বনাম 17)।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-11",
+      "text": "কোন যৌগটি সরলরৈখিক নয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "CO2",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "BeCl2",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "O2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "H2S",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 46,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 46
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: H2S।\nকেন: H2S-এ কেন্দ্রীয় S পরমাণু sp³ সংকরিত এবং এর দুটি নিঃসঙ্গ ইলেকট্রন জোড় থাকায় অণুর আকৃতি কৌণিক (bent), সরলরৈখিক নয়। তাই এটিই সরলরৈখিক নয়।\nসূত্র/নিয়ম: VSEPR: নিঃসঙ্গ জোড়ের বিকর্ষণে বন্ধন কোণ সংকুচিত হয়; H2S-এর বন্ধন কোণ প্রায় 92°।\nবাকি অপশন কেন নয়: CO2 (sp) ও BeCl2 (sp) সরলরৈখিক; O2 দ্বিপরমাণুক অণু, সংজ্ঞাগতভাবেই সরলরৈখিক।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-12",
+      "text": "তাপোৎপাদী বিক্রিয়ার ক্ষেত্রে কোনটি সত্য?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "বিক্রিয়াটি তাপ শোষণ করবে",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "বিক্রিয়কের গড় স্থিতি শক্তি উৎপাদের গড় স্থিতি শক্তি থেকে কম হবে",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "বিক্রিয়কের গড় স্থিতি শক্তি উৎপাদের গড় স্থিতি শক্তি থেকে বেশি হবে",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "বিক্রিয়কের গড় স্থিতি উৎপাদের গড় স্থিতি শক্তির সমান হবে",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 47,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 47
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: বিক্রিয়কের গড় স্থিতি শক্তি উৎপাদের গড় স্থিতি শক্তি থেকে বেশি হবে।\nকেন: তাপোৎপাদী বিক্রিয়ায় তাপ নির্গত হয়, অর্থাৎ বিক্রিয়কের মোট শক্তি উৎপাদের শক্তির চেয়ে বেশি থাকে এবং অতিরিক্ত অংশ তাপ হিসেবে বেরিয়ে যায়। তাই ΔH ঋণাত্মক হয়।\nসূত্র/নিয়ম: তাপোৎপাদী: ΔH = E_উৎপাদ − E_বিক্রিয়ক < 0।\nবাকি অপশন কেন নয়: তাপ শোষণ তাপশোষী বিক্রিয়ার বৈশিষ্ট্য; বিক্রিয়কের শক্তি কম বা সমান হলে তাপ নির্গত হতে পারত না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-13",
+      "text": "কোনটি নিউক্লিওফাইল?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "BF3",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "NO2+",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "NH3",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "AlCl3",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 48,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 48
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: NH3।\nকেন: NH3-তে N পরমাণুর নিঃসঙ্গ ইলেকট্রন জোড় রয়েছে, যা সে দান করতে পারে। ইলেকট্রন জোড় দাতা প্রজাতিই নিউক্লিওফাইল (Lewis base)।\nসূত্র/নিয়ম: নিউক্লিওফাইল = ইলেকট্রন জোড় দাতা; ইলেকট্রোফাইল = ইলেকট্রন জোড় গ্রহীতা।\nবাকি অপশন কেন নয়: BF3 ও AlCl3 ইলেকট্রন-ঘাটতিযুক্ত Lewis acid, অর্থাৎ ইলেকট্রোফাইল; NO2+ ধনাত্মক আধানযুক্ত শক্তিশালী ইলেকট্রোফাইল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-14",
+      "text": "জৈব যৌগে −COOH মূলক শনাক্ত করতে কোন দ্রবণটি ব্যবহৃত হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "NaOH",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "NaHCO3",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "AgNO3",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "FeCl3",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 49,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 49
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: NaHCO3।\nকেন: কার্বক্সিলিক অ্যাসিড (−COOH) NaHCO3 দ্রবণের সঙ্গে বিক্রিয়া করে CO2 গ্যাসের বুদবুদ (effervescence) তৈরি করে: RCOOH + NaHCO3 → RCOONa + H2O + CO2↑। এই পরীক্ষায় −COOH মূলক শনাক্ত করা হয়।\nসূত্র/নিয়ম: কার্বক্সিলিক অ্যাসিড ফেনলের চেয়ে শক্তিশালী অ্যাসিড বলে NaHCO3-কে বিয়োজিত করতে পারে; ফেনল পারে না।\nবাকি অপশন কেন নয়: NaOH দিয়ে অ্যাসিড-ক্ষার বিক্রিয়া হলেও তা নির্দিষ্ট শনাক্তকরণ নয়; AgNO3 হ্যালাইড শনাক্তে ব্যবহৃত হয়; FeCl3 প্রধানত ফেনল শনাক্তে ব্যবহৃত হয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-15",
+      "text": "কোনটি প্রাইমারি দূষক?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "SO3",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "N2O5",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "NO",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "HNO3",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 50,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 50
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: NO।\nকেন: প্রাইমারি দূষক সরাসরি উৎস থেকে নির্গত হয়। NO (নাইট্রিক অক্সাইড) যানবাহন ও দহন প্রক্রিয়া থেকে সরাসরি বায়ুতে নির্গত হয়, তাই এটি প্রাইমারি দূষক।\nসূত্র/নিয়ম: প্রাইমারি দূষক: CO, NO, SO2, কণিকা পদার্থ; সেকেন্ডারি দূষক: O3, HNO3, PAN ইত্যাদি (বায়ুতে বিক্রিয়ায় সৃষ্ট)।\nবাকি অপশন কেন নয়: SO3 সাধারণত SO2-এর জারণে বায়ুমণ্ডলে তৈরি হয়; N2O5 রাত্রিকালীন বায়ুমণ্ডলীয় বিক্রিয়ায় সৃষ্ট; HNO3 NOx-এর বিক্রিয়ায় সৃষ্ট সেকেন্ডারি দূষক (অ্যাসিড বৃষ্টির উপাদান)।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-16",
+      "text": "আদর্শ গ্যাসের ক্ষেত্রে চাপ, আয়তন ও তাপমাত্রার মধ্যে সম্পর্ক কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "PV=RT",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "PV=nRT",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "PV=KT^-1",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "PV=RT^-1",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 51,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 51
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: PV=nRT।\nকেন: আদর্শ গ্যাস সমীকরণে n মোল গ্যাসের জন্য চাপ, আয়তন ও তাপমাত্রার সম্পর্ক PV = nRT, যেখানে R সার্বজনীন গ্যাস ধ্রুবক। এটিই বয়েল, চার্লস ও অ্যাভোগাড্রোর সূত্রের সম্মিলিত রূপ।\nসূত্র/নিয়ম: PV = nRT; R = 0.0821 L·atm·mol⁻¹·K⁻¹ = 8.314 J·mol⁻¹·K⁻¹।\nবাকি অপশন কেন নয়: PV=RT শুধু 1 মোলের বিশেষ ক্ষেত্র; PV=KT⁻¹ ও PV=RT⁻¹ তাপমাত্রার সঙ্গে ভুল (ব্যস্ত) সম্পর্ক দেখায়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-17",
+      "text": "গ্রাফাইটের ক্ষেত্রে কোন তথ্যটি সত্য নয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "গ্রাফাইটে প্রতিটি কার্বন পরমাণু sp^2 সংকরিত",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "সঞ্চালনশীল ইলেকট্রন থাকায় গ্রাফাইট তড়িৎ পরিবাহী",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "প্রতিটি কার্বন পরমাণু সমযোজী বন্ধন দ্বারা চারটি কার্বন পরমাণুর সাথে যুক্ত",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "গ্রাফাইট কার্বনের একটি অ্যালোট্রোপ",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 52,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 52
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: প্রতিটি কার্বন পরমাণু সমযোজী বন্ধন দ্বারা চারটি কার্বন পরমাণুর সাথে যুক্ত।\nকেন: গ্রাফাইটে প্রতিটি কার্বন sp² সংকরিত হয়ে মাত্র তিনটি কার্বন পরমাণুর সঙ্গে সমযোজী বন্ধনে যুক্ত থাকে; চতুর্থ ইলেকট্রনটি সঞ্চালনশীল π ইলেকট্রন হিসেবে থাকে। চারটি কার্বনের সঙ্গে যুক্ত থাকার বর্ণনাটি হীরার ক্ষেত্রে প্রযোজ্য, গ্রাফাইটের নয়।\nসূত্র/নিয়ম: গ্রাফাইট: sp², স্তরযুক্ত গঠন, প্রতি C তিনটি C-এর সঙ্গে যুক্ত; হীরা: sp³, প্রতি C চারটি C-এর সঙ্গে যুক্ত।\nবাকি অপশন কেন নয়: বাকি তিনটি তথ্যই সত্য — গ্রাফাইটে C sp² সংকরিত, সঞ্চালনশীল ইলেকট্রনের জন্য তড়িৎ পরিবাহী, এবং এটি কার্বনের অ্যালোট্রোপ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-18",
+      "text": "500 mL 0.1 M C6H12O6 প্রস্তুত করতে কত গ্রাম C6H12O6 (180.20 g mol^-1) লাগবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "180.20 g",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "90.10 g",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "18.02 g",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "9.01 g",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 53,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 53
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 0.95) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 9.01 g।\nকেন: প্রয়োজনীয় মোল = মোলারিটি × আয়তন = 0.1 mol/L × 0.500 L = 0.05 mol। ভর = 0.05 × 180.20 = 9.01 g।\nসূত্র/নিয়ম: n = C×V; ভর = n × আণবিক ভর।\nবাকি অপশন কেন নয়: 180.20 g হতো 1 mol নিলে; 90.10 g হতো 0.5 mol নিলে; 18.02 g হতো 0.1 mol নিলে — প্রতিটিতেই আয়তন বা মোলারিটির হিসাব ভুল হয়েছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-19",
+      "text": "WHO-এর মতে, পানীয় জলে আর্সেনিকের গ্রহণযোগ্য মাত্রা কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": ">0.01 mg L^-1",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "0.05 g L^-1",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": ">0.05 mg L^-1",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "0.01 mg L^-1",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 54,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 54
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho's key text matches multiple identical options; the specific keyed option cannot be determined from text — left keyless, no key guessed.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-az] WHO drinking-water guideline value for arsenic is 0.01 mg/L (10 μg/L); option D gives this value.",
+      "explanation": "সঠিক উত্তর: 0.01 mg L^-1 (recorded key নেই — AI-নির্ধারিত)।\nকেন: WHO-এর নির্দেশিকা অনুযায়ী পানীয় জলে আর্সেনিকের সর্বোচ্চ গ্রহণযোগ্য মাত্রা (guideline value) 0.01 mg/L, অর্থাৎ 10 µg/L। তাই এই মানটিই সঠিক।\nসূত্র/নিয়ম: WHO guideline for arsenic in drinking water = 0.01 mg/L (বাংলাদেশের জাতীয় মান 0.05 mg/L, যা WHO মানের চেয়ে ভিন্ন)।\nবাকি অপশন কেন নয়: '>0.01' বা '>0.05' mg/L মাত্রার বেশি বোঝায়, গ্রহণযোগ্য সীমা নয়; 0.05 g/L এককেই হাজার গুণ বেশি ও ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-20",
+      "text": "2,3-ডাইমিথাইলপেনটেন-এ কয়টি 3° কার্বন উপস্থিত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "2",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "4",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "0",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "3",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 55,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 55
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 2।\nকেন: 2,3-ডাইমিথাইলপেনটেনের গঠন CH3−CH(CH3)−CH(CH3)−CH2−CH3। C-2 কার্বনটি আরও তিনটি কার্বনের (C-1, C-3 ও শাখা CH3) সঙ্গে যুক্ত এবং C-3 কার্বনটিও আরও তিনটি কার্বনের (C-2, C-4 ও শাখা CH3) সঙ্গে যুক্ত, তাই দুটিই 3° কার্বন। মোট 3° কার্বন = 2।\nসূত্র/নিয়ম: কার্বনের ডিগ্রি = ওই কার্বনের সঙ্গে সরাসরি যুক্ত অন্য কার্বন পরমাণুর সংখ্যা।\nবাকি অপশন কেন নয়: 4 বা 3 পেতে হলে আরও শাখাযুক্ত কার্বন লাগত; 0 ভুল, কারণ C-2 ও C-3 স্পষ্টতই তৃতীয়-ডিগ্রির।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-21",
+      "text": "ডাউ প্রক্রিয়ায় কোন যৌগটি উৎপন্ন করা হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "বেনজিন",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ক্লোরোবেনজিন",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "টলুইন",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ফেনল",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 56,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 56
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: ফেনল।\nকেন: ডাউ প্রক্রিয়ায় ক্লোরোবেনজিনকে উচ্চ তাপমাত্রা ও চাপে গাঢ় NaOH দ্রবণ দিয়ে আর্দ্রবিশ্লেষণ করে সোডিয়াম ফেনক্সাইড, পরে অ্যাসিডিফিকেশনে ফেনল পাওয়া যায়। অর্থাৎ এই প্রক্রিয়ার উৎপাদই ফেনল।\nসূত্র/নিয়ম: Dow process: C6H5Cl + NaOH (623 K, 300 atm) → C6H5ONa →(H⁺) C6H5OH (phenol)।\nবাকি অপশন কেন নয়: বেনজিন ও টলুইন অন্য প্রক্রিয়ায় পাওয়া যায়; ক্লোরোবেনজিন এই প্রক্রিয়ার বিক্রিয়ক, উৎপাদ নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-22",
+      "text": "Pt, H2/H+ এর সাথে কোনটি অ্যানোড হিসেবে উপযুক্ত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "Zn^2+/Zn",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Ag+/Ag",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Cu^2+/Cu",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Hg^2+/Hg",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 57,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 57
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: Zn^2+/Zn।\nকেন: স্ট্যান্ডার্ড হাইড্রোজেন তড়িৎদ্বারের (Pt, H2/H⁺, E° = 0) সঙ্গে গ্যালভানিক কোষে অ্যানোড হতে হলে ধাতুটির বিজারণ বিভব ঋণাত্মক হতে হয়, যাতে সেটি সহজে জারিত হয়। Zn²⁺/Zn-এর E° = −0.76 V, তাই Zn অ্যানোড হিসেবে উপযুক্ত।\nসূত্র/নিয়ম: অ্যানোডে জারণ ঘটে; E°red ঋণাত্মক ধাতু H⁺ অপেক্ষা শক্তিশালী বিজারক।\nবাকি অপশন কেন নয়: Ag⁺/Ag (+0.80 V), Cu²⁺/Cu (+0.34 V) ও Hg²⁺/Hg (+0.85 V) — সবার বিভব ধনাত্মক, তাই এরা SHE-এর সাপেক্ষে ক্যাথোডের ভূমিকা নেবে, অ্যানোড নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-chemistry-23",
+      "text": "CH3CH=CHCH3 যৌগটি কোন ধরনের সমাণুতা প্রদর্শন করে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "কার্যকরী মূলক",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "জ্যামিতিক",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "আলোক",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "শিকল",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 58,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 58
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: জ্যামিতিক।\nকেন: CH3CH=CHCH3 (বিউট-2-ইন)-এ দ্বিবন্ধনের প্রতিটি কার্বনে দুটি ভিন্ন গ্রুপ (H ও CH3) যুক্ত আছে, ফলে cis ও trans দুটি রূপ সম্ভব। দ্বিবন্ধনের চারদিকে আবদ্ধ ঘূর্ণন না থাকায় এই cis-trans সমাণুতাই জ্যামিতিক সমাণুতা।\nসূত্র/নিয়ম: জ্যামিতিক সমাণুতার শর্ত: C=C-এর প্রতিটি কার্বনে দুটি ভিন্ন পরমাণু/গ্রুপ থাকতে হবে।\nবাকি অপশন কেন নয়: কার্যকরী মূলক সমাণুতায় মূলক বদলায়; আলোক সমাণুতার জন্য কাইরাল কেন্দ্র লাগে, এখানে নেই; শিকল সমাণুতায় কার্বন কাঠামো বদলায় — কোনোটিই এখানে ঘটেনি।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-01",
+      "text": "(1,1) বিন্দু সাপেক্ষে (3,4) বিন্দুর প্রতিবিম্ব কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "(-2,-3)",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "(-1,-2)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "(-3,-4)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "(-2,3]",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 59,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 59
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: (-1,-2)।\nকেন: কোনো বিন্দু (x,y)-এর (a,b) বিন্দু সাপেক্ষে প্রতিবিম্ব (2a−x, 2b−y)। এখানে (2×1−3, 2×1−4) = (−1, −2)। যাচাই: (1,1) হলো (3,4) ও (−1,−2)-এর মধ্যবিন্দু।\nসূত্র/নিয়ম: প্রতিবিম্ব = (2a−x, 2b−y); কেন্দ্রবিন্দু দুই বিন্দুর মধ্যবিন্দু হয়।\nবাকি অপশন কেন নয়: (-2,-3) মধ্যবিন্দু সূত্রে মেলে না; (-3,-4) শুধু চিহ্ন বদলানো, উৎপত্তি সাপেক্ষে প্রতিবিম্ব; (-2,3] সঠিক বিন্দুই নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-02",
+      "text": "f(x)=x/|x| ফাংশনের রেঞ্জ কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "{-1,1}",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "{0,1}",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "[-1,1]",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "(-∞,∞)\\{0}",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 60,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 60
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho's key text matches multiple identical options; the specific keyed option cannot be determined from text — left keyless, no key guessed.\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Independent keyless-question solution: Range of x/|x| is {-1,1}.",
+      "explanation": "সঠিক উত্তর: {-1,1} (recorded key নেই — AI-নির্ধারিত)।\nকেন: x > 0 হলে |x| = x, তাই f(x) = 1; x < 0 হলে |x| = −x, তাই f(x) = −1। x = 0-তে ফাংশনটি অনির্ধারিত। সুতরাং ফাংশনটি মাত্র দুটি মান নেয়: −1 ও 1।\nসূত্র/নিয়ম: sign function: x/|x| = 1 (x>0), −1 (x<0); রেঞ্জ = {−1, 1}।\nবাকি অপশন কেন নয়: {0,1}-তে 0 কখনো পাওয়া যায় না এবং −1 বাদ পড়ে; [-1,1] অবিচ্ছিন্ন ব্যবধি বোঝায়, কিন্তু মাঝের মানগুলো পাওয়া যায় না; (−∞,∞)\\{0} হলো ডোমেইনের মতো, রেঞ্জ নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-03",
+      "text": "A=(2 3; 4 0), B=(8; 4), X=(x; y), AX=B হলে (x,y)= কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "(2,0)",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "(0,2)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "(2,2)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "(1,2)",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 61,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 61
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: (1,2)।\nকেন: AX = B থেকে পাই 2x + 3y = 8 এবং 4x + 0y = 4। দ্বিতীয় সমীকরণ থেকে x = 1; প্রথমটিতে বসালে 2 + 3y = 8, অর্থাৎ y = 2।\nসূত্র/নিয়ম: ম্যাট্রিক্স সমীকরণকে উপাদান অনুযায়ী রৈখিক সমীকরণ জোটে রূপান্তর করে সমাধান।\nবাকি অপশন কেন নয়: (2,0) বসালে প্রথম সমীকরণে 4 ≠ 8; (0,2) বসালে 6 ≠ 8 ও দ্বিতীয়তে 0 ≠ 4; (2,2) বসালে 10 ≠ 8 — কোনোটিই দুটি সমীকরণ সিদ্ধ করে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-04",
+      "text": "x এর সাপেক্ষে x^(e^-x) এর অন্তরজ কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "e^x x^(e^-x -1)(1+x ln x)",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "e^x x^(e^-x -1)(1+x ln x)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "e^-x x^(e^-x -1)(1-x ln x)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "e^-x x^(e^-x -1)(1-x ln x)",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 62,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 62
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho's key text matches multiple identical options; the specific keyed option cannot be determined from text — left keyless, no key guessed.\n[ANSWER VERIFICATION REVIEW 2026-11-28-bg] VERIFIED NO UNIQUE CORRECT OPTION: Logarithmic differentiation gives d/dx[x^(e^(−x))]=e^(−x)x^(e^(−x)−1)(1−x ln x). Options C and D are printed identically with this same expression, so a single answer option cannot be uniquely identified; both C and D are equivalent correct options.",
+      "explanation": "সঠিক উত্তর: প্রদত্ত প্রশ্ন/অপশন থেকে একক সঠিক উত্তর নির্ধারণ করা যায় না।\nকেন: Logarithmic differentiation gives d/dx[x^(e^(−x))]=e^(−x)x^(e^(−x)−1)(1−x ln x). Options C and D are printed identically with this same expression, so a single answer option cannot be uniquely identified; both C and D are equivalent correct options.\nসূত্র/নিয়ম: প্রদত্ত বীজগাণিতিক/ত্রিকোণমিতিক সম্পর্ক সরাসরি সমাধান করা হয়েছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-05",
+      "text": "∫x cos^-1 x dx= কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "(x^2/2)cos^-1 x - (x√(1-x^2))/4 + (1/4)sin^-1 x + C",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "((2x^2-1)/4)cos^-1 x + (x√(1-x^2))/4 + C",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "(2x^2/4)sin^-1 x - (x√(1-x^2))/4 + C",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 63,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 63
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Key from Lokkho only (no Chorcha key for this question) — single source, answer unverified. [KEY DISPUTE — AI explanation review 2026-11-22: the recorded key appears wrong; the AI explanation gives the scientifically correct answer. Key and verification status left unchanged.]\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Independent answer re-solve confirms option A: (x^2/2)cos^-1 x - (x√(1-x^2))/4 + (1/4)sin^-1 x + C।",
+      "explanation": "সঠিক উত্তর: (x^2/2)cos^-1 x - (x√(1-x^2))/4 + (1/4)sin^-1 x + C।\nকেন: অংশ অনুযায়ী যোগজীকরণে (integration by parts) u = cos⁻¹x নিলে ∫x cos⁻¹x dx = (x²/2)cos⁻¹x + ½∫x²/√(1−x²) dx পাওয়া যায়, এবং শেষ যোগজটি সরলীকরণ করলে −(x√(1−x²))/4 + (1/4)sin⁻¹x আসে। এই ফল অন্তরজ করলে মূল ফাংশন x cos⁻¹x ফিরে পাওয়া যায়, যা দিয়ে যাচাই করা যায়। রেকর্ড করা 'কোনোটিই নয়' তাই সঠিক নয়।\nসূত্র/নিয়ম: ∫u dv = uv − ∫v du; ∫x²/√(1−x²) dx-তে x = sinθ প্রতিস্থাপন ব্যবহার্য।\nবাকি অপশন কেন নয়: ((2x²−1)/4)cos⁻¹x + (x√(1−x²))/4 + C-এর দ্বিতীয় পদের চিহ্ন ভুল (সঠিক রূপে ওই পদ ঋণাত্মক হলে তবেই মেলে, এবং তা প্রথম অপশনের সমতুল্য আকারে আসে); sin⁻¹x-ভিত্তিক তৃতীয় অপশনটি অন্তরজ করলে মূল ফাংশন পাওয়া যায় না; 'কোনোটিই নয়' ভুল, কারণ প্রথম অপশনটিই সঠিক।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-06",
+      "text": "ABC ত্রিভুজের শীর্ষবিন্দুগুলো A(2, 0), B(5, 0), C(5, 4) হলে, ত্রিভুজটির ভরকেন্দ্র কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "(4, 4/3)",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "(4/3, 4)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "(6,2)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "(2,6)",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 64,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 64
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: (4, 4/3)।\nকেন: ভরকেন্দ্র (centroid) শীর্ষবিন্দুগুলোর স্থানাঙ্কের গড়। x-স্থানাঙ্ক = (2+5+5)/3 = 4 এবং y-স্থানাঙ্ক = (0+0+4)/3 = 4/3।\nসূত্র/নিয়ম: G = ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3)।\nবাকি অপশন কেন নয়: (4/3, 4)-তে স্থানাঙ্ক দুটি উল্টে গেছে; (6,2) ও (2,6) গড়ের হিসাবের সঙ্গে মেলে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-07",
+      "text": "Fill in the blank : Crystals grow from solutions when ions arrange ____ ordered structures.",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "onto",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "within",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "into",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "between",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 65,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 65
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: into।\nকেন: 'arrange into ordered structures' বাক্যাংশে into ব্যবহার হয়, কারণ আয়নগুলো বিশৃঙ্খল অবস্থা থেকে সুবিন্যস্ত কাঠামোতে রূপান্তরিত/সংগঠিত হচ্ছে — into এই পরিবর্তন ও গঠন বোঝায়। তাই 'ions arrange into ordered structures' ব্যাকরণগত ও অর্থগতভাবে সঠিক।\nসূত্র/নিয়ম: Preposition: arrange into = কোনো কাঠামোতে সংগঠিত হওয়া (transformation বোঝাতে into)।\nবাকি অপশন কেন নয়: onto পৃষ্ঠের উপর স্থাপন বোঝায়; within ভেতরে অবস্থান বোঝায়, গঠন নয়; between দুটি বস্তুর মাঝখান বোঝায় — কোনোটিই এখানে খাপ খায় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-08",
+      "text": "secθ=13/12 হলে cotθ এর মান কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "12/5",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "5/12",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "15/18",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "2/3",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 66,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 66
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 12/5।\nকেন: secθ = 13/12 মানে অতিভুজ/ভূমি = 13/12, তাই লম্ব = √(13²−12²) = 5। cotθ = ভূমি/লম্ব = 12/5।\nসূত্র/নিয়ম: পিথাগোরাসের উপপাদ্য ও cotθ = cosθ/sinθ = ভূমি/লম্ব (5-12-13 ত্রয়ী)।\nবাকি অপশন কেন নয়: 5/12 হলো tanθ-এর মান; 15/18 ও 2/3 এই ত্রিভুজের কোনো বাহুর অনুপাত নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-09",
+      "text": "k এর কোন মানের জন্য x−y=3, 2x−2y=k সমীকরণ জোটের অসংখ্য সমাধান বিদ্যমান?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "-∞<k<∞",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "k≠6",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "k=3/2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "k=6",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 67,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 67
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: k=6।\nকেন: অসংখ্য সমাধানের শর্ত হলো দুটি সমীকরণ একই রেখা নির্দেশ করবে, অর্থাৎ সহগগুলোর অনুপাত সমান হবে: 1/2 = (−1)/(−2) = 3/k। এখান থেকে k = 6। তখন দ্বিতীয় সমীকরণটি প্রথমটির ঠিক দ্বিগুণ হয়।\nসূত্র/নিয়ম: a₁/a₂ = b₁/b₂ = c₁/c₂ হলে অসংখ্য সমাধান থাকে।\nবাকি অপশন কেন নয়: k≠6 হলে হয় কোনো সমাধান থাকবে না (সমান্তরাল) — অসংখ্য নয়; k=3/2 অনুপাত মেলায় না; সব বাস্তব k-এর জন্য অসংখ্য সমাধান সম্ভব নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-10",
+      "text": "tanθ+1=0 হলে θ= কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "(4n-1)π/4; n∈Z",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "(4n+1)π/4; n∈Z",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "(8n-1)π/4; n∈Z",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "(8n+1)π/4; n∈Z",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 68,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 68
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: (4n-1)π/4; n∈Z।\nকেন: tanθ = −1 হলে θ-এর প্রমাণ মান −π/4 (বা 3π/4)। সাধারণ সমাধান θ = nπ − π/4 = (4n−1)π/4, n∈Z।\nসূত্র/নিয়ম: tanθ = tanα হলে θ = nπ + α; এখানে α = −π/4।\nবাকি অপশন কেন নয়: (4n+1)π/4 দিলে tanθ = +1 হয়; 8n-ভিত্তিক অপশন দুটি পর্যায়কাল ভুলভাবে দ্বিগুণ ধরে, tan-এর পর্যায় π, 2π নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-11",
+      "text": "x=5+sinθ এবং y=3+cosθ দ্বারা নির্দেশিত বৃত্তের সমীকরণ কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "x^2+y^2+10x+6y+33=0",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "x^2+y^2+10x-6y+33=0",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "x^2+y^2-10x+6y-33=0",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "x^2+y^2-10x-6y+33=0",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 69,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 69
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: x^2+y^2-10x-6y+33=0।\nকেন: x = 5 + sinθ থেকে sinθ = x − 5 এবং y = 3 + cosθ থেকে cosθ = y − 3। sin²θ + cos²θ = 1 বসালে (x−5)² + (y−3)² = 1, বিস্তার করলে x² + y² − 10x − 6y + 33 = 0। এটি কেন্দ্র (5,3) ও ব্যাসার্ধ 1 বিশিষ্ট বৃত্ত।\nসূত্র/নিয়ম: sin²θ + cos²θ = 1; বৃত্ত: (x−h)² + (y−k)² = r²।\nবাকি অপশন কেন নয়: +10x বা +6y চিহ্নযুক্ত অপশনগুলোতে কেন্দ্রের স্থানাঙ্ক উল্টে যায়; −33 ধ্রুবক পদ বিস্তারের হিসাবের (25+9−1=33) সঙ্গে মেলে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-12",
+      "text": "k এর মান কত হলে (k^2-3)x^2+3kx+3k+1=0 সমীকরণের মূলদ্বয় পরস্পর উল্টো হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "-4",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "1",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "4",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 70,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 70
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 0.92) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 4।\nকেন: মূলদ্বয় পরস্পর উল্টো (reciprocal) হলে তাদের গুণফল 1 হয়। গুণফল = c/a = (3k+1)/(k²−3) = 1 দিলে k² − 3 = 3k + 1, অর্থাৎ k² − 3k − 4 = 0, যার সমাধান k = 4 বা k = −1। অপশনগুলোর মধ্যে শুধু 4 আছে।\nসূত্র/নিয়ম: দ্বিঘাত সমীকরণে মূলদ্বয়ের গুণফল = c/a; উল্টো মূলের শর্ত গুণফল = 1।\nবাকি অপশন কেন নয়: −4 বা 3 বসালে গুণফল 1 হয় না; 1 বসালে c/a অনির্ধারিত/ভিন্ন মান দেয় — কোনোটিই শর্ত পূরণ করে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-13",
+      "text": "n(n−1)(n−2)…(n−9) কে বিন্যাস সূত্রে প্রকাশ করলে কী হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "^nC_8",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "^nC_9",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "^nC_10",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "^nP_10",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 71,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 71
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: ^nP_10।\nকেন: n(n−1)(n−2)…(n−9) গুণফলে মোট 10টি পদ পরপর কমতে থাকে। এটি nটি বস্তু থেকে 10টি নিয়ে বিন্যাসের সংখ্যা, অর্থাৎ ⁿP₁₀ = n!/(n−10)!।\nসূত্র/নিয়ম: ⁿP_r = n(n−1)…(n−r+1) (মোট rটি পদ)।\nবাকি অপশন কেন নয়: ⁿC₈, ⁿC₉, ⁿC₁₀ সমাবেশ (combination) নির্দেশ করে, যেখানে ভাগ করা হয় r! দিয়ে — এই গুণফলে তা নেই।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-14",
+      "text": "x এর সাপেক্ষে sin^2(2lnx) এর অন্তরজ কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "2sin(4lnx)/x",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2sin^2(2lnx)/x",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "8lnx sin^2(8lnx)/x",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 72,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 72
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Key from Lokkho only (no Chorcha key for this question) — single source, answer unverified.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-ca] d/dx[sin²(2lnx)]=2sin(2lnx)cos(2lnx)×(2/x)=2sin(4lnx)/x, option A.",
+      "explanation": "সঠিক উত্তর: 2sin(4lnx)/x।\nকেন: d/dx[sin²(2lnx)] = 2sin(2lnx)·cos(2lnx)·(2/x)। 2sinA·cosA = sin2A সূত্রে এটি = (2/x)·sin(4lnx)।\nসূত্র/নিয়ম: Chain rule ও 2sinA cosA = sin2A; d/dx(lnx) = 1/x।\nবাকি অপশন কেন নয়: 2sin²(2lnx)/x-তে cos গুণকটি বাদ পড়েছে; তৃতীয় অপশনটির সহগ ও আর্গুমেন্ট দুটোই ভুল; 'কোনোটিই নয়' ভুল, কারণ প্রথম অপশনটিই সঠিক।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-15",
+      "text": "−i এর আর্গুমেন্ট কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "-3π/2",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "π/2",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "-π/2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "3π/2",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 73,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 73
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: -π/2।\nকেন: −i সংখ্যাটি Argand চিত্রে ঋণাত্মক কাল্পনিক অক্ষের উপর অবস্থিত, অর্থাৎ ধনাত্মক বাস্তব অক্ষ থেকে ঘড়ির কাঁটার দিকে 90° কোণে। প্রধান আর্গুমেন্টের পরিসর (−π, π] অনুযায়ী মান −π/2।\nসূত্র/নিয়ম: −i = cos(−π/2) + i sin(−π/2); প্রধান আর্গুমেন্ট ∈ (−π, π]।\nবাকি অপশন কেন নয়: π/2 হলো +i-এর আর্গুমেন্ট; 3π/2 ও −3π/2 একই দিক নির্দেশ করলেও প্রধান আর্গুমেন্টের পরিসরের বাইরে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-16",
+      "text": "একের একটি জটিল ঘনমূল ω হলে ω^(6n+3)= কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "-1",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "1",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "ω",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ω^2",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 74,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 74
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 1।\nকেন: ω একের জটিল ঘনমূল হলে ω³ = 1। ঘাত 6n+3 = 3(2n+1), তাই ω^(6n+3) = (ω³)^(2n+1) = 1^(2n+1) = 1।\nসূত্র/নিয়ম: ω³ = 1 এবং 1 + ω + ω² = 0; ঘাতকে 3 দিয়ে ভাগ করে ভাগশেষ অনুযায়ী মান।\nবাকি অপশন কেন নয়: −1 পেতে ঘাত ভিন্ন হতে হতো; ω বা ω² পেতে ঘাতের 3 দিয়ে ভাগশেষ যথাক্রমে 1 বা 2 হতে হতো, এখানে ভাগশেষ 0।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-17",
+      "text": "A ও B দুইটি স্বাধীন ঘটনা এবং P(A)=1/5, P(B)=5/7 হলে P(A∩B) এর মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "12/35",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "5/35",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1/5",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "27/35",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 75,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 75
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 5/35।\nকেন: A ও B স্বাধীন ঘটনা হলে যৌথ সম্ভাবনা P(A∩B) = P(A)×P(B) = (1/5)×(5/7) = 5/35 = 1/7।\nসূত্র/নিয়ম: স্বাধীন ঘটনার গুণন সূত্র: P(A∩B) = P(A)·P(B)।\nবাকি অপশন কেন নয়: 12/35 ও 27/35 যোগ-বিয়োগের ভুল হিসাব থেকে আসে; 1/5 শুধু P(A), যৌথ সম্ভাবনা নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-18",
+      "text": "(1+x)^3(1−x)^-1 এর বিস্তৃতিতে x^n এর সহগ (যখন n≥3) কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "3",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "6",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "8",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "4",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 76,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 76
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 0.95) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 8।\nকেন: (1−x)⁻¹ = 1 + x + x² + x³ + … প্রতিটি ঘাতের সহগ 1। (1+x)³ = 1 + 3x + 3x² + x³ দিয়ে গুণ করলে n ≥ 3-এর জন্য xⁿ-এর সহগ = 1 + 3 + 3 + 1 = 8, কারণ চারটি পদই xⁿ-এ অবদান রাখে।\nসূত্র/নিয়ম: (1−x)⁻¹ = Σxⁿ (সহগ 1); সহগের convolution: Σ (1+x)³-এর সহগসমূহ।\nবাকি অপশন কেন নয়: 3, 6 বা 4 পেতে হলে এক বা একাধিক অবদানকারী পদ বাদ পড়তে হয় — n ≥ 3 হলে চারটি পদই থাকে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-19",
+      "text": "sin(π/2−cos^-1 x)= কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "sin x",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "x",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1-x",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "1+x",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 77,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 77
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Key from Lokkho only (no Chorcha key for this question) — single source, answer unverified.\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Exact normalized stem + complete four-option multiset + keyed option-text agreement with Aspect Master JU solution data; answer-risk flags absent. Secondary-source agreement only, not official JU paper authentication.",
+      "explanation": "সঠিক উত্তর: x।\nকেন: π/2 − cos⁻¹x = sin⁻¹x (পূরক কোণ সম্পর্ক)। তাই sin(π/2 − cos⁻¹x) = sin(sin⁻¹x) = x।\nসূত্র/নিয়ম: sin⁻¹x + cos⁻¹x = π/2; sin(sin⁻¹x) = x, x∈[−1,1]।\nবাকি অপশন কেন নয়: sin x একটি ভিন্ন ফাংশন; 1−x ও 1+x এই অভেদ থেকে আসে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-20",
+      "text": "কোনো বিন্দুতে ক্রিয়ারত P ও √2P বলদ্বয়ের লব্ধি R। লব্ধিটি P বলের উপর লম্ব হলে বলদ্বয়ের অন্তর্গত কোণ কত হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "45°",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "60°",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "120°",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "135°",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 78,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 78
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 135°।\nকেন: লব্ধি R, P বলের উপর লম্ব হলে P-এর দিক বরাবর লব্ধির উপাংশ শূন্য হবে: P + √2P·cosθ = 0। এখান থেকে cosθ = −1/√2, অর্থাৎ θ = 135°।\nসূত্র/নিয়ম: বলের লব্ধির উপাংশ: R-এর কোনো দিকে উপাংশ = ওই দিকে বলগুলোর উপাংশের যোগফল।\nবাকি অপশন কেন নয়: 45° বা 60° হলে cosθ ধনাত্মক, উপাংশ শূন্য হতো না; 120° হলে cosθ = −1/2, প্রয়োজনীয় −1/√2 নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-21",
+      "text": "y^2=4x পরাবৃত্তের উপরিস্থিত কোনো বিন্দুর উপকেন্দ্রিক দূরত্ব 5 হলে; ঐ বিন্দুর স্থানাঙ্ক কত হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "(4,±4)",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "(4,±5)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "(4,±8)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "(4,±16)",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 79,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 79
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 0.97) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: (4,±4)।\nকেন: y² = 4x পরাবৃত্তে a = 1, এবং কোনো বিন্দুর উপকেন্দ্রিক দূরত্ব = x + a = x + 1। দূরত্ব 5 হলে x = 4, তখন y² = 16, অর্থাৎ y = ±4।\nসূত্র/নিয়ম: y² = 4ax পরাবৃত্তে উপকেন্দ্রিক দূরত্ব = x + a (directrix থেকে দূরত্বের সমান)।\nবাকি অপশন কেন নয়: (4,±5), (4,±8), (4,±16) — কোনোটির y-মানই y² = 4×4 = 16 সিদ্ধ করে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2025-2026-setm-higher-mathematics-22",
+      "text": "∫₀³ √(1+4x^2) dx এর মান কত হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.5×[3√37 + 0.5 ln(6+√37)]",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "0.5×ln(6)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "0.5×ln[(6+√37)]",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2025-2026-setm",
+          "questionNumber": 80,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-a-2025-2026-setm-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-a-2025-2026-setm-lokkho",
+        "pageNumber": null,
+        "questionNumber": 80
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 0.89) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 0.5×[3√37 + 0.5 ln(6+√37)]।\nকেন: ∫√(1+4x²) dx-এর অনির্দিষ্ট যোগজ = (x/2)√(1+4x²) + (1/4)ln|2x + √(1+4x²)|। 0 থেকে 3 সীমা বসালে পাই (3/2)√37 + (1/4)ln(6+√37), যা 0.5×[3√37 + 0.5 ln(6+√37)] আকারে লেখা যায়।\nসূত্র/নিয়ম: ∫√(a²+x²) dx = (x/2)√(a²+x²) + (a²/2)ln|x + √(a²+x²)|; এখানে 2x প্রতিস্থাপন প্রযোজ্য।\nবাকি অপশন কেন নয়: শুধু ln-সম্বলিত অপশন দুটিতে মূল √(1+4x²) পদের অবদান বাদ পড়েছে; 'কোনোটিই নয়' ভুল, কারণ প্রথম অপশনটিই সঠিক মান।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    }
+  ],
+  "replaceExistingPaperContent": true,
+  "replaceExistingPaperIds": [
+    "ju-a-2025-2026-setm"
+  ]
+}

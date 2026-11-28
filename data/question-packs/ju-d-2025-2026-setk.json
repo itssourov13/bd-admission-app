@@ -1,0 +1,4143 @@
+{
+  "schemaVersion": 1,
+  "batch": {
+    "id": "batch-ju-d-2025-2026-setk",
+    "category": "varsity",
+    "description": "JU Science full collection — FINAL increment Part A (2026-11-22). New pack: JU D Unit 2025-2026 Set K, collected fresh from Lokkho (full content, no login) and cross-checked against Chorcha keys (eye-button reveal). Statuses follow the two-source option-TEXT agreement standard. JU publishes no past papers, so no status here is verified against an original paper.",
+    "sourceDocumentIds": [
+      "src-ju-d-2025-2026-setk-lokkho",
+      "src-ju-d-2025-2026-setk-chorcha"
+    ]
+  },
+  "sourceDocuments": [
+    {
+      "id": "src-ju-d-2025-2026-setk-lokkho",
+      "filename": "lokkho-2025-2026-d-setk.tsv",
+      "title": "Lokkho — JU D Unit 2025-2026 Set K (full content + click-revealed keys)",
+      "sha256": "c5b11045eef533c8b39e0c838095e4c9d8f26c1ddccfb3213e97cfacbf3c347e",
+      "sourceType": "structured-data",
+      "notes": "Collected 2026-11-21/22 via browser, no login. Source page: https://lokkho.org/ju-d-2025-2026-ju2025-setk-mcq. Four columns: position, full stem, options joined by ' | ', correct option TEXT (green highlight after clicking). Explanations on Lokkho are login-locked and were not collected."
+    },
+    {
+      "id": "src-ju-d-2025-2026-setk-chorcha",
+      "filename": "chorcha-2025-2026-d-setk.keys.tsv",
+      "title": "Chorcha — JU D Unit 2025-2026 Set K (eye-button keys)",
+      "sha256": "a874cce0258f387e018f5d8c0167612c7b662b50bd2ca97521af637645435421",
+      "sourceType": "structured-data",
+      "notes": "Collected 2026-11-21/22 via browser (signed in as the collection account; eye-button reveal only — the 5/day explanation quota was not used). Source page: https://chorcha.net/read/Qg6FaIrDsJES9Tuy. Three columns: position, stem snippet, correct option TEXT."
+    }
+  ],
+  "institutions": [
+    {
+      "id": "ju",
+      "code": "JU",
+      "name": "Jahangirnagar University"
+    }
+  ],
+  "papers": [
+    {
+      "id": "ju-d-2025-2026-setk",
+      "institutionId": "ju",
+      "category": "varsity",
+      "year": 2026,
+      "academicSession": "2025-2026",
+      "unit": "D",
+      "title": "JU D Unit 2025-2026 — Set K (Lokkho/Chorcha collection)"
+    }
+  ],
+  "examRules": [
+    {
+      "id": "rule-ju-d-2025-2026-setk",
+      "paperId": "ju-d-2025-2026-setk",
+      "verificationStatus": "unconfigured",
+      "sourceDocumentIds": [
+        "src-ju-d-2025-2026-setk-lokkho"
+      ],
+      "sourceNote": "Set size and timing as displayed on the Lokkho set page; not confirmed against an official JU circular — left unconfigured."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ju-d-2025-2026-setk-english-01",
+      "text": "Select the correct indirect form of the speech-He said to me, \"Are you happy in your new job?\"",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "options": [
+        {
+          "id": "a",
+          "text": "He told me whether I am happy in my new job.",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "He asked me if I was happy in my new job.",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "He asked me if I had been happy in my new job.",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "He asked me if I have been happy in my new job.",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 1,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 1
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: He asked me if I was happy in my new job.।\nকেন: Direct speech-টি yes/no প্রশ্ন, তাই indirect speech-এ reporting verb হবে asked এবং সংযোজক হবে if/whether। Reporting verb past tense (said) হওয়ায় present tense 'are' backshift হয়ে 'was' হয় এবং 'you' বক্তার দৃষ্টিভঙ্গি অনুযায়ী 'I' হয়।\nসূত্র/নিয়ম: Yes/No question-এর indirect form: asked + if/whether + subject + past tense verb।\nবাকি অপশন কেন নয়: a-তে told ব্যবহার ও tense backshift হয়নি; c-তে অপ্রয়োজনীয় past perfect (had been) এসেছে; d-তে have been দিয়ে backshift হয়নি।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-english-02",
+      "text": "My student's sleepless night became — as the finals approached.",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "options": [
+        {
+          "id": "a",
+          "text": "so frequently",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "more frequent",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "as frequent",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "much more frequent",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 2,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 2
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: more frequent।\nকেন: Finals যত এগিয়ে আসছিল, sleepless night তত বেশি ঘন ঘন হচ্ছিল — অর্থাৎ আগের তুলনায় বৃদ্ধি বোঝাচ্ছে। বৃদ্ধি বা তুলনা বোঝাতে adjective-এর comparative form 'more frequent' বসে।\nসূত্র/নিয়ম: পরিবর্তন/বৃদ্ধি বোঝাতে become + comparative adjective ব্যবহৃত হয়।\nবাকি অপশন কেন নয়: a 'so frequently' adverb এবং গঠনগতভাবে অসম্পূর্ণ; c 'as frequent' সমতা বোঝায়, বৃদ্ধি নয়; d 'much more frequent' অতিরিক্ত জোর দেয় এবং এই বাক্যের স্বাভাবিক গঠনে বসে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-english-03",
+      "text": "He pulled — boy by — ear.",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "options": [
+        {
+          "id": "a",
+          "text": "a, a",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "a, an",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "the, the",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "an, a",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 3,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 3
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: the, the।\nকেন: 'pull somebody by the ear' একটি প্রচলিত প্রয়োগ — শরীরের নির্দিষ্ট অঙ্গের আগে the বসে। এখানে boy-ও নির্দিষ্ট (যাকে টানা হচ্ছে), তাই তার আগেও the বসবে: 'He pulled the boy by the ear.'\nসূত্র/নিয়ম: নির্দিষ্ট ব্যক্তি/বস্তু এবং 'by the + body part' প্রয়োগে definite article 'the' ব্যবহৃত হয়।\nবাকি অপশন কেন নয়: a ও b-তে a/an দিয়ে অনির্দিষ্ট বোঝায়, যা এই নির্দিষ্ট প্রয়োগে খাটে না; d-তে an ভুল কারণ boy consonant sound দিয়ে শুরু।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-english-04",
+      "text": "The synonym of 'accelerating' is—",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "English",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aborting",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Abolishing",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Quickening",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Diminishing",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 4,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 4
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: Quickening।\nকেন: 'Accelerating' অর্থ গতি বাড়ানো বা দ্রুততর হওয়া। 'Quickening' অর্থও দ্রুততর হওয়া, তাই এটিই সমার্থক শব্দ।\nসূত্র/নিয়ম: Accelerate = to speed up = quicken।\nবাকি অপশন কেন নয়: Aborting অর্থ মাঝপথে বন্ধ করা; Abolishing অর্থ বিলুপ্ত করা; Diminishing অর্থ কমে যাওয়া — accelerating-এর বিপরীত ভাব।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-general-knowledge-01",
+      "text": "একজন সন্তানসম্ভবা মায়ের শিশু জন্মদান প্রক্রিয়া সম্পন্ন করতে বাড়তি কত kJ শক্তির প্রয়োজন হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "General Knowledge",
+      "options": [
+        {
+          "id": "a",
+          "text": "120520",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "125520",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "122420",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "123520",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 5,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 5
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 125520।\nকেন: পাঠ্যবইয়ের হিসাব অনুযায়ী গর্ভাবস্থা ও শিশু জন্মদান প্রক্রিয়া সম্পন্ন করতে একজন সন্তানসম্ভবা মায়ের স্বাভাবিক প্রয়োজনের অতিরিক্ত প্রায় 125520 kJ শক্তি প্রয়োজন হয়। এটি একটি স্মরণভিত্তিক পাঠ্যবইয়ের মান।\nসূত্র/নিয়ম: গর্ভকালীন অতিরিক্ত শক্তির পাঠ্যবই-উল্লিখিত মোট মান ≈ 125520 kJ।\nবাকি অপশন কেন নয়: 120520, 122420 ও 123520 — কোনোটিই পাঠ্যবইয়ের উল্লিখিত মান নয়, কাছাকাছি বিভ্রান্তিকর সংখ্যা।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-general-knowledge-02",
+      "text": "চিত্রে কয়টি ত্রিভুজ আছে? [figure: image-only triangle diagram — a large triangle subdivided by internal lines; no text alternative on the site]",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "General Knowledge",
+      "options": [
+        {
+          "id": "a",
+          "text": "4",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "5",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "6",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "7",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 6,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 6
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 5।\nকেন: প্রশ্নটির চিত্রটি এখানে পাঠ্য আকারে পাওয়া যায়নি (image-only figure), তাই ত্রিভুজগুলো সরাসরি গুনে যাচাই করা সম্ভব নয়। Recorded key অনুযায়ী বড় ত্রিভুজের ভেতরের রেখাগুলো দিয়ে গঠিত ছোট ও বড় ত্রিভুজ মিলিয়ে মোট সংখ্যা 5 ধরা হয়েছে।\nসূত্র/নিয়ম: ত্রিভুজ গণনায় ছোট অংশ-ত্রিভুজ ও একাধিক অংশ মিলিয়ে গঠিত বড় ত্রিভুজ — সবই গুনতে হয়।\nবাকি অপশন কেন নয়: 4 গুনলে একটি যৌগিক ত্রিভুজ বাদ পড়ে; 6 বা 7 গুনলে ত্রিভুজ নয় এমন অংশকেও গণনা করা হয় — recorded key অনুযায়ী এগুলো নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-general-knowledge-03",
+      "text": "কোয়ান্টাম তত্ত্বের উপর প্রতিষ্ঠিত বোর পরমাণু মডেল সম্পর্কিত প্রস্তাব নয় কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "General Knowledge",
+      "options": [
+        {
+          "id": "a",
+          "text": "শক্তিস্তর",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "কৌণিক ভরবেগ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "শক্তির বিকিরণ",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "জড়তার ভ্রামক",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 7,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 7
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: জড়তার ভ্রামক।\nকেন: বোর মডেলের প্রস্তাবগুলো হলো নির্দিষ্ট শক্তিস্তর, কৌণিক ভরবেগের কোয়ান্টায়ন (mvr = nh/2π) এবং শক্তিস্তর পরিবর্তনে শক্তির শোষণ/বিকিরণ। জড়তার ভ্রামক (moment of inertia) ঘূর্ণন গতিবিদ্যার ধারণা, বোর মডেলের প্রস্তাব নয়।\nসূত্র/নিয়ম: বোরের প্রস্তাব: স্থির কক্ষপথ, কৌণিক ভরবেগ = nh/2π, ΔE = hν।\nবাকি অপশন কেন নয়: শক্তিস্তর, কৌণিক ভরবেগ ও শক্তির বিকিরণ — তিনটিই বোর মডেলের মূল প্রস্তাব, তাই 'নয়' প্রশ্নে এগুলো উত্তর নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-general-knowledge-04",
+      "text": "পদার্থের গঠন অনুসারে বর্ণালির প্রকারভেদ নয় কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "General Knowledge",
+      "options": [
+        {
+          "id": "a",
+          "text": "রেখা বর্ণালি",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "গুচ্ছ বর্ণালি",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "নিরবচ্ছিন্ন বর্ণালি",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "শোষণ বর্ণালি",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 8,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 8
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: শোষণ বর্ণালি।\nকেন: পদার্থের গঠন/উৎসের ধরন অনুসারে বর্ণালি তিন প্রকার — রেখা বর্ণালি, গুচ্ছ (band) বর্ণালি ও নিরবচ্ছিন্ন বর্ণালি। শোষণ বর্ণালি হলো পাওয়ার পদ্ধতি অনুযায়ী শ্রেণিবিভাগ (নিঃসরণ বনাম শোষণ), গঠন অনুসারে নয়।\nসূত্র/নিয়ম: গঠন অনুসারে বর্ণালি: রেখা, গুচ্ছ ও নিরবচ্ছিন্ন — এই তিনটি।\nবাকি অপশন কেন নয়: রেখা, গুচ্ছ ও নিরবচ্ছিন্ন বর্ণালি গঠনভিত্তিক শ্রেণিবিভাগের অন্তর্ভুক্ত, তাই 'নয়' প্রশ্নে এগুলো বাদ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-general-knowledge-05",
+      "text": "Q, P এর চেয়ে খাটো এবং R, Q এর চেয়ে লম্বা। S, T এর চেয়ে লম্বা কিন্তু Q এর চেয়ে খাটো। সবচেয়ে খাটো কে",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "General Knowledge",
+      "options": [
+        {
+          "id": "a",
+          "text": "T",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "S",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Q",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "R",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 9,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 9
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: T।\nকেন: শর্তগুলো সাজালে পাই — Q, P-এর চেয়ে খাটো; R, Q-এর চেয়ে লম্বা; S, Q-এর চেয়ে খাটো কিন্তু T-এর চেয়ে লম্বা। অর্থাৎ উচ্চতার ক্রমে T < S < Q, তাই সবচেয়ে খাটো T।\nসূত্র/নিয়ম: অসমতার শৃঙ্খল: T < S < Q < R এবং Q < P।\nবাকি অপশন কেন নয়: S, T-এর চেয়ে লম্বা; Q, S ও T উভয়ের চেয়ে লম্বা; R, Q-এর চেয়েও লম্বা — তাই কেউই সবচেয়ে খাটো নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-bangla-01",
+      "text": "'উত্তম পুরুষ' উপন্যাসটির রচয়িতা কে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Bangla",
+      "options": [
+        {
+          "id": "a",
+          "text": "রশীদ করীম",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "সৈয়দ ওয়ালীউল্লাহ্",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "শওকত ওসমান",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "শহীদুল্লা কায়সার",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 10,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 10
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: রশীদ করীম।\nকেন: 'উত্তম পুরুষ' রশীদ করীম রচিত একটি পরিচিত উপন্যাস। বাংলা সাহিত্যের গ্রন্থপঞ্জিতে এই উপন্যাসের রচয়িতা হিসেবে তাঁর নামই লিপিবদ্ধ।\nসূত্র/নিয়ম: 'উত্তম পুরুষ' — রশীদ করীমের উপন্যাস।\nবাকি অপশন কেন নয়: সৈয়দ ওয়ালীউল্লাহ্ 'লালসালু' ও 'চাঁদের অমাবস্যা'-র জন্য পরিচিত; শওকত ওসমান 'জননী' ও 'কৃতদাসের হাসি'-র রচয়িতা; শহীদুল্লা কায়সার 'সারেং বৌ' ও 'সংশপ্তক'-এর রচয়িতা — কেউই 'উত্তম পুরুষ' লেখেননি।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-bangla-02",
+      "text": "'বারি' শব্দটির সমার্থক শব্দ নয় কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Bangla",
+      "options": [
+        {
+          "id": "a",
+          "text": "বৃষ্টি",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "বর্ষণ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "বর্ষা",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "আঘাত",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 11,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 11
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: আঘাত।\nকেন: 'বারি' শব্দের অর্থ পানি/জল, আর তার সমার্থক শব্দ বৃষ্টি, বর্ষণ, বর্ষা (জলবর্ষণ-সংক্রান্ত)। 'আঘাত' অর্থ চোট বা প্রহার, যার সঙ্গে বারি-র অর্থের কোনো সম্পর্ক নেই।\nসূত্র/নিয়ম: বারি = জল, পানি; সমার্থক: বৃষ্টি, বর্ষণ, বর্ষা।\nবাকি অপশন কেন নয়: বৃষ্টি, বর্ষণ ও বর্ষা — তিনটিই জল/বর্ষণ অর্থে বারি-র সমার্থক, তাই 'নয়' প্রশ্নে এগুলো উত্তর নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-bangla-03",
+      "text": "গ্রাহামের গ্যাস ব্যাপন সূত্রের সবচেয়ে উল্লেখযোগ্য আধুনিক প্রয়োগ কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Bangla",
+      "options": [
+        {
+          "id": "a",
+          "text": "বিভিন্ন গ্যাসের আণবিক ভর নির্ণয়",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "গ্যাস মিশ্রণের উপাদানসমূহের পৃথকীকরণ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "গ্যাস মিশ্রণের উপাদানসমূহের গাঢ়ীকরণ",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "একই মৌলের বিভিন্ন আইসোটোপ পৃথকীকরণ",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 12,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 12
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: একই মৌলের বিভিন্ন আইসোটোপ পৃথকীকরণ।\nকেন: গ্রাহামের ব্যাপন সূত্র অনুযায়ী ব্যাপনের হার আণবিক ভরের বর্গমূলের ব্যস্তানুপাতিক, তাই ভরের সামান্য পার্থক্যও ব্যাপন হারে পার্থক্য তৈরি করে। এই নীতি ব্যবহার করেই গ্যাসীয় ব্যাপন পদ্ধতিতে ইউরেনিয়ামের আইসোটোপ (²³⁵U ও ²³⁸U) পৃথক করা হয় — এটিই সূত্রটির সবচেয়ে উল্লেখযোগ্য আধুনিক প্রয়োগ।\nসূত্র/নিয়ম: গ্রাহামের সূত্র: r₁/r₂ = √(M₂/M₁)।\nবাকি অপশন কেন নয়: আণবিক ভর নির্ণয় ও গ্যাস পৃথকীকরণ সূত্রটির সাধারণ/গৌণ প্রয়োগ; গাঢ়ীকরণ ব্যাপন সূত্রের সরাসরি প্রয়োগ নয় — আইসোটোপ পৃথকীকরণই সবচেয়ে উল্লেখযোগ্য আধুনিক প্রয়োগ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-bangla-04",
+      "text": "স্থির চাপে গ্যাসের আয়তন বনাম কেলভিন তাপমাত্রার লেখচিত্র কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Bangla",
+      "options": [
+        {
+          "id": "a",
+          "text": "মূলবিন্দুগামী সরলরেখা",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "X অক্ষের সমান্তরাল সরলরেখা",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Y অক্ষের সমান্তরাল সরলরেখা",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 13,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 13
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: মূলবিন্দুগামী সরলরেখা।\nকেন: স্থির চাপে চার্লসের সূত্র অনুযায়ী গ্যাসের আয়তন পরম (কেলভিন) তাপমাত্রার সমানুপাতিক, V ∝ T। তাই V বনাম T লেখচিত্র একটি সরলরেখা হয় যা T = 0-তে V = 0 হওয়ায় মূলবিন্দু দিয়ে যায়।\nসূত্র/নিয়ম: চার্লসের সূত্র: V/T = ধ্রুবক (স্থির চাপে)।\nবাকি অপশন কেন নয়: X অক্ষের সমান্তরাল রেখা মানে আয়তন ধ্রুবক, Y অক্ষের সমান্তরাল মানে তাপমাত্রা ধ্রুবক — দুটোই চার্লসের সূত্রের বিরোধী; তাই 'কোনোটিই নয়'-ও নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-bangla-05",
+      "text": "'আত্মসমর্পণ' শব্দের সঠিক সন্ধি বিচ্ছেদ কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Bangla",
+      "options": [
+        {
+          "id": "a",
+          "text": "আত্মন্ + সমর্পণ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "আত্মা + সমর্পণ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "আত্ম + সমর্পণ",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "আত্মা + সমর্পণ",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 14,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 14
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: আত্মন্ + সমর্পণ।\nকেন: 'আত্মসমর্পণ' শব্দের মূল উপাদান 'আত্মন্' (সংস্কৃত মূল রূপ) ও 'সমর্পণ'। সন্ধিতে আত্মন্-এর শেষ 'ন্' পরবর্তী ব্যঞ্জনের প্রভাবে লোপ/রূপান্তর পেয়ে 'আত্ম' রূপ ধারণ করে।\nসূত্র/নিয়ম: আত্মন্ + সমর্পণ = আত্মসমর্পণ (ব্যঞ্জনসন্ধি)।\nবাকি অপশন কেন নয়: 'আত্মা + সমর্পণ' (b ও d — একই ভুল রূপ দুবার) মূল শব্দরূপ নয়; 'আত্ম + সমর্পণ' সন্ধিবিচ্ছেদে মূল 'আত্মন্' রূপটি দেখায় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-bangla-06",
+      "text": "নিচের শব্দযুগলের বিশেষ্য + বিশেষণ কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Bangla",
+      "options": [
+        {
+          "id": "a",
+          "text": "আগ্রহ + তীব্র",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "আত্মবিশ্বাস + দৃঢ়",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "আত্মসম্মান + অটুট",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "উপলব্ধি + গভীর",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 15,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 15
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: আত্মবিশ্বাস + দৃঢ়।\nকেন: 'আত্মবিশ্বাস' একটি বিশেষ্য পদ এবং 'দৃঢ়' তার বিশেষণ হিসেবে সরাসরি ব্যবহৃত হয় — এই যুগলটিই বিশেষ্য + বিশেষণের সঠিক জুটি হিসেবে ধরা হয়েছে। দৃঢ় শব্দটি আত্মবিশ্বাসের গুণ প্রকাশ করে।\nসূত্র/নিয়ম: বিশেষ্য + বিশেষণ যুগলে দ্বিতীয় পদটি প্রথম পদের গুণ/অবস্থা নির্দেশ করে।\nবাকি অপশন কেন নয়: আগ্রহ + তীব্র, আত্মসম্মান + অটুট ও উপলব্ধি + গভীর — এই যুগলগুলোতে বিশেষণ পদটি সংশ্লিষ্ট বিশেষ্যের সঙ্গে প্রচলিত বিশেষ্য-বিশেষণ যুগল হিসেবে গৃহীত নয় বলে বাদ দেওয়া হয়েছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-physics-01",
+      "text": "কোন শব্দটি আয়নায় এবং সরাসরি একই রকম দেখাবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "NOON",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "KAYAK",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "OHIO",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "OTTO",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 16,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 16
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: OTTO।\nকেন: সমতল আয়নায় পার্শ্বীয় উল্টানো (lateral inversion) ঘটে, তাই শব্দকে একই দেখাতে হলে প্রতিটি অক্ষর উল্লম্ব অক্ষে প্রতিসম হতে হবে এবং শব্দটি palindrome হতে হবে। OTTO-তে O ও T দুটোই উল্লম্বভাবে প্রতিসম এবং শব্দটি উল্টালেও OTTO-ই থাকে।\nসূত্র/নিয়ম: আয়নায় অপরিবর্তিত থাকার শর্ত: প্রতিটি অক্ষরের vertical symmetry + শব্দের palindrome গঠন।\nবাকি অপশন কেন নয়: NOON-এ N উল্লম্বভাবে প্রতিসম নয়; KAYAK-এ K ও Y প্রতিসম নয়; OHIO-র অক্ষরগুলো প্রতিসম হলেও শব্দটি palindrome নয় (উল্টালে OIHO হয়)।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-01",
+      "text": "Cl এর তড়িৎ রাসায়নিক তুল্যাঙ্ক (Z) কত gC⁻¹?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "8.29 × 10⁻⁵",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "3.68 × 10⁻⁴",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "3.39 × 10⁻⁴",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "1.05 × 10⁻⁵",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 17,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 17
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 3.68 × 10⁻⁴।\nকেন: তড়িৎ রাসায়নিক তুল্যাঙ্ক Z = তুল্যাঙ্ক ভর / ফ্যারাডে ধ্রুবক। Cl-এর তুল্যাঙ্ক ভর 35.5 g, তাই Z = 35.5 / 96500 ≈ 3.68 × 10⁻⁴ gC⁻¹।\nসূত্র/নিয়ম: Z = E/F, যেখানে F = 96500 C।\nবাকি অপশন কেন নয়: 8.29 × 10⁻⁵ অন্য মৌলের (যেমন Ag-ভিত্তিক ভুল হিসাবে) মানের কাছাকাছি; 3.39 × 10⁻⁴ ও 1.05 × 10⁻⁵ হিসাবের সঙ্গে মেলে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-02",
+      "text": "কোনটি পানিতে ক্ষারীয় দ্রবণ তৈরি করে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "NaCl",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Na₂CO₃",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Na₂SO₄",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "KCl",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 18,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 18
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: Na₂CO₃।\nকেন: Na₂CO₃ সবল ক্ষার (NaOH) ও দুর্বল অ্যাসিড (H₂CO₃)-এর লবণ। পানিতে এর CO₃²⁻ আয়ন আর্দ্রবিশ্লেষিত হয়ে OH⁻ উৎপন্ন করে, ফলে দ্রবণ ক্ষারীয় হয়।\nসূত্র/নিয়ম: সবল ক্ষার + দুর্বল অ্যাসিডের লবণের দ্রবণ ক্ষারীয় (anion hydrolysis)।\nবাকি অপশন কেন নয়: NaCl, Na₂SO₄ ও KCl — সবই সবল অ্যাসিড ও সবল ক্ষারের লবণ, এদের দ্রবণ প্রশম (pH ≈ 7)।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-03",
+      "text": "1 nm = ?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.1 μm",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "0.01 μm",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "0.001 μm",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "0.0001 μm",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 19,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 19
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Key from Lokkho only (no Chorcha key for this question) — single source, answer unverified.\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Exact normalized stem + complete four-option multiset + keyed option-text agreement with Aspect Master JU solution data; answer-risk flags absent. Secondary-source agreement only, not official JU paper authentication.",
+      "explanation": "সঠিক উত্তর: 0.001 μm।\nকেন: 1 nm = 10⁻⁹ m এবং 1 μm = 10⁻⁶ m। তাই 1 nm = 10⁻⁹/10⁻⁶ μm = 10⁻³ μm = 0.001 μm।\nসূত্র/নিয়ম: 1 μm = 1000 nm, অর্থাৎ 1 nm = 0.001 μm।\nবাকি অপশন কেন নয়: 0.1, 0.01 ও 0.0001 μm — প্রতিটিতেই দশমিকের স্থান ভুল, রূপান্তর গুণক 10⁻³ নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-04",
+      "text": "মেন্ডেলিফ পর্যায় সারণিতে মৌলসমূহকে কয়টি পর্যায়ে সজ্জিত করেন?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "69",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "63",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "12",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "8",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 20,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 20
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 12।\nকেন: মেন্ডেলিফ তাঁর পর্যায় সারণিতে তৎকালীন জানা মৌলগুলোকে পারমাণবিক ভরের ক্রমে সাজিয়ে 12টি অনুভূমিক সারিতে (পর্যায়/series) বিন্যস্ত করেন। পাঠ্যবই অনুযায়ী এই সংখ্যাটি 12।\nসূত্র/নিয়ম: মেন্ডেলিফের সারণি: 63টি মৌল, 12টি পর্যায় (সারি) ও 8টি শ্রেণি।\nবাকি অপশন কেন নয়: 63 ছিল মৌলের সংখ্যা, পর্যায়ের নয়; 8 ছিল শ্রেণির সংখ্যা; 69 কোনোটির সঙ্গেই মেলে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-05",
+      "text": "দুর্বল অ্যাসিড ও সবল ক্ষারের প্রশমন বিন্দুতে pH কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "5.27",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "8.80",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "10.80",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "7.00",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 21,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 21
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 8.80।\nকেন: দুর্বল অ্যাসিড ও সবল ক্ষারের প্রশমন (সমতুল্য) বিন্দুতে উৎপন্ন লবণের অ্যানায়ন আর্দ্রবিশ্লেষিত হয়ে OH⁻ দেয়, তাই pH 7-এর বেশি হয়। সাধারণ ঘনমাত্রার ক্ষেত্রে এই মান প্রায় 8.80 ধরা হয়।\nসূত্র/নিয়ম: দুর্বল অ্যাসিড + সবল ক্ষার → ক্ষারীয় লবণ, সমতুল্য বিন্দুতে pH > 7।\nবাকি অপশন কেন নয়: 7.00 শুধু সবল-সবল প্রশমনে হয়; 5.27 অম্লীয়, যা সবল অ্যাসিড + দুর্বল ক্ষারের ক্ষেত্রে প্রযোজ্য; 10.80 অত্যধিক ক্ষারীয়, সমতুল্য বিন্দুর মান নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-06",
+      "text": "যে সাম্যাবস্থায় কোন উভমুখী বিক্রিয়ায় সবকয়টি বিক্রিয়ক ও উৎপাদ একই ভৌত অবস্থায় থাকে তাকে কী বলা হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "অসমসত্ত্ব সাম্যাবস্থা",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "সমসত্ত্ব সাম্যাবস্থা",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "আয়নিক সাম্যাবস্থা",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "সমযোজী সাম্যাবস্থা",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 22,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 22
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: সমসত্ত্ব সাম্যাবস্থা।\nকেন: যে সাম্যাবস্থায় বিক্রিয়ক ও উৎপাদ সবাই একই ভৌত অবস্থায় (একই phase-এ) থাকে, তাকে সমসত্ত্ব (homogeneous) সাম্যাবস্থা বলে — যেমন সব গ্যাসীয় বা সব দ্রবণ অবস্থায় থাকা।\nসূত্র/নিয়ম: একই phase → সমসত্ত্ব সাম্য; ভিন্ন phase → অসমসত্ত্ব সাম্য।\nবাকি অপশন কেন নয়: অসমসত্ত্ব সাম্যে পদার্থগুলো ভিন্ন ভিন্ন অবস্থায় থাকে; আয়নিক বা সমযোজী সাম্যাবস্থা নামে এ ধরনের শ্রেণিবিভাগ নেই।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-07",
+      "text": "0.01 ppm Pb²⁺ আয়নের দ্রবণের প্রতি লিটারে কত গ্রাম আয়ন আছে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 × 10⁵",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "10 × 10⁻⁵",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1.0 × 10⁵",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "1.0 × 10⁻⁵",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 23,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 23
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho's key text matches multiple identical options; the specific keyed option cannot be determined from text — left keyless, no key guessed.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-az] For dilute aqueous solution, 0.01 ppm≈0.01 mg/L=0.00001 g/L=1.0×10⁻⁵ g/L (option D).",
+      "explanation": "সঠিক উত্তর: 1.0 × 10⁻⁵ (recorded key নেই — AI-নির্ধারিত)।\nকেন: 1 ppm মানে প্রতি লিটারে (প্রায় 10⁶ g পানিতে) 1 mg দ্রাব, অর্থাৎ 0.01 ppm = 0.01 mg/L। গ্রামে রূপান্তর করলে 0.01 mg = 0.01 × 10⁻³ g = 1.0 × 10⁻⁵ g প্রতি লিটারে।\nসূত্র/নিয়ম: ppm (w/v, পানির ক্ষেত্রে) ≈ mg/L; mg → g রূপান্তরে 10⁻³ দিয়ে গুণ।\nবাকি অপশন কেন নয়: 10 × 10⁻⁵ = 10⁻⁴ g, দশ গুণ বেশি; 10 × 10⁵ ও 1.0 × 10⁵ ধনাত্মক ঘাতযুক্ত, যা ppm-মাত্রার ক্ষুদ্র পরিমাণের সঙ্গে সম্পূর্ণ অসঙ্গত।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-08",
+      "text": "পানির অনুপস্থিতিতে কোন তত্ত্ব অম্ল ও ক্ষারকের ধর্মকে ব্যাখ্যা করতে পারে না?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "ব্রনস্টেড-লাউরি তত্ত্ব",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "আরহেনিয়াস তত্ত্ব",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "লুইস তত্ত্ব",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "A এবং C উভয়ই",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 24,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 24
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: আরহেনিয়াস তত্ত্ব।\nকেন: আরহেনিয়াস তত্ত্বে অ্যাসিড-ক্ষারককে জলীয় দ্রবণে H⁺/OH⁻ উৎপাদনের মাধ্যমে সংজ্ঞায়িত করা হয়, তাই পানির অনুপস্থিতিতে (অজলীয় মাধ্যমে) এটি অ্যাসিড-ক্ষারের ধর্ম ব্যাখ্যা করতে পারে না। ব্রনস্টেড-লাউরি ও লুইস তত্ত্বে পানি অপরিহার্য নয়।\nসূত্র/নিয়ম: আরহেনিয়াস: অ্যাসিড → জলীয় দ্রবণে H⁺ দেয়; ক্ষারক → OH⁻ দেয়।\nবাকি অপশন কেন নয়: ব্রনস্টেড-লাউরি তত্ত্ব প্রোটন আদান-প্রদানভিত্তিক, যেকোনো মাধ্যমে চলে; লুইস তত্ত্ব ইলেকট্রন-যুগলভিত্তিক, পানি ছাড়াও প্রযোজ্য; তাই 'A এবং C উভয়ই'-ও নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-09",
+      "text": "1.25 M এর NaOH এর 500 mL দ্রবণে কত গ্রাম NaOH আছে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "2.50",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "25.0",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "5.20",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "52.0",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 25,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 25
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho's key text matches multiple identical options; the specific keyed option cannot be determined from text — left keyless, no key guessed.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-az] Moles NaOH=1.25 mol/L×0.500 L=0.625 mol. Mass=0.625×40=25.0 g (option B).",
+      "explanation": "সঠিক উত্তর: 25.0 (recorded key নেই — AI-নির্ধারিত)।\nকেন: মোল সংখ্যা = মোলারিটি × আয়তন (L) = 1.25 × 0.500 = 0.625 mol। NaOH-এর আণবিক ভর 40 g/mol, তাই ভর = 0.625 × 40 = 25.0 g।\nসূত্র/নিয়ম: ভর = M × V(L) × আণবিক ভর।\nবাকি অপশন কেন নয়: 2.50 দশ গুণ কম (আয়তন রূপান্তরে ভুল); 5.20 ও 52.0 হিসাবের কোনো সঠিক ধাপ থেকে আসে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-10",
+      "text": "s-ব্লক মৌলসমূহ সাধারণত কী প্রকৃতির হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "মৃদু বিজারক",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "তীব্র বিজারক",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "মৃদু জারক",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "তীব্র জারক",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 26,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 26
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: তীব্র বিজারক।\nকেন: s-ব্লক মৌলগুলোর (ক্ষার ও মৃৎক্ষার ধাতু) আয়নীকরণ শক্তি খুব কম, তাই তারা সহজে ইলেকট্রন ত্যাগ করে নিজে জারিত হয় — অর্থাৎ তীব্র বিজারক হিসেবে কাজ করে। এদের বিজারণ বিভবও অত্যন্ত ঋণাত্মক।\nসূত্র/নিয়ম: কম আয়নীকরণ শক্তি + বড় পারমাণবিক আকার → শক্তিশালী বিজারক ধর্ম।\nবাকি অপশন কেন নয়: এরা মৃদু বিজারক নয়, কারণ ইলেকট্রন ত্যাগের প্রবণতা প্রবল; জারক হতেই পারে না, কারণ জারক ইলেকট্রন গ্রহণ করে, যা ধাতুর ধর্ম নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-11",
+      "text": "কোন সক্রিয়তার ক্রমটি সঠিক?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "Na>Li>Cs",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Na>K>Cs",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Cs>K>Na",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Rb>Cs>Na",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 27,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 27
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: Cs>K>Na।\nকেন: ক্ষার ধাতুসমূহের সক্রিয়তা গ্রুপে নিচের দিকে বাড়ে, কারণ পারমাণবিক আকার বাড়ায় যোজ্যতা ইলেকট্রন সহজে ত্যাগ করা যায়। তাই ক্রম: Cs > K > Na (Li পানির সঙ্গে তুলনামূলক ধীরে বিক্রিয়া করে)।\nসূত্র/নিয়ম: গ্রুপ-1-এ নিচের দিকে ধাতব সক্রিয়তা বৃদ্ধি পায়: Cs > Rb > K > Na > Li।\nবাকি অপশন কেন নয়: a ও b-তে Na-কে Cs/K-এর উপরে রাখা হয়েছে, যা ক্রমের বিপরীত; d-তে Rb-কে Cs-এর উপরে রাখা ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-12",
+      "text": "কোনটি মেটা নির্দেশক মূলক নয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "–NO₂",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "–CHO",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "–NH₂",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "–SO₃H",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 28,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 28
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: –NH₂।\nকেন: –NH₂ একটি সক্রিয়কারী (activating) মূলক এবং অর্থো/প্যারা নির্দেশক, কারণ নাইট্রোজেনের নিঃসঙ্গ ইলেকট্রন-যুগল বেনজিন বলয়ে প্রবেশ করে অর্থো ও প্যারা অবস্থানকে সমৃদ্ধ করে। বাকি মূলকগুলো ইলেকট্রন-আকর্ষী বলে মেটা নির্দেশক।\nসূত্র/নিয়ম: ইলেকট্রন-দাতা মূলক → অর্থো/প্যারা নির্দেশক; ইলেকট্রন-আকর্ষী মূলক → মেটা নির্দেশক।\nবাকি অপশন কেন নয়: –NO₂, –CHO ও –SO₃H — তিনটিই শক্তিশালী ইলেকট্রন-আকর্ষী মেটা নির্দেশক মূলক।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-13",
+      "text": "HClO₄ এ Cl এর জারণ সংখ্যা কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "+6",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "+4",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "+5",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "+7",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 29,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 29
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: +7।\nকেন: HClO₄-এ H-এর জারণ সংখ্যা +1 এবং O-এর −2 ধরে, Cl-এর জারণ সংখ্যা x হলে: +1 + x + 4×(−2) = 0, অর্থাৎ x = +7। এটি Cl-এর সর্বোচ্চ জারণ অবস্থা।\nসূত্র/নিয়ম: যৌগে সব পরমাণুর জারণ সংখ্যার যোগফল = 0।\nবাকি অপশন কেন নয়: +5 হয় HClO₃-তে, +6 বা +4 কোনো হিসাবেই HClO₄-এর জন্য পাওয়া যায় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-14",
+      "text": "জৈব যৌগে অসম্পৃক্ততা নির্ণয়ের পরীক্ষা কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "অসম্পূর্ণ দহন",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "PCl₅ পরীক্ষা",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "পূর্ণদহন",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "বেয়ার পরীক্ষা",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 30,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 30
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: বেয়ার পরীক্ষা।\nকেন: বেয়ার পরীক্ষায় শীতল লঘু ক্ষারীয় KMnO₄ দ্রবণ (বেগুনি) অসম্পৃক্ত যৌগের (C=C বা C≡C) সংস্পর্শে বর্ণহীন/বাদামি হয়ে যায়, কারণ দ্বি/ত্রি-বন্ধন জারিত হয়। এভাবেই অসম্পৃক্ততা শনাক্ত করা হয়।\nসূত্র/নিয়ম: Baeyer test: ক্ষারীয় KMnO₄-এর বেগুনি বর্ণ বিলুপ্তি = অসম্পৃক্ততার প্রমাণ।\nবাকি অপশন কেন নয়: পূর্ণ বা অসম্পূর্ণ দহন অসম্পৃক্ততার নির্দিষ্ট পরীক্ষা নয়; PCl₅ পরীক্ষা –OH মূলক শনাক্ত করতে ব্যবহৃত হয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-15",
+      "text": "2 অ্যাম্পিয়ার তড়িৎ CuSO₄ দ্রবণের মধ্য দিয়ে 60 মিনিট চালনা করলে তড়িৎদ্বারে কত গ্রাম ধাতু সঞ্চিত হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.3",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "5.9",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "8.1",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "2.4",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 31,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 31
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 2.4।\nকেন: মোট চার্জ Q = It = 2 × (60 × 60) = 7200 C। Cu²⁺ + 2e⁻ → Cu বলে Cu-এর তুল্যাঙ্ক ভর = 63.5/2 = 31.75 g। সঞ্চিত ভর = Q × E / F = 7200 × 31.75 / 96500 ≈ 2.37 ≈ 2.4 g।\nসূত্র/নিয়ম: ফ্যারাডের প্রথম সূত্র: W = ZIt = EIt/F।\nবাকি অপশন কেন নয়: 1.3 প্রায় অর্ধেক (সময়/তুল্যাঙ্ক হিসাবে ভুল); 5.9 ও 8.1 সঠিক চার্জ-তুল্যাঙ্ক হিসাবের চেয়ে অনেক বেশি।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-16",
+      "text": "CH₂ = CH − CH₂ − C ≡ CH যৌগটির সঠিক নামকরণ কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "পেন্ট-5-ইন-2-আইন",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "পেন্ট-2-ইন-5-আইন",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "পেন্ট-1-ইন-4-আইন",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "পেন্ট-4-ইন-1-আইন",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 32,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 32
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: পেন্ট-1-ইন-4-আইন।\nকেন: শৃঙ্খলে 5টি কার্বন, এক প্রান্তে C=C (1 নম্বর কার্বনে) ও অপর প্রান্তে C≡C (4 নম্বর কার্বনে) আছে। নামকরণে -ene-এর অবস্থান আগে ও কম নম্বর পায়, তাই pent-1-en-4-yne, বাংলায় পেন্ট-1-ইন-4-আইন।\nসূত্র/নিয়ম: IUPAC: enyne যৌগে numbering এমনভাবে হয় যাতে multiple bond-গুলো সর্বনিম্ন locant পায়, -ene আগে উল্লেখ হয়।\nবাকি অপশন কেন নয়: a ও b-তে অবস্থান নম্বরগুলো (5, 2) শৃঙ্খলের প্রকৃত অবস্থানের সঙ্গে মেলে না; d-তে ইন ও আইনের ক্রম/নম্বর উল্টে দেওয়া হয়েছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-17",
+      "text": "কোন অ্যাসিডের এস্টার নষ্ট হওয়ার কারণে বাটার দুর্গন্ধযুক্ত হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "বিউটানয়িক অ্যাসিড",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "স্টিয়ারিক অ্যাসিড",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "লরিক অ্যাসিড",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "পামিটিক অ্যাসিড",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 33,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 33
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: বিউটানয়িক অ্যাসিড।\nকেন: বাটারে থাকা বিউটিরিক (বিউটানয়িক) অ্যাসিডের এস্টার/গ্লিসারাইড ভেঙে মুক্ত বিউটানয়িক অ্যাসিড বের হলে তা থেকেই বাসি বাটারের পরিচিত দুর্গন্ধ তৈরি হয়। এই অ্যাসিডের গন্ধ অত্যন্ত তীব্র ও অপ্রীতিকর।\nসূত্র/নিয়ম: র্যানসিডিটি: বাটারের বিউটিরেট এস্টারের hydrolysis → মুক্ত butanoic acid → দুর্গন্ধ।\nবাকি অপশন কেন নয়: স্টিয়ারিক, লরিক ও পামিটিক অ্যাসিড সম্পৃক্ত ফ্যাটি অ্যাসিড হলেও এদের মুক্ত রূপ বাটারের বৈশিষ্ট্যময় দুর্গন্ধের কারণ নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-18",
+      "text": "100 °C তাপমাত্রায় পানির pH কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 অপেক্ষা কম",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "7 অপেক্ষা বেশি",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "7",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "নির্দিষ্ট নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 34,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 34
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 7 অপেক্ষা কম।\nকেন: তাপমাত্রা বাড়লে পানির আয়নীকরণ বাড়ে, Kw বড় হয়। 100 °C-এ Kw ≈ 10⁻¹²-এর কাছাকাছি হওয়ায় প্রশম পানির pH = ½pKw ≈ 6.1, অর্থাৎ 7-এর কম — তবে পানি তখনও প্রশমই থাকে, কারণ [H⁺] = [OH⁻]।\nসূত্র/নিয়ম: প্রশম দ্রবণে pH = ½pKw; তাপমাত্রা বাড়লে Kw বাড়ে, pKw কমে।\nবাকি অপশন কেন নয়: pH ঠিক 7 থাকে শুধু 25 °C-এ; 7-এর বেশি হওয়ার কারণ নেই; মানটি নির্দিষ্টভাবেই নির্ণেয়, 'নির্দিষ্ট নয়' নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-19",
+      "text": "পানিতে BOD এর মান 3 mg/L হলে পানির অবস্থা কেমন?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "দূষণমাত্রা খুবই খারাপ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "দূষণমাত্রা খারাপ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "খুবই ভালো",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "মোটামুটি ভালো",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 35,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 35
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: মোটামুটি ভালো।\nকেন: BOD (Biochemical Oxygen Demand) দিয়ে পানির জৈব দূষণ মাপা হয় — মান যত কম, পানি তত পরিষ্কার। পাঠ্যবইয়ের শ্রেণিবিন্যাসে BOD 3 mg/L মাঝারি মাত্রার, অর্থাৎ পানি মোটামুটি ভালো শ্রেণিতে পড়ে।\nসূত্র/নিয়ম: BOD কম → দূষণ কম; BOD বেশি → দূষণ বেশি।\nবাকি অপশন কেন নয়: 'খুবই ভালো' হতে BOD আরও কম (1–2 mg/L) লাগে; 'খারাপ' বা 'খুবই খারাপ' দূষণে BOD অনেক বেশি হয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-chemistry-20",
+      "text": "মার্কারি কোষের বিভব মান (emf) কত volt?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.5",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1.3",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "1.6",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 36,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 36
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 1.3।\nকেন: মার্কারি কোষে (Zn-Hg অ্যানোড ও HgO ক্যাথোড) তড়িৎচালক বল প্রায় ধ্রুবক থাকে এবং এর মান প্রায় 1.35 V, যা পাঠ্যবইয়ে 1.3 V হিসেবে উল্লেখ থাকে। এই স্থির বিভবের জন্যই এটি ঘড়ি ও শ্রবণযন্ত্রে ব্যবহৃত হয়।\nসূত্র/নিয়ম: Mercury cell emf ≈ 1.35 V (প্রায় ধ্রুবক)।\nবাকি অপশন কেন নয়: 1.5 V শুষ্ক (Leclanché) কোষের মান; 2 V লেড-অ্যাসিড কোষের প্রতি সেলের মান; 1.6 V কোনো প্রচলিত এই কোষের মান নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-higher-mathematics-01",
+      "text": "প্রশ্নবোধক চিহ্নিত স্থানে কোন সংখ্যাটি হবে?1, 4, 9, 18, 35, ?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "68",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "78",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "64",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "72",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 37,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 37
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 68।\nকেন: ধারাটির পার্থক্যগুলো: 4−1=3, 9−4=5, 18−9=9, 35−18=17। পার্থক্যের পার্থক্য প্রতিবার দ্বিগুণ হচ্ছে (2, 4, 8), তাই পরের পার্থক্য 17+16=33। অতএব পরের পদ = 35+33 = 68।\nসূত্র/নিয়ম: দ্বিতীয় ক্রমের পার্থক্য জ্যামিতিক হারে বাড়লে পরের পার্থক্য নির্ণয় করে পদ বের করা হয়।\nবাকি অপশন কেন নয়: 78, 64 ও 72 — কোনোটিই পার্থক্যের এই ধারা (3, 5, 9, 17, 33) অনুসরণ করে পাওয়া যায় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-01",
+      "text": "উদ্ভিদের স্বাভাবিক বৃদ্ধি ও বিকাশের জন্য কতটি মাইক্রোমৌল কম পরিমাণে প্রয়োজন?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "9",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "11",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "7",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "4",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 38,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 38
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Key from Lokkho only (no Chorcha key for this question) — single source, answer unverified.\n[ANSWER VERIFICATION REVIEW 2026-11-28-cg] VERIFIED NO CORRECT/UNIQUE OPTION: The Bangladesh Agricultural Research Council 2024 fertilizer recommendation guide lists exactly eight essential plant micronutrients: Fe, Mn, Zn, Cu, B, Mo, Cl and Ni. The offered choices are 9, 11, 7 and 4; no correct option is printed. https://apps.barc.gov.bd/fertilizer_recommendation/FRG%20English%2030.10.2024.pdf",
+      "explanation": "সঠিক উত্তর: প্রদত্ত option set-এ কোনো সঠিক/একক option নেই।\nকেন: The Bangladesh Agricultural Research Council 2024 fertilizer recommendation guide lists exactly eight essential plant micronutrients: Fe, Mn, Zn, Cu, B, Mo, Cl and Ni. The offered choices are 9, 11, 7 and 4; no correct option is printed. https://apps.barc.gov.bd/fertilizer_recommendation/FRG%20English%2030.10.2024.pdf",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-02",
+      "text": "কোন প্রযুক্তিতে এক উদ্ভিদের ক্লোরোপ্লাস্ট অপর উদ্ভিদে সন্নিবেশ করা হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "হাইব্রিডাইজেশন",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "সাইব্রিডাইজেশন",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "মেরিস্টেম কালচার",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "পরাগরেণু কালচার",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 39,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 39
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: সাইব্রিডাইজেশন।\nকেন: সাইব্রিড (cybrid) তৈরির প্রক্রিয়ায় একটি কোষের নিউক্লিয়াস অন্য কোষের সাইটোপ্লাজম/ক্লোরোপ্লাস্টসহ যুক্ত করা হয়, ফলে এক উদ্ভিদের ক্লোরোপ্লাস্ট অন্য উদ্ভিদে সন্নিবেশিত হয়। একে সাইব্রিডাইজেশন বলে।\nসূত্র/নিয়ম: Cybrid = cytoplasmic hybrid; সাইটোপ্লাজমিক উত্তরাধিকার (ক্লোরোপ্লাস্ট/মাইটোকন্ড্রিয়া) স্থানান্তর।\nবাকি অপশন কেন নয়: হাইব্রিডাইজেশনে পূর্ণ জননকোষ/পরাগ মিলন ঘটে; মেরিস্টেম কালচার ভাইরাসমুক্ত চারা তৈরিতে ব্যবহৃত হয়; পরাগরেণু কালচারে হ্যাপ্লয়েড উদ্ভিদ তৈরি হয় — কোনোটিতেই ক্লোরোপ্লাস্ট সন্নিবেশ হয় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-03",
+      "text": "ক্রোমোজোমের দৈর্ঘ্য সাধারণত কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.1-0.2 μm",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "0.25-50 μm",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "100-200 μm",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "250-500 μm",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 40,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 40
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 0.25-50 μm।\nকেন: বিভিন্ন জীবের ক্রোমোজোমের দৈর্ঘ্য ব্যাপক পরিসরে ভিন্ন হয় — ক্ষুদ্রতম প্রায় 0.25 μm থেকে বড় প্রজাতিতে প্রায় 50 μm পর্যন্ত। পাঠ্যবইয়ে ক্রোমোজোমের সাধারণ দৈর্ঘ্যের পরিসর হিসেবে এই মানটিই দেওয়া।\nসূত্র/নিয়ম: ক্রোমোজোমের দৈর্ঘ্যের সাধারণ পরিসর ≈ 0.25–50 μm।\nবাকি অপশন কেন নয়: 0.1–0.2 μm অত্যন্ত সংকীর্ণ ও ছোট; 100–200 μm ও 250–500 μm ক্রোমোজোমের জন্য অবাস্তব বড়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-04",
+      "text": "হাইড্রোলাইটিক এনজাইমের আধার কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "এন্ডোপ্লাজমিক রেটিকুলাম",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "গলগি বডি",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "লাইসোসোম",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "সেন্ট্রিওল",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 41,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 41
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: লাইসোসোম।\nকেন: লাইসোসোমে প্রায় 40 ধরনের হাইড্রোলাইটিক (আর্দ্রবিশ্লেষক) এনজাইম থাকে, যা প্রোটিন, লিপিড, শর্করা ভেঙে কোষীয় পরিপাক ঘটায়। এজন্য একে কোষের 'আত্মঘাতী থলি'-ও বলা হয়।\nসূত্র/নিয়ম: Lysosome = hydrolytic enzyme-সমৃদ্ধ অঙ্গাণু, অন্তঃকোষীয় পরিপাকের কেন্দ্র।\nবাকি অপশন কেন নয়: এন্ডোপ্লাজমিক রেটিকুলাম প্রোটিন/লিপিড সংশ্লেষ ও পরিবহনে জড়িত; গলগি বডি পদার্থ প্রক্রিয়াজাত ও প্যাকেজিং করে; সেন্ট্রিওল কোষ বিভাজনে মেরু গঠন করে — কেউই হাইড্রোলাইটিক এনজাইমের আধার নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-05",
+      "text": "কোন এনজাইমের সাহায্যে লিপিড ভেঙে গ্লিসারল ও ফ্যাটি অ্যাসিড হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "অ্যামাইলেজ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "প্রোটিওলাইটিক",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "পেপসিন",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "লাইপোলাইটিক",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 42,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 42
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: লাইপোলাইটিক।\nকেন: লিপিড (ফ্যাট) ভাঙার এনজাইমগুলো লাইপোলাইটিক শ্রেণির, যার প্রধান উদাহরণ লাইপেজ — এটি ট্রাইগ্লিসারাইড ভেঙে গ্লিসারল ও ফ্যাটি অ্যাসিড তৈরি করে।\nসূত্র/নিয়ম: Lipolytic enzyme (lipase): fat → glycerol + fatty acid।\nবাকি অপশন কেন নয়: অ্যামাইলেজ শ্বেতসার ভাঙে; প্রোটিওলাইটিক ও পেপসিন প্রোটিন ভাঙে — লিপিড নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-06",
+      "text": "কোষ বিভাজনের ক্ষেত্রে নামকরণ সংশ্লিষ্ট সঠিক তথ্য কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "অ্যামাইটোসিস- ওয়াল্টার ফ্লেমিং",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ক্যারিওকাইনেসিস- শ্লাইখার",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "ক্রোমোজোম- হাওয়ার্ড ও পেঙ্ক",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "উপরের সবগুলো",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 43,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 43
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: ক্যারিওকাইনেসিস- শ্লাইখার।\nকেন: নিউক্লিয়াসের বিভাজন অর্থে 'ক্যারিওকাইনেসিস' (Karyokinesis) শব্দটি শ্লাইখার (Schleicher) প্রবর্তন করেন — এই জুটিটিই সঠিক। অন্য জুটিগুলোতে নামকরণের সঙ্গে জড়িত বিজ্ঞানীর নাম মেলে না।\nসূত্র/নিয়ম: Karyokinesis শব্দের প্রবর্তক — Schleicher; Cytokinesis শব্দের প্রবর্তক — Whitman।\nবাকি অপশন কেন নয়: অ্যামাইটোসিসের বর্ণনা/নামকরণে ফ্লেমিং নন (এটি Remak-এর সঙ্গে যুক্ত); 'ক্রোমোজোম' নাম দেন Waldeyer, হাওয়ার্ড ও পেঙ্ক নন; তাই 'সবগুলো'-ও সঠিক নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-07",
+      "text": "Ephedra-র ক্ষেত্রে কোনটি প্রযোজ্য?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "বিশ্বের সবচেয়ে প্রাচীন বৃক্ষ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "বিশ্বের সবচেয়ে উঁচু কনিফার",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "দ্বিনিষেক দেখা যায়",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "জীবন্ত জীবাশ্ম",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 44,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 44
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: দ্বিনিষেক দেখা যায়।\nকেন: Ephedra একটি নগ্নবীজী (Gymnosperm) উদ্ভিদ হলেও এতে আবৃতবীজীদের মতো দ্বিনিষেক (double fertilization)-এর ঘটনা দেখা যায় — একটি পুং গ্যামেট ডিম্বাণুর সঙ্গে ও অন্যটি মেরু নিউক্লিয়াসের সঙ্গে মিলিত হয়, যদিও এতে প্রকৃত শস্য (endosperm) গঠিত হয় না। এটি Ephedra-র বিশেষ বৈশিষ্ট্য।\nসূত্র/নিয়ম: Ephedra (Gnetales): নগ্নবীজী হয়েও দ্বিনিষেক প্রদর্শন করে।\nবাকি অপশন কেন নয়: সবচেয়ে প্রাচীন বৃক্ষ বা সবচেয়ে উঁচু কনিফার Ephedra নয়; 'জীবন্ত জীবাশ্ম' বলা হয় Ginkgo biloba-কে, Ephedra-কে নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-08",
+      "text": "মায়োসিসের কোন পর্যায়ে DNA রেপ্লিকেশন ঘটে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "প্রোফেজ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "মেটাফেজ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "অ্যানাফেজ",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ইন্টারফেজ",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 45,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 45
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: ইন্টারফেজ।\nকেন: DNA রেপ্লিকেশন কোষ বিভাজনের প্রস্তুতি দশা ইন্টারফেজের S (synthesis) উপদশায় ঘটে। মায়োসিস শুরু হওয়ার আগের ইন্টারফেজেই DNA দ্বিগুণ হয়ে প্রতিটি ক্রোমোজোম দুটি ক্রোমাটিডবিশিষ্ট হয়।\nসূত্র/নিয়ম: Interphase = G₁ + S + G₂; S দশায় DNA replication হয়।\nবাকি অপশন কেন নয়: প্রোফেজ, মেটাফেজ ও অ্যানাফেজ বিভাজনের দশা — এগুলোতে DNA সাজানো/পৃথক হয়, নতুন DNA তৈরি হয় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-09",
+      "text": "গ্লিসারালডিহাইড 3-ফসফেট কোন এনজাইমের সাহায্যে ডাইহাইড্রক্সি অ্যাসিটোন 3-ফসফেটে পরিণত হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "অ্যালডোলেজ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ট্রান্সকিটোলেজ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "ট্রায়োজ ফসফেট আইসোমারেজ",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ফসফেটেজ",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 46,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 46
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: ট্রায়োজ ফসফেট আইসোমারেজ।\nকেন: গ্লাইকোলাইসিসে গ্লিসারালডিহাইড 3-ফসফেট ও ডাইহাইড্রক্সি অ্যাসিটোন ফসফেট পরস্পরের আইসোমার, এবং ট্রায়োজ ফসফেট আইসোমারেজ এনজাইম এদের মধ্যে উভমুখী রূপান্তর ঘটায়।\nসূত্র/নিয়ম: Triose phosphate isomerase: G3P ⇌ DHAP (গ্লাইকোলাইসিসের 5ম ধাপ)।\nবাকি অপশন কেন নয়: অ্যালডোলেজ ফ্রুক্টোজ 1,6-বিসফসফেটকে ভেঙে দুটি ট্রায়োজ তৈরি করে; ট্রান্সকিটোলেজ পেন্টোজ ফসফেট পথে কাজ করে; ফসফেটেজ ফসফেট মূলক সরায় — আইসোমার রূপান্তর করে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-10",
+      "text": "ফ্লোয়েম টিস্যুর অংশ নয় কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "ট্রাকিয়া",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "সঙ্গীকোষ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "বাস্ট ফাইবার",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "সীভনল",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 47,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 47
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: ট্রাকিয়া।\nকেন: ফ্লোয়েম টিস্যুর অংশ হলো সীভনল, সঙ্গীকোষ, ফ্লোয়েম প্যারেনকাইমা ও বাস্ট ফাইবার। ট্রাকিয়া (vessel) জাইলেম টিস্যুর অংশ, যা পানি পরিবহন করে।\nসূত্র/নিয়ম: Phloem = sieve tube + companion cell + phloem parenchyma + bast fibre; Xylem = tracheid + vessel (ট্রাকিয়া) + xylem parenchyma + fibre।\nবাকি অপশন কেন নয়: সঙ্গীকোষ, বাস্ট ফাইবার ও সীভনল — তিনটিই ফ্লোয়েমের প্রকৃত অংশ, তাই 'নয়' প্রশ্নে এগুলো উত্তর নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-11",
+      "text": "⊕ ♂♀ উব₅ বৃ₅ দ₅ পু(α) গ(₅) কোন উদ্ভিদের পুষ্প সংকেত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "ধান",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "জবা",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "তুলা",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ভুট্টা",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 48,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 48
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Key from Lokkho only (no Chorcha key for this question) — single source, answer unverified.\n[ANSWER VERIFICATION REVIEW 2026-11-28-ca] VERIFIED NO UNIQUE/CORRECT OPTION: The floral formula is for Malvaceae. Both Hibiscus (জবা) and cotton (তুলা) belong to Malvaceae, so both options B and C identify plants matching the formula. No unique option is available in this single-choice item.",
+      "explanation": "সঠিক উত্তর: প্রদত্ত single-choice options থেকে একক সঠিক option নেই।\nকেন: The floral formula is for Malvaceae. Both Hibiscus (জবা) and cotton (তুলা) belong to Malvaceae, so both options B and C identify plants matching the formula. No unique option is available in this single-choice item.",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-12",
+      "text": "কোনটি ঘনক্ষেত্রাকার ভাইরাসের উদাহরণ?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "হার্পিস ভাইরাস",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "টোবাকো মোজাইক ভাইরাস",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "ডেঙ্গু ভাইরাস",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ইনফ্লুয়েঞ্জা ভাইরাস",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 49,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 49
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: হার্পিস ভাইরাস।\nকেন: হার্পিস ভাইরাসের ক্যাপসিড ঘনক্ষেত্রাকার (icosahedral/cubic symmetry) গঠনের। পাঠ্যবইয়ে ঘনক্ষেত্রাকার ভাইরাসের উদাহরণ হিসেবে হার্পিস ভাইরাসই উল্লেখ থাকে।\nসূত্র/নিয়ম: ভাইরাসের আকৃতি: ঘনক্ষেত্রাকার (icosahedral) — হার্পিস, পোলিও; দণ্ডাকার — TMV।\nবাকি অপশন কেন নয়: টোবাকো মোজাইক ভাইরাস দণ্ডাকার (helical); ডেঙ্গু ও ইনফ্লুয়েঞ্জা ভাইরাস গোলাকার/বহুরূপী (spherical/pleomorphic) — ঘনক্ষেত্রাকার নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-13",
+      "text": "ইন্টারফেজের ক্ষেত্রে কোনটি সঠিক নয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "বংশগতীয় বস্তু ক্রোমোজোম হিসেবে থাকে।",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "90-95% সময় ব্যয় হয়",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "প্রস্তুতি দশা",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 50,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 50
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: বংশগতীয় বস্তু ক্রোমোজোম হিসেবে থাকে।।\nকেন: ইন্টারফেজে বংশগতীয় বস্তু ঘনীভূত ক্রোমোজোম আকারে থাকে না, বরং শিথিল ক্রোমাটিন তন্তু হিসেবে নিউক্লিয়াসে ছড়িয়ে থাকে। ক্রোমোজোম রূপটি শুধু বিভাজন দশায় দৃশ্যমান হয়, তাই এই বক্তব্যটি সঠিক নয়।\nসূত্র/নিয়ম: Interphase-এ DNA ক্রোমাটিন রূপে থাকে; বিভাজনের সময় ঘনীভূত হয়ে ক্রোমোজোম হয়।\nবাকি অপশন কেন নয়: ইন্টারফেজে কোষচক্রের 90–95% সময় ব্যয় হয় এবং এটি বিভাজনের প্রস্তুতি দশা — দুটোই সঠিক তথ্য; 'কোনোটিই নয়' বললে ভুল বক্তব্যটি ধরা পড়ে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-14",
+      "text": "কোনটি ট্রাইকোমের কাজ নয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "পানি ও খনিজ লবণ শোষণ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "উদ্ভিদকে বাইরের আঘাত থেকে রক্ষা",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "গঁদ ও বিষাক্ত পদার্থ নিঃসরণ",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "প্রস্বেদনের হার নিয়ন্ত্রণ",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 51,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 51
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: পানি ও খনিজ লবণ শোষণ।\nকেন: ট্রাইকোম হলো উদ্ভিদের বহিঃত্বকীয় রোম/উপবৃদ্ধি, যাদের কাজ সুরক্ষা, নিঃসরণ ও প্রস্বেদন নিয়ন্ত্রণ। পানি ও খনিজ লবণ শোষণ মূলরোম (root hair)-এর কাজ, ট্রাইকোমের নয় — মূলরোমকে ট্রাইকোমের সঙ্গে গুলিয়ে ফেলা হয়।\nসূত্র/নিয়ম: Trichome-এর কাজ: সুরক্ষা, গ্রন্থি নিঃসরণ, প্রস্বেদন হ্রাস; শোষণ করে মূলরোম।\nবাকি অপশন কেন নয়: আঘাত থেকে রক্ষা, গঁদ/বিষাক্ত পদার্থ নিঃসরণ (গ্রন্থি ট্রাইকোম) ও প্রস্বেদনের হার নিয়ন্ত্রণ — তিনটিই ট্রাইকোমের প্রকৃত কাজ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-15",
+      "text": "পত্ররন্ধ্রীয় প্রস্বেদনের ক্ষেত্রে কোনটি সঠিক নয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "পত্ররন্ধ্রের মাধ্যমে পানি বাষ্পাকারে নির্গত হয়",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "কেবল দিনের বেলায় ঘটে",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "মোট প্রস্বেদনের ৫-১০ ভাগ",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "রক্ষীকোষ দ্বারা নিয়ন্ত্রিত",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 52,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 52
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: মোট প্রস্বেদনের ৫-১০ ভাগ।\nকেন: পত্ররন্ধ্রীয় প্রস্বেদনই উদ্ভিদের মোট প্রস্বেদনের সিংহভাগ — প্রায় 90–95%। মোট প্রস্বেদনের 5–10 ভাগ হয় ত্বকীয় (cuticular) প্রস্বেদন, পত্ররন্ধ্রীয় নয়, তাই এই বক্তব্যটি পত্ররন্ধ্রীয় প্রস্বেদনের ক্ষেত্রে সঠিক নয়।\nসূত্র/নিয়ম: Stomatal transpiration ≈ মোট প্রস্বেদনের 90–95%; cuticular ≈ 5–10%।\nবাকি অপশন কেন নয়: পত্ররন্ধ্র দিয়ে বাষ্প নির্গমন, মূলত দিনে ঘটা ও রক্ষীকোষ দ্বারা নিয়ন্ত্রণ — তিনটিই পত্ররন্ধ্রীয় প্রস্বেদনের সঠিক বৈশিষ্ট্য।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-16",
+      "text": "আখের আঠাকরা রোগ সৃষ্টিকারী ব্যাকটেরিয়া কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "Xanthomonas citri",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Xanthomonas oryzae",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Xanthomonas vasculorum",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Agrobacterium tritici",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 53,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 53
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: Xanthomonas vasculorum।\nকেন: আখের আঠাকরা রোগ (gumming disease) সৃষ্টি করে Xanthomonas vasculorum ব্যাকটেরিয়া, যা আখের পরিবহন কলায় আঠালো পদার্থ তৈরি করে গাছের বৃদ্ধি ব্যাহত করে। পাঠ্যবইয়ে এই রোগ-জীবাণু জুটিটিই উল্লেখ থাকে।\nসূত্র/নিয়ম: আখের gumming disease — Xanthomonas vasculorum।\nবাকি অপশন কেন নয়: X. citri লেবুজাতীয় ফলের ক্যাংকার রোগ করে; X. oryzae ধানের ব্যাকটেরিয়াজনিত ধসা (bacterial blight) রোগ করে; Agrobacterium tritici নামে এই রোগের জীবাণু হিসেবে পরিচিত নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-17",
+      "text": "টিউলিপ ফুলের পাপড়িতে ছোপ ছোপ দাগের জন্য দায়ী কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bacteria",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Virus",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Fungi",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Actiomycetes",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 54,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 54
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: Virus।\nকেন: টিউলিপ ফুলের পাপড়িতে ছোপ ছোপ রঙের দাগ (colour breaking) হয় Tulip breaking virus-এর সংক্রমণে, যা পাপড়ির রঞ্জক (anthocyanin) বণ্টন ব্যাহত করে। এটি উদ্ভিদ ভাইরাসঘটিত রোগের একটি ধ্রুপদি উদাহরণ।\nসূত্র/নিয়ম: Tulip colour breaking — Tulip breaking virus (Potyvirus) দ্বারা সৃষ্ট।\nবাকি অপশন কেন নয়: Bacteria, Fungi বা Actinomycetes এই দাগের জন্য দায়ী নয় — রোগটি ভাইরাসজনিত।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-18",
+      "text": "ক্রোমোজোমের তোড়া বা bouquet দেখা যায় কোন দশায়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "জাইগোটিন",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "লেপ্টোটিন",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "প্যাকাইটিন",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ডিপ্লোটিন",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 55,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 55
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: লেপ্টোটিন।\nকেন: মায়োসিস-1-এর প্রোফেজ-1-এর প্রথম উপদশা লেপ্টোটিনে ক্রোমোজোমগুলো নিউক্লিয়াসের একদিকে মেরুর দিকে জড়ো হয়ে ফুলের তোড়া (bouquet)-র মতো বিন্যাস তৈরি করে — একে bouquet stage বলে।\nসূত্র/নিয়ম: Leptotene = bouquet stage (ক্রোমোজোমের তোড়া বিন্যাস)।\nবাকি অপশন কেন নয়: জাইগোটিনে সিন্যাপসিস (জোড় বাঁধা) ঘটে; প্যাকাইটিনে crossing over হয়; ডিপ্লোটিনে কায়াজমা দৃশ্যমান হয় ও জোড় ভাঙতে শুরু করে — কোনোটিতেই bouquet দেখা যায় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-19",
+      "text": "খনিজ আয়ন মূলের ভিতরে প্রবেশের সময় সবচেয়ে বেশি বাধাদানকারী টিস্যু কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "এপিডার্মিস",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "কর্টেক্স",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "এন্ডোডার্মিস",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "পেরিসাইকল",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 56,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 56
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: এন্ডোডার্মিস।\nকেন: মূলের এন্ডোডার্মিসের কোষপ্রাচীরে ক্যাসপেরিয়ান পটি (Casparian strip) নামে সুবেরিনযুক্ত বাধা থাকে, যা পানি ও খনিজ আয়নের অ্যাপোপ্লাস্টিক পথ বন্ধ করে দেয়। ফলে আয়নকে ঝিল্লি পেরিয়ে নির্বাচিতভাবে ঢুকতে হয় — এটিই সবচেয়ে বড় বাধা।\nসূত্র/নিয়ম: Casparian strip (এন্ডোডার্মিস) = মূলের প্রধান নির্বাচনী বাধা।\nবাকি অপশন কেন নয়: এপিডার্মিস ও কর্টেক্স দিয়ে আয়ন তুলনামূলক সহজে অগ্রসর হয়; পেরিসাইকল এন্ডোডার্মিসের ভেতরে অবস্থিত, বাধা তৈরিতে এর ভূমিকা নেই।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-20",
+      "text": "কোন ধরনের কোষ সেকেন্ডারি ইমিউন রেসপন্স দেয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "T কোষ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "B কোষ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "বেসোফিল",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "নিউট্রোফিল",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 57,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 57
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified. [KEY DISPUTE — AI explanation review 2026-11-22: the recorded key appears wrong; the AI explanation gives the scientifically correct answer. Key and verification status left unchanged.]",
+      "explanation": "সঠিক উত্তর: B কোষ।\nকেন: সেকেন্ডারি ইমিউন রেসপন্সের ভিত্তি হলো মেমরি কোষ — প্রথম সংক্রমণে তৈরি memory B কোষ একই অ্যান্টিজেনের পুনঃসংক্রমণে দ্রুত ও প্রচুর অ্যান্টিবডি উৎপন্ন করে। নিউট্রোফিল একটি ফ্যাগোসাইটিক শ্বেতকণিকা, যা জন্মগত (innate) প্রতিরক্ষায় কাজ করে; সেকেন্ডারি (স্মৃতিনির্ভর) রেসপন্স দেওয়া তার কাজ নয়, তাই recorded key (নিউট্রোফিল) বৈজ্ঞানিকভাবে সঠিক নয়।\nসূত্র/নিয়ম: Secondary immune response = memory B/T cell-নির্ভর, দ্রুত ও শক্তিশালী অ্যান্টিবডি উৎপাদন।\nবাকি অপশন কেন নয়: T কোষ কোষ-মাধ্যম প্রতিরক্ষায় অংশ নিলেও অ্যান্টিবডিভিত্তিক সেকেন্ডারি রেসপন্সের প্রধান বাহক memory B কোষ; বেসোফিল অ্যালার্জি/হিস্টামিন নিঃসরণে জড়িত; নিউট্রোফিল (recorded key) শুধু ফ্যাগোসাইটোসিস করে, স্মৃতি রাখে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-21",
+      "text": "ট্রাকিয়ার দৈর্ঘ্য কত সেন্টিমিটার?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "6-8",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "10-12",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "20-25",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "28-30",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 58,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 58
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 10-12।\nকেন: প্রাপ্তবয়স্ক মানুষের ট্রাকিয়া (শ্বাসনালী) প্রায় 10–12 cm লম্বা একটি নল, যা ল্যারিংস থেকে শুরু হয়ে ব্রংকাইয়ে বিভক্ত হয়। পাঠ্যবইয়ে ট্রাকিয়ার দৈর্ঘ্য হিসেবে এই মানটিই দেওয়া।\nসূত্র/নিয়ম: মানব ট্রাকিয়ার দৈর্ঘ্য ≈ 10–12 cm, ব্যাস ≈ 2 cm।\nবাকি অপশন কেন নয়: 6–8 cm খুব ছোট; 20–25 cm ও 28–30 cm ট্রাকিয়ার প্রকৃত দৈর্ঘ্যের দ্বিগুণেরও বেশি।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-22",
+      "text": "ঘাসফড়িং-এর হিমোলিম্ফের pH কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "4-5",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "5-6",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "6-7",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "7-8",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 59,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 59
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 6-7।\nকেন: ঘাসফড়িং-এর হিমোলিম্ফ (রক্তসম তরল) সামান্য অম্লীয় থেকে প্রায় প্রশম প্রকৃতির, যার pH প্রায় 6–7। পাঠ্যবইয়ে ঘাসফড়িং-এর হিমোলিম্ফের pH হিসেবে এই পরিসরটিই উল্লেখ থাকে।\nসূত্র/নিয়ম: ঘাসফড়িং হিমোলিম্ফের pH ≈ 6–7।\nবাকি অপশন কেন নয়: 4–5 বা 5–6 অত্যধিক অম্লীয়; 7–8 ক্ষারীয় দিকে — কোনোটিই হিমোলিম্ফের প্রকৃত pH নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-23",
+      "text": "কোন পর্বের প্রাণীতে ম্যান্টল নামক পাতলা আবরণে দেহ আবৃত থাকে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "নিডারিয়া",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "নেমাটোডা",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "একাইনোডার্মাটা",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "মলাস্কা",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 60,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 60
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: মলাস্কা।\nকেন: মলাস্কা পর্বের প্রাণীদের (শামুক, ঝিনুক, অক্টোপাস) দেহ ম্যান্টল (mantle) নামক পাতলা নরম আবরণে আবৃত থাকে, যা অনেক ক্ষেত্রে খোলসও নিঃসরণ করে। ম্যান্টল এই পর্বের অনন্য বৈশিষ্ট্য।\nসূত্র/নিয়ম: Mollusca-র সংজ্ঞায়িত বৈশিষ্ট্য: ম্যান্টল, র‍্যাডুলা ও নরম অখণ্ডিত দেহ।\nবাকি অপশন কেন নয়: নিডারিয়ায় ম্যান্টল নেই (দ্বিস্তরী দেহ ও নিডোসাইট থাকে); নেমাটোডার দেহ কিউটিকলে আবৃত; একাইনোডার্মাটার ত্বকে কাঁটা/অসিকল থাকে — ম্যান্টল কোনোটিতেই নেই।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-24",
+      "text": "কোন অঙ্গটি অণুচক্রিকা উৎপাদন নিয়ন্ত্রণ করে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "যকৃৎ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "প্লীহা",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "অস্থিমজ্জা",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কিডনি",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 61,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 61
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: অস্থিমজ্জা।\nকেন: অণুচক্রিকা (platelet) তৈরি হয় অস্থিমজ্জার মেগাক্যারিওসাইট কোষের খণ্ডন থেকে, আর এর উৎপাদন নিয়ন্ত্রণ করে থ্রম্বোপোয়েটিন হরমোন (মূলত যকৃতে তৈরি হলেও উৎপাদনস্থল ও নিয়ন্ত্রণের কেন্দ্র অস্থিমজ্জা)। পাঠ্যবই অনুযায়ী অণুচক্রিকা উৎপাদনের স্থান/নিয়ন্ত্রক অঙ্গ অস্থিমজ্জা।\nসূত্র/নিয়ম: Platelet উৎপত্তি: অস্থিমজ্জার megakaryocyte থেকে (thrombopoiesis)।\nবাকি অপশন কেন নয়: যকৃৎ থ্রম্বোপোয়েটিন তৈরি করলেও অণুচক্রিকা উৎপন্ন করে না; প্লীহা পুরনো অণুচক্রিকা ধ্বংস/সংরক্ষণ করে; কিডনি erythropoietin-এর মাধ্যমে লোহিতকণিকা নিয়ন্ত্রণ করে, অণুচক্রিকা নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-25",
+      "text": "RNA-এর poly-A tail এ কতগুলো অ্যাডিনিন থাকে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "15-20",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "30-40",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "150-200",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "300-350",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 62,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 62
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 150-200।\nকেন: ইউক্যারিওটিক mRNA-এর 3′ প্রান্তে poly-A tail থাকে, যাতে সাধারণত প্রায় 150–200টি অ্যাডিনিন নিউক্লিওটাইড ধারাবাহিকভাবে যুক্ত থাকে। এই tail mRNA-কে স্থায়িত্ব দেয় ও অবক্ষয় থেকে রক্ষা করে।\nসূত্র/নিয়ম: Poly-A tail ≈ 150–200 adenine residues (নবগঠিত mRNA-তে)।\nবাকি অপশন কেন নয়: 15–20 বা 30–40 খুবই কম; 300–350 সাধারণ মানের চেয়ে বেশি।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-26",
+      "text": "ডেভোনিয়ান পিরিয়ড এর অপর নাম কী?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "সরীসৃপের যুগ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "উভচরের যুগ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "মাছের যুগ",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "অমেরুদণ্ডীর যুগ",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 63,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 63
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: মাছের যুগ।\nকেন: ডেভোনিয়ান পিরিয়ডে মাছের (বিশেষত অস্থিযুক্ত ও হাঙরজাতীয় মাছের) ব্যাপক বৈচিত্র্য ও আধিপত্য দেখা যায়, তাই ভূতাত্ত্বিক ইতিহাসে এই পিরিয়ডকে 'মাছের যুগ' (Age of Fishes) বলা হয়।\nসূত্র/নিয়ম: Devonian period = Age of Fishes; Mesozoic = সরীসৃপের যুগ।\nবাকি অপশন কেন নয়: সরীসৃপের যুগ মেসোজোয়িক যুগ; উভচরের বিস্তার কার্বনিফেরাসের সঙ্গে বেশি যুক্ত; অমেরুদণ্ডীর প্রাধান্য আরও প্রাচীন প্যালিওজোয়িক পর্বের বৈশিষ্ট্য।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-27",
+      "text": "একটি জিনের উপস্থিতি অন্য জিনের ফিনোটাইপ প্রকাশকে দমিয়ে দেয়। এই সম্পর্কটিকে কী বলা হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "সম্পূর্ণ প্রকটতা",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "সমপ্রকটতা",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "এপিস্ট্যাসিস",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "মাল্টিপল অ্যালিল",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 64,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 64
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: এপিস্ট্যাসিস।\nকেন: যখন একটি জিন (epistatic gene) অন্য একটি ভিন্ন জিনের (hypostatic gene) ফিনোটাইপিক প্রকাশকে দমিয়ে দেয় বা ঢেকে দেয়, সেই আন্তঃজিন মিথস্ক্রিয়াকে এপিস্ট্যাসিস বলে। এটি মেন্ডেলীয় অনুপাতের পরিবর্তন ঘটায়।\nসূত্র/নিয়ম: Epistasis = এক জিনের দ্বারা অন্য (অ-অ্যালিলিক) জিনের প্রকাশ দমন।\nবাকি অপশন কেন নয়: সম্পূর্ণ প্রকটতা ও সমপ্রকটতা একই জিনের অ্যালিলদ্বয়ের সম্পর্ক; মাল্টিপল অ্যালিলে একই জিনের তিন বা ততোধিক অ্যালিল থাকে — কোনোটিতেই এক জিন অন্যকে দমায় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-28",
+      "text": "ঘাসফড়িং-এর মেসেন্টেরন কী দ্বারা আবৃত থাকে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "পেরিট্রফিক পর্দা",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "পেরিটোনিয়াম পর্দা",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "টিমপেনিক পর্দা",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ভিত্তি পর্দা",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 65,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 65
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: পেরিট্রফিক পর্দা।\nকেন: ঘাসফড়িং-এর মধ্যান্ত্র (মেসেন্টেরন/মিডগাট)-এর ভেতরের খাদ্যবস্তু পেরিট্রফিক পর্দা (peritrophic membrane) দ্বারা আবৃত থাকে, যা অন্ত্রের প্রাচীরকে খাদ্যের ঘর্ষণ ও জীবাণু থেকে রক্ষা করে।\nসূত্র/নিয়ম: পোকামাকড়ের midgut-এ খাদ্যবলয় ঘিরে থাকে peritrophic membrane।\nবাকি অপশন কেন নয়: পেরিটোনিয়াম পর্দা দেহগহ্বরের আবরণ; টিমপেনিক পর্দা শ্রবণাঙ্গের (কর্ণপটহ) অংশ; ভিত্তি পর্দা এপিথেলিয়ামের নিচের স্তর — কোনোটিই মেসেন্টেরনের খাদ্যকে আবৃত করে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-29",
+      "text": "নিচের কোন প্রক্রিয়াটি পেশি টিস্যুর বৈশিষ্ট্য নয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "উদ্দীপনা সম্পন্নতা",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "সংকোচনশীলতা",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "অস্থিতিশীলতা",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "স্থিতিস্থাপকতা",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 66,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 66
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: অস্থিতিশীলতা।\nকেন: পেশি টিস্যুর বৈশিষ্ট্য হলো উত্তেজনশীলতা (উদ্দীপনা সম্পন্নতা), সংকোচনশীলতা, প্রসারণশীলতা ও স্থিতিস্থাপকতা। 'অস্থিতিশীলতা' পেশির কোনো বৈশিষ্ট্য নয় — পেশি বরং স্থিতিস্থাপক, অর্থাৎ বিকৃতির পর আগের আকারে ফিরে আসে।\nসূত্র/নিয়ম: পেশি টিস্যুর চার বৈশিষ্ট্য: excitability, contractility, extensibility, elasticity।\nবাকি অপশন কেন নয়: উদ্দীপনা সম্পন্নতা, সংকোচনশীলতা ও স্থিতিস্থাপকতা — তিনটিই পেশি টিস্যুর প্রকৃত বৈশিষ্ট্য।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-30",
+      "text": "শ্বাসগ্রহণ কোন ধরনের প্রক্রিয়া?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "সম্পূর্ণ নিষ্ক্রিয়",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "রাসায়নিক",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "সক্রিয়",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "অর্ধ-নিষ্ক্রিয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 67,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 67
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: সক্রিয়।\nকেন: শ্বাসগ্রহণে (inspiration) ডায়াফ্রাম ও বহিঃপর্শুকা পেশি সংকুচিত হয়ে বক্ষগহ্বরের আয়তন বাড়ায় — এতে পেশিশক্তি ব্যয় হয়। তাই শ্বাসগ্রহণ একটি সক্রিয় প্রক্রিয়া, বিপরীতে স্বাভাবিক শ্বাসত্যাগ মূলত নিষ্ক্রিয়।\nসূত্র/নিয়ম: Inspiration = active (পেশি সংকোচননির্ভর); শান্ত expiration = passive।\nবাকি অপশন কেন নয়: সম্পূর্ণ নিষ্ক্রিয় বা অর্ধ-নিষ্ক্রিয় হলে পেশি সংকোচনের প্রয়োজন হতো না; এটি নিছক রাসায়নিক প্রক্রিয়াও নয়, যান্ত্রিক-পেশীয় প্রক্রিয়া।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-31",
+      "text": "কোনটির শরীরে হিমোসায়ানিন থাকে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "মানবদেহ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ব্যাঙের রক্ত",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "আর্থ্রোপোডা",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "সব স্তন্যপায়ী",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 68,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 68
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: আর্থ্রোপোডা।\nকেন: হিমোসায়ানিন একটি তামা (Cu)-যুক্ত শ্বসন রঞ্জক, যা অনেক আর্থ্রোপোড (যেমন কাঁকড়া, চিংড়ি) ও মলাস্কের হিমোলিম্ফে থাকে এবং অক্সিজেনযুক্ত অবস্থায় নীল বর্ণ ধারণ করে।\nসূত্র/নিয়ম: Haemocyanin = Cu-যুক্ত রঞ্জক, Arthropoda ও Mollusca-তে পাওয়া যায়; Haemoglobin = Fe-যুক্ত।\nবাকি অপশন কেন নয়: মানবদেহ, ব্যাঙ ও সব স্তন্যপায়ীর রক্তে লোহাযুক্ত হিমোগ্লোবিন থাকে, হিমোসায়ানিন নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-32",
+      "text": "মেরুদণ্ডের সবচেয়ে বড় কশেরুকা কোন অংশে থাকে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "সারভাইক্যাল",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "থোরাসিক",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "লাম্বার",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "স্যাক্রাল",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 69,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 69
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: লাম্বার।\nকেন: মেরুদণ্ডের লাম্বার (কটিদেশীয়) কশেরুকাগুলো দেহের ওজন সবচেয়ে বেশি বহন করে বলে আকারে সবচেয়ে বড় ও মজবুত হয়। বিশেষত L3–L5 কশেরুকা সর্ববৃহৎ।\nসূত্র/নিয়ম: কশেরুকার আকার: লাম্বার > থোরাসিক > সারভাইক্যাল (ওজন বহনের সঙ্গে সামঞ্জস্যপূর্ণ)।\nবাকি অপশন কেন নয়: সারভাইক্যাল কশেরুকা সবচেয়ে ছোট; থোরাসিক মাঝারি; স্যাক্রাল কশেরুকা পরস্পর যুক্ত (fused) হয়ে স্যাক্রাম গঠন করে, পৃথক বৃহত্তম কশেরুকা নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-33",
+      "text": "অগ্ন্যাশয় রসের কোনটি প্রোটিন পরিপাকে কাজ করে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "অ্যামাইলেজ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ট্রিপসিন",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "লাইপেজ",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "পেপসিন",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 70,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 70
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: ট্রিপসিন।\nকেন: অগ্ন্যাশয় রসে ট্রিপসিন (ট্রিপসিনোজেন আকারে নিঃসৃত, পরে সক্রিয়) প্রোটিন ও পেপটোনকে ভেঙে পেপটাইডে পরিণত করে। এটিই অগ্ন্যাশয়ের প্রধান প্রোটিওলাইটিক এনজাইম।\nসূত্র/নিয়ম: Pancreatic juice: trypsin (প্রোটিন), amylase (শ্বেতসার), lipase (ফ্যাট)।\nবাকি অপশন কেন নয়: অ্যামাইলেজ শ্বেতসার ভাঙে; লাইপেজ ফ্যাট ভাঙে; পেপসিন পাকস্থলীর এনজাইম, অগ্ন্যাশয় রসে থাকে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-34",
+      "text": "ল্যাকটিয়েল কোথায় পাওয়া যায়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "পাকস্থলি",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "যকৃৎ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "ক্ষুদ্রান্ত্রের ভিলাই",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "বৃহদন্ত্র",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 71,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 71
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: ক্ষুদ্রান্ত্রের ভিলাই।\nকেন: ক্ষুদ্রান্ত্রের প্রতিটি ভিলাসের কেন্দ্রে একটি লসিকাবাহী নালী থাকে, যাকে ল্যাকটিয়েল (lacteal) বলে। শোষিত ফ্যাট (কাইলোমাইক্রন) এই ল্যাকটিয়েল দিয়েই লসিকা প্রবাহে প্রবেশ করে।\nসূত্র/নিয়ম: Lacteal = ভিলাসের কেন্দ্রীয় lymph capillary, ফ্যাট শোষণের পথ।\nবাকি অপশন কেন নয়: পাকস্থলি, যকৃৎ ও বৃহদন্ত্রে ভিলাই থাকে না, তাই ল্যাকটিয়েলও পাওয়া যায় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-35",
+      "text": "যকৃৎকে আবৃত করে রাখা পর্দাকে কী বলে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "হেপাটিক ভেইন",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "সেন্ট্রাল ভেইন",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "গ্লিসন ক্যাপসুল",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "সাইনুসয়েড",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 72,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 72
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: গ্লিসন ক্যাপসুল।\nকেন: যকৃৎ বাইরে থেকে গ্লিসন ক্যাপসুল (Glisson's capsule) নামক তন্তুময় আবরণে আবৃত থাকে, যা যকৃতের ভেতরে প্রবেশ করে লোবিউলগুলোকেও ঘিরে রাখে।\nসূত্র/নিয়ম: যকৃতের আবরণ = Glisson's capsule (fibrous capsule)।\nবাকি অপশন কেন নয়: হেপাটিক ভেইন ও সেন্ট্রাল ভেইন যকৃতের শিরা; সাইনুসয়েড যকৃৎ লোবিউলের রক্তপ্রবাহের ফাঁকা স্থান — কোনোটিই আবরণী পর্দা নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-36",
+      "text": "একটি অ্যাডেনিনে কার্বন ও নাইট্রোজেন পরমাণুর মোট সংখ্যা কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "8",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "9",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "10",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "11",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 73,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 73
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 10।\nকেন: অ্যাডেনিন একটি পিউরিন ক্ষার, যার আণবিক সংকেত C₅H₅N₅। অর্থাৎ এতে কার্বন পরমাণু 5টি ও নাইট্রোজেন পরমাণু 5টি — মোট 5 + 5 = 10টি।\nসূত্র/নিয়ম: Adenine = C₅H₅N₅ (purine base)।\nবাকি অপশন কেন নয়: 8, 9 বা 11 — কোনোটিই C (5) ও N (5)-এর যোগফল নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-37",
+      "text": "Hydra-এর কোন ধরনের কোষ রূপান্তরিত হয়ে জনন কোষ গঠন করে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "পেশি-আবরণী কোষ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ইন্টারস্টিশিয়াল কোষ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "সংবেদী কোষ",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "গ্রন্থি কোষ",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 74,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 74
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: ইন্টারস্টিশিয়াল কোষ।\nকেন: Hydra-র ইন্টারস্টিশিয়াল কোষগুলো (I-cell) অবিশেষায়িত, বহুক্ষম (totipotent) কোষ — এরা রূপান্তরিত হয়ে জনন কোষসহ (শুক্রাণু ও ডিম্বাণু) অন্যান্য সব ধরনের কোষ তৈরি করতে পারে। জননকালে এরাই গোনাড গঠন করে।\nসূত্র/নিয়ম: Hydra-র interstitial cell = stem cell, জনন কোষের উৎস।\nবাকি অপশন কেন নয়: পেশি-আবরণী কোষ সংকোচন ও আবরণের কাজ করে; সংবেদী কোষ উদ্দীপনা গ্রহণ করে; গ্রন্থি কোষ নিঃসরণ করে — কেউই জনন কোষে রূপান্তরিত হয় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-38",
+      "text": "হিমোফিলিয়া বাহক নারী এবং স্বাভাবিক পুরুষের ছেলে সন্তানদের ফিনোটাইপিক সম্ভাবনা কী হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "সকলেই বাহক",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "সকলেই হিমোফিলিক",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "সকলেই স্বাভাবিক",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "50% হিমোফিলিক, 50% স্বাভাবিক",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 75,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 75
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 50% হিমোফিলিক, 50% স্বাভাবিক।\nকেন: হিমোফিলিয়া X-সংযুক্ত প্রচ্ছন্ন (recessive) রোগ। বাহক মা (XᴴXʰ) ছেলেকে তার যেকোনো একটি X ক্রোমোজোম দেন — 50% ক্ষেত্রে ত্রুটিপূর্ণ Xʰ পেলে ছেলে হিমোফিলিক হয়, 50% ক্ষেত্রে স্বাভাবিক Xᴴ পেলে স্বাভাবিক হয়। বাবার Y ক্রোমোজোম ছেলের ক্ষেত্রে এই রোগে ভূমিকা রাখে না।\nসূত্র/নিয়ম: বাহক মা × স্বাভাবিক বাবা → ছেলেদের 50% আক্রান্ত, 50% স্বাভাবিক।\nবাকি অপশন কেন নয়: সকল ছেলে বাহক হতে পারে না (ছেলেরা হয় আক্রান্ত নয়তো স্বাভাবিক); সকলেই হিমোফিলিক বা সকলেই স্বাভাবিক — দুটোই সম্ভাবনার হিসাবের বিরোধী।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-39",
+      "text": "কোন বিজ্ঞানী পলিমারেজ চেইন রিঅ্যাকশন পদ্ধতি আবিষ্কার করেন?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "Jack Williamson",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "Stanley Cohen",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "Kary Mullis",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "Herbert Boyer",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 76,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 76
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: Kary Mullis।\nকেন: PCR (Polymerase Chain Reaction) পদ্ধতি 1983 সালে আবিষ্কার করেন আমেরিকান বিজ্ঞানী Kary Mullis, যার জন্য তিনি 1993 সালে নোবেল পুরস্কার পান। এই পদ্ধতিতে DNA-র নির্দিষ্ট অংশ লক্ষগুণ বর্ধিত করা যায়।\nসূত্র/নিয়ম: PCR-এর আবিষ্কারক: Kary Mullis (1983)।\nবাকি অপশন কেন নয়: Stanley Cohen ও Herbert Boyer রিকম্বিন্যান্ট DNA প্রযুক্তির পথিকৃৎ, PCR-এর নয়; Jack Williamson এই আবিষ্কারের সঙ্গে যুক্ত নন।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-40",
+      "text": "রুইমাছের পায়ু-পাখনায় কতটি পাখনা-রশ্মি থাকে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "5",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "7",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "9",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "19",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 77,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 77
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. KEY CONFLICT: Chorcha key = \"19\" (option d); Lokkho key kept. Answer left unverified.\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Exact normalized stem + complete four-option multiset + keyed option-text agreement with Aspect Master JU solution data; answer-risk flags absent. Secondary-source agreement only, not official JU paper authentication.",
+      "explanation": "সঠিক উত্তর: 7।\nকেন: রুইমাছের (Labeo rohita) পায়ু-পাখনায় (anal fin) পাখনা-রশ্মির সংখ্যা পাঠ্যবই অনুযায়ী 7টি। মাছের পাখনা-রশ্মির সংখ্যা প্রজাতি শনাক্তকরণে ব্যবহৃত হয়।\nসূত্র/নিয়ম: রুইমাছের পায়ু-পাখনার রশ্মি সংখ্যা = 7।\nবাকি অপশন কেন নয়: 5, 9 বা 19 — কোনোটিই রুইমাছের পায়ু-পাখনার রশ্মি সংখ্যা নয় (19 পৃষ্ঠীয় পাখনার ক্ষেত্রে প্রযোজ্য হতে পারে)।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-41",
+      "text": "স্টার্নামের সাথে সরাসরি কয়টি রিব যুক্ত থাকে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "3",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "5",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "7",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "8",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 78,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 78
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: 7।\nকেন: মানুষের 12 জোড়া পর্শুকার মধ্যে প্রথম 7 জোড়া (true ribs) কস্টাল তরুণাস্থির মাধ্যমে সরাসরি স্টার্নামের সঙ্গে যুক্ত থাকে। বাকিগুলো পরোক্ষভাবে বা ভাসমান (floating) অবস্থায় থাকে।\nসূত্র/নিয়ম: True ribs = প্রথম 7 জোড়া, সরাসরি sternum-এ যুক্ত।\nবাকি অপশন কেন নয়: 3 বা 5 সংখ্যাটি কম; 8ম জোড়া থেকে পর্শুকা আর সরাসরি স্টার্নামে যুক্ত হয় না, তাই 8-ও নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-42",
+      "text": "রক্তের কোন উপাদান শরীরে হরমোন বহন করে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "লোহিত রক্তকণিকা",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "অণুচক্রিকা",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "রক্তরস",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "শ্বেত রক্তকণিকা",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 79,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 79
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: রক্তরস।\nকেন: হরমোন অন্তঃস্রাবী গ্রন্থি থেকে নিঃসৃত হয়ে রক্তের তরল অংশ রক্তরসে (plasma) দ্রবীভূত/বাহিত হয়ে লক্ষ্য অঙ্গে পৌঁছায়। রক্তকণিকাগুলো এই পরিবহনের মাধ্যম নয়।\nসূত্র/নিয়ম: হরমোন, পুষ্টি ও বর্জ্য পরিবহন করে রক্তরস (plasma)।\nবাকি অপশন কেন নয়: লোহিত রক্তকণিকা O₂/CO₂ বহন করে; অণুচক্রিকা রক্তজমাটে কাজ করে; শ্বেত রক্তকণিকা রোগ প্রতিরোধে অংশ নেয় — কেউই হরমোন বহন করে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-d-2025-2026-setk-biology-43",
+      "text": "কোন প্রাণীটি সিলোমহীন এবং ত্রিস্তরস্তরী?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Biology",
+      "options": [
+        {
+          "id": "a",
+          "text": "নিডারিয়া",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "অ্যানিলিডা",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "একাইনোডার্মাটা",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "প্লাটিহেলমিনথিস",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-d-2025-2026-setk",
+          "questionNumber": 80,
+          "pageNumber": null,
+          "sourceDocumentId": "src-ju-d-2025-2026-setk-lokkho"
+        }
+      ],
+      "source": {
+        "documentId": "src-ju-d-2025-2026-setk-lokkho",
+        "pageNumber": null,
+        "questionNumber": 80
+      },
+      "extractionNote": "JU FINAL INCREMENT — Part A (2026-11-22): new 2025-26 pack. Full content transcribed from Lokkho (no login); keys cross-checked against Chorcha (eye-button reveal). JU publishes no past papers, so no status here is verified against an original paper. Chorcha stem matched (containment 1.00) — content verified. Lokkho and Chorcha keys agree by option text — answer verified.",
+      "explanation": "সঠিক উত্তর: প্লাটিহেলমিনথিস।\nকেন: প্লাটিহেলমিনথিস (চ্যাপ্টা কৃমি) পর্বের প্রাণীরা ত্রিস্তরী (triploblastic) হলেও এদের দেহে প্রকৃত সিলোম থাকে না — মেসোডার্ম কঠিন প্যারেনকাইমা দিয়ে পূর্ণ থাকে, তাই এরা অ্যাসিলোমেট।\nসূত্র/নিয়ম: Platyhelminthes = triploblastic + acoelomate।\nবাকি অপশন কেন নয়: নিডারিয়া দ্বিস্তরী (ত্রিস্তরী নয়); অ্যানিলিডা ও একাইনোডার্মাটা ত্রিস্তরী হলেও প্রকৃত সিলোমযুক্ত (eucoelomate)।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    }
+  ],
+  "replaceExistingPaperContent": true,
+  "replaceExistingPaperIds": [
+    "ju-d-2025-2026-setk"
+  ]
+}

@@ -141,3 +141,11 @@ The v0.1.10 / Android `versionCode 10` EAS `preview` APK includes the RU Science
 ## CU A Unit Science — external staging / third-pass checkpoint (pre-import) — 2026-11-19
 
 Historical pre-import checkpoint: at the time this staging note was written, the package remained external-only and active app source was unchanged. The subsequent Varsity import is complete and documented in the current CU integration section at the top of this file. The staging package recorded 708/721 third-pass Tier-A candidates as PASS and 13 HOLD; final answer state is 2,185 verified / 373 unverified, with 2,558 content-verified under the owner-confirmed prior Muse AI review. See `docs/QUESTION_IMPORT_WORKFLOW.md` and package `reports/THIRD_PASS_AI_KEY_REVIEW.md`.
+
+## JU collection replacement — implemented state — 2026-11-29
+
+The active Varsity source now contains 86 JU packs / 7,253 questions. Answer states are unchanged: 7,150 verified, 96 unverified, 7 unknown. The former 84-pack / 5,011-question JU-U bank is removed from the incoming source. A 5,011-row one-to-one legacy mapping is bundled with seed format v2. Schema v14 stores explanation/extraction provenance and remap/conflict/cutover audit records.
+
+Existing-install startup imports all new JU packs before running the transactional legacy cutover. Question/source ownership adoption is restricted to the exact 37 old JU batch IDs plus the batch-ju-unverified-% prefix; arbitrary retired university batches cannot be adopted. Bookmarks, session questions/answers, issue reports, Library memberships and practice-session filters are remapped or archived on conflicts before JU-U content is removed. Details: docs/JU_COLLECTION_MIGRATION.md.
+
+Verification on Node 22.23.1: 334 tests / 333 pass / 0 fail / 1 skipped; typecheck, lint, pack validation, content check, diff check and real-data V13-to-V14 rehearsal all pass. The rehearsal uses a disposable SQLite database populated from the old packs at Git HEAD and synthetic student rows; it is not a production-device database test. No APK/build, version bump, production DB modification or push was performed.

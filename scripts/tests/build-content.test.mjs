@@ -114,6 +114,28 @@ test("--check detects a logically damaged SQLite seed and --ensure repairs it", 
   } finally { rmSync(w.dir, { recursive: true, force: true }); }
 });
 
+test("seed inspection rejects an old format version and --ensure regenerates it", async () => {
+  const w = await setup();
+  try {
+    const built = await buildContent(w.files);
+    assert.equal(built.ok, true);
+
+    const stale = new DatabaseSync(w.files.seedFile);
+    try {
+      stale.prepare("UPDATE seed_meta SET value = '1' WHERE key = 'format'").run();
+    } finally { stale.close(); }
+
+    const checked = await buildContent({ ...w.files, check: true });
+    assert.equal(checked.ok, false);
+    assert.ok(checked.problems.some((problem) => problem.includes("seed format is 1; expected 2")));
+
+    const repaired = await buildContent({ ...w.files, ensure: true });
+    assert.equal(repaired.ok, true);
+    assert.equal(repaired.seedBuilt, true);
+    assert.equal((await buildContent({ ...w.files, check: true })).ok, true);
+  } finally { rmSync(w.dir, { recursive: true, force: true }); }
+});
+
 test("invalid or duplicate packs stop the build before anything is written", async () => {
   const w = await setup(2);
   try {

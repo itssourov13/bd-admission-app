@@ -49,6 +49,12 @@ export interface QuestionPackItem {
   assetPaths?: string[];
   /** Offline images shown with the explanation (revealed with it). */
   explanationAssetPaths?: string[];
+  /** Extraction / verification provenance notes. Persisted and exported verbatim; never shown as an official source. */
+  extractionNote?: string | null;
+  /** Where the explanation came from (e.g. "ai_generated"). */
+  explanationSource?: string | null;
+  /** Verification state of the explanation (e.g. "unverified"). */
+  explanationVerification?: string | null;
 }
 
 export interface QuestionPackPaper {

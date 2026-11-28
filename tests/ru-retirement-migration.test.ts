@@ -52,7 +52,7 @@ const SNAPSHOT_SQL: Record<string, string> = {
   exam_rules: `SELECT * FROM exam_rules WHERE ${scope("paper_id")} ORDER BY id`,
   question_batches: `SELECT id, category, description, schema_version, imported_at, updated_at, import_count, pack_signature FROM question_batches WHERE ${scope("id")} ORDER BY id`,
   source_documents: `SELECT * FROM source_documents WHERE ${scope("batch_id")} ORDER BY id`,
-  questions: `SELECT * FROM questions WHERE ${scope("batch_id")} ORDER BY id`,
+  questions: `SELECT id, batch_id, category, text, type, subject, topic, answer_status, content_status, explanation, asset_paths, content_hash, explanation_asset_paths FROM questions WHERE ${scope("batch_id")} ORDER BY id`,
   question_options: `SELECT * FROM question_options WHERE ${scope("question_id")} ORDER BY question_id, option_key`,
   question_sources: `SELECT * FROM question_sources WHERE ${scope("question_id")} ORDER BY question_id`,
   question_appearances: `SELECT * FROM question_appearances WHERE ${scope("question_id")} ORDER BY id`,
@@ -290,11 +290,11 @@ test("fresh install with the REAL bundled seed: active curated RU Science plus t
   const db = openDbAt(join(dir, "real.db"));
   await migrate(db);
   const out = await syncFromSeed(db, { manifest: BUNDLED_MANIFEST, openSeed: seedOpener(resolve("assets/content/content_seed.db")), now: 1 });
-  assert.equal(out.length, 231);
+  assert.equal(out.length, 183);
   assert.ok(out.every((o) => o.status === "imported"), out.filter((o) => o.status !== "imported").map((o) => o.batchId).join(","));
   const n = (sql: string) => (db.raw.prepare(sql).get() as { n: number }).n;
-  assert.equal(n("SELECT COUNT(*) AS n FROM question_batches"), 231);
-  assert.equal(n("SELECT COUNT(*) AS n FROM questions"), 16407);
+  assert.equal(n("SELECT COUNT(*) AS n FROM question_batches"), 183);
+  assert.equal(n("SELECT COUNT(*) AS n FROM questions"), 17123);
   assert.equal(n("SELECT COUNT(*) AS n FROM content_books WHERE collection = 'ASPECT' AND id = 'aspect-ru-question-bank-verified-sets'"), 1);
   assert.equal(n("SELECT COUNT(*) AS n FROM content_unit_questions WHERE book_id = 'aspect-ru-question-bank-verified-sets'"), 1828);
   assert.equal(n("SELECT COUNT(*) AS n FROM institutions WHERE id = 'ru' AND code = 'RU'"), 1);
@@ -306,7 +306,7 @@ test("fresh install with the REAL bundled seed: active curated RU Science plus t
   assert.equal(n("SELECT COUNT(*) AS n FROM exam_rules WHERE paper_id IN (SELECT id FROM exam_papers WHERE institution_id = 'ru')"), 0);
   assert.equal(n("SELECT COUNT(*) AS n FROM exam_papers WHERE retired_at IS NOT NULL"), 0);
   // contentTotals() describes university/paper catalogue questions only; Library questions are counted through book membership.
-  assert.deepEqual(await contentTotals(db), { questions: 14579, eligible: 8839, institutions: 7 });
+  assert.deepEqual(await contentTotals(db), { questions: 15295, eligible: 14284, institutions: 6 });
   await assertActiveCatalogueExcludesRu(db, "real seed fresh", true);
   assertIntegrity(db, "real seed fresh");
   db.raw.close();

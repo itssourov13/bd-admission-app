@@ -1,5 +1,6 @@
 import type { SqlDb } from "../db/types.ts";
-import { SEED_FORMAT, type ContentManifest, type BundledPackEntry } from "../content/seedFormat.ts";
+import { SEED_FORMAT, legacyRemapSignature, type ContentManifest, type BundledPackEntry } from "../content/seedFormat.ts";
+import { JU_CUTOVER, approvedOwnerSql, legacyCutoverPending, retireLegacyOwnersForSeedBatch, runLegacyCutover, type LegacyCutoverSpec } from "./legacyCutover.ts";
 import type { SyncOutcome, SyncProgress, SyncProgressListener } from "./contentSync.ts";
 import { NOOP_METRICS, type StartupMetrics } from "./perf.ts";
 
@@ -17,6 +18,8 @@ export interface SeedSyncOptions {
   now?: number;
   onProgress?: SyncProgressListener;
   metrics?: StartupMetrics;
+  /** Legacy replacements this build knows how to apply (default: JU-U -> JU). A spec is active only when the manifest carries its remap set. */
+  legacyCutovers?: readonly LegacyCutoverSpec[];
 }
 
 const SHARED_STATEMENTS = [
@@ -36,11 +39,13 @@ const SHARED_STATEMENTS = [
    ON CONFLICT(id) DO UPDATE SET paper_id = excluded.paper_id, correct_marks = excluded.correct_marks, incorrect_penalty = excluded.incorrect_penalty,
      unanswered_marks = excluded.unanswered_marks, duration_seconds = excluded.duration_seconds, total_questions = excluded.total_questions,
      total_marks = excluded.total_marks, verification_status = excluded.verification_status, source_note = excluded.source_note, selection_config = excluded.selection_config
-   WHERE exam_rules.paper_id IS NOT excluded.paper_id OR exam_rules.correct_marks IS NOT excluded.correct_marks
+   WHERE (exam_rules.paper_id IS NOT excluded.paper_id OR exam_rules.correct_marks IS NOT excluded.correct_marks
      OR exam_rules.incorrect_penalty IS NOT excluded.incorrect_penalty OR exam_rules.unanswered_marks IS NOT excluded.unanswered_marks
      OR exam_rules.duration_seconds IS NOT excluded.duration_seconds OR exam_rules.total_questions IS NOT excluded.total_questions
      OR exam_rules.total_marks IS NOT excluded.total_marks OR exam_rules.verification_status IS NOT excluded.verification_status
-     OR exam_rules.source_note IS NOT excluded.source_note OR exam_rules.selection_config IS NOT excluded.selection_config`
+     OR exam_rules.source_note IS NOT excluded.source_note OR exam_rules.selection_config IS NOT excluded.selection_config)
+   -- An incoming unconfigured rule never downgrades an existing verified/illustrative rule.
+   AND NOT (exam_rules.verification_status IN ('verified','illustrative') AND excluded.verification_status = 'unconfigured')`
 ] as const;
 
 const BATCH_ROW = `INSERT INTO question_batches (id, category, description, schema_version, imported_at, updated_at, import_count, pack_signature)
@@ -50,15 +55,29 @@ const BATCH_ROW = `INSERT INTO question_batches (id, category, description, sche
 
 const SOURCE_DOCUMENTS = `INSERT INTO source_documents (id, batch_id, filename, title, sha256, source_type, notes)
   SELECT id, batch_id, filename, title, sha256, source_type, notes FROM seed.source_documents WHERE batch_id = ?
-  ON CONFLICT(id) DO UPDATE SET filename = excluded.filename, title = excluded.title, sha256 = excluded.sha256,
+  ON CONFLICT(id) DO UPDATE SET batch_id = excluded.batch_id, filename = excluded.filename, title = excluded.title, sha256 = excluded.sha256,
     source_type = excluded.source_type, notes = excluded.notes`;
 
-const QUESTIONS = `INSERT INTO questions (id, batch_id, category, text, type, subject, topic, answer_status, content_status, explanation, asset_paths, explanation_asset_paths, content_hash)
-  SELECT id, batch_id, category, text, type, subject, topic, answer_status, content_status, explanation, asset_paths, explanation_asset_paths, content_hash FROM seed.questions WHERE batch_id = ?
+const QUESTIONS = `INSERT INTO questions (id, batch_id, category, text, type, subject, topic, answer_status, content_status, explanation, asset_paths, explanation_asset_paths, content_hash, extraction_note, explanation_source, explanation_verification)
+  SELECT id, batch_id, category, text, type, subject, topic, answer_status, content_status, explanation, asset_paths, explanation_asset_paths, content_hash, extraction_note, explanation_source, explanation_verification FROM seed.questions WHERE batch_id = ?
   ON CONFLICT(id) DO UPDATE SET category = excluded.category, text = excluded.text, type = excluded.type, subject = excluded.subject,
     topic = excluded.topic, answer_status = excluded.answer_status, content_status = excluded.content_status,
-    explanation = excluded.explanation, asset_paths = excluded.asset_paths, explanation_asset_paths = excluded.explanation_asset_paths, content_hash = excluded.content_hash
+    explanation = excluded.explanation, asset_paths = excluded.asset_paths, explanation_asset_paths = excluded.explanation_asset_paths, content_hash = excluded.content_hash,
+    extraction_note = excluded.extraction_note, explanation_source = excluded.explanation_source, explanation_verification = excluded.explanation_verification
   WHERE questions.content_hash <> excluded.content_hash`;
+
+/**
+ * Takes over questions whose current owner is an APPROVED, retired legacy owner (see isApprovedLegacyOwner). A retired batch of any
+ * other university (RU, HSTU, CU, ...) is not approved, so its records are never touched; the foreign-owner check below rejects them.
+ */
+function adoptQuestionsSql(specs: readonly LegacyCutoverSpec[]): { sql: string; params: string[] } {
+  const owners = approvedOwnerSql(specs, "m.id");
+  return {
+    sql: `UPDATE questions SET batch_id = ? WHERE batch_id <> ? AND id IN (SELECT id FROM seed.questions WHERE batch_id = ?)
+            AND batch_id IN (SELECT m.id FROM question_batches m WHERE m.retired_at IS NOT NULL AND ${owners.sql})`,
+    params: owners.params
+  };
+}
 
 const OPTIONS = `INSERT OR IGNORE INTO question_options (question_id, option_key, text, sort_order, is_correct, asset_paths)
   SELECT o.question_id, o.option_key, o.text, o.sort_order, o.is_correct, o.asset_paths
@@ -140,8 +159,24 @@ async function copyLibraryBook(tx: SqlDb, bookId: string, now: number): Promise<
   }
 }
 
-const FOREIGN_QUESTION = `SELECT s.id AS id, m.batch_id AS owner FROM seed.questions s JOIN questions m ON m.id = s.id WHERE s.batch_id = ? AND m.batch_id <> s.batch_id LIMIT 1`;
-const FOREIGN_SOURCE = `SELECT s.id AS id, m.batch_id AS owner FROM seed.source_documents s JOIN source_documents m ON m.id = s.id WHERE s.batch_id = ? AND m.batch_id <> s.batch_id LIMIT 1`;
+// A record may change owner only when its current owner is an approved legacy owner of an active replacement spec AND is retired.
+// Every other owner (an active batch, or a retired batch outside the JU legacy allowlist) is a conflict and fails the pack.
+function foreignQuestionSql(specs: readonly LegacyCutoverSpec[]): { sql: string; params: string[] } {
+  const owners = approvedOwnerSql(specs, "ob.id");
+  return {
+    sql: `SELECT s.id AS id, m.batch_id AS owner FROM seed.questions s JOIN questions m ON m.id = s.id JOIN question_batches ob ON ob.id = m.batch_id
+  WHERE s.batch_id = ? AND m.batch_id <> s.batch_id AND NOT (ob.retired_at IS NOT NULL AND ${owners.sql}) LIMIT 1`,
+    params: owners.params
+  };
+}
+function foreignSourceSql(specs: readonly LegacyCutoverSpec[]): { sql: string; params: string[] } {
+  const owners = approvedOwnerSql(specs, "ob.id");
+  return {
+    sql: `SELECT s.id AS id, m.batch_id AS owner FROM seed.source_documents s JOIN source_documents m ON m.id = s.id JOIN question_batches ob ON ob.id = m.batch_id
+  WHERE s.batch_id = ? AND m.batch_id <> s.batch_id AND NOT (ob.retired_at IS NOT NULL AND ${owners.sql}) LIMIT 1`,
+    params: owners.params
+  };
+}
 const MISSING_QUESTIONS = `SELECT COUNT(*) AS n FROM seed.questions s LEFT JOIN questions m ON m.id = s.id WHERE s.batch_id = ? AND m.id IS NULL`;
 const SEED_QUESTION_COUNT = `SELECT COUNT(*) AS n FROM seed.questions WHERE batch_id = ?`;
 const HAS_REPLACE = `SELECT 1 AS x FROM seed.seed_replace_papers WHERE batch_id = ? LIMIT 1`;
@@ -153,14 +188,19 @@ const HAS_REPLACE = `SELECT 1 AS x FROM seed.seed_replace_papers WHERE batch_id 
  * Only content tables are written. User-owned tables are never touched; question options are replaced only for
  * questions whose content hash changed (the importer's rule), and no question row is ever deleted.
  */
-async function copyBatchIn(tx: SqlDb, entry: BundledPackEntry, now: number, metrics: StartupMetrics): Promise<"imported" | "unchanged"> {
+async function copyBatchIn(tx: SqlDb, entry: BundledPackEntry, now: number, metrics: StartupMetrics, retireSpecs: readonly LegacyCutoverSpec[] = []): Promise<"imported" | "unchanged"> {
   const expected = await tx.getFirstAsync<{ n: number }>(SEED_QUESTION_COUNT, [entry.batchId]);
   if (Number(expected?.n ?? 0) !== entry.questions) {
     throw new Error(`Bundled seed holds ${expected?.n ?? 0} questions for ${entry.batchId}; the app expects ${entry.questions}.`);
   }
-  const foreignQuestion = await tx.getFirstAsync<{ id: string; owner: string }>(FOREIGN_QUESTION, [entry.batchId]);
+  // A listed legacy batch is retired in THIS transaction, only when it owns records this pack takes over; the checks below then
+  // accept exactly those retired owners. Any other (active) owner is still rejected.
+  for (const spec of retireSpecs) await retireLegacyOwnersForSeedBatch(tx, spec, entry.batchId, now);
+  const fq = foreignQuestionSql(retireSpecs);
+  const foreignQuestion = await tx.getFirstAsync<{ id: string; owner: string }>(fq.sql, [entry.batchId, ...fq.params]);
   if (foreignQuestion) throw new Error(`Question ${foreignQuestion.id} already exists in batch ${foreignQuestion.owner}; ids must be unique across batches.`);
-  const foreignSource = await tx.getFirstAsync<{ id: string; owner: string }>(FOREIGN_SOURCE, [entry.batchId]);
+  const fs = foreignSourceSql(retireSpecs);
+  const foreignSource = await tx.getFirstAsync<{ id: string; owner: string }>(fs.sql, [entry.batchId, ...fs.params]);
   if (foreignSource) throw new Error(`Source document ${foreignSource.id} belongs to another batch (${foreignSource.owner}).`);
 
   // This must happen before BATCH_ROW, source documents, questions or options are copied.
@@ -171,6 +211,8 @@ async function copyBatchIn(tx: SqlDb, entry: BundledPackEntry, now: number, metr
   const replaces = (await tx.getFirstAsync(HAS_REPLACE, [entry.batchId])) !== null;
   if (replaces) await tx.runAsync(REPLACE_DELETE, [entry.batchId]);
   await metrics.span("content.batch.questionWrites", async () => {
+    const adopt = adoptQuestionsSql(retireSpecs);
+    await tx.runAsync(adopt.sql, [entry.batchId, entry.batchId, entry.batchId, ...adopt.params]);
     await tx.runAsync(OPTIONS_OF_CHANGED, [entry.batchId]);
     await tx.runAsync(QUESTIONS, [entry.batchId]);
     await tx.runAsync(OPTIONS, [entry.batchId]);
@@ -251,6 +293,21 @@ async function verifySeed(db: SqlDb, manifest: ContentManifest): Promise<void> {
       throw new Error(`Bundled seed pack ${expected.batchId} is missing, incomplete, or mismatched.`);
     }
   }
+
+  // Legacy remap sets: the seed must carry exactly the manifest's sets (row count and fingerprint of the ordered pairs).
+  const expectedSets = manifest.legacyRemaps ?? [];
+  const seedSets = await db.getAllAsync<{ remap_set: string }>("SELECT DISTINCT remap_set FROM seed.seed_legacy_remap");
+  if (seedSets.length !== expectedSets.length || seedSets.some((r) => !expectedSets.some((e) => e.id === r.remap_set))) {
+    throw new Error("Bundled seed legacy remap sets do not match this app build.");
+  }
+  for (const set of expectedSets) {
+    const rows = await db.getAllAsync<{ old_question_id: string; new_question_id: string }>(
+      "SELECT old_question_id, new_question_id FROM seed.seed_legacy_remap WHERE remap_set = ? ORDER BY rowid", [set.id]
+    );
+    if (rows.length !== set.rows || legacyRemapSignature(rows.map((r) => [r.old_question_id, r.new_question_id] as const)) !== set.signature) {
+      throw new Error(`Bundled seed legacy remap ${set.id} is incomplete or mismatched.`);
+    }
+  }
 }
 
 /**
@@ -305,8 +362,16 @@ export async function syncFromSeed(db: SqlDb, options: SeedSyncOptions): Promise
   metrics.count("content.packs.unchanged", total - pending.length);
   metrics.count("content.packs.pending", pending.length);
 
+  // A pending legacy cutover forces the seed open even when every pack signature is unchanged (e.g. the new packs were
+  // imported on an earlier launch and the cutover was interrupted).
+  const cutoverSpecs = (options.legacyCutovers ?? [JU_CUTOVER]).filter((spec) => (manifest.legacyRemaps ?? []).some((r) => r.id === spec.id));
+  let cutoverPending = false;
+  if (pending.length === 0) {
+    for (const spec of cutoverSpecs) if (await legacyCutoverPending(db, spec)) cutoverPending = true;
+  }
+
   await notify(null, null);
-  if (pending.length === 0) return outcomes;
+  if (pending.length === 0 && !cutoverPending) return outcomes;
 
   let handle: SeedHandle | null = null;
   let attached = false;
@@ -322,9 +387,11 @@ export async function syncFromSeed(db: SqlDb, options: SeedSyncOptions): Promise
     // its signatures and rows roll back together, so the next launch simply retries that group.
     previousSync = (await db.getFirstAsync<{ synchronous: number }>("PRAGMA synchronous"))?.synchronous ?? null;
     await db.execAsync("PRAGMA synchronous = NORMAL");
-    await metrics.span("content.shared", () => db.withTransactionAsync(async (tx) => {
-      for (const sql of SHARED_STATEMENTS) await tx.runAsync(sql);
-    }));
+    if (pending.length > 0) {
+      await metrics.span("content.shared", () => db.withTransactionAsync(async (tx) => {
+        for (const sql of SHARED_STATEMENTS) await tx.runAsync(sql);
+      }));
+    }
 
     const settle = async (entry: BundledPackEntry, at: number, outcome: SyncOutcome): Promise<void> => {
       outcomes[at] = outcome;
@@ -347,7 +414,7 @@ export async function syncFromSeed(db: SqlDb, options: SeedSyncOptions): Promise
         // One commit for the whole group: all-or-nothing, so a committed signature still means "this pack is complete".
         const copied: ("imported" | "unchanged")[] = [];
         await metrics.span("content.group", () => db.withTransactionAsync(async (tx) => {
-          for (const { entry } of group) copied.push(await copyBatchIn(tx, entry, now, metrics));
+          for (const { entry } of group) copied.push(await copyBatchIn(tx, entry, now, metrics, cutoverSpecs));
         }));
         for (let i = 0; i < group.length; i++) {
           const { entry, at } = group[i]!;
@@ -364,11 +431,27 @@ export async function syncFromSeed(db: SqlDb, options: SeedSyncOptions): Promise
         for (const { entry, at } of group) {
           try {
             let status: "imported" | "unchanged" = "imported";
-            await metrics.span("content.batch", () => db.withTransactionAsync(async (tx) => { status = await copyBatchIn(tx, entry, now, metrics); }));
+            await metrics.span("content.batch", () => db.withTransactionAsync(async (tx) => { status = await copyBatchIn(tx, entry, now, metrics, cutoverSpecs); }));
             await settle(entry, at, { batchId: entry.batchId, status, errors: [] });
           } catch (error) {
             await settle(entry, at, { batchId: entry.batchId, status: "failed", errors: failure(error) });
           }
+        }
+      }
+    }
+
+    // Legacy cutover: ONLY after every pack of the manifest is present (none failed in this run, all others were already
+    // at their current signature). One all-or-nothing transaction; a failure leaves the old collection and all student
+    // data untouched and is reported as a failed outcome, so the next launch retries (the seed is reopened because the
+    // cutover is still pending).
+    if (cutoverSpecs.length > 0 && outcomes.every((o) => o.status !== "failed")) {
+      for (const spec of cutoverSpecs) {
+        try {
+          if (!(await legacyCutoverPending(db, spec))) continue;
+          const summary = await metrics.span("content.legacyCutover", () => runLegacyCutover(db, spec, { kind: "seed" }, now));
+          metrics.count("content.legacyCutover.questionsRemoved", summary.deleted.questions);
+        } catch (error) {
+          outcomes.push({ batchId: `legacy-cutover:${spec.id}`, status: "failed", errors: failure(error) });
         }
       }
     }

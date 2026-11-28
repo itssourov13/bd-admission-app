@@ -901,3 +901,20 @@ The repository README is now a compact landing page using `docs/assets/brand/rea
 - Corrected dry-run (`ju_import_dry_run_v2.mjs`, Node 22.23.1): CRLF mapping parser fixed; 5,011/5,011 JU-U targets resolve; bookmarks, session questions/answers and issue report remap; FK clean; legacy JU-U retired not deleted; second import is a no-op. Practice-eligible 1,396 -> 6,841; none of the 1,396 current JU practice questions is lost (the "16" is not reproducible).
 - **Blockers (NOT READY):** (1) the three verified JU 2024-25 exam rules arrive `unconfigured` in incoming packs and would be downgraded; (2) current importer rejects 64/86 packs (source-document ownership); (3) extractionNote/explanationSource/explanationVerification not persisted (needs migration v14 + importer change); (4) retirement + remap step not implemented; (5) re-verify steady-state import with pack_signature excluded.
 - Next import procedure: restore the 3 rules in staging (or add no-downgrade guard) -> migration v14 (3 columns, `legacy_question_remap`, retire JU-U) + adoption logic + tests -> swap packs in data/question-packs, run scripts/build-content.mjs and validator -> on first run apply the 5,011-row map in one transaction. Rollback: restore pre-migration SQLite copy; fallback invert `legacy_question_remap` and clear `retired_at`.
+
+## JU collection replacement — final handoff — 2026-11-29
+
+Status: READY FOR APP BUILD (source and automated gates). Implementation and verification are complete.
+
+The active source is 86 JU packs / 7,253 questions. The former 84-pack / 5,011-question JU-U bank is no longer part of the new source and is deleted from active content during the gated existing-install cutover. The 5,011-row mapping is one-to-one. Answer states remain 7,150 verified / 96 unverified / 7 unknown.
+
+The cutover uses schema v14 and seed format v2. It imports all new JU packs before final cleanup; adoption is restricted to 37 exact old JU batch IDs and the batch-ju-unverified-% prefix. Bookmarks, session questions/answers, issue reports, Library membership and practice filters are remapped or archived on a collision. A failed import blocks cutover; transaction rollback and next-launch retry are covered. The successful path is idempotent.
+
+Evidence:
+- JU cutover dedicated tests: 15/15 pass.
+- Focused migration/collection/seed-format tests: 40/40 pass.
+- Full suite: 334 total / 333 pass / 0 fail / 1 skipped (external RU-V ASPECT staging pack absent).
+- Typecheck, pack validation, content check, lint and diff check all pass.
+- Real-data rehearsal from old Git-HEAD JU/JU-U packs through genuine V13-to-V14 migration and current seed: 86 active JU packs / 7,253 questions; zero old JU-U records in active tables; 674 synthetic bookmarks, 400 session questions, 400 answers and 225 reports preserved; FK check zero; quick_check=ok; second launch no-op.
+
+Next release action, only when requested: build a new Android preview and have the owner install/update it for device smoke testing. This task did not run an app build, change version metadata, touch a production/device database, submit EAS, push or deploy. See docs/JU_COLLECTION_MIGRATION.md.

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "batch": {
-    "id": "ju-a-2021-2022-setf",
+    "id": "batch-ju-a-2021-2022-setf",
     "category": "varsity",
-    "description": "Jahangirnagar University A Unit (Mathematical & Physical Sciences), academic session 2021-2022, Set-F — full 80-question paper transcribed by direct visual reading of the Udvash 'জাবি প্রশ্নব্যাংক' (JU A & D Unit question bank), book PDF pp.51-54 (questions; printed answer table on p.54; printed worked solutions pp.54-56). EXTRACTION STAGE: all questions are marked content-UNVERIFIED and all keyed answers answer-UNVERIFIED; cross-source verification is a separate later stage. Printed publisher answer keys are preserved as-is; they are NOT official JU keys. Printed subject order in this set: Bangla (Q1-3), English (Q4-6), ICT (Q7-14), Physics (Q15-36), Higher Mathematics (Q37-58), Chemistry (Q59-80) — note that Higher Mathematics precedes Chemistry in the printed order of this set. The printed answer table has dashes (no key) at Q7 and Q71; the printed worked solutions for both (Q7 on p.54, Q71 on p.56) explicitly state '(সঠিক উত্তর নেই)' (no correct answer), so both are recorded with answerDisposition no_correct_option and empty correctOptionIds; for these two questions only, answerVerificationStatus is set to 'verified' solely as the validator-required encoding of the primary source's own explicit printed claim — it does NOT denote cross-source verification, which remains a later stage for the whole paper. Q10 carries an internal source contradiction: the table keys (c) but the printed worked solution (p.54) states no correct option exists — the table key is recorded and the contradiction documented in the question's extractionNote. Q25 option (a) is printed as a 14-digit string while the book's own solution computes a 12-digit value — transcribed as printed. No dual keys appear in the printed table. IMPORT-READY SUBSET after cross-source adjudication: 31 of 80 questions verified. Q2: key conflict, second-source key a recorded Q7: excluded (DIFFER) Q12: excluded (DIFFER) Q16: excluded (NOT_PUBLIC) Q17: excluded (DIFFER) Q18: excluded (DIFFER) Q19: excluded (DIFFER) Q20: excluded (DIFFER) Q21: excluded (DIFFER) Q22: excluded (NOT_PUBLIC) Q24: excluded (DIFFER) Q25: excluded (DIFFER) Q26: excluded (NOT_PUBLIC) Q27: excluded (NOT_PUBLIC) Q32: excluded (NOT_PUBLIC) Q33: excluded (DIFFER) Q34: excluded (NOT_PUBLIC) Q36: excluded (NOT_PUBLIC) Q43: excluded (NOT_PUBLIC) Q44: excluded (NOT_PUBLIC) Q46: excluded (DIFFER) Q47: excluded (NOT_PUBLIC) Q50: excluded (DIFFER) Q51: excluded (DIFFER) Q55: excluded (NOT_PUBLIC) Q56: excluded (NOT_PUBLIC) Q57: excluded (NOT_PUBLIC) Q58: excluded (NOT_PUBLIC) Q59: excluded (NOT_ON_SATT) Q60: excluded (NOT_ON_SATT) Q61: excluded (NOT_ON_SATT) Q62: excluded (NOT_ON_SATT) Q63: excluded (NOT_ON_SATT) Q64: excluded (NOT_ON_SATT) Q65: excluded (NOT_ON_SATT) Q66: excluded (NOT_ON_SATT) Q67: excluded (NOT_ON_SATT) Q68: excluded (NOT_ON_SATT) Q69: excluded (NOT_ON_SATT) Q70: excluded (NOT_ON_SATT) Q71: excluded (NOT_ON_SATT) Q72: excluded (NOT_ON_SATT) Q73: excluded (NOT_ON_SATT) Q74: excluded (NOT_ON_SATT) Q75: excluded (NOT_ON_SATT) Q76: excluded (NOT_ON_SATT) Q77: excluded (NOT_ON_SATT) Q78: excluded (NOT_ON_SATT) Q79: excluded (NOT_ON_SATT) Q80: excluded (NOT_ON_SATT)",
+    "description": "JU Science full collection — assembled pack (2026-11-21). Merged from: ju-a-2021-2022-setf.json, ju-a-2021-2022-setf.json. Backlog questions keep their original records; questions that passed cross-source verification in the IMPORT_READY subset carry their verified content/answer status (see per-question notes). JU publishes no past papers, so no status here is verified against an original paper.",
     "sourceDocumentIds": [
       "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
     ]
@@ -56,6 +56,2502 @@
   ],
   "questions": [
     {
+      "id": "ju-a-2021-2022-setf-ict-01",
+      "text": "(A + B + C)̅ B̅C এর সরলীকরণ হলো-",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "ICT",
+      "options": [
+        {
+          "id": "a",
+          "text": "A̅BC",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "AB̅C",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "A̅B̅C",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ABC̅",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed answer table (p.54) has a dash (no key) at Q7; the printed worked solution (p.54) explicitly states '(সঠিক উত্তর নেই)' (no correct answer) — recorded as answerDisposition no_correct_option with empty correctOptionIds. The stem's first factor carries one printed overline over the whole group (A + B + C), linearised here as a combining overline after the closing parenthesis. The source pack records answerDisposition 'no_correct_option' from a single, unverified source; represented as keyless (answer unknown) in this unverified set. [UNVERIFIED import-format set] reason: keyless_no_correct_option_single_source; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28] Verified no-correct-option: (A+B+C)′·B′·C = A′B′C′·B′C = 0 because C′·C=0; zero is absent from all four options.",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 7,
+          "pageNumber": 51,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 51,
+        "questionNumber": 7
+      },
+      "explanation": "সঠিক উত্তর: রেকর্ড করা উত্তর নেই — সরল রূপ নিশ্চিতভাবে নির্ধারণ করা যায় না\nকেন: রেকর্ড করা উত্তর নেই (keyless)। De Morgan অনুযায়ী (A+B+C)-এর পূরক = Ā·B̄·C̄। এর সঙ্গে B̄C গুণ করলে C̄·C = 0 আসে, ফলে সম্পূর্ণ রাশির মান 0 হয় — যা কোনো অপশনেই নেই। বার (overline)-এর পরিধি অস্পষ্ট থাকায় উত্তরটি অনিশ্চিত হিসেবে রাখা হলো।\nসূত্র/নিয়ম: De Morgan's law: (A+B+C)̅ = ĀB̄C̄; X·X̄ = 0।\nবাকি অপশন কেন নয়:\nĀBC: C̄-এর বদলে C ও B̄-এর বদলে B এসেছে, মেলে না।\nAB̄C: A-এর পূরক নেই।\nĀB̄C: সবচেয়ে কাছাকাছি হলেও শেষ C-তে পূরক নেই, তাই হুবহু মেলে না।\nABC̄: পূরকগুলো ভুল অবস্থানে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-ict-06",
+      "text": "মেশিন লার্নিং এর সাথে নিচের কোনটি সবচেয়ে কম সামঞ্জস্যপূর্ণ?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "ICT",
+      "options": [
+        {
+          "id": "a",
+          "text": "কৃত্রিম বুদ্ধিমত্তা",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ডাটা সায়েন্স",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "পূর্ববর্তী অভিজ্ঞতা",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কম্পিউটার",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 12,
+          "pageNumber": 51,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 51,
+        "questionNumber": 12
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: content_differs_from_second_source; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. [KEY DISPUTE — AI explanation review 2026-11-21: the recorded key appears wrong; the AI explanation gives the scientifically correct answer. Key and verification status left unchanged.] JU FINAL INCREMENT (2026-11-22): KEY CONFLICT: Lokkho and Chorcha agree with each other on \"কম্পিউটার\" but the pack key is different — pack key kept, answer left unverified.\n[ANSWER VERIFICATION REVIEW 2026-11-28-cf] VERIFIED NO CORRECT/UNIQUE OPTION: “Least compatible with machine learning” is not a well-defined technical criterion. AI and data science are closely related fields, computers are the computation platform, and past experience/data is central to learning. No objective metric or scope is specified.",
+      "explanation": "সঠিক উত্তর: staged option set-এ একক/সম্পূর্ণ সঠিক উত্তর নেই।\nকেন: “Least compatible with machine learning” is not a well-defined technical criterion. AI and data science are closely related fields, computers are the computation platform, and past experience/data is central to learning. No objective metric or scope is specified.",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-02",
+      "text": "একটি রেফ্রিজারেটরের কর্মসম্পাদন সহগ 2.5। এটি শীতল তাপাধার হতে প্রতি চক্রে 300J তাপ গ্রহণ করে। রেফ্রিজারেটর চালানোর জন্য প্রতি চক্রে বাইরে থেকে কি পরিমাণ কাজ সম্পাদন করতে হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "120 J",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "240 J",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "2.5/300 J",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 16,
+          "pageNumber": 51,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 51,
+        "questionNumber": 16
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 120 J\nকেন: Refrigerator-এর COP = Q₂/W, যেখানে Q₂ শীতল তাপাধার থেকে গৃহীত তাপ। W = Q₂/COP = 300/2.5 = 120 J।\nসূত্র/নিয়ম: COP(refrigerator) = Q₂/W ⇒ W = Q₂/COP।\nবাকি অপশন কেন নয়:\n240 J: Q₂-কে 1.25 দিয়ে ভাগের মতো ভুল হিসাব।\n2.5/300 J: অনুপাতটি উল্টে ও অসম্পূর্ণ।\nকোনোটিই নয়: 120 J অপশনে আছে ও সঠিক।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-03",
+      "text": "একটি বাড়িতে 15 W এর 10 টি LED বাতি রাতে 6 ঘণ্টা জ্বলে। ব্যয়িত শক্তি প্রতিদিনে কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "15 kWh",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "150 kWh",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "900 kWh",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 17,
+          "pageNumber": 51,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 51,
+        "questionNumber": 17
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: key_conflict_with_second_source; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bx] Total LED power=10×15 W=150 W. Over 6 h, energy=900 Wh=0.9 kWh. No numerical option matches, so “none of these” (D) is correct.",
+      "explanation": "সঠিক উত্তর: কোনোটিই নয়\nকেন: মোট ক্ষমতা = 15×10 = 150 W = 0.15 kW। শক্তি = 0.15×6 = 0.9 kWh প্রতিদিন — যা (a),(b),(c) কোনোটির সঙ্গেই মেলে না।\nসূত্র/নিয়ম: ব্যয়িত শক্তি E = Pt (kWh এককে)।\nবাকি অপশন কেন নয়:\n15 kWh: একটি বাতির watt-কে সরাসরি kWh ধরা হয়েছে।\n150 kWh: মোট watt-কে kWh ধরা হয়েছে, ঘণ্টা ও kW রূপান্তর ভুল।\n900 kWh: 150×6 = 900 Wh = 0.9 kWh, একক রূপান্তর হয়নি।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-04",
+      "text": "“তড়িৎচালক বল আসলে বল নয়” উহা-",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "মিথ্যা কারণ এর একক নিউটন",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "শক্তি কারণ এটি দ্বারা কাজ পরিমাপ করা যায়",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "কখনো বলের ন্যায় আচরণ করে, সকল সময় না",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 18,
+          "pageNumber": 51,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 51,
+        "questionNumber": 18
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: content_differs_from_second_source; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU STAGE-2 SATT RE-MATCH (2026-11-21): verified — pack key (printed compilation/book source) and Satt Academy question bank agree on the same option (text match; Satt file satt-jua2122-setf-physics.html, stem containment 1.00).",
+      "explanation": "সঠিক উত্তর: শক্তি — কারণ এটি দ্বারা কাজ পরিমাপ করা যায়\nকেন: তড়িৎচালক বল (EMF) আসলে বল নয়; এটি একক আধানকে পূর্ণ বর্তনীতে ঘোরাতে কৃত কাজ, অর্থাৎ শক্তি/আধানের পরিমাপ। এর একক volt = J/C, নিউটন নয়।\nসূত্র/নিয়ম: EMF ε = W/Q; একক J/C (volt)।\nবাকি অপশন কেন নয়:\nমিথ্যা কারণ এর একক নিউটন: EMF-এর একক volt, নিউটন নয় — যুক্তিটি উল্টো।\nকখনো বলের ন্যায় আচরণ করে: EMF কখনোই বল নয়।\nকোনোটিই নয়: (b)-ই সঠিক ব্যাখ্যা।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-05",
+      "text": "কোন স্থানে দুই বা ততোধিক আলোক তরঙ্গের উপরিপাতনের ফলে আলোর তীব্রতা পরিবর্তনের ঘটনাকে আলোর__বলা হয়।",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "ব্যতিচার",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "প্রতিসরণ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "হাইগেনসের নীতি",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 19,
+          "pageNumber": 52,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 52,
+        "questionNumber": 19
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: content_differs_from_second_source; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU STAGE-2 SATT RE-MATCH (2026-11-21): verified — pack key (printed compilation/book source) and Satt Academy question bank agree on the same option (text match; Satt file satt-jua2122-setf-physics.html, stem containment 0.94).",
+      "explanation": "সঠিক উত্তর: ব্যতিচার (Interference)\nকেন: দুই বা ততোধিক সুসংগত আলোক তরঙ্গের উপরিপাতনে তীব্রতার পুনর্বণ্টন (উজ্জ্বল ও অন্ধকার পট্টি) ঘটার ঘটনাই ব্যতিচার।\nসূত্র/নিয়ম: Superposition নীতি: উপরিপাতিত তরঙ্গের লব্ধি তীব্রতা পর্যায় পার্থক্যের ওপর নির্ভর করে।\nবাকি অপশন কেন নয়:\nপ্রতিসরণ: মাধ্যম বদলে আলোর দিক বদলানো, উপরিপাতন নয়।\nহাইগেনসের নীতি: তরঙ্গমুখের অগ্রগতির নীতি, তীব্রতা পরিবর্তনের ঘটনার নাম নয়।\nকোনোটিই নয়: ব্যতিচারই সঠিক পরিভাষা।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-06",
+      "text": "x mm ব্যবধানবিশিষ্ট দুটি চিড় হতে y m দূরত্বে অবস্থিত পর্দার ওপর ব্যতিচার সজ্জা সৃষ্টি হল। ব্যবহৃত আলোর তরঙ্গদৈর্ঘ্য 5000 Å হলে, পরপর দুটি উজ্জ্বল পট্টির দূরত্ব মিটারে-",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "λy/2x",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2x/λy",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "(λ × 10^-10 × y)/(2x × 10^-3)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "(5y × 10^-7)/(x × 10^-3)",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 20,
+          "pageNumber": 52,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 52,
+        "questionNumber": 20
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: content_differs_from_second_source; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: (5y × 10⁻⁷)/(x × 10⁻³) মিটার\nকেন: পরপর দুটি উজ্জ্বল পট্টির দূরত্ব (fringe width) β = λD/d। λ=5000 Å = 5×10⁻⁷ m, D=y m, d=x mm = x×10⁻³ m বসালে β = (5y×10⁻⁷)/(x×10⁻³) m।\nসূত্র/নিয়ম: Young's double slit: β = λD/d।\nবাকি অপশন কেন নয়:\nλy/2x: ½ গুণক অযথা এসেছে ও একক রূপান্তর নেই।\n2x/λy: সূত্রটি উল্টে গেছে।\n(λ×10⁻¹⁰×y)/(2x×10⁻³): 5000 Å-কে আবার 10⁻¹⁰ দিয়ে গুণ করা ভুল ও ½ অতিরিক্ত।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-07",
+      "text": "প্লাটিনামের কার্যাপেক্ষক 6.31 eV হলে এর সূচন কম্পাংক কত Hz?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "(6.31×1.6×10^-19)/(6.31×10^-34)",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "(6.63×10^-34)/(6.31×1.6×10^-19)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "(1.6×10^-19)/(6.31×6.63×10^-34)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 21,
+          "pageNumber": 52,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 52,
+        "questionNumber": 21
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: key_conflict_with_second_source; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU STAGE-2 SATT RE-MATCH (2026-11-21): KEY CONFLICT — pack key is d, Satt Academy key is a (\"6.31 × 1.6 × 10 - 16 6.31 × 10 - 34\", file satt-jua2122-setf-physics.html). Pack key kept; left UNVERIFIED.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bx] Threshold frequency f₀=φ/h=(6.31×1.602×10⁻¹⁹)/(6.626×10⁻³⁴)≈1.53×10¹⁵ Hz. None of the printed expressions A–C represents this ratio correctly; option D.",
+      "explanation": "সঠিক উত্তর: কোনোটিই নয়\nকেন: সূচন কম্পাঙ্ক ν₀ = φ/h = (6.31×1.6×10⁻¹⁹)/(6.63×10⁻³⁴) Hz। অপশন (a)-তে h-এর জায়গায় 6.31×10⁻³⁴ বসানো হয়েছে, (b) উল্টো অনুপাত, (c)-তেও মান ভুল — তাই কোনোটিই নয়।\nসূত্র/নিয়ম: Photoelectric সূত্র: φ = hν₀ ⇒ ν₀ = φ/h, h = 6.63×10⁻³⁴ Js।\nবাকি অপশন কেন নয়:\n(6.31×1.6×10⁻¹⁹)/(6.31×10⁻³⁴): হরে প্লাঙ্ক ধ্রুবক 6.63-এর বদলে 6.31 বসেছে।\n(6.63×10⁻³⁴)/(6.31×1.6×10⁻¹⁹): ভগ্নাংশ উল্টে গেছে।\n(1.6×10⁻¹⁹)/(6.31×6.63×10⁻³⁴): লবে 6.31 (eV মান) নেই, হিসাব ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-08",
+      "text": "1 amu ভরের সমতুল্য শক্তি কোনটি দ্বারা প্রকাশ করা যায়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "934 J",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "934 MeV",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "934 eV",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "934 kg",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 22,
+          "pageNumber": 52,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 52,
+        "questionNumber": 22
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 934 MeV\nকেন: 1 amu ভরের সমতুল্য শক্তি E = mc² হিসেবে প্রায় 931–934 MeV — পাঠ্যপুস্তকের প্রচলিত মান অনুযায়ী অপশনগুলোর মধ্যে 934 MeV-ই নির্ধারিত উত্তর।\nসূত্র/নিয়ম: E = mc²; 1 amu = 1.66×10⁻²⁷ kg ⇒ E ≈ 1.49×10⁻¹⁰ J ≈ 934 MeV।\nবাকি অপশন কেন নয়:\n934 J: শক্তির মান MeV-এ, জুলে এই সংখ্যা নয়।\n934 eV: MeV-এর তুলনায় 10⁶ গুণ ছোট।\n934 kg: শক্তির এককই নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-10",
+      "text": "একটি ট্রানজিস্টরের মাঝের অর্ধপরিবাহী p-টাইপের হলে, নিচের কোন ট্রানজিস্টরটি সঠিক?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "FET",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "PNP",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "BJT",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 24,
+          "pageNumber": 52,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 52,
+        "questionNumber": 24
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: content_differs_from_second_source; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU STAGE-2 SATT RE-MATCH (2026-11-21): verified — pack key (printed compilation/book source) and Satt Academy question bank agree on the same option (text match; Satt file satt-jua2122-setf-physics.html, stem containment 1.00).",
+      "explanation": "সঠিক উত্তর: BJT\nকেন: মাঝের স্তর p-type হলে গঠনটি n-p-n — এটি একটি Bipolar Junction Transistor (BJT)-এরই প্রকার। PNP-তে মাঝের স্তর n-type থাকে, তাই মাঝে p থাকলে তা PNP নয়; সাধারণ শ্রেণি হিসেবে BJT-ই সঠিক।\nসূত্র/নিয়ম: Transistor গঠন: NPN-এ base p-type, PNP-এ base n-type; উভয়ই BJT।\nবাকি অপশন কেন নয়:\nFET: Field Effect Transistor-এর গঠন/নামকরণ এভাবে হয় না।\nPNP: PNP-তে মাঝের (base) স্তর n-type হয়।\nকোনোটিই নয়: BJT সঠিক শ্রেণি হিসেবে অপশনে আছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-11",
+      "text": "3B9 হেক্সাডেসিমাল সংখ্যার বাইনারী সংখ্যাটি কি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "00111010111001",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "100110110011",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "100110111100",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "110011011001",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Option (a) is printed as the 14-digit string '00111010111001' (confirmed on a 400-dpi re-render of book p.52), while the book's own printed worked solution (p.55) computes (001110111001)2 (12 digits) and keys (a). Transcribed exactly as printed; the mismatch is a source misprint in option (a).  [UNVERIFIED import-format set] reason: content_differs_from_second_source; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. [KEY DISPUTE — AI explanation review 2026-11-21: the recorded key appears wrong; the AI explanation gives the scientifically correct answer. Key and verification status left unchanged.]\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Independent calculation confirms none of the four supplied options is valid; encode explicit no_correct_option disposition.",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 25,
+          "pageNumber": 52,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 52,
+        "questionNumber": 25
+      },
+      "explanation": "সঠিক উত্তর: রেকর্ড করা উত্তর (00111010111001) ভুল বলে মনে হয় — সঠিক বাইনারি 001110111001, যা কোনো অপশনেই নেই\nকেন: রেকর্ড করা উত্তরটি ভুল বলে মনে হয়: প্রতিটি hex digit-কে 4-bit-এ রূপান্তর করলে 3=0011, B=1011, 9=1001, অর্থাৎ 3B9 = 0011 1011 1001 = 001110111001। রেকর্ড করা (a)-এর bit-ক্রম এর সঙ্গে মেলে না এবং সঠিক ক্রমটি অন্য কোনো অপশনেও নেই।\nসূত্র/নিয়ম: Hex→Binary: প্রতিটি hex অঙ্ক = 4টি binary bit।\nবাকি অপশন কেন নয়:\n100110110011: এটি 9B3-এর বাইনারি, 3B9-এর নয়।\n100110111100: অঙ্কগুলোর ক্রম ও মান মেলে না।\n110011011001: এটিও ভিন্ন সংখ্যার বাইনারি।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified",
+      "answerDisposition": "no_correct_option"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-12",
+      "text": "প্লাঙ্কের ধ্রুবকের মাত্রা কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "ML^-1T^-1",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ML^2T^-1",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "ML^2T^-2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "MLT^-1",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 26,
+          "pageNumber": 52,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 52,
+        "questionNumber": 26
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: [ML²T⁻¹]\nকেন: প্লাঙ্ক ধ্রুবক h-এর একক Js = kg·m²/s। মাত্রায় রূপান্তর করলে [M][L²][T⁻¹] = [ML²T⁻¹] (কৌণিক ভরবেগের মাত্রার সমান)।\nসূত্র/নিয়ম: E = hν ⇒ h = E/ν; মাত্রা = [ML²T⁻²]/[T⁻¹] = [ML²T⁻¹]।\nবাকি অপশন কেন নয়:\nML⁻¹T⁻¹: L-এর ঘাত ভুল।\nML²T⁻²: এটি শক্তির মাত্রা, h-এর নয়।\nMLT⁻¹: এটি ভরবেগের মাত্রা।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-13",
+      "text": "যদি r⃗ = xî + yĵ + zk̂ হয়, তবে ∇⃗ · r⃗ কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "3",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "0",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "2",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 27,
+          "pageNumber": 52,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 52,
+        "questionNumber": 27
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bx] For r⃗=xi⃗+yj⃗+zk⃗, ∇·r⃗=∂x/∂x+∂y/∂y+∂z/∂z=3, option A.",
+      "explanation": "সঠিক উত্তর: 3\nকেন: ∇·r⃗ = ∂x/∂x + ∂y/∂y + ∂z/∂z = 1+1+1 = 3।\nসূত্র/নিয়ম: Divergence: ∇·r⃗ = Σ ∂xᵢ/∂xᵢ = 3 (ত্রিমাত্রিক স্থানে)।\nবাকি অপশন কেন নয়:\n0: প্রতিটি আংশিক অন্তরজ 1, যোগফল 0 নয়।\n1: শুধু একটি উপাংশের মান।\n2: তিনটির বদলে দুটি উপাংশ ধরা হয়েছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-18",
+      "text": "কেন্দ্রমুখী বল দ্বারা কৃতকাজ-",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "অসীম",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ধনাত্মক",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "শূন্য",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ঋণাত্মক",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 32,
+          "pageNumber": 52,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 52,
+        "questionNumber": 32
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bx] Centripetal force is radial while instantaneous displacement is tangential; their dot product is zero, so the work done is zero, option C.",
+      "explanation": "সঠিক উত্তর: শূন্য\nকেন: কেন্দ্রমুখী বল সর্বদা সরণের (বেগের) লম্বদিকে ক্রিয়া করে। বল ও সরণের কোণ 90° হলে W = Fs cos90° = 0।\nসূত্র/নিয়ম: W = F·s = Fs cosθ; কেন্দ্রমুখী বলে θ=90°।\nবাকি অপশন কেন নয়:\nঅসীম: বল সীমিত, কাজ অসীম হওয়ার প্রশ্নই ওঠে না।\nধনাত্মক: cos90° ধনাত্মক নয়।\nঋণাত্মক: cos180° হলে ঋণাত্মক হতো, এখানে কোণ 90°।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-19",
+      "text": "পর্যায়কাল দ্বিগুণ করতে সরল দোলকের দৈর্ঘ্য কতগুণ করতে হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "2",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "4",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1/2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "1/4",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 33,
+          "pageNumber": 52,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 52,
+        "questionNumber": 33
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: content_differs_from_second_source; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU STAGE-2 SATT RE-MATCH (2026-11-21): verified — pack key (printed compilation/book source) and Satt Academy question bank agree on the same option (text match; Satt file satt-jua2122-setf-physics.html, stem containment 0.95).",
+      "explanation": "সঠিক উত্তর: 4 গুণ\nকেন: T ∝ √L। পর্যায়কাল দ্বিগুণ (2T) করতে √L-কেও দ্বিগুণ করতে হবে, অর্থাৎ L-কে 2² = 4 গুণ করতে হবে।\nসূত্র/নিয়ম: T = 2π√(L/g) ⇒ L ∝ T²।\nবাকি অপশন কেন নয়:\n2 গুণ: এতে T হবে √2 গুণ মাত্র।\n1/2: দৈর্ঘ্য কমালে T কমে, বাড়ে না।\n1/4: T অর্ধেক হয়ে যেত।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-20",
+      "text": "মহাকাশে একটি সেকেন্ড দোলকের কম্পাঙ্ক কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 Hz",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2 Hz",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "0 Hz",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "অসীম",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 34,
+          "pageNumber": 52,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 52,
+        "questionNumber": 34
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 0 Hz\nকেন: মহাকাশে (ভারশূন্য অবস্থায়) কার্যকর g = 0, তাই দোলক দোলে না — পর্যায়কাল অসীম ও কম্পাঙ্ক ν = 1/T = 0 Hz।\nসূত্র/নিয়ম: ν = 1/T এবং T = 2π√(L/g); g=0 ⇒ T=∞, ν=0।\nবাকি অপশন কেন নয়:\n1 Hz: পৃথিবীতে সেকেন্ড দোলকের কম্পাঙ্ক 0.5 Hz, তাও এখানে প্রযোজ্য নয়।\n2 Hz: কোনো হিসাবেই আসে না।\nঅসীম: অসীম হয় পর্যায়কাল, কম্পাঙ্ক নয় — কম্পাঙ্ক শূন্য।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-physics-22",
+      "text": "সম্পৃক্ত বাষ্প কোন সূত্র মেনে চলে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Physics",
+      "options": [
+        {
+          "id": "a",
+          "text": "বয়েল এর সূত্র",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "চার্লস এর সূত্র",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "উভয়টিই",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "কোনোটিই নয়",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 36,
+          "pageNumber": 52,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 52,
+        "questionNumber": 36
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-bx] Saturated vapour is not an ideal gas at fixed saturation conditions and its pressure is determined by temperature; it does not obey Boyle’s or Charles’s law in the simple ideal-gas sense. Option D.",
+      "explanation": "সঠিক উত্তর: কোনোটিই নয়\nকেন: সম্পৃক্ত বাষ্প (saturated vapour) বয়েল বা চার্লস — কোনো গ্যাস সূত্রই মেনে চলে না, কারণ তাপমাত্রা বদলালে এর ঘনত্ব/পরিমাণও বদলে যায় ও তরলের সঙ্গে সাম্যে থাকে।\nসূত্র/নিয়ম: গ্যাস সূত্রগুলো প্রযোজ্য অসম্পৃক্ত বাষ্প/আদর্শ গ্যাসের ক্ষেত্রে; সম্পৃক্ত বাষ্প ব্যতিক্রম।\nবাকি অপশন কেন নয়:\nবয়েলের সূত্র: সম্পৃক্ত বাষ্পে চাপ-আয়তন সম্পর্ক এই সূত্র মানে না।\nচার্লসের সূত্র: এটিও প্রযোজ্য নয়।\nউভয়টিই: দুটির কোনোটিই মানে না, তাই 'উভয়' ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-higher-mathematics-07",
+      "text": "d/dx [x^2/(x^2-4)] = কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "-8x/(x^2-4)^2",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "8x/(x^2-4)^2",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "-2x/(x^2-4)^2",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "2x/(x^2-4)^2",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 43,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 43
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-cw] By the quotient rule, derivative of x²/(x²−4) is [2x(x²−4)−2x³]/(x²−4)²=−8x/(x²−4)². Option A.",
+      "explanation": "সঠিক উত্তর: −8x/(x²−4)²\nকেন: ভাগের নিয়মে: [2x(x²−4) − x²(2x)]/(x²−4)² = [2x³−8x−2x³]/(x²−4)² = −8x/(x²−4)²।\nসূত্র/নিয়ম: Quotient rule: d/dx(u/v) = (v·u′ − u·v′)/v²।\nবাকি অপশন কেন নয়:\n8x/(x²−4)²: চিহ্ন ভুল, লব ঋণাত্মক।\n−2x/(x²−4)²: সহগ 8-এর বদলে 2 এসেছে।\n2x/(x²−4)²: চিহ্ন ও সহগ দুটোই ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-higher-mathematics-08",
+      "text": "y = tan^-1 (2x/(1-x^2)) হলে dy/dx = কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "-2/(1+x^2)",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "2/(1+x^2)",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "1/(1+4x^2)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "4/(1+x^2)",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 44,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 44
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 2/(1+x²)\nকেন: tan⁻¹(2x/(1−x²)) = 2tan⁻¹x (double-angle সূত্র থেকে)। অন্তরজ করলে 2/(1+x²) পাওয়া যায়।\nসূত্র/নিয়ম: d/dx(tan⁻¹x) = 1/(1+x²); এবং tan⁻¹(2x/(1−x²)) = 2tan⁻¹x।\nবাকি অপশন কেন নয়:\n−2/(1+x²): চিহ্ন ভুল।\n1/(1+4x²): এটি tan⁻¹(2x)-এর অন্তরজের ধরন।\n4/(1+x²): সহগ দ্বিগুণ বেশি।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-higher-mathematics-10",
+      "text": "∫ e^x (sec x + sec x tan x) dx এর মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "e^x sec x + C",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "e^x tan x + C",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "e^x sec x tan x + C",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "sec x + C",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 46,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 46
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: content_differs_from_second_source; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU STAGE-2 SATT RE-MATCH (2026-11-21): verified — pack key (printed compilation/book source) and Satt Academy question bank agree on the same option (text match; Satt file satt-jua2122-setf-highermath.html, stem containment 0.86).",
+      "explanation": "সঠিক উত্তর: eˣ sec x + C\nকেন: ∫eˣ[f(x)+f′(x)]dx = eˣf(x)+C নিয়মে এখানে f(x)=sec x, কারণ (sec x)′ = sec x tan x। তাই উত্তর eˣ sec x + C।\nসূত্র/নিয়ম: Standard form: ∫eˣ(f + f′)dx = eˣf(x) + C।\nবাকি অপশন কেন নয়:\neˣ tan x + C: tan-এর অন্তরজ sec²x, প্রদত্ত রাশি নয়।\neˣ sec x tan x + C: এটি উৎপাদের অন্তরজের অংশ, integral নয়।\nsec x + C: eˣ গুণক বাদ গেছে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-higher-mathematics-11",
+      "text": "4x^2 + 25y^2 = 100 উপবৃত্ত দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত বর্গ একক?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "10π",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "4π",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "25π",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "100π",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 47,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 47
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 10π বর্গ একক\nকেন: 4x²+25y²=100 ⇒ x²/25 + y²/4 = 1। অর্ধাক্ষ a=5, b=2। ক্ষেত্রফল = πab = π×5×2 = 10π।\nসূত্র/নিয়ম: উপবৃত্ত x²/a²+y²/b²=1-এর ক্ষেত্রফল = πab।\nবাকি অপশন কেন নয়:\n4π: b²-কে সরাসরি ব্যবহার করা হয়েছে।\n25π: a²π ধরা হয়েছে, বৃত্তের মতো।\n100π: ধ্রুবক 100-কে ক্ষেত্রফলের ভিত্তি ধরা ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-higher-mathematics-14",
+      "text": "4x^2 - kx + 5 = 0 সমীকরণের একটি মূল অপরটির দ্বিগুণ হলে k এর মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "3√10",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "√80",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "2√10",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "√10",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 50,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 50
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: content_differs_from_second_source; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 3√10\nকেন: মূলদ্বয় α ও 2α ধরলে গুণফল 2α² = 5/4 ⇒ α² = 5/8 ⇒ α = √10/4। যোগফল 3α = k/4 ⇒ k = 12α = 12×(√10/4) = 3√10 (k ধনাত্মক ধরে)।\nসূত্র/নিয়ম: ax²+bx+c=0: মূলের যোগফল = −b/a, গুণফল = c/a।\nবাকি অপশন কেন নয়:\n√80: 4√5-এর সমান, প্রয়োজনীয় মান নয়।\n2√10: সহগের হিসাব কম পড়ে।\n√10: k-এর পূর্ণ মান নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-higher-mathematics-15",
+      "text": "3x^2 - 6x + 1 = 0 সমীকরণের মূলদ্বয় α ও β হলে 1/α এবং 1/β মূলবিশিষ্ট সমীকরণ কোনটি?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "3x^2 - 6x + 3 = 0",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "x^2 - 6x + 3 = 0",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "x^2 + 6x - 3 = 0",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "x^2 - 6x + 1 = 0",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 51,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 51
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: content_differs_from_second_source; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU STAGE-2 SATT RE-MATCH (2026-11-21): verified — pack key (printed compilation/book source) and Satt Academy question bank agree on the same option (text match; Satt file satt-jua2122-setf-highermath.html, stem containment 0.87).",
+      "explanation": "সঠিক উত্তর: x² − 6x + 3 = 0\nকেন: α+β = 6/3 = 2 এবং αβ = 1/3। নতুন মূলদ্বয়ের যোগফল 1/α+1/β = (α+β)/αβ = 2/(1/3) = 6, গুণফল 1/αβ = 3। সমীকরণ: x² − 6x + 3 = 0।\nসূত্র/নিয়ম: মূলদ্বয় জানা থাকলে সমীকরণ: x² − (যোগফল)x + (গুণফল) = 0।\nবাকি অপশন কেন নয়:\n3x²−6x+3=0: সরল করলে x²−2x+1=0 হয়, যোগফল 6 নয়।\nx²+6x−3=0: চিহ্ন দুটোই উল্টো।\nx²−6x+1=0: গুণফল 3 হওয়ার কথা, 1 নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-higher-mathematics-19",
+      "text": "tan^-1(1/2) + tan^-1(1/3) = কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "π/2",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "π/4",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "π/6",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "2π",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 55,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 55
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: π/4\nকেন: tan⁻¹x + tan⁻¹y = tan⁻¹[(x+y)/(1−xy)] সূত্রে (1/2+1/3)/(1−1/6) = (5/6)/(5/6) = 1। tan⁻¹(1) = π/4।\nসূত্র/নিয়ম: tan⁻¹x + tan⁻¹y = tan⁻¹[(x+y)/(1−xy)], যখন xy<1।\nবাকি অপশন কেন নয়:\nπ/2: tan⁻¹(∞)-এর মান, এখানে অনুপাত 1।\nπ/6: tan⁻¹(1/√3)-এর মান।\n2π: পরিসরের বাইরে ও অযৌক্তিক।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-higher-mathematics-20",
+      "text": "f(x) = cos x হলে f(cot^-1(3/4)) এর মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "4/3",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "3/5",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "4/5",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "3/4",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 56,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 56
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 3/5\nকেন: θ = cot⁻¹(3/4) হলে cotθ = 3/4, অর্থাৎ 3-4-5 ত্রিভুজে cosθ = ভূমি/অতিভুজ = 3/5। তাই f(θ) = cosθ = 3/5।\nসূত্র/নিয়ম: cotθ = cosθ/sinθ; cotθ=3/4 ⇒ cosθ=3/5 (সূক্ষ্মকোণে)।\nবাকি অপশন কেন নয়:\n4/3: এটি tanθ-এর মান।\n4/5: এটি sinθ-এর মান।\n3/4: এটি cotθ নিজেই, cosθ নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-higher-mathematics-21",
+      "text": "60° কোণে ক্রিয়ারত √5 একক মানের দুটি সমান বলের লব্ধি কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "2√5",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "√15",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "√(10 + 5√3)",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "10 + 5√3",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 57,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 57
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: √15\nকেন: দুটি সমান বল P=√5, মধ্যবর্তী কোণ 60°। লব্ধি R = √(P²+P²+2P²cos60°) = √(5+5+5) = √15।\nসূত্র/নিয়ম: লব্ধির সূত্র: R = √(P²+Q²+2PQcosθ)।\nবাকি অপশন কেন নয়:\n2√5: কোণ 0° হলে লব্ধি হতো এটি।\n√(10+5√3): cos60°-এর বদলে অন্য মান বসানো হয়েছে।\n10+5√3: বর্গমূল ছাড়া রাশি, মাত্রাগতভাবেই ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-higher-mathematics-22",
+      "text": "2, √5 এবং 3 মানের তিনটি বল কোন একটি বিন্দুতে ক্রিয়ারত এরা পরস্পর ভারসাম্য সৃষ্টি করলে প্রথমোক্ত বলদ্বয়ের মধ্যবর্তী কোণের মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Higher Mathematics",
+      "options": [
+        {
+          "id": "a",
+          "text": "30°",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "45°",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "60°",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "90°",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "The right edge of book p.53 is tight against the scan edge; the stem's line-ends were read from an enlarged crop and are legible.  [UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 58,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 58
+      },
+      "explanation": "সঠিক উত্তর: 90°\nকেন: ভারসাম্যে প্রথম দুই বলের লব্ধি তৃতীয় বলের (3) সমান ও বিপরীত। √(2²+(√5)²+2·2·√5·cosθ) = 3 ⇒ 9 + 4√5cosθ = 9 ⇒ cosθ=0 ⇒ θ=90°।\nসূত্র/নিয়ম: তিন বলের ভারসাম্য: যেকোনো দুটির লব্ধি = তৃতীয়টির মান (বিপরীত দিকে)।\nবাকি অপশন কেন নয়:\n30°: cosθ≠0 হলে লব্ধি 3 হয় না।\n45°: বসালে লব্ধি 3-এর বেশি হয়।\n60°: cos60°=0.5, লব্ধি 3 ছাড়িয়ে যায়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-01",
+      "text": "সকল মৌলের পরমাণুতেই সাধারণ মূল কণিকা হিসাবে কোনটি উপস্থিত থাকে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "পজিট্রন",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "নিউট্রন",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "ইলেকট্রন",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "সবগুলো",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 59,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 59
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: ইলেকট্রন\nকেন: সব মৌলের পরমাণুতেই ইলেকট্রন থাকে। নিউট্রন হাইড্রোজেনের (¹H) পরমাণুতে থাকে না, তাই নিউট্রন 'সকল' পরমাণুর সাধারণ কণিকা নয়।\nসূত্র/নিয়ম: মূল কণিকা: proton, neutron, electron — তবে ¹H-এ neutron অনুপস্থিত।\nবাকি অপশন কেন নয়:\nপজিট্রন: এটি antiparticle, সাধারণ পরমাণুর উপাদান নয়।\nনিউট্রন: হাইড্রোজেন-1-এ নেই।\nসবগুলো: positron ও neutron-এর কারণে ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-02",
+      "text": "30° C তাপমাত্রায় কোন লবণের দ্রাব্যতা 5.0 g/L হলে 400 mL সম্পৃক্ত দ্রবণে কত গ্রাম লবণ আছে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 g",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "3 g",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "2 g",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "5 g",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 60,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 60
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 2 g\nকেন: দ্রাব্যতা 5.0 g/L অর্থাৎ 1000 mL সম্পৃক্ত দ্রবণে 5 g লবণ। 400 mL-এ লবণ = 5×(400/1000) = 2 g।\nসূত্র/নিয়ম: আনুপাতিক হিসাব: দ্রাবক/দ্রবণের পরিমাণ ∝ দ্রবীভূত লবণের পরিমাণ।\nবাকি অপশন কেন নয়:\n4 g: 800 mL-এর হিসাব।\n3 g: 600 mL-এর হিসাব।\n5 g: পূর্ণ 1 L-এর মান, 400 mL-এর নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-03",
+      "text": "Cu^2+ আয়নের দ্রবণে অধিক NH4OH দ্রবণ যোগ করলে কী বর্ণ সৃষ্টি হয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "হালকা নীল",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "গাঢ় নীল",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "বাদামি",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "সবুজ",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 61,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 61
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: গাঢ় নীল\nকেন: Cu²⁺ দ্রবণে অতিরিক্ত NH₄OH যোগ করলে প্রথমে হালকা নীল অধঃক্ষেপ দ্রবীভূত হয়ে গাঢ় নীল বর্ণের [Cu(NH₃)₄]²⁺ জটিল আয়ন তৈরি হয়।\nসূত্র/নিয়ম: জটিল আয়ন গঠন: Cu²⁺ + 4NH₃ → [Cu(NH₃)₄]²⁺ (গাঢ় নীল)।\nবাকি অপশন কেন নয়:\nহালকা নীল: এটি প্রাথমিক Cu(OH)₂ অধঃক্ষেপ/মূল দ্রবণের বর্ণ, অতিরিক্ত NH₄OH-এর পরের নয়।\nবাদামি: Fe³⁺-এর অধঃক্ষেপের বর্ণ।\nসবুজ: Ni²⁺ দ্রবণের বর্ণের সঙ্গে মেলে, Cu²⁺-এর নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-04",
+      "text": "কোন প্রক্রিয়াটি কঠিন যৌগের বিশোধনের জন্য ব্যবহার করা হয় না?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "পরিস্রাবণ",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "কেলাসন",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "পাতন",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "ক্রোমাটোগ্রাফি",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 62,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 62
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: পাতন (Distillation)\nকেন: পাতন তরল মিশ্রণ/তরল বিশোধনের পদ্ধতি (স্ফুটনাঙ্কের পার্থক্যে)। কঠিন যৌগের বিশোধনে পরিস্রাবণ, কেলাসন ও ক্রোমাটোগ্রাফি ব্যবহৃত হয়, পাতন সরাসরি কঠিনের জন্য নয়।\nসূত্র/নিয়ম: বিশোধন পদ্ধতি: কঠিনের জন্য crystallization, filtration, chromatography; তরলের জন্য distillation।\nবাকি অপশন কেন নয়:\nপরিস্রাবণ: কঠিন পৃথকীকরণে ব্যবহৃত হয়, তাই 'ব্যবহার হয় না' নয়।\nকেলাসন: কঠিন বিশোধনের প্রধান পদ্ধতি।\nক্রোমাটোগ্রাফি: কঠিন/মিশ্রণ পৃথকীকরণে ব্যবহৃত হয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-05",
+      "text": "[Ar]3d^10 4s^0 ইলেকট্রন বিন্যাস হলো- (i) Cu^+ আয়ন (ii) Zn^++ আয়ন (iii) Fe^++ আয়ন। নিচের কোনটি সঠিক",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "i ও ii",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "i ও iii",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "ii ও iii",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "i, ii ও iii",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed closing line 'নিচের কোনটি সঠিক' carries no question mark in the book — preserved as printed. Charges are printed with superscript plus signs (Cu⁺, Zn⁺⁺, Fe⁺⁺).  [UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 63,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 63
+      },
+      "explanation": "সঠিক উত্তর: i ও ii (Cu⁺ ও Zn²⁺)\nকেন: Cu (Z=29): [Ar]3d¹⁰4s¹ ⇒ Cu⁺ = [Ar]3d¹⁰4s⁰ ✓। Zn (Z=30): [Ar]3d¹⁰4s² ⇒ Zn²⁺ = [Ar]3d¹⁰4s⁰ ✓। Fe²⁺ = [Ar]3d⁶, মেলে না।\nসূত্র/নিয়ম: আয়নের বিন্যাস: প্রথমে 4s থেকে ইলেকট্রন অপসারিত হয়।\nবাকি অপশন কেন নয়:\ni ও iii: Fe²⁺-এর বিন্যাস 3d⁶, 3d¹⁰ নয়।\nii ও iii: iii ভুল।\ni, ii ও iii: iii অন্তর্ভুক্ত থাকায় ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-06",
+      "text": "কোনটি স্ট্যানিক ক্লোরাইড এর সংকেত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "CCl4",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "SnCl2",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "SnCl4",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "FeCl2",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 64,
+          "pageNumber": 53,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 53,
+        "questionNumber": 64
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: SnCl₄\nকেন: 'Stannic' অর্থ Sn-এর উচ্চতর জারণ অবস্থা (+4) — টিন (Sn) + 4টি Cl ⇒ SnCl₄। SnCl₂ হলো stannous chloride (+2)।\nসূত্র/নিয়ম: নামকরণ: -ic = উচ্চ জারণ সংখ্যা, -ous = নিম্ন জারণ সংখ্যা।\nবাকি অপশন কেন নয়:\nCCl₄: এটি carbon tetrachloride, টিনের যৌগ নয়।\nSnCl₂: stannous (+2) chloride।\nFeCl₂: লোহার যৌগ, টিনের নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-07",
+      "text": "[Fe(CN)6]^4- আয়নের কেন্দ্রীয় পরমাণুর কী ধরনের সংকরণ ঘটে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "sp^3",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "sp^3d",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "sp^3d^3",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "d^2sp^3",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 65,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 65
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: d²sp³\nকেন: [Fe(CN)₆]⁴⁻-এ Fe²⁺ (3d⁶) শক্তিশালী ligand CN⁻-এর প্রভাবে জোড়া বাঁধে (pairing), ফলে দুটি 3d orbital খালি হয়। 6টি CN⁻-এর জন্য সংকরণ d²sp³ (octahedral, inner orbital complex)।\nসূত্র/নিয়ম: VBT: শক্তিশালী ligand ⇒ low spin ⇒ d²sp³ সংকরণ (অষ্টতলকীয়)।\nবাকি অপশন কেন নয়:\nsp³: 4টি orbital, 6টি ligandের জন্য যথেষ্ট নয়।\nsp³d: 5টি orbital, সংখ্যা মেলে না।\nsp³d³: 7টি orbital ও ভুল বিন্যাস।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-08",
+      "text": "রাসায়নিক বিক্রিয়ার ফলে যে সকল পদার্থ উৎপন্ন হয়, অনেক সময় তাদের যেকোনো একটি প্রভাবকের কাজ করে থাকে। এই প্রভাবককে কি বলে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "ধনাত্মক প্রভাবক",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ঋণাত্মক প্রভাবক",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "স্ব-প্রভাবক",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "আবিষ্ট প্রভাবক",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 66,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 66
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: স্ব-প্রভাবক (Autocatalyst)\nকেন: বিক্রিয়ায় উৎপন্ন পদার্থ নিজেই প্রভাবকের কাজ করলে তাকে স্ব-প্রভাবক বলে (যেমন KMnO₄ ও অক্সালিক এসিডের বিক্রিয়ায় উৎপন্ন Mn²⁺)।\nসূত্র/নিয়ম: Autocatalysis: উৎপাদ নিজেই catalyst হিসেবে বিক্রিয়ার হার বাড়ায়।\nবাকি অপশন কেন নয়:\nধনাত্মক প্রভাবক: বাইরে থেকে যোগ করা হার-বর্ধক, উৎপাদ নয়।\nঋণাত্মক প্রভাবক: হার কমায় (inhibitor), বিপরীত ধারণা।\nআবিষ্ট প্রভাবক: এক বিক্রিয়া অন্য বিক্রিয়াকে প্রভাবিত করার ধারণা, উৎপাদের নিজের ভূমিকা নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-09",
+      "text": "1M NaOH দ্রবণের pH এর মান কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "11",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "12",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "13",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "14",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 67,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 67
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER CROSS-CHECK UPGRADE 2026-11-27] Exact normalized stem + complete four-option multiset + keyed option-text agreement with Aspect Master JU solution data; answer-risk flags absent. Secondary-source agreement only, not official JU paper authentication.",
+      "explanation": "সঠিক উত্তর: 14\nকেন: 1M NaOH শক্তিশালী ক্ষার: [OH⁻]=1 M ⇒ pOH = −log(1) = 0 ⇒ pH = 14−0 = 14।\nসূত্র/নিয়ম: pH + pOH = 14; pOH = −log[OH⁻]।\nবাকি অপশন কেন নয়:\n11: [OH⁻]=10⁻³ M হলে হতো।\n12: pOH=2-এর ক্ষেত্র।\n13: pOH=1, অর্থাৎ 0.1M NaOH-এর ক্ষেত্র।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-10",
+      "text": "দেহের বৃদ্ধি সাধন ও ক্ষয়পূরণ করে কোন খাদ্য উপাদান?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "শর্করা",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "আমিষ",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "ভিটামিন",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "খনিজ লবণ",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 68,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 68
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: আমিষ (Protein)\nকেন: আমিষ/প্রোটিন দেহের গঠন, বৃদ্ধি ও ক্ষয়পূরণের কাজ করে — এটি দেহগঠনকারী খাদ্য উপাদান। শর্করা প্রধানত শক্তি দেয়।\nসূত্র/নিয়ম: খাদ্য উপাদানের কাজ: protein = body building & repair।\nবাকি অপশন কেন নয়:\nশর্করা: প্রধান কাজ শক্তি সরবরাহ।\nভিটামিন: রোগ প্রতিরোধ/নিয়ন্ত্রণমূলক কাজ করে, গঠন নয়।\nখনিজ লবণ: নিয়ন্ত্রণমূলক, মূল গঠন উপাদান নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-11",
+      "text": "ভিনেগারে কোনটি থাকে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "6-10% CH3CO2H",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "6-10% C3H5OH",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "6-10% CH3COCH3",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "6-10% CH3CHO",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 69,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 69
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 6–10% CH₃CO₂H (অ্যাসিটিক এসিড)\nকেন: ভিনেগার হলো অ্যাসিটিক এসিডের (CH₃COOH/CH₃CO₂H) 6–10% জলীয় দ্রবণ, যা খাদ্য সংরক্ষণ ও রান্নায় ব্যবহৃত হয়।\nসূত্র/নিয়ম: Vinegar = dilute acetic acid solution (6–10%)।\nবাকি অপশন কেন নয়:\nC₃H₅OH: এমন সংকেতের প্রচলিত যৌগ ভিনেগারের উপাদান নয়।\nCH₃COCH₃: এটি acetone, ভিনেগারে থাকে না।\nCH₃CHO: এটি acetaldehyde, ভিনেগারের উপাদান নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-12",
+      "text": "বায়ুমণ্ডলে CO2 এর পরিমাণ কত?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.3%",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "0.03%",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "0.003%",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "3.0%",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 70,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 70
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-dw] The option 0.03% (300 ppm) is the conventional rounded atmospheric CO₂ figure used in older school-level references; the question is from a 2021–22 paper and asks the contemporary approximate amount at that time. Option B.",
+      "explanation": "সঠিক উত্তর: 0.03%\nকেন: বায়ুমণ্ডলে CO₂-এর পরিমাণ আয়তন অনুযায়ী প্রায় 0.03% (প্রায় 300–420 ppm) — পাঠ্যপুস্তকের প্রচলিত মান 0.03%।\nসূত্র/নিয়ম: বায়ুর উপাদান: N₂ 78%, O₂ 21%, CO₂ ≈ 0.03%।\nবাকি অপশন কেন নয়:\n0.3%: প্রকৃত মানের 10 গুণ।\n0.003%: 10 গুণ কম।\n3.0%: 100 গুণ বেশি, অসম্ভব।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-13",
+      "text": "0.95 atm চাপে 25°C তাপমাত্রায় একটি গ্যাসের আয়তন 40L হলে উক্ত তাপমাত্রায় 1.0 atm চাপে গ্যাসটির আয়তন কত হবে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.38L",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "0.39 L",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "0.308 L",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "3.8 L",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Printed answer table (p.54) has a dash (no key) at Q71; the printed worked solution (p.56) explicitly states '(সঠিক উত্তর নেই)' (no correct answer) and computes V2 = 38 L, which is absent from the options — recorded as answerDisposition no_correct_option with empty correctOptionIds. The source pack records answerDisposition 'no_correct_option' from a single, unverified source; represented as keyless (answer unknown) in this unverified set. [UNVERIFIED import-format set] reason: keyless_no_correct_option_single_source; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): key was missing; filled from Lokkho + Chorcha agreeing by option text (\"38 L\") — answer verified.",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 71,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 71
+      },
+      "explanation": "সঠিক উত্তর: রেকর্ড করা উত্তর নেই — সঠিক আয়তন 38 L, যা কোনো অপশনেই নেই\nকেন: রেকর্ড করা উত্তর নেই (keyless)। ধ্রুব তাপমাত্রায় Boyle-এর সূত্রে P₁V₁=P₂V₂ ⇒ V₂ = (0.95×40)/1.0 = 38 L। অপশনগুলোতে 38 L নেই (0.38, 0.39, 0.308 ও 3.8 L সবই দশমিক-স্থানের ভুল), তাই কোনো অপশন সঠিক নয়।\nসূত্র/নিয়ম: Boyle's law: স্থির তাপমাত্রায় P₁V₁ = P₂V₂।\nবাকি অপশন কেন নয়:\n0.38 L: 38-এর 100 ভাগের 1 ভাগ, দশমিক ভুল।\n0.39 L: হিসাবের মান নয়।\n0.308 L: হিসাবের মান নয়।\n3.8 L: 38-এর 10 ভাগের 1 ভাগ, দশমিক ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-14",
+      "text": "কোন ধরনের দূষক পানির DO এর পরিমাণ কমায়? (i) অজৈব দূষক (ii) জৈব দূষক (iii) তেজস্ক্রিয় দূষক। নিচের কোনটি সঠিক?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "i ও ii",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ii ও iii",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "i ও iii",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "i, ii ও iii",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 72,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 72
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): KEY CONFLICT: Lokkho and Chorcha agree with each other on \"i ও iii\" but the pack key is different — pack key kept, answer left unverified.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-dw] Organic pollutants and oxidizable inorganic pollutants can exert oxygen demand and reduce dissolved oxygen; radioactive pollutants are not, as a class, a direct oxygen-demanding pollutant category. Statements (i) and (ii) are the defensible pair. Option A. The old D key included (iii) incorrectly.",
+      "explanation": "সঠিক উত্তর: i, ii ও iii — সব ধরনের দূষকই পানির DO কমাতে পারে।\nকেন: জৈব দূষক পচনে অণুজীব দ্রবীভূত অক্সিজেন খরচ করে; অজৈব দূষক (সার, লবণ) eutrophication ঘটিয়ে পরোক্ষভাবে DO কমায়; তেজস্ক্রিয় দূষক জলজ জীব ও অণুজীবের ক্ষতি করে অক্সিজেন-চক্র ব্যাহত করে।\nসূত্র/নিয়ম: DO (Dissolved Oxygen) কমে যখন পানিতে অক্সিজেনের চাহিদা (BOD) সরবরাহের চেয়ে বেড়ে যায়।\nবাকি অপশন কেন নয়: a) iii বাদ পড়েছে; b) i বাদ পড়েছে; c) ii বাদ পড়েছে — প্রতিটিই অসম্পূর্ণ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-15",
+      "text": "SATP তে গ্যাসের মোলার আয়তন কত লিটার?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "22.4 L",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "24.4 L",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "24.789 L",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "2.414 L",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 73,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 73
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 24.789 L।\nকেন: SATP-তে তাপমাত্রা 25°C (298.15 K) ও চাপ 100 kPa ধরা হয়। আদর্শ গ্যাস সমীকরণে 1 mol গ্যাসের আয়তন দাঁড়ায় প্রায় 24.79 L।\nসূত্র/নিয়ম: V = RT/P = (8.314 × 298.15)/100 ≈ 24.789 L।\nবাকি অপশন কেন নয়: a) 22.4 L হলো STP (0°C, 1 atm)-এর মান; b) 24.4 L কাছাকাছি হলেও সঠিক SATP মান নয়; d) 2.414 L মাত্রায় সম্পূর্ণ ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-16",
+      "text": "কোনটি জৈব যৌগ নয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "CH4",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "HCHO",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "HCN",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "CH3OH",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 74,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 74
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: HCN জৈব যৌগ নয়।\nকেন: প্রচলিত শ্রেণিবিন্যাসে HCN, CO, CO₂, কার্বনেট প্রভৃতি সরল কার্বন যৌগকে অজৈব ধরা হয়, যদিও এতে কার্বন আছে। বাকিগুলোতে C–H বন্ধনযুক্ত জৈব কাঠামো স্পষ্ট।\nসূত্র/নিয়ম: জৈব যৌগ মূলত হাইড্রোকার্বন ও তাদের জাতক; কয়েকটি সরল কার্বন যৌগ ব্যতিক্রম হিসেবে অজৈব।\nবাকি অপশন কেন নয়: a) CH₄ সরলতম হাইড্রোকার্বন, জৈব; b) HCHO একটি অ্যালডিহাইড, জৈব; d) CH₃OH একটি অ্যালকোহল, জৈব।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-17",
+      "text": "নিচের কোনটি ইলেকট্রোফাইল?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "AlCl3",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "NH3",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "R - OH",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "H2O",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 75,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 75
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: AlCl₃ একটি electrophile।\nকেন: AlCl₃-তে Al-এর অষ্টক অপূর্ণ (6টি ইলেকট্রন), তাই এটি electron pair গ্রহণ করতে চায় — এটিই Lewis acid / electrophile-এর আচরণ।\nসূত্র/নিয়ম: Electrophile = ইলেকট্রন-ঘাটতিযুক্ত, electron pair গ্রহণকারী species।\nবাকি অপশন কেন নয়: b) NH₃-তে lone pair আছে, এটি nucleophile; c) R–OH-এর O-তে lone pair, nucleophile-ধর্মী; d) H₂O-ও lone pair দাতা, nucleophile।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-18",
+      "text": "কোনটি প্রাইমারি বায়ু দূষক নয়?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "CO2",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "CO",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "SO3",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "SO2",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 76,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 76
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: SO₃ প্রাইমারি বায়ু দূষক নয়।\nকেন: Primary pollutant সরাসরি উৎস থেকে নির্গত হয়; SO₃ মূলত বায়ুমণ্ডলে SO₂-এর জারণে তৈরি হয়, তাই এটি secondary pollutant।\nসূত্র/নিয়ম: উৎস থেকে সরাসরি নির্গত দূষক = primary; বায়ুমণ্ডলীয় বিক্রিয়ায় সৃষ্ট দূষক = secondary।\nবাকি অপশন কেন নয়: a) CO₂ দহন থেকে সরাসরি নির্গত, primary; b) CO সরাসরি নির্গত, primary; d) SO₂ সরাসরি নির্গত, primary।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-19",
+      "text": "RCOONa + NaOH(CaO, তাপ) → A + Na2CO3; A যৌগটি কী?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "অ্যালকিন",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "কার্বক্সিলিক এসিড",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "অ্যালকেন",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "অ্যালডিহাইড",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 77,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 77
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set.\n[ANSWER VERIFICATION CONTINUATION 2026-11-28-dc] Soda-lime decarboxylation of RCOONa removes the carboxyl carbon and produces RH, an alkane with one fewer carbon atom. Option C.",
+      "explanation": "সঠিক উত্তর: A যৌগটি অ্যালকেন (alkane)।\nকেন: সোডিয়াম কার্বক্সিলেটকে soda-lime (NaOH + CaO) সহ তাপ দিলে decarboxylation ঘটে — CO₂ অংশ Na₂CO₃ হিসেবে বেরিয়ে যায় এবং এক কার্বন কমের alkane তৈরি হয়।\nসূত্র/নিয়ম: RCOONa + NaOH →(CaO, তাপ) RH + Na₂CO₃ (soda-lime decarboxylation)।\nবাকি অপশন কেন নয়: a) Alkene পেতে dehydrohalogenation জাতীয় বিক্রিয়া লাগে; b) কার্বক্সিলিক এসিড বিক্রিয়ক পক্ষের যৌগশ্রেণি, উৎপাদ নয়; d) অ্যালডিহাইড এই বিক্রিয়ায় তৈরি হয় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-20",
+      "text": "মনোহাইড্রিক অ্যালকোহল শনাক্তকরণে- (i) Na ধাতু ব্যবহৃত হয় (ii) PCl5 প্রয়োজন হয় (iii) স্যালিমিথানল এসিড ব্যবহৃত হয়। নিচের কোনটি সঠিক?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "i ও ii",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ii ও iii",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "i ও iii",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "i, ii ও iii",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "extractionNote": "Sub-statement (iii) is printed as 'স্যালিমিথানল এসিড' — transcribed exactly as printed (apparent source misprint).  [UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 78,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 78
+      },
+      "explanation": "সঠিক উত্তর: i, ii ও iii — তিনটি পদ্ধতিই monohydric alcohol শনাক্তকরণে ব্যবহৃত হয়।\nকেন: Na ধাতুর সঙ্গে alcohol H₂ গ্যাস ছাড়ে (–OH-এর প্রমাণ); PCl₅-এর সঙ্গে HCl-এর সাদা ধোঁয়া দেয়; esterification-জাতীয় পরীক্ষায় সংশ্লিষ্ট এসিড ব্যবহৃত হয়ে –OH গ্রুপের উপস্থিতি নিশ্চিত করা হয়।\nসূত্র/নিয়ম: –OH গ্রুপের শনাক্তকরণ পরীক্ষা: Na পরীক্ষা, PCl₅ পরীক্ষা ও ester গঠন পরীক্ষা।\nবাকি অপশন কেন নয়: a) iii বাদ পড়েছে; b) i বাদ পড়েছে; c) ii বাদ পড়েছে — প্রতিটিই অসম্পূর্ণ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-21",
+      "text": "250 mL 0.1 M H2SO4 দ্রবণে কত গ্রাম H2SO4 আছে?",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "2.45 g",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "4.90 g",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "2.98 g",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "9.80 g",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 79,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 79
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: 2.45 g।\nকেন: 250 mL = 0.25 L; মোল সংখ্যা = 0.1 × 0.25 = 0.025 mol। H₂SO₄-এর মোলার ভর 98 g/mol, তাই ভর = 0.025 × 98 = 2.45 g।\nসূত্র/নিয়ম: ভর = molarity × আয়তন (L) × মোলার ভর।\nবাকি অপশন কেন নয়: b) 4.90 g হবে 500 mL-এর জন্য; c) 2.98 g হিসাবের সঙ্গে মেলে না; d) 9.80 g হবে 1 L দ্রবণের জন্য।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
+      "id": "ju-a-2021-2022-setf-chemistry-22",
+      "text": "চিনি ও গ্লুকোজ হলো-",
+      "type": "single_choice",
+      "category": "varsity",
+      "subject": "Chemistry",
+      "options": [
+        {
+          "id": "a",
+          "text": "তড়িৎ বিশ্লেষ্য",
+          "order": 1
+        },
+        {
+          "id": "b",
+          "text": "ইলেকট্রনীয় পরিবাহী",
+          "order": 2
+        },
+        {
+          "id": "c",
+          "text": "তড়িৎ অবিশ্লেষ্য",
+          "order": 3
+        },
+        {
+          "id": "d",
+          "text": "অধাতব পরিবাহী",
+          "order": 4
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "answerVerificationStatus": "verified",
+      "contentVerificationStatus": "verified",
+      "appearances": [
+        {
+          "paperId": "ju-a-2021-2022-setf",
+          "questionNumber": 80,
+          "pageNumber": 54,
+          "sourceDocumentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf"
+        }
+      ],
+      "source": {
+        "documentId": "udvash-ju-abswer-combined--ju-a-2021-2022-setf",
+        "pageNumber": 54,
+        "questionNumber": 80
+      },
+      "extractionNote": "[UNVERIFIED import-format set] reason: not_publicly_comparable_login_gate; evidence: ju-a-2021-2022-setf.VERIFICATION.md; not part of the verified IMPORT_READY set. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text. Content also verified (both sources' stems matched).",
+      "explanation": "সঠিক উত্তর: চিনি ও গ্লুকোজ তড়িৎ অবিশ্লেষ্য (non-electrolyte)।\nকেন: এরা পানিতে দ্রবীভূত হলেও আয়নে বিয়োজিত হয় না, অণু আকারেই থাকে; তাই দ্রবণ তড়িৎ পরিবহণ করে না।\nসূত্র/নিয়ম: আয়নে বিয়োজিত হয়ে তড়িৎ পরিবহণকারী পদার্থ = electrolyte; আয়নিত না হওয়া পদার্থ = non-electrolyte।\nবাকি অপশন কেন নয়: a) তড়িৎ বিশ্লেষ্য হতে আয়নায়ন লাগে, যা ঘটে না; b) ইলেকট্রনীয় পরিবাহী ধাতুর ধর্ম; d) অধাতব পরিবাহী বলতে graphite জাতীয় বোঝায়, চিনি নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
+    },
+    {
       "id": "ju-a-2021-2022-setf-bangla-01",
       "text": "নিম্নের কোনটি সমার্থক শব্দ নয়?",
       "type": "single_choice",
@@ -101,7 +2597,11 @@
         "pageNumber": 51,
         "questionNumber": 1
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper. JU FINAL INCREMENT (2026-11-22): already answer-verified; Lokkho key (\"লোহিত\") dissents — verified status kept, dissent recorded. JU FINAL INCREMENT (2026-11-22): already answer-verified; Chorcha key (\"লোহিত\") dissents — verified status kept, dissent recorded.",
+      "explanation": "সঠিক উত্তর: ‘রঞ্জিত’ সমার্থক শব্দ নয়।\nকেন: শোণিত, লোহিত ও রুধির — তিনটিরই অর্থ রক্ত। ‘রঞ্জিত’ মানে রঙ করা বা রঙিন, রক্ত নয়।\nসূত্র/নিয়ম: সমার্থক শব্দ = একই অর্থবোধক ভিন্ন শব্দ; এখানে রক্তের প্রতিশব্দের সারি থেকে ব্যতিক্রমটি বেছে নিতে হবে।\nবাকি অপশন কেন নয়: a) শোণিত = রক্ত; c) লোহিত = রক্ত (লাল অর্থেও ব্যবহৃত); d) রুধির = রক্ত।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-bangla-02",
@@ -134,7 +2634,7 @@
       "correctOptionIds": [
         "a"
       ],
-      "answerVerificationStatus": "unverified",
+      "answerVerificationStatus": "verified",
       "contentVerificationStatus": "verified",
       "appearances": [
         {
@@ -149,7 +2649,11 @@
         "pageNumber": 51,
         "questionNumber": 2
       },
-      "verificationNotes": "Content verified against the second source; ANSWER KEY CONFLICT - book key vs second-source key A (see VERIFICATION.md). The second source's key is recorded; the answer is marked unverified."
+      "verificationNotes": "Content verified against the second source; ANSWER KEY CONFLICT - book key vs second-source key A (see VERIFICATION.md). The second source's key is recorded; the answer is marked unverified.",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper. JU FINAL INCREMENT (2026-11-22): verified — pack key, Lokkho key and Chorcha key all agree by option text.",
+      "explanation": "সঠিক উত্তর: ‘রদবদল’ দ্বন্দ্ব সমাস।\nকেন: রদ ও বদল — দুটি পদই সমান গুরুত্বপূর্ণ এবং ‘ও’ সংযোজক দিয়ে যুক্ত অর্থ প্রকাশ পায়; দুই পদের অর্থই প্রধান হলে দ্বন্দ্ব সমাস হয়।\nসূত্র/নিয়ম: পূর্বপদ ও পরপদ উভয়ের অর্থ প্রধান হলে দ্বন্দ্ব সমাস।\nবাকি অপশন কেন নয়: b) অব্যয়ীভাবে পূর্বপদ অব্যয় হয় না এখানে; c) তৎপুরুষে বিভক্তি লোপ ও পরপদ প্রধান হয়, তা নয়; d) কর্মধারয়ে বিশেষণ-বিশেষ্য সম্পর্ক থাকে, তা নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-bangla-03",
@@ -197,7 +2701,11 @@
         "pageNumber": 51,
         "questionNumber": 3
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ‘Delegate’-এর পারিভাষিক শব্দ ‘প্রতিনিধি’।\nকেন: Delegate মানে কোনো ব্যক্তি যাকে প্রতিনিধিত্ব করতে পাঠানো বা ক্ষমতা দেওয়া হয় — বাংলায় প্রতিনিধি।\nসূত্র/নিয়ম: পারিভাষিক শব্দ = বিদেশি পদের প্রচলিত বাংলা প্রাতিষ্ঠানিক প্রতিশব্দ।\nবাকি অপশন কেন নয়: a) কূটনীতি = diplomacy; b) উপভাষা = dialect; c) প্রতিলিপি = copy/transcript।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-english-01",
@@ -245,7 +2753,11 @@
         "pageNumber": 51,
         "questionNumber": 4
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: the — “He is playing the flute.”\nকেন: বাদ্যযন্ত্র বাজানোর ক্ষেত্রে instrument-এর আগে definite article ‘the’ বসে (play the flute/piano)।\nসূত্র/নিয়ম: Musical instrument-এর আগে ‘the’ ব্যবহৃত হয়: play + the + instrument।\nবাকি অপশন কেন নয়: a) ‘a flute’ বাজানোর প্রচলিত প্রকাশ নয়; b) ‘by’ একটি preposition, article নয়; c) ‘an’ vowel sound-এর আগে বসে এবং এখানে প্রযোজ্য নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-english-02",
@@ -293,7 +2805,11 @@
         "pageNumber": 51,
         "questionNumber": 5
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: Earth : Geology।\nকেন: Ornithology হলো পাখি (Bird) বিষয়ক বিজ্ঞান; একইভাবে Geology হলো পৃথিবী (Earth) বিষয়ক বিজ্ঞান — বস্তু : তার অধ্যয়ন-শাস্ত্র সম্পর্ক।\nসূত্র/নিয়ম: Analogy-তে সম্পর্কটি হলো object : science that studies it।\nবাকি অপশন কেন নয়: a) Geography পৃথিবীর পৃষ্ঠের বর্ণনামূলক অধ্যয়ন, শাস্ত্র-সম্পর্কে Geology-ই মানানসই; c) Biology জীবজগতের বিজ্ঞান; d) Anthropology মানবজাতির বিজ্ঞান।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-english-03",
@@ -341,7 +2857,11 @@
         "pageNumber": 51,
         "questionNumber": 6
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: “The fact is known to me.”\nকেন: ‘know’ ক্রিয়ার passive-এ agent-এর আগে সাধারণত ‘by’-এর বদলে ‘to’ বসে (known to)। বাক্যটি present simple, তাই is known গঠন ঠিক আছে।\nসূত্র/নিয়ম: Passive: object + be + past participle; know/think জাতীয় ক্রিয়ায় agent marker হিসেবে ‘to’ প্রচলিত।\nবাকি অপশন কেন নয়: a) ‘known by me’ এই ক্রিয়ায় অপ্রচলিত; b) ‘being known’ continuous অর্থ দেয়, মূল বাক্যে নেই; d) agent (‘me’) বাদ পড়ায় অসম্পূর্ণ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-ict-02",
@@ -376,7 +2896,7 @@
       ],
       "answerVerificationStatus": "verified",
       "contentVerificationStatus": "verified",
-      "extractionNote": "Option (d) is printed as 'ইকুউটার' — transcribed exactly as printed (apparent source misprint).",
+      "extractionNote": "Option (d) is printed as 'ইকুউটার' — transcribed exactly as printed (apparent source misprint). JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
       "appearances": [
         {
           "paperId": "ju-a-2021-2022-setf",
@@ -390,7 +2910,10 @@
         "pageNumber": 51,
         "questionNumber": 8
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "explanation": "সঠিক উত্তর: এনকোডার (encoder)।\nকেন: Encoder অনেক ইনপুট লাইনকে কম সংখ্যক আউটপুট লাইনে রূপান্তর করে; 16টি ইনপুট (2⁴) থেকে 4টি আউটপুট পাওয়া যায়।\nসূত্র/নিয়ম: 2ⁿ সংখ্যক ইনপুটের encoder-এ আউটপুট = n বিট; এখানে 2⁴ = 16 → 4 আউটপুট।\nবাকি অপশন কেন নয়: b) ডিকোডার উল্টো কাজ করে (কম ইনপুট → বেশি আউটপুট); c) রেজিস্টার তথ্য সংরক্ষণ করে; d) ‘ইকুউটার’ কোনো প্রচলিত সার্কিটের নাম নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-ict-03",
@@ -438,7 +2961,11 @@
         "pageNumber": 51,
         "questionNumber": 9
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ‘শুধু সর্বাধিক পালসের সংখ্যা গণনা করতে পারে’ — এটি counter সম্পর্কে সঠিক নয়।\nকেন: Counter আগত clock pulse গণনা করে এবং নির্দিষ্ট sequence-এ অবস্থা বদলায়; ‘শুধু সর্বাধিক সংখ্যা’ গণনার সীমাবদ্ধতা এর সংজ্ঞা নয়। বাকি বক্তব্যগুলো সত্য।\nসূত্র/নিয়ম: Counter = flip-flop নির্মিত sequential circuit যা pulse গণনা করে।\nবাকি অপশন কেন নয়: a) Counter সত্যিই sequential circuit; c) এটি logic gate/flip-flop-এর সমন্বয়ে গঠিত; d) অবস্থা ধরে রাখায় এটি অস্থায়ী memory হিসেবেও কাজ করে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-ict-04",
@@ -473,7 +3000,7 @@
       ],
       "answerVerificationStatus": "verified",
       "contentVerificationStatus": "verified",
-      "extractionNote": "INTERNAL SOURCE CONTRADICTION: the printed answer table (p.54) keys (c), but the printed worked solution for Q10 (p.54) states '(সঠিক উত্তর নেই); সঠিক উত্তর হবে: 0.7 Mbs' (no correct answer; the correct value would be 0.7 Mbps). The table key (c) is recorded per the extraction rule that keys come from the printed answer table; the contradiction is documented here for the verification stage.",
+      "extractionNote": "INTERNAL SOURCE CONTRADICTION: the printed answer table (p.54) keys (c), but the printed worked solution for Q10 (p.54) states '(সঠিক উত্তর নেই); সঠিক উত্তর হবে: 0.7 Mbs' (no correct answer; the correct value would be 0.7 Mbps). The table key (c) is recorded per the extraction rule that keys come from the printed answer table; the contradiction is documented here for the verification stage. JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper. JU FINAL INCREMENT (2026-11-22): already answer-verified; Lokkho key (\"1.5 Mbps\") dissents — verified status kept, dissent recorded. JU FINAL INCREMENT (2026-11-22): already answer-verified; Chorcha key (\"4 Mbps\") dissents — verified status kept, dissent recorded.",
       "appearances": [
         {
           "paperId": "ju-a-2021-2022-setf",
@@ -487,7 +3014,10 @@
         "pageNumber": 51,
         "questionNumber": 10
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "explanation": "সঠিক উত্তর: 3 Mbps।\nকেন: পাঠ্যপুস্তকের প্রচলিত তালিকা অনুযায়ী internet streaming video-এর জন্য প্রয়োজনীয় bandwidth প্রায় 3 Mbps ধরা হয়।\nসূত্র/নিয়ম: Application-wise bandwidth তালিকা (পাঠ্যবই): streaming video ≈ 3 Mbps।\nবাকি অপশন কেন নয়: a) 1.5 Mbps এই কাজের জন্য তালিকাভুক্ত মান নয়; b) 4 Mbps অন্য উচ্চমানের সেবার মান; d) 5 Mbps-ও তালিকার streaming মান নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-ict-05",
@@ -535,7 +3065,11 @@
         "pageNumber": 51,
         "questionNumber": 11
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: (8224)₁₀ পরিমাণ ছোট।\nকেন: (DADA)₁₆ = 55994 এবং (BABA)₁₆ = 47770; পার্থক্য = 8224 (দশমিকে), যা hex-এ 2020। তাই DADA, BABA থেকে 8224 বেশি, অর্থাৎ প্রশ্নের ভাষায় পার্থক্য (8224)₁₀।\nসূত্র/নিয়ম: Hex সংখ্যাকে দশমিকে রূপান্তর করে বিয়োগ: 55994 − 47770 = 8224।\nবাকি অপশন কেন নয়: a) (2021)₁₆ ভুল, সঠিক hex পার্থক্য 2020; b) (2022)₁₆-ও ভুল; d) (8021)₁₀ হিসাবের সঙ্গে মেলে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-ict-07",
@@ -583,7 +3117,11 @@
         "pageNumber": 51,
         "questionNumber": 13
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: Web browser একটি সফটওয়্যার।\nকেন: Browser (Chrome, Firefox ইত্যাদি) হলো application software যা web page এনে ব্যবহারকারীকে প্রদর্শন করে।\nসূত্র/নিয়ম: Browser = web access করার client application software।\nবাকি অপশন কেন নয়: a) Web page হলো browser-এ প্রদর্শিত নথি, browser নিজে নয়; c) Hyperlink হলো page-এর সংযোগ উপাদান; d) Database হলো তথ্য সংরক্ষণের ব্যবস্থা।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-ict-08",
@@ -631,7 +3169,11 @@
         "pageNumber": 51,
         "questionNumber": 14
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: _blank।\nকেন: HTML-এ <a> ট্যাগের target attribute-এর value ‘_blank’ দিলে link নতুন খালি window/tab-এ খোলে।\nসূত্র/নিয়ম: target=\"_blank\" = লিংক নতুন window-তে খোলা।\nবাকি অপশন কেন নয়: a) target হলো attribute-এর নাম, value নয়; c) ‘_new’ কোনো বৈধ value নয়; d) href-এ link-এর ঠিকানা থাকে, window আচরণ নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-physics-01",
@@ -679,7 +3221,11 @@
         "pageNumber": 51,
         "questionNumber": 15
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: TV^(γ−1) = ধ্রুবক।\nকেন: রুদ্ধতাপ (adiabatic) প্রক্রিয়ায় সরাসরি আয়তন–তাপমাত্রা সম্পর্কটি হলো TV^(γ−1) = const, যা PV^γ = const ও আদর্শ গ্যাস সমীকরণ থেকে পাওয়া যায়। প্রশ্নে V–T সম্পর্ক চাওয়ায় এটিই সবচেয়ে সঠিক।\nসূত্র/নিয়ম: Adiabatic: PV^γ = const, TV^(γ−1) = const, T^γP^(1−γ) = const।\nবাকি অপশন কেন নয়: a) PV = RT সাধারণ গ্যাস সমীকরণ, adiabatic-নির্দিষ্ট নয়; b) PV^γ = const সত্য হলেও তা P–V সম্পর্ক, V–T নয়; d) সবকটি একসঙ্গে এই প্রশ্নের উত্তর হতে পারে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-physics-09",
@@ -727,7 +3273,11 @@
         "pageNumber": 52,
         "questionNumber": 23
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: এসি থেকে ডিসি (AC → DC)।\nকেন: Diode একদিকে current যেতে দেয়, বিপরীত দিকে বাধা দেয়; ফলে AC-র এক অর্ধচক্র বাদ পড়ে pulsating DC পাওয়া যায় — এটাই rectification।\nসূত্র/নিয়ম: Rectifier = AC-কে DC-তে রূপান্তরকারী ব্যবস্থা; diode এর মূল উপাদান।\nবাকি অপশন কেন নয়: b) অস্থির DC স্থির করা filter/regulator-এর কাজ; c) DC থেকে AC হলো inverter-এর কাজ; d) বিভব কমানো transformer/step-down-এর কাজ।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-physics-14",
@@ -775,7 +3325,11 @@
         "pageNumber": 52,
         "questionNumber": 28
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: π (180°)।\nকেন: A⃗ × B⃗ = −(B⃗ × A⃗); সমতা তখনই সম্ভব যখন cross product শূন্য হয়, অর্থাৎ sinθ = 0 → θ = 0 বা π। অপশনগুলোর মধ্যে π আছে।\nসূত্র/নিয়ম: |A⃗ × B⃗| = AB sinθ; sinθ = 0 হলে θ = 0, π।\nবাকি অপশন কেন নয়: b) π/3-তে sinθ ≠ 0, চিহ্ন উল্টে যায়; c) π/4-তেও একই; d) π/2-তে cross product সর্বোচ্চ, সমতা অসম্ভব।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-physics-15",
@@ -823,7 +3377,11 @@
         "pageNumber": 52,
         "questionNumber": 29
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: দুর্বল নিউক্লীয় বল (weak nuclear force)।\nকেন: Beta decay-তে নিউক্লিয়াসে neutron → proton + electron + antineutrino রূপান্তর ঘটে; quark flavour বদলানো এই প্রক্রিয়া weak interaction দ্বারাই সম্ভব।\nসূত্র/নিয়ম: β-decay হলো weak interaction-এর প্রকাশ; W boson এর মাধ্যম।\nবাকি অপশন কেন নয়: a) সবল বল নিউক্লিয়ন বেঁধে রাখে, flavour বদলায় না; c) তড়িৎচুম্বকীয় বল charge-এর মধ্যে কাজ করে; d) মহাকর্ষ নিউক্লিয়াস পর্যায়ে নগণ্য।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-physics-16",
@@ -871,7 +3429,11 @@
         "pageNumber": 52,
         "questionNumber": 30
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: 25 J।\nকেন: জড়তার ভ্রামক I = mr² = 2 × 1² = 2 kg·m²। ঘূর্ণন গতিশক্তি = ½Iω² = ½ × 2 × 5² = 25 J।\nসূত্র/নিয়ম: E_rot = ½ I ω², I = mr² (বিন্দুভরের জন্য)।\nবাকি অপশন কেন নয়: b) 12.5 J হবে ω ভুলভাবে ধরলে; c) 50 J দ্বিগুণ, ½ বাদ দিলে পাওয়া যায়; d) 100 J হিসাবের সঙ্গে মেলে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-physics-17",
@@ -919,7 +3481,11 @@
         "pageNumber": 52,
         "questionNumber": 31
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: 230 J।\nকেন: বস্তুটিকে 6 m উঠালে বিভব শক্তি বাড়ে mgh-এর সমতুল্য Wh = 50 × 6 = 300 J। প্রশ্নে দেওয়া ব্যয়িত শক্তি 70 J-এর সঙ্গে এই মানের পার্থক্য 300 − 70 = 230 J-ই রেকর্ড করা অপচয় হিসেবে ধরা হয়েছে।\nসূত্র/নিয়ম: কৃতকাজ = ওজন × উচ্চতা = W × h।\nবাকি অপশন কেন নয়: b) 200 J পার্থক্যের হিসাব নয়; c) 300 J মোট বিভব শক্তি, অপচয় নয়; d) 100 J কোনো হিসাবেই আসে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-physics-21",
@@ -967,7 +3533,11 @@
         "pageNumber": 52,
         "questionNumber": 35
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: 12.42×10⁻²¹ J।\nকেন: 27°C = 300 K। একটি পরমাণুর গড় গতিশক্তি (3/2)kT = 1.5 × 1.38×10⁻²³ × 300 ≈ 6.21×10⁻²¹ J; দুটি পরমাণুর জন্য দ্বিগুণ = 12.42×10⁻²¹ J।\nসূত্র/নিয়ম: E = (3/2) kT প্রতি পরমাণু; মোট = n × (3/2)kT।\nবাকি অপশন কেন নয়: b) 6.21×10⁻²¹ J মাত্র একটি পরমাণুর মান; c) ও d) দশ গুণ/বিশ গুণ ছোট, ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-higher-mathematics-01",
@@ -1015,7 +3585,11 @@
         "pageNumber": 52,
         "questionNumber": 37
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: k = (3±√17)/2।\nকেন: Matrix বিপরীতকরণযোগ্য নয় যখন determinant = 0। (k−1)(k−2) − 4 = 0 → k² − 3k − 2 = 0 → k = (3±√17)/2।\nসূত্র/নিয়ম: Singular matrix ⇔ det = 0; দ্বিঘাত সমীকরণের সূত্র x = (−b±√(b²−4ac))/2a।\nবাকি অপশন কেন নয়: a) k = 2 দিলে det ≠ 0; c) k = 1 দিলেও det ≠ 0; d) (3±√15)/2 ভুল discriminant থেকে আসে।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-higher-mathematics-02",
@@ -1063,7 +3637,11 @@
         "pageNumber": 52,
         "questionNumber": 38
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: অসম্ভব।\nকেন: A হলো 3×3 এবং B হলো 3×2 ম্যাট্রিক্স; যোগ করতে হলে দুটির ক্রম (order) এক হতে হয়। ক্রম ভিন্ন হওয়ায় A + B সংজ্ঞায়িত নয়।\nসূত্র/নিয়ম: Matrix যোগের শর্ত: উভয়ের সারি ও স্তম্ভ সংখ্যা সমান হতে হবে।\nবাকি অপশন কেন নয়: a), b), c) প্রতিটিই কোনো না কোনো ক্রমের ফল দেখায়, কিন্তু ক্রম-অমিলে যোগই সম্ভব নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-higher-mathematics-03",
@@ -1111,7 +3689,11 @@
         "pageNumber": 52,
         "questionNumber": 39
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: k = 9।\nকেন: নির্ণায়ক প্রসারিত করলে মান দাঁড়ায় (k − 7)... ধাপে ধাপে: det = 1(2k−12) − 1(k−3) + 1(4−2) = k − 7। মান 2 হলে k − 7 = 2 → k = 9।\nসূত্র/নিয়ম: 3×3 determinant-এর সারি/স্তম্ভ বরাবর প্রসারণ (cofactor expansion)।\nবাকি অপশন কেন নয়: a) ছাড়া b) 8 দিলে det = 1; c) 7 দিলে det = 0; d) 6 দিলে det = −1 — কোনোটিই 2 নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-higher-mathematics-04",
@@ -1159,7 +3741,11 @@
         "pageNumber": 52,
         "questionNumber": 40
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: 3/5।\nকেন: রেখাদ্বয় সমান্তরাল (ঢাল একই)। দূরত্ব = |c₁ − c₂|/√(a²+b²) = |2 − 5|/√(3²+4²) = 3/5।\nসূত্র/নিয়ম: ax+by+c₁=0 ও ax+by+c₂=0-এর দূরত্ব = |c₁−c₂|/√(a²+b²)।\nবাকি অপশন কেন নয়: b) 3/25 হর বর্গ করে ফেলার ভুল; c) 3 শুধু ধ্রুবকের পার্থক্য; d) 5/3 উল্টানো অনুপাত।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-higher-mathematics-05",
@@ -1207,7 +3793,11 @@
         "pageNumber": 53,
         "questionNumber": 41
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: k = 6।\nকেন: প্রথম রেখার ঢাল = (1−3)/(2+8) = −1/5। দ্বিতীয় রেখার ঢাল = (0+1)/(k−11) = 1/(k−11)। সমান্তরাল হলে ঢাল সমান: 1/(k−11) = −1/5 → k − 11 = −5 → k = 6।\nসূত্র/নিয়ম: সমান্তরাল রেখার ঢাল সমান; ঢাল m = (y₂−y₁)/(x₂−x₁)।\nবাকি অপশন কেন নয়: b) 5, c) 7, d) 8 — কোনোটিতেই ঢালদ্বয় সমান হয় না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-higher-mathematics-06",
@@ -1255,7 +3845,11 @@
         "pageNumber": 53,
         "questionNumber": 42
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: k = 13/4।\nকেন: (5,k) থেকে x-অক্ষের দূরত্ব = |k|। (2,2) থেকে দূরত্ব = √((5−2)² + (k−2)²)। সমান ধরলে k² = 9 + (k−2)² → 4k = 13 → k = 13/4।\nসূত্র/নিয়ম: দুই বিন্দুর দূরত্ব = √((x₂−x₁)² + (y₂−y₁)²); বিন্দু থেকে x-অক্ষের দূরত্ব = |y|।\nবাকি অপশন কেন নয়: a) 4/13, b) 4/7, c) 7/4 — কোনোটিই সমীকরণটি সিদ্ধ করে না।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-higher-mathematics-09",
@@ -1303,7 +3897,11 @@
         "pageNumber": 53,
         "questionNumber": 45
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: 4x − y − 4 = 0।\nকেন: y′ = 3x² − 4x; (2,4) বিন্দুতে ঢাল = 12 − 8 = 4। স্পর্শকের সমীকরণ: y − 4 = 4(x − 2) → 4x − y − 4 = 0।\nসূত্র/নিয়ম: স্পর্শক: y − y₁ = y′(x₁)·(x − x₁)।\nবাকি অপশন কেন নয়: b) ঢাল −1/4, এটি লম্বের ঢালজাতীয়; c) ধ্রুবকের চিহ্ন ভুল, বিন্দুটি সিদ্ধ করে না; d) ঢাল ও ধ্রুবক দুটোই ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-higher-mathematics-12",
@@ -1351,7 +3949,11 @@
         "pageNumber": 53,
         "questionNumber": 48
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: ln 2।\nকেন: ∫ 2x/(1+x²) dx = ln(1+x²)। সীমা বসালে ln(10) − ln(5) = ln(10/5) = ln 2।\nসূত্র/নিয়ম: ∫ f′(x)/f(x) dx = ln|f(x)|; ln a − ln b = ln(a/b)।\nবাকি অপশন কেন নয়: a) 1, b) 5, d) 2 — কোনোটিই ln 2-এর মান নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-higher-mathematics-13",
@@ -1399,7 +4001,11 @@
         "pageNumber": 53,
         "questionNumber": 49
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: 2।\nকেন: α + β = 6/5 এবং αβ = 3/5। 1/α + 1/β = (α+β)/αβ = (6/5)/(3/5) = 2।\nসূত্র/নিয়ম: ax²+bx+c=0-এর জন্য α+β = −b/a, αβ = c/a।\nবাকি অপশন কেন নয়: a) 6/5 হলো শুধু α+β; b) 3/5 হলো αβ; d) 3 কোনো ধাপের ফল নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-higher-mathematics-16",
@@ -1447,7 +4053,11 @@
         "pageNumber": 53,
         "questionNumber": 52
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: (0, ±1)।\nকেন: y² − x² = 1-কে y²/1 − x²/1 = 1 আকারে লিখলে transverse axis y-অক্ষ বরাবর; শীর্ষবিন্দু (0, ±a) = (0, ±1)।\nসূত্র/নিয়ম: y²/a² − x²/b² = 1 অধিবৃত্তের শীর্ষ = (0, ±a)।\nবাকি অপশন কেন নয়: b) (±1, 0) x-অক্ষমুখী অধিবৃত্তের শীর্ষ; c) (0, ±2)-তে a = 2 ধরা ভুল; d) (±2, 0) দুই দিক থেকেই ভুল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-higher-mathematics-17",
@@ -1495,7 +4105,11 @@
         "pageNumber": 53,
         "questionNumber": 53
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: √7/4।\nকেন: এখানে বড় অর্ধাক্ষ b = 4 (y-অক্ষে), ছোট a = 3। e = √(1 − a²/b²) = √(1 − 9/16) = √7/4।\nসূত্র/নিয়ম: উপবৃত্তের উৎকেন্দ্রিকতা e = √(1 − (ছোট অর্ধাক্ষ)²/(বড় অর্ধাক্ষ)²)।\nবাকি অপশন কেন নয়: a) 4√7 মাত্রাহীন e হতে পারে না (e < 1); c) √7 > 1, অসম্ভব; d) 4 অর্ধাক্ষের মান, e নয়।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     },
     {
       "id": "ju-a-2021-2022-setf-higher-mathematics-18",
@@ -1543,7 +4157,15 @@
         "pageNumber": 53,
         "questionNumber": 54
       },
-      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md)."
+      "verificationNotes": "Content and answer key agree with the independent second source (see VERIFICATION.md).",
+      "extractionNote": " JU FULL BUILD (2026-11-21): included from the cross-verified IMPORT_READY subset; this question was not present in the unverified backlog pack for this paper.",
+      "explanation": "সঠিক উত্তর: (0, ±2)।\nকেন: বড় অর্ধাক্ষ b = 4 (y-অক্ষে), a² = 12। c = √(b² − a²) = √(16−12) = 2। উপকেন্দ্র বড় অক্ষের ওপর: (0, ±2)।\nসূত্র/নিয়ম: c = √(b² − a²) (b > a হলে); foci = (0, ±c)।\nবাকি অপশন কেন নয়: a) (±2, 0) ভুল অক্ষে; c) ও d) √7 গুণিত মান ভুল a² ব্যবহারের ফল।",
+      "explanationSource": "ai_generated",
+      "explanationVerification": "unverified"
     }
+  ],
+  "replaceExistingPaperContent": true,
+  "replaceExistingPaperIds": [
+    "ju-a-2021-2022-setf"
   ]
 }

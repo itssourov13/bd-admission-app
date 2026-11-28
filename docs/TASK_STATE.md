@@ -870,3 +870,22 @@ Final report: `/home/kali/gpt-workspace/bd-admission-app-data/CU/CU_Science_AI_I
 - Corrected dry-run (`ju_import_dry_run_v2.mjs`, Node 22.23.1): CRLF mapping parser fixed; 5,011/5,011 JU-U targets resolve; bookmarks, session questions/answers and issue report remap; FK clean; legacy JU-U retired not deleted; second import is a no-op. Practice-eligible 1,396 -> 6,841; none of the 1,396 current JU practice questions is lost (the "16" is not reproducible).
 - **Blockers (NOT READY):** (1) the three verified JU 2024-25 exam rules arrive `unconfigured` in incoming packs and would be downgraded; (2) current importer rejects 64/86 packs (source-document ownership); (3) extractionNote/explanationSource/explanationVerification not persisted (needs migration v14 + importer change); (4) retirement + remap step not implemented; (5) re-verify steady-state import with pack_signature excluded.
 - Next import procedure: restore the 3 rules in staging (or add no-downgrade guard) -> migration v14 (3 columns, `legacy_question_remap`, retire JU-U) + adoption logic + tests -> swap packs in data/question-packs, run scripts/build-content.mjs and validator -> on first run apply the 5,011-row map in one transaction. Rollback: restore pre-migration SQLite copy; fallback invert `legacy_question_remap` and clear `retired_at`.
+
+## JU collection replacement — completion checklist — 2026-11-29
+
+- [x] Replace the old JU/JU-U question-pack source with the new 86-pack JU set.
+- [x] Preserve the 7,150 verified / 96 unverified / 7 unknown answer-state distribution.
+- [x] Validate the 5,011-row JU-U-to-JU map as one-to-one with every target present.
+- [x] Implement schema v14 and seed format v2 with bundled remap metadata.
+- [x] Restrict ownership adoption to the approved 37 JU batch IDs and batch-ju-unverified-% only.
+- [x] Implement genuine V13-to-V14 migration fixtures and legacy-schema importer compatibility.
+- [x] Preserve bookmarks, session questions/answers, issue reports, filters and Library memberships; archive incompatible collisions.
+- [x] Gate cleanup on successful import of all required replacement packs; support transaction rollback/retry and idempotency.
+- [x] Verify JU-U active content removal with a real-data rehearsal built from old Git-HEAD packs.
+- [x] Add seed-format stale-inspection coverage and update old JU/HSTU/RU collection expectations.
+- [x] Update docs/JU_COLLECTION_MIGRATION.md and project state/architecture/decision/handoff/changelog documentation.
+- [x] Full verification: 333 passed / 0 failed / 1 skipped; typecheck, lint, validation, content check, diff check and real-data rehearsal passed.
+- [ ] Build and install a new Android preview, then run owner device smoke tests. Not performed in this task.
+- [ ] Push/merge. Not performed; no push was requested.
+
+The implementation is source-gate complete and READY FOR APP BUILD. Do not treat the disposable synthetic-user-data rehearsal as a production-device migration.
