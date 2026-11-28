@@ -4,6 +4,12 @@ This is the canonical log for owner-observed runtime behavior that needs follow-
 
 ## Open items
 
+### UI-002 — Gap under the Issue Report bottom sheet (fixed, pending owner verification)
+- **First reported:** 2026-11-24 owner screenshots (Android, gesture navigation), form/edit state and "Report updated" confirmation.
+- **Cause:** `KeyboardAvoidingView` padding outside the sheet surface inside an edge-to-edge Modal could remain non-zero after the keyboard hid (keyboard events are measured on the activity window, not the dialog).
+- **Fix:** 2026-11-29, keyboard and safe-area spacing moved inside the surface; surface always anchored to the physical bottom. See CHANGELOG 2026-11-29.
+- **To verify on device:** both states, keyboard open/close then inspect the bottom edge, scroll to bottom buttons with keyboard open, backdrop tap and close.
+
 ### RUNTIME-001 — Delay while WhatsApp prepares a shared question-report export
 
 - **First reported:** 2026-11-22, during owner testing of Android preview v0.1.12 / versionCode 12.
