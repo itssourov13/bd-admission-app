@@ -372,3 +372,10 @@ The index is not a migration: FTS5 availability differs by device build and a fa
 
 ## ADR-048 - Reader activity is learner state without foreign keys (schema v16)
 `book_question_seen` joins `book_reading_progress` as learner-owned state with no FKs so book update/purge/reinstall never loses a learner's place. Reads re-validate against the current hierarchy. v15 was not rewritten; v16 is additive.
+
+
+## ADR-049 - Formula search folds sub/superscript digits at index time
+Source text uses Unicode digits (H₂SO₄) while learners type ASCII. `unicode61` does not keep both spellings in one token, so the index folds them to ASCII when built and queries fold identically; the LIKE fallback searches all spellings over raw text. Index revision is stored in `book_search_state.content_version` (`version*10+rev`) so existing indexes rebuild lazily without a migration. Cost: snippets show ASCII digits. Charge/oxidation superscripts (Fe³⁺) fold to digits and may collide with typed ASCII digits.
+
+## ADR-050 - Test templates are presets over the existing practice pool
+A template never holds its own question list. Cards deep-link to the shared exam setup with book/subject scope, so blocked questions, provisional labelling and verification rules cannot be bypassed. Stored question counts/durations are not yet applied by setup (learner chooses).

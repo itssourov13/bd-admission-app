@@ -86,7 +86,12 @@ export default function BookReaderScreen() {
     } catch { setState("error"); }
   }, [db, bookId, loadViews]);
 
-  useEffect(() => { void open(unitId, focusQ); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [unitId]);
+  // Deferred one tick so the loading-state update is not issued synchronously inside the effect body (react-hooks/set-state-in-effect).
+  useEffect(() => {
+    const timer = setTimeout(() => { void open(unitId, focusQ); }, 0);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unitId]);
 
   // Scroll to a resumed/searched question once the list has rendered.
   useEffect(() => {
@@ -107,12 +112,13 @@ export default function BookReaderScreen() {
     }, SAVE_DELAY_MS);
   }, [db, bookId, meta]);
 
-  const onViewable = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
-    const first = viewableItems.find((v) => v.isViewable && v.item);
-    if (first?.item) scheduleSaveRef.current((first.item as QuestionView).id);
-  }).current;
   const scheduleSaveRef = useRef(scheduleSave);
   useEffect(() => { scheduleSaveRef.current = scheduleSave; }, [scheduleSave]);
+  // Stable callback (FlatList forbids changing onViewableItemsChanged); reads the latest saver through the ref at call time.
+  const onViewable = useCallback(({ viewableItems }: { viewableItems: ViewToken[] }) => {
+    const first = viewableItems.find((v) => v.isViewable && v.item);
+    if (first?.item) scheduleSaveRef.current((first.item as QuestionView).id);
+  }, []);
 
   const loadMore = async () => {
     if (!data || loadingMore.current || items.length >= data.ids.length) return;

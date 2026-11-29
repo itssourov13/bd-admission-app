@@ -21,6 +21,17 @@ export interface SearchHit {
 }
 export interface SearchResult { mode: SearchMode; hits: SearchHit[] }
 
+/** Bumped when the indexed text changes shape; folded into the stored version so older indexes rebuild lazily. */
+const INDEX_REV = 2;
+
+/** SQL expression that folds Unicode sub/superscript digits to ASCII (H₂SO₄ → H2SO4) so formulae index as one token. */
+function foldSql(col: string): string {
+  const digits = "0123456789";
+  let e = col;
+  for (let i = 0; i < 10; i++) e = `REPLACE(REPLACE(${e}, '${"₀₁₂₃₄₅₆₇₈₉"[i]}', '${digits[i]}'), '${"⁰¹²³⁴⁵⁶⁷⁸⁹"[i]}', '${digits[i]}')`;
+  return e;
+}
+
 async function ftsReady(db: SqlDb): Promise<boolean> {
   try {
     await db.execAsync(`CREATE VIRTUAL TABLE IF NOT EXISTS book_search USING fts5(
@@ -35,7 +46,7 @@ async function ftsReady(db: SqlDb): Promise<boolean> {
 export async function ensureBookSearchIndex(db: SqlDb, bookId: string, now: number = Date.now()): Promise<{ mode: SearchMode; indexed: number; rebuilt: boolean }> {
   if (!(await ftsReady(db))) return { mode: "like", indexed: 0, rebuilt: false };
   try {
-    const book = await db.getFirstAsync<{ v: number }>("SELECT content_version AS v FROM content_books WHERE id = ?", [bookId]);
+    const book = await db.getFirstAsync<{ v: number }>("SELECT content_version * 10 + ? AS v FROM content_books WHERE id = ?", [INDEX_REV, bookId]);
     if (!book) return { mode: "fts", indexed: 0, rebuilt: false };
     const expected = Number((await db.getFirstAsync<{ n: number }>("SELECT COUNT(DISTINCT question_id) AS n FROM content_unit_questions WHERE book_id = ?", [bookId]))?.n ?? 0);
     const st = await db.getFirstAsync<{ content_version: number; indexed_count: number }>("SELECT content_version, indexed_count FROM book_search_state WHERE book_id = ?", [bookId]);
@@ -44,8 +55,8 @@ export async function ensureBookSearchIndex(db: SqlDb, bookId: string, now: numb
       await tx.runAsync("DELETE FROM book_search WHERE book_id = ?", [bookId]);
       await tx.runAsync(
         `INSERT INTO book_search (question_id, book_id, body, expl, opts, loc)
-         SELECT q.id, m.book_id, q.text, COALESCE(q.explanation, ''),
-           COALESCE((SELECT group_concat(o.text, ' ') FROM question_options o WHERE o.question_id = q.id), ''),
+         SELECT q.id, m.book_id, ${foldSql("q.text")}, ${foldSql("COALESCE(q.explanation, '')")},
+           ${foldSql("COALESCE((SELECT group_concat(o.text, ' ') FROM question_options o WHERE o.question_id = q.id), '')")},
            TRIM(COALESCE(u.title, '') || ' ' || COALESCE(u.title_bn, '') || ' ' || COALESCE(p.source_tag, ''))
          FROM (SELECT question_id, book_id, unit_id, MIN(position) AS pos FROM content_unit_questions WHERE book_id = ? GROUP BY question_id) m
          JOIN questions q ON q.id = m.question_id
@@ -70,11 +81,33 @@ export async function dropBookSearchIndex(db: SqlDb, bookId: string): Promise<vo
  * FTS5 MATCH expression from free text: every token is quoted (operators/punctuation cannot break the query) and
  * prefix-matched, tokens are ANDed. Returns null when nothing searchable remains.
  */
+const SUB = "₀₁₂₃₄₅₆₇₈₉";
+const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const toAscii = (t: string) => t.replace(/[₀-₉]/g, (c) => String(SUB.indexOf(c))).replace(/[⁰¹²³⁴-⁹]/g, (c) => String(SUP.indexOf(c)));
+const toScript = (t: string, set: string) => t.replace(/[0-9]/g, (c) => set[Number(c)]);
+
+/**
+ * Chemical formulae are printed with Unicode sub/superscript digits (H₂SO₄, Fe³⁺) while learners type ASCII (H2SO4).
+ * The FTS index folds those digits to ASCII at build time and queries fold the same way; the LIKE fallback (raw text)
+ * searches all three spellings through these variants.
+ * Plain words and plain numbers are returned unchanged.
+ */
+export function formulaVariants(token: string): string[] {
+  if (!/\p{L}/u.test(token) || !/[0-9₀-₉⁰¹²³⁴-⁹]/.test(token)) return [token];
+  const ascii = toAscii(token);
+  return [...new Set([token, ascii, toScript(ascii, SUB), toScript(ascii, SUP)])];
+}
+
+/**
+ * FTS5 MATCH expression from free text: every token is quoted (operators/punctuation cannot break the query) and
+ * prefix-matched, tokens are ANDed. Returns null when nothing searchable remains.
+ */
 export function buildMatchQuery(raw: string): string | null {
   const term = normalizeSearch(raw);
   if (!term) return null;
   const tokens = term.split(/\s+/).map((t) => t.replace(/["*^:()\-+]/g, "")).filter((t) => t.length > 0);
-  return tokens.length === 0 ? null : tokens.map((t) => `"${t}"*`).join(" ");
+  if (tokens.length === 0) return null;
+  return tokens.map((t) => `"${toAscii(t)}"*`).join(" ");
 }
 
 function parseSnippet(s: string): { text: string; hit: boolean }[] {
@@ -134,18 +167,21 @@ export async function searchBooks(db: SqlDb, query: string, opts: { bookId?: str
 async function likeSearch(db: SqlDb, query: string, bookId: string | undefined, limit: number, offset: number): Promise<SearchResult> {
   const pattern = likePattern(query);
   if (!pattern) return { mode: "like", hits: [] };
-  const params: SqlParam[] = [pattern, pattern];
+  const term0 = normalizeSearch(query) ?? "";
+  const forms = formulaVariants(term0);
+  const patterns = forms.length === 1 ? [pattern] : forms.map((f) => likePattern(f)).filter((x): x is string => x !== null);
+  const params: SqlParam[] = [...patterns, ...patterns];
   if (bookId) params.push(bookId);
   params.push(limit, offset);
   const rows = await db.getAllAsync<{ id: string; book_id: string; text: string; expl: string | null }>(
     `SELECT q.id AS id, m.book_id AS book_id, q.text AS text, q.explanation AS expl
      FROM (SELECT question_id, book_id, MIN(position) AS pos FROM content_unit_questions GROUP BY question_id, book_id) m
      JOIN questions q ON q.id = m.question_id JOIN content_books b ON b.id = m.book_id
-     WHERE (q.text LIKE ? ESCAPE '\\' OR q.explanation LIKE ? ESCAPE '\\') AND ${AVAILABLE_BOOK}${bookId ? " AND m.book_id = ?" : ""}
+     WHERE ((${patterns.map(() => "q.text LIKE ? ESCAPE '\\'").join(" OR ")}) OR (${patterns.map(() => "q.explanation LIKE ? ESCAPE '\\'").join(" OR ")})) AND ${AVAILABLE_BOOK}${bookId ? " AND m.book_id = ?" : ""}
      ORDER BY m.pos, q.id LIMIT ? OFFSET ?`, params
   );
-  const term = normalizeSearch(query) ?? "";
-  return { mode: "like", hits: await decorate(db, rows.map((r) => ({ id: r.id, bookId: r.book_id, snippet: likeSnippet(r.text.includes(term) ? r.text : r.expl ?? r.text, term) }))) };
+  const pick = (text: string) => forms.find((f) => text.includes(f)) ?? term0;
+  return { mode: "like", hits: await decorate(db, rows.map((r) => { const src = forms.some((f) => r.text.includes(f)) ? r.text : r.expl ?? r.text; return { id: r.id, bookId: r.book_id, snippet: likeSnippet(src, pick(src)) }; })) };
 }
 
 function likeSnippet(text: string, term: string): { text: string; hit: boolean }[] {

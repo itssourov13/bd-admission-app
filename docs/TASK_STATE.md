@@ -1,3 +1,8 @@
+## Update 2026-11-29 (later): templates UI, formula search, reconciliation done
+- Done: book test-template UI, v16 seed rebuilt, 744/736 and 1,059/1,065 reconciled (see CHANGELOG), H2SO4 search fixed (index rev 2), reader lint error fixed.
+- Remaining: original visual workflow, ZIP/local package manager + catalogue provider, APK duplicate-seed verification (needs x86-64/EAS), perf/storage measurements, on-device QA of reader/search/templates, docs sweep of README/AGENTS/PROJECT_CONTEXT/ARCHITECTURE.
+- Master QB remains NOT IMPORT-READY, permission_pending, distributable:false; practice_gate=open is not verified.
+
 ## Library platform continuation — in progress (2026-11-29)
 - Branch feat/ju-final-import-readiness-2026-11-29, continuing from 0519e4e. Done: schema v16 (book_question_seen), TOC logic, reading progress/resume, book reader + publication home actions, offline in-book search (lazy FTS5 + LIKE fallback). See docs/library/BOOK_READER.md.
 - Real v14->v16 migration rehearsal DONE (docs/library/MIGRATION_V14_REHEARSAL.md).

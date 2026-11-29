@@ -1,3 +1,11 @@
+## 2026-11-29 — Book test templates UI, formula search, reader lint fix, count reconciliation
+- New `BookTests` section on the publication home (`app/library/book/[id].tsx`): template cards open the shared exam setup scoped to the book (and subject). Only a publisher-declared official model paper is labelled as such; all else "Unscored practice"; provisional pools say answers are not verified; pools below the custom-practice minimum are disabled. Repository: `src/repositories/bookTests.ts` (tests/book-templates.test.ts).
+- In-book search: formulae are printed with Unicode sub/superscript digits (2,312 Master QB records contain subscripts, none contain plain `H2SO4`). The FTS index now folds those digits to ASCII at build time and queries fold the same way; the LIKE fallback searches ASCII/subscript/superscript spellings. Index revision 2 (stored as `content_version*10+rev`) makes older indexes rebuild lazily. Trade-off: FTS snippets show folded ASCII digits.
+- Lint: fixed 4 pre-existing React-compiler lint errors from the reader/search commits (`set-state-in-effect`, refs read during render) in `app/library/read/[id].tsx` and `app/library/search/[id].tsx`; one duplicate import removed. Behaviour intended unchanged, not yet exercised on a device.
+- Verification on Node 22.23.1: typecheck pass; lint pass; full suite 359 total / 358 pass / 0 fail / 1 skipped; content:check pass.
+- Bundled seed rebuilt with `pnpm content:build`: schema v16, integrity ok, 0 FK violations, `content:check` passes.
+- Data reconciliation (no data changed): 744 vs 736 units = 8 paper-level nodes (736 = 4 subjects + 75 chapters + 657 sections; 744 adds 8 papers). 1,059 vs 1,065 = converter rule `/no_explanation/` vs audit rule `answer_only_no_explanation`; 6 records carry other `*no_explanation*` flags.
+
 ## 2026-11-29 — Real v14 database migration rehearsal
 - v14 seed backup migrated to v16 on an isolated copy: 0 differences across 28 existing tables, quick_check ok, foreign_key_check empty, idempotent, source untouched. Details: docs/library/MIGRATION_V14_REHEARSAL.md. Script: scripts/dev/migrate-rehearsal.ts.
 

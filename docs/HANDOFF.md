@@ -1,3 +1,6 @@
+## Next handoff — templates UI / formula search checkpoint (2026-11-29)
+- Template cards, formula-aware search, v16 seed and count reconciliations are in; nothing has been run on a device. Next: original visual workflow, package/ZIP manager, APK seed check, device QA. Use Node 22.23.1 (`~/.nvm/versions/node/v22.23.1/bin`).
+
 ## Next handoff — Library reader/search checkpoint (2026-11-29)
 - Read docs/library/BOOK_READER.md first. Reader and search are code-complete and unit-tested but have NOT been exercised on a device. The bundled seed is still v15 until `pnpm content:build` is re-run (v16 adds a table); the Master QB package is installed from an external package, not bundled.
 - Next: book test templates, original visuals, package/ZIP manager, APK/v14 migration evidence (see TASK_STATE).

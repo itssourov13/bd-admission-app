@@ -88,3 +88,24 @@ test("search index: lazy, stale-aware, rebuilt on change, dropped on purge", asy
   assert.equal((await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM book_search WHERE book_id = 'bk'"))!.n, 0);
   await dropBookSearchIndex(await freshDb(), "never-indexed"); // no throw when the index was never created
 });
+
+test("formula search: ASCII and Unicode sub/superscript spellings find each other (FTS and LIKE)", async () => {
+  const { formulaVariants } = await import("../src/repositories/bookSearch.ts");
+  assert.deepEqual(formulaVariants("H2SO4"), ["H2SO4", "H₂SO₄", "H²SO⁴"]);
+  assert.deepEqual(formulaVariants("H₂SO₄"), ["H₂SO₄", "H2SO4", "H²SO⁴"]);
+  assert.deepEqual(formulaVariants("2024"), ["2024"], "plain numbers are untouched");
+  assert.deepEqual(formulaVariants("force"), ["force"]);
+  const db = await seed();
+  await db.runAsync("INSERT INTO questions (id, batch_id, text, type, category, subject, answer_status, content_status, explanation, practice_gate, content_hash) VALUES ('qf', 'bt', 'H₂SO₄ এর অম্লত্ব', 'single_choice','varsity','Chemistry','unverified','unverified',NULL,'open','qf')");
+  await db.runAsync("INSERT INTO question_options (question_id, option_key, text, sort_order, is_correct) VALUES ('qf','a','x',1,0)");
+  await db.runAsync("INSERT INTO content_unit_questions (unit_id, book_id, question_id, position) VALUES ('u-bk','bk','qf',99)");
+  for (const q of ["H2SO4", "H₂SO₄"]) {
+    const fts = await searchBooks(db, q, { bookId: "bk" });
+    assert.ok(fts.hits.some((h) => h.questionId === "qf"), `fts ${q}`);
+  }
+  await db.execAsync("DROP TABLE book_search");
+  await db.execAsync("CREATE VIRTUAL TABLE book_search USING fts5(question_id UNINDEXED, book_id UNINDEXED, body, expl, opts, loc)");
+  await db.runAsync("DELETE FROM book_search_state");
+  const like = await searchBooks(db, "H2SO4", { bookId: "bk" });
+  assert.ok(like.hits.some((h) => h.questionId === "qf"), "like fallback");
+});

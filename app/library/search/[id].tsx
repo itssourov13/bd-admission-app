@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { FlatList, Pressable, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { Card, Screen, Txt } from "@/components/ui";
+import { Button, Card, Screen, Txt } from "@/components/ui";
 import { ScreenHeader } from "@/components/common/ScreenHeader";
 import { TextField } from "@/components/common/TextField";
 import { EmptyView, ErrorView, LoadingView } from "@/components/common/StateViews";
-import { Button } from "@/components/ui";
 import { href } from "@/features/navigation/links";
 import { useDb } from "@/db/provider";
 import { useNum, useT } from "@/i18n";
@@ -28,7 +27,7 @@ export default function BookSearchScreen() {
   const [mode, setMode] = useState<SearchMode>("fts");
   const [more, setMore] = useState(false);
   const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle");
-  const gate = useRef(createRequestGate()).current;
+  const [gate] = useState(() => createRequestGate());
 
   useEffect(() => {
     const timer = setTimeout(() => setTerm(normalizeSearch(input)), 300);
@@ -36,12 +35,18 @@ export default function BookSearchScreen() {
   }, [input]);
 
   useEffect(() => {
-    if (!term) { setHits([]); setState("idle"); return; }
-    const id = gate.begin();
-    setState("loading");
-    searchBooks(db, term, { bookId: bookId === "all" ? undefined : bookId, limit: PAGE })
-      .then((r) => { if (!gate.isCurrent(id)) return; setHits(r.hits); setMode(r.mode); setMore(r.hits.length === PAGE); setState("ready"); })
-      .catch(() => { if (gate.isCurrent(id)) setState("error"); });
+    // Deferred to a microtask so state is never set synchronously in the effect body; the request gate guards staleness.
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      if (!term) { setHits([]); setState("idle"); return; }
+      const id = gate.begin();
+      setState("loading");
+      searchBooks(db, term, { bookId: bookId === "all" ? undefined : bookId, limit: PAGE })
+        .then((r) => { if (!gate.isCurrent(id)) return; setHits(r.hits); setMode(r.mode); setMore(r.hits.length === PAGE); setState("ready"); })
+        .catch(() => { if (gate.isCurrent(id)) setState("error"); });
+    });
+    return () => { cancelled = true; };
   }, [db, term, bookId, gate]);
 
   const loadMore = async () => {

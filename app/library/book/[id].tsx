@@ -19,6 +19,8 @@ import { useLang, useNum, useT } from "@/i18n";
 import { useTheme } from "@/settings";
 import { getBook, listUnits } from "@/repositories/library";
 import { getBookOverview, getResumeTarget, getUnitProgress } from "@/repositories/bookReader";
+import { listBookTemplates } from "@/repositories/bookTests";
+import { BookTests } from "@/components/library/BookTests";
 import { TocPanel } from "@/components/library/TocPanel";
 import { CUSTOM_PRACTICE_LIMITS } from "@/services/exam";
 
@@ -32,15 +34,15 @@ export default function BookScreen() {
   const id = String(useLocalSearchParams<{ id: string }>().id ?? "");
   const q = useQuery(async (db) => {
     const [book, units] = await Promise.all([getBook(db, id), listUnits(db, id)]);
-    const [overview, resume, progress] = book ? await Promise.all([getBookOverview(db, id), getResumeTarget(db, id), getUnitProgress(db, id)]) : [null, null, null];
-    return { book, units, overview, resume, progress };
+    const [overview, resume, progress, templates] = book ? await Promise.all([getBookOverview(db, id), getResumeTarget(db, id), getUnitProgress(db, id), listBookTemplates(db, id)]) : [null, null, null, []];
+    return { book, units, overview, resume, progress, templates };
   }, [id]);
   const [tocOpen, setTocOpen] = useState(false);
   const [open, setOpen] = useState<Record<string, boolean>>({});
 
   if (q.loading) return <Screen edges={["top"]}><ScreenHeader title="" /><LoadingView /></Screen>;
   if (q.error && !q.data) return <Screen edges={["top"]}><ScreenHeader title="" /><ErrorView onRetry={q.reload} /></Screen>;
-  const { book, units, overview, resume, progress } = q.data!;
+  const { book, units, overview, resume, progress, templates } = q.data!;
   if (!book) return <Screen edges={["top"]}><ScreenHeader title="" /><EmptyView title={t("library.notFound")} actionLabel={t("common.back")} onAction={() => router.back()} /></Screen>;
 
   const available = isBookAvailable(book.installState);
@@ -113,6 +115,7 @@ export default function BookScreen() {
                   <Button label={t("library.browseBook")} variant="ghost" disabled={book.questionCount === 0} onPress={() => router.push(href("/browse", bookScope))} />
                   <Txt className="text-ink-500 text-xs leading-5">{t("library.customNote")}</Txt>
                 </View>
+                {practice !== "none" ? <BookTests bookId={book.id} templates={templates} /> : null}
                 <Txt font="display" weight="bold" className="text-ink-900 text-lg mt-3">{t(drawers ? "library.sessionsTitle" : "library.unitsTitle")}</Txt>
               </>
             )}
