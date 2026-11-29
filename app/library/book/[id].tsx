@@ -104,6 +104,7 @@ export default function BookScreen() {
                     <>
                       <Button label={resumeUnit ? t("reader.continue") : t("reader.read")} icon={<Ionicons name="book" size={18} color={colors.white} />} onPress={() => router.push(href(`/library/read/${book.id}`, readParams(resumeUnit?.id, resume?.questionId)))} />
                       {resumeUnit ? <Txt className="text-ink-500 text-xs leading-5 -mt-1">{localizedName(resumeUnit.title, resumeUnit.titleBn, lang)}</Txt> : null}
+                      <Button label={t("search.action")} variant="outline" icon={<Ionicons name="search" size={18} color={colors.ink700} />} onPress={() => router.push(href(`/library/search/${book.id}`))} />
                       <Button label={t("reader.contents")} variant="outline" icon={<Ionicons name="list" size={18} color={colors.ink700} />} onPress={() => setTocOpen(true)} />
                     </>
                   ) : null}

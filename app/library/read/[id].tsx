@@ -149,9 +149,14 @@ export default function BookReaderScreen() {
         title={unit ? localizedName(unit.title, unit.titleBn, lang) : localizedName(book.title, book.titleBn, lang)}
         subtitle={trail || localizedName(book.title, book.titleBn, lang)}
         right={
+          <View className="flex-row">
+          <Pressable accessibilityRole="button" accessibilityLabel={t("search.action")} onPress={() => router.push(href(`/library/search/${bookId}`))} hitSlop={8} className="w-11 h-11 rounded-full items-center justify-center active:bg-sand-100">
+            <Ionicons name="search" size={22} color={colors.ink900} />
+          </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel={t("reader.contents")} onPress={() => setTocOpen(true)} hitSlop={8} className="w-11 h-11 rounded-full items-center justify-center active:bg-sand-100">
             <Ionicons name="list" size={24} color={colors.ink900} />
           </Pressable>
+          </View>
         }
       />
       {state === "loading" ? <LoadingView /> : (

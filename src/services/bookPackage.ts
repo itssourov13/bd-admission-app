@@ -1,6 +1,7 @@
 import type { SqlDb, SqlParam } from "../db/types.ts";
 import type { LibraryPack, LibraryPackQuestion, LibraryPackUnit } from "../types/library-pack.ts";
 import { installLibraryPack, libraryBatchId, type LibraryInstallOptions, type LibraryInstallReport } from "./libraryImporter.ts";
+import { dropBookSearchIndex } from "../repositories/bookSearch.ts";
 
 /**
  * Book package format 2 (docs/library/BOOK_PACKAGE_FORMAT.md): manifest.json + book.json + units.json + questions/part-NNNN.json.
@@ -126,6 +127,7 @@ export async function purgeBookContent(db: SqlDb, bookId: string, now: number = 
     await tx.runAsync("DELETE FROM questions WHERE id IN (SELECT id FROM _purge_ids)");
     await tx.runAsync("DELETE FROM book_test_templates WHERE book_id = ?", [bookId]);
     await tx.runAsync("DELETE FROM book_installations WHERE book_id = ?", [bookId]);
+    await dropBookSearchIndex(tx, bookId);
     await tx.runAsync("UPDATE content_books SET install_state = 'catalogue_only', question_count = ?, updated_at = ? WHERE id = ?", [out.keptReferenced, now, bookId]);
     await tx.runAsync("DROP TABLE IF EXISTS _purge_ids");
   });
