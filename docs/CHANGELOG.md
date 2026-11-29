@@ -1,3 +1,6 @@
+## 2026-11-29 — Real v14 database migration rehearsal
+- v14 seed backup migrated to v16 on an isolated copy: 0 differences across 28 existing tables, quick_check ok, foreign_key_check empty, idempotent, source untouched. Details: docs/library/MIGRATION_V14_REHEARSAL.md. Script: scripts/dev/migrate-rehearsal.ts.
+
 ## 2026-11-29 — Book reader, progress and in-book search
 - Schema v16 `book_reader_activity` (book_question_seen, learner state, no FKs). v15 untouched.
 - New: `src/features/library/toc.ts`, `src/repositories/bookReader.ts`, `src/repositories/bookSearch.ts`, `TocPanel`, routes `library/read/[id]` and `library/search/[id]`; publication home gains Read/Continue, Search, Contents and subject progress for hierarchical books. UnitRow now exposes role/code/page range.

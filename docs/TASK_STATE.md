@@ -1,6 +1,7 @@
 ## Library platform continuation — in progress (2026-11-29)
 - Branch feat/ju-final-import-readiness-2026-11-29, continuing from 0519e4e. Done: schema v16 (book_question_seen), TOC logic, reading progress/resume, book reader + publication home actions, offline in-book search (lazy FTS5 + LIKE fallback). See docs/library/BOOK_READER.md.
-- Remaining (in order): book test-template integration, original visual workflow, ZIP/local package manager + catalogue provider, APK duplicate-seed verification (needs x86-64/EAS), real v14->v15(16) migration rehearsal, Master QB 744/736 and 1,059/1,065 reconciliation, perf/storage measurements, device QA checklist.
+- Real v14->v16 migration rehearsal DONE (docs/library/MIGRATION_V14_REHEARSAL.md).
+- Remaining (in order): book test-template integration, original visual workflow, ZIP/local package manager + catalogue provider, APK duplicate-seed verification (needs x86-64/EAS), Master QB 744/736 and 1,059/1,065 reconciliation, perf/storage measurements, device QA checklist.
 - Never promote Master QB answers to verified; practice_gate=open is not verified; templates are not official.
 
 ## Current delivery state — v0.1.14 built and owner-verified (2026-11-29)
