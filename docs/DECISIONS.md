@@ -1,3 +1,13 @@
+## ADR-051 — ASPECT Master QB visuals are bundled as a status-independent overlay (2026-11-30)
+
+**Decision:** Keep the installed JSON question records and their answer/content/explanation verification fields unchanged. Store generated WebP files in the shared offline asset tree and attach mapped references through a question-ID keyed overlay when question views load. Browse visibility is independent of practice eligibility; existing practice/exam gates remain the eligibility authority.
+
+**Placement:** Option assets are keyed by option ID. Keep the six suspect option placements held (four on RU-09; A/D on CoU-01), while retaining their binary files in the asset bundle. The remaining candidate placements are provisional and must not be represented as scientific/pedagogical sign-off.
+
+**Verification boundary:** Host tests and Metro Android export with bytecode disabled verify import/index/bundle behavior. Physical-device Browse rendering and airplane-mode QA remain pending; do not treat the host export as a release build.
+
+---
+
 ## ADR-050 — Muse-derived question status and lifecycle-safe package downloads
 
 **Status:** accepted and implemented in source; host-tested, physical-device QA pending.

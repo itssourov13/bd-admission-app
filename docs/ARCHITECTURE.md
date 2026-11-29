@@ -1,3 +1,9 @@
+## Bundled question visual overlays — 2026-11-30
+
+ASPECT Master QB v3 keeps its JSON question package unchanged and stores generated runtime WebP files under `data/question-packs/assets/aspect-master-qb-2026/`. Placement metadata lives in `data/asset-overlays/aspect-master-qb-2026.json`. `scripts/build-question-assets.mjs` validates both normal pack refs and overlay refs, including asset checksums, placement role, option ID, duplicates and held entries, then generates the static Metro asset registry and the question overlay module. `src/services/assetOverlay.ts` applies the overlay to `QuestionView` objects in `src/repositories/content.ts` `loadQuestions`. Option placement is keyed by option ID. This layer modifies only asset path arrays; eligibility/status rules remain in the existing repository/practice services. Held files are still bundled/indexed but are not attached to question locations. Device-level native rendering/offline QA is not yet completed. Evidence: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+
+---
+
 ## Library package delivery and resumable acquisition — 2026-11-29
 
 The app keeps SQLite as its offline content store and acquires optional full publications as versioned Package Format 2 ZIP archives. Catalogue startup sync is metadata-only. A book becomes `catalogue_only`; question rows are added only after archive integrity checks, a visible preview and explicit user confirmation. Package archives are retained under app-private document storage for offline reinstall. Package tables are additive schema v17 and have no FKs into learner-owned/content tables.

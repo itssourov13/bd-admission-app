@@ -61,3 +61,10 @@ Build a polished, fully usable offline-first Bangladesh admission preparation ap
 - When a source documents a review method but omits per-question status values, implement and document a deterministic per-question mapping. Preserve raw evidence and report counts by status/reason. Never use a blanket publication-wide assignment.
 - For ASPECT Master QB, Muse is the source of truth. The current mapping treats valid high/medium-confidence A–E keys as verified by default and keeps evidence-backed exceptions (low confidence, missing/no-correct key, conflicting/ambiguous/unreadable badge or other answer-critical signals) unverified. Explanation-only/content-only issues remain on their own axes. Figure metadata never downgrades answer verification. Current v3 counts and the reviewed 16-record `possible_book_error` disposition are in `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`.
 - Library package downloads use `src/services/downloadResume.ts`, app-private document storage and the singleton AppState checkpoint. In SDK 57.0.7, `DownloadTask.savable()` must only be called after a confirmed pause. Do not reintroduce the legacy errored-task save path. Android partial-file recovery and iOS opaque native pause data are different; no OS process-kill checkpoint guarantee or device QA should be claimed without evidence.
+
+
+## Latest ASPECT visual integration handoff (2026-11-30)
+- Read `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md` before changing the ASPECT visual pipeline.
+- Runtime visuals use `data/asset-overlays/aspect-master-qb-2026.json` and bundled WebP files in `data/question-packs/assets/aspect-master-qb-2026/`. Do not merge visual presence with answer/content verification or practice eligibility.
+- Six suspicious placements remain held; do not attach them to option rows. Other dossier mappings are provisional, not scientific/pedagogical approvals.
+- Host checks and Metro export passed, but physical-device Browse/offline QA remains pending. Review current git status and ask for owner/device acceptance before committing; never push without explicit instruction.

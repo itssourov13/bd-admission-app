@@ -1,3 +1,13 @@
+## 2026-11-30 — ASPECT Master QB visual asset integration
+
+- Added 668 lossless WebP assets to the bundled offline asset tree; 662 placements are active and 6 suspect option mappings are held.
+- Added question-ID keyed stem/option/explanation overlays and overlay-aware asset index validation; option mappings use option IDs.
+- Preserved all source question content, answer keys, verification metadata and practice gates.
+- Validation: 94 compatibility tests, 43 targeted tests, lint, TypeScript, asset-index and content checks pass; pack validator has 0 errors (709 warnings); Android Metro export includes all 668 WebP assets with `--no-bytecode`.
+- Physical-device UI/offline QA remains pending. See `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+
+---
+
 ## 2026-11-29 — ASPECT Master QB v3 status reconciliation and resumable downloads
 
 - Replaced the converter's blanket `unverified` assignment with deterministic Muse-evidence mapping. Answer verification, content verification, explanation state, confidence, practice gate, visual dependency and rights remain independent. Final report: 14,165 answer verified / 399 exceptions; 14,104 content verified / 460 exceptions; 13,230 practice-gate open / 1,334 blocked. A reason may apply to multiple records.

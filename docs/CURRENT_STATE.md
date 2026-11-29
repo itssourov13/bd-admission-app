@@ -1,3 +1,9 @@
+## 2026-11-30 — Verified checkpoint: ASPECT Master QB visual integration
+
+The 668 regenerated WebP assets are integrated through a bundled offline asset overlay. Runtime placements: 297 stem, 128 option and 237 explanation across 543 question IDs; 6 suspicious option assets remain held but bundled. Existing answer/content/explanation statuses and the 1,334 blocked practice gates were preserved. Relevant validation: ESLint, TypeScript, 94 compatibility tests, 43 targeted tests, asset-index, content check, package validator (0 errors; 709 warnings), and Android Metro export with `--no-bytecode` all pass. Native device UI/offline QA remains pending because ADB/emulator access is unavailable in this environment. No version bump, commit or push. Full evidence: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+
+---
+
 ## 2026-11-29 — Verified checkpoint: ASPECT Master QB v3 + resumable package downloads
 
 **Current state:** branch `feat/ju-final-import-readiness-2026-11-29`; previous documentation baseline `a52dd16`. The implementation/package work is committed locally as `023a8c7`; this separate documentation closeout records the completed host verification and handoff. No push.

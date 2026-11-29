@@ -203,3 +203,8 @@ Admission question content, institutional names and logos, and other third-party
 <div align="center">
 <sub>Built for students preparing for admission in Bangladesh.</sub>
 </div>
+
+
+## ASPECT Master QB visual assets
+
+The ASPECT Master QB v3 visual collection is bundled offline as 668 lossless WebP assets. Question-specific stem, option and explanation visuals are resolved through an asset overlay, so mapped visuals remain available in Browse Question even when a question is practice-blocked; existing practice and exam eligibility rules are unchanged. Six suspicious option placements remain held rather than attached to an incorrect option. Integration details and verification evidence are in [`docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`](docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md). Native-device screen rendering and airplane-mode QA remain pending.

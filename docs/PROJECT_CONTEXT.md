@@ -1,3 +1,9 @@
+## Current project context — ASPECT Master QB visual asset integration (2026-11-30)
+
+ASPECT Master QB v3 now has 668 regenerated lossless WebP runtime assets in the app. The overlay is applied by question ID when loading question views; it changes only asset path lists and leaves question text, options, answers and verification/practice metadata untouched. Blocked and unverified questions can display their mapped visuals in Browse, while practice/exam gates remain authoritative. 662 placements are active and 6 suspect option placements remain held. The 232 medium/low-confidence mapping dossier was not manually re-reviewed; mappings remain provisional. Host tests and Android Metro asset export pass; physical-device UI/offline verification and owner review remain outstanding. Detailed record: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+
+---
+
 ## Current project context — ASPECT Master QB and downloadable Library packages (2026-11-29)
 
 The Library package-management layer is implemented in source with schema v17, package-format 2 archive validation, preview/confirm/install/update/remove/reinstall, offline ZIP retention, catalogue sync, bilingual screens and a module-level job. The current ASPECT Master QB catalogue points to v3; question content is not in the built-in SQLite seed.

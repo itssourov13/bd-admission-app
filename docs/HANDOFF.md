@@ -1,3 +1,11 @@
+## Handoff — ASPECT visual integration host verification (2026-11-30)
+
+The app contains all 668 WebP files under `data/question-packs/assets/aspect-master-qb-2026/`; overlay metadata is in `data/asset-overlays/aspect-master-qb-2026.json`. The integration adds 662 references across 543 question IDs (297 stem / 128 option / 237 explanation); six suspicious option mappings are held. Existing practice gates and question verification metadata were preserved.
+
+Host verification passes: ESLint, TypeScript, 94 compatibility tests, 43 targeted integration/library tests, asset-index/checksum validation, content check, package validator (0 errors; 709 warnings), and Android Metro export with `--no-bytecode` (668 WebP files emitted). Normal Hermes bytecode export hit local `hermesc` SIGILL. No ADB/emulator is available, so install-level Browse rendering and airplane-mode QA remain the next owner/device check. Do not treat Metro export as a production APK. No commit/push yet. Full handoff/evidence: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+
+---
+
 ## Handoff — ASPECT v3 and package download-resume completion (2026-11-29)
 
 **Repo:** `/home/kali/gpt-workspace/bd-admission-app`
