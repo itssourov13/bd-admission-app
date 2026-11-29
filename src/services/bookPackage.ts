@@ -17,6 +17,8 @@ export interface BookPackageManifest {
   contentVersion: number;
   schemaTarget: { libraryPack: number; minDbVersion: number };
   counts: { questions: number; units: number; parts: number };
+  /** Distribution rights summary; must agree with book.json (checked on install). `distributable` is true only for a licensed book. */
+  rights?: { licenseStatus: string; distributable: boolean; reviewedOn?: string; reference?: string };
   files: { path: string; kind: "book" | "units" | "questions"; bytes: number; sha256: string }[];
 }
 
@@ -74,6 +76,12 @@ export async function installBookPackage(db: SqlDb, reader: PackageReader, sha25
 
   if (pack.book?.id !== manifest.bookId || pack.book?.contentVersion !== manifest.contentVersion) return fail(report, "Manifest and book.json disagree on book id or contentVersion.");
   if (pack.questions.length !== manifest.counts.questions || pack.units.length !== manifest.counts.units) return fail(report, "Manifest counts do not match package content.");
+
+  if (manifest.rights) {
+    const lic = pack.book?.licenseStatus as string | undefined;
+    if (manifest.rights.licenseStatus !== lic) return fail(report, "Manifest rights.licenseStatus disagrees with book.json.");
+    if (manifest.rights.distributable !== (lic === "licensed")) return fail(report, "Manifest rights.distributable is inconsistent with the licence status.");
+  }
 
   const manifestHash = await sha256(manifestText);
   const installedAt = opts.now ?? Date.now();

@@ -1,7 +1,7 @@
 ## Update 2026-11-29 (later): templates UI, formula search, reconciliation done
 - Done: book test-template UI, v16 seed rebuilt, 744/736 and 1,059/1,065 reconciled (see CHANGELOG), H2SO4 search fixed (index rev 2), reader lint error fixed.
 - Remaining: original visual workflow, ZIP/local package manager + catalogue provider, APK duplicate-seed verification (needs x86-64/EAS), perf/storage measurements, on-device QA of reader/search/templates, docs sweep of README/AGENTS/PROJECT_CONTEXT/ARCHITECTURE.
-- Master QB remains NOT IMPORT-READY, permission_pending, distributable:false; practice_gate=open is not verified.
+- Master QB: rights CLEARED by owner attestation 2026-11-29 (licensed, distributable:true); answers/content remain unverified (practice_gate=open is not verified). Not yet in the bundled seed; package-management flow in progress. The 499 supplied image crops are PAUSED by owner decision (do not restart that work until the owner resumes it).
 
 ## Library platform continuation — in progress (2026-11-29)
 - Branch feat/ju-final-import-readiness-2026-11-29, continuing from 0519e4e. Done: schema v16 (book_question_seen), TOC logic, reading progress/resume, book reader + publication home actions, offline in-book search (lazy FTS5 + LIKE fallback). See docs/library/BOOK_READER.md.
@@ -942,7 +942,7 @@ The implementation is source-gate complete and READY FOR APP BUILD. Do not treat
 - [ ] Implement versioned book packages, catalogue/download/update/remove, reader/TOC/page navigation, search and progress as separately scoped work.
 - [ ] Rehearse final import only after gates close; owner approval required before production import.
 
-**Current disposition: NOT IMPORT-READY.** The technical importer rehearsal proves mechanical acceptance only; it does not prove rights clearance, provenance preservation, answer safety or figure correctness. No Master QB data or supplied source PNGs are imported. No app source/build/version change is included in this audit closeout.
+**Disposition at 2026-11-29 audit time (rights portion superseded by owner attestation, see top of the audit): NOT IMPORT-READY.** The technical importer rehearsal proves mechanical acceptance only; it does not prove rights clearance, provenance preservation, answer safety or figure correctness. No Master QB data or supplied source PNGs are imported. No app source/build/version change is included in this audit closeout.
 
 ## 2026-11-29 - Library platform & ASPECT Master QB
 Done: tx hook fix, typecheck/lint/content:check/question-assets:check/tests green (347 tests incl. 10 new), real package install verified (14,564 q).

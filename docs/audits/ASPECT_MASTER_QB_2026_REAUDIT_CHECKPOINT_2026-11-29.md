@@ -1,5 +1,7 @@
 # ASPECT Master QB 2026 — independent re-audit checkpoint (2026-11-29)
 
+> **Update 2026-11-29 (owner attestation).** The owner confirmed permission to digitise, transcribe, structure, store, bundle and distribute the ASPECT Master QB publication inside BD Admission App. The package now records `licenseStatus: licensed`, manifest `rights.distributable: true`, `rightsReviewedOn: 2026-11-29`, with the attestation in `licenseNote`/`rightsReference`. No named rights holder is recorded because the source does not identify one. This confirms **distribution rights only**: the 14,564 answer keys and the book content remain `unverified` (`practice_gate=open` is not verification), and the rights-blocker, `permission_pending` and `distributable:false` statements below are historical findings superseded by this note. The importer provenance/flag findings were addressed by the v2 package format (verified by `tests/master-qb-package.test.ts`). Open items: unverified answers, visual-dependent questions (the 499 supplied crops are PAUSED), and the unavailable source PDF.
+
 **Status: IN PROGRESS — this is not the final audit or an import approval.**
 
 This checkpoint records the evidence produced by the independent re-audit started on 2026-11-29 after the 2026-11-23 import-readiness audit. It deliberately keeps partial findings separate from the earlier report. The working audit output is outside the application repository:

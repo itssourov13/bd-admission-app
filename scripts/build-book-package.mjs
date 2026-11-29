@@ -24,6 +24,11 @@ const sha8 = (s) => createHash("sha1").update(s).digest("hex").slice(0, 8);
 const BOOK_ID = "aspect-varsity-solution-master-qb-science-2026";
 const SOURCE_DOC = "src-aspect-master-qb-2026";
 const CONTENT_VERSION = Number(opt("content-version", "1"));
+// Owner-confirmed distribution permission (recorded in this project on 2026-11-29). This is a rights attestation only:
+// it does NOT verify the 14,564 printed answer keys or the book content, which stay "unverified" below.
+const RIGHTS_REVIEWED_ON = "2026-11-29";
+const LICENSE_NOTE = `Owner confirmed on ${RIGHTS_REVIEWED_ON} that permission has been obtained to digitise, transcribe, structure, store, bundle and distribute the ASPECT Master QB publication inside BD Admission App. This confirms distribution rights only; it does not verify the printed answer keys or the book content.`;
+const RIGHTS_REFERENCE = `Owner attestation recorded ${RIGHTS_REVIEWED_ON} (see docs/audits/ASPECT_MASTER_QB_IMPORT_AUDIT_2026-11-13.md and docs/audits/ASPECT_LIBRARY_UX_RUNTIME_AUDIT_2026-11-17.md). No written permission document is stored in the repository; the source does not identify a named rights holder, so none is recorded.`;
 const nfc = (s) => (s ?? "").normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
 
 const sourceBytes = readFileSync(source);
@@ -177,8 +182,7 @@ const book = {
     edition: "2026", publicationYear: 2026, subject: "Science", language: "bn", targetCategory: "varsity", contentType: "mixed",
     verificationStatus: "unverified", contentVersion: CONTENT_VERSION, versionLabel: `master-qb-2026.${CONTENT_VERSION}`,
     sourceNote: "Topic-wise university question bank with explanations, converted from the structured extraction of the printed book; answers are printed source keys and remain unverified.",
-    licenseStatus: "permission_pending",
-    licenseNote: "Rights holder and edition provenance are unresolved (see docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md). Do not distribute until cleared.",
+    licenseStatus: "licensed", licenseNote: LICENSE_NOTE, rightsReference: RIGHTS_REFERENCE, rightsReviewedOn: RIGHTS_REVIEWED_ON,
     collection: "ASPECT", examRelevance: ["varsity"], coverageNote: "Printed pages 1-984; 11 printed pages are missing from the scan and printed page 417 was not extracted."
   },
   sourceDocuments: [{ id: SOURCE_DOC, filename: "Aspect_Varsity_Solution_Master_QB_FINAL_2026-11-22.zip", sha256: sourceZipSha, sourceType: "structured-data", notes: `aspect_questions.jsonl sha256 ${sha(sourceBytes)}` }],
@@ -215,7 +219,7 @@ files.push({ path: "reports/conversion-report.json", kind: "report", bytes: Buff
 const manifest = {
   packageFormat: 2, packageId: `${BOOK_ID}@${CONTENT_VERSION}`, bookId: BOOK_ID, contentVersion: CONTENT_VERSION,
   schemaTarget: { libraryPack: 2, minDbVersion: 15 },
-  rights: { licenseStatus: book.book.licenseStatus, distributable: false },
+  rights: { licenseStatus: book.book.licenseStatus, distributable: book.book.licenseStatus === "licensed", reviewedOn: book.book.rightsReviewedOn, reference: book.book.rightsReference },
   generatedFrom: report.generatedFrom, counts: report.counts,
   files: files.filter((f) => f.kind !== "report"), reports: files.filter((f) => f.kind === "report")
 };

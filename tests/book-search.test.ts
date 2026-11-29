@@ -103,9 +103,14 @@ test("formula search: ASCII and Unicode sub/superscript spellings find each othe
     const fts = await searchBooks(db, q, { bookId: "bk" });
     assert.ok(fts.hits.some((h) => h.questionId === "qf"), `fts ${q}`);
   }
+  // Make FTS genuinely unavailable (as on a device without FTS5): drop the index and refuse any CREATE VIRTUAL TABLE.
   await db.execAsync("DROP TABLE book_search");
-  await db.execAsync("CREATE VIRTUAL TABLE book_search USING fts5(question_id UNINDEXED, book_id UNINDEXED, body, expl, opts, loc)");
-  await db.runAsync("DELETE FROM book_search_state");
-  const like = await searchBooks(db, "H2SO4", { bookId: "bk" });
-  assert.ok(like.hits.some((h) => h.questionId === "qf"), "like fallback");
+  const noFts = { ...db, execAsync: async (sql: string) => { if (/CREATE VIRTUAL TABLE/i.test(sql)) throw new Error("no such module: fts5"); return db.execAsync(sql); } } as typeof db;
+  for (const q of ["H2SO4", "H₂SO₄"]) {
+    const like = await searchBooks(noFts, q, { bookId: "bk" });
+    assert.equal(like.mode, "like", `FTS must be unavailable for ${q}`);
+    assert.ok(like.hits.some((h) => h.questionId === "qf"), `like fallback ${q}`);
+    assert.ok(like.hits.find((h) => h.questionId === "qf")!.snippet.some((s) => s.hit), "snippet marks the match");
+  }
+  assert.equal((await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM sqlite_master WHERE name = 'book_search'"))?.n, 0, "no FTS table was recreated");
 });

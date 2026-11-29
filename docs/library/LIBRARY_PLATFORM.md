@@ -4,7 +4,7 @@ Status: **foundation implemented and tested; reader, book home, search and exam 
 
 ## Three distinct things
 1. **Historical RU-V ASPECT question sets** - archived university sets; unchanged by v15.
-2. **ASPECT Master QB book** - a full question-bank publication (14,564 questions, 744 units, 30 parts) with explanations. Package status `permission_pending`, `distributable: false`; staged and testable but never presented as released.
+2. **ASPECT Master QB book** - a full question-bank publication (14,564 questions, 744 units, 30 parts) with explanations. Package status `licensed` (owner attestation 2026-11-29), `distributable: true`; answers and content remain `unverified`, so practice is provisional. Staged externally; not yet in the bundled seed.
 3. **The generalized Library platform** - publisher > book > hierarchy > questions, driven by data, not by the four Master QB subjects.
 
 ## Schema v15 (additive)

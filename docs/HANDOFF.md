@@ -947,7 +947,7 @@ Follow the required continuation checklist in `docs/audits/ASPECT_MASTER_QB_2026
 
 ## ASPECT Master QB 2026 — final audit handoff and owner figure decision (2026-11-29)
 
-Final report: `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md`. Current disposition: **NOT IMPORT-READY**.
+Final report: `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md`. Disposition at audit time: **NOT IMPORT-READY**; the rights blocker was resolved by owner attestation on 2026-11-29 (answers remain unverified; the 499-crop visual work is paused).
 
 Evidence highlights:
 - Dataset: 14,564 Q / 58,917 options; real Library importer rehearsal passes mechanically (0 errors, 102 warnings; fresh DB integrity OK, FK 0, second install skips all 14,564).

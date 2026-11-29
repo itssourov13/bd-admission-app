@@ -138,3 +138,16 @@ test("purgeBookContent reclaims the book but keeps questions that learner data r
   const re = await installBookPackage(db, makePackage(1).reader, sha256Hex);
   assert.equal(re.ok, true); assert.equal(await count(db, "SELECT COUNT(*) AS n FROM questions WHERE batch_id = 'lib-test-pk-book'"), 5);
 });
+
+test("manifest rights must agree with book.json and with the licence state", async () => {
+  const db = await freshDb();
+  const lie = makePackage(1, { rights: { licenseStatus: "licensed", distributable: true } });
+  const r1 = await installBookPackage(db, lie.reader, sha256Hex);
+  assert.equal(r1.ok, false); assert.match(r1.errors[0], /disagrees with book\.json/);
+  const inconsistent = makePackage(1, { rights: { licenseStatus: "permission_pending", distributable: true } });
+  const r2 = await installBookPackage(db, inconsistent.reader, sha256Hex);
+  assert.equal(r2.ok, false); assert.match(r2.errors[0], /inconsistent/);
+  assert.equal(await count(db, "SELECT COUNT(*) AS n FROM questions WHERE batch_id = 'lib-test-pk-book'"), 0);
+  const honest = makePackage(1, { rights: { licenseStatus: "permission_pending", distributable: false } });
+  assert.equal((await installBookPackage(db, honest.reader, sha256Hex)).ok, true);
+});

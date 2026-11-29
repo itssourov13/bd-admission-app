@@ -1,7 +1,7 @@
 # Book package format 2
 
 ```
-manifest.json            packageFormat 2, packageId, bookId, contentVersion, schemaTarget{libraryPack,minDbVersion}, counts, files[{path,kind,bytes,sha256}]
+manifest.json            packageFormat 2, packageId, bookId, contentVersion, schemaTarget{libraryPack,minDbVersion}, counts, rights{licenseStatus,distributable,reviewedOn?,reference?}, files[{path,kind,bytes,sha256}]. `rights` is checked against book.json on install (`distributable` is true only for `licensed`); it records distribution permission and never implies answer/content verification
 book.json                publisher, book metadata, sourceDocuments, tests
 units.json               { units: [...] }
 questions/part-NNNN.json { questions: [...] }

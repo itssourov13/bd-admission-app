@@ -5,7 +5,7 @@ import { Card, Txt } from "@/components/ui";
 import { href, scopeParams } from "@/features/navigation/links";
 import { useLang, useNum, useT } from "@/i18n";
 import { useTheme } from "@/settings";
-import { templateLabelKind, templateScope, type BookTemplate } from "@/repositories/bookTests";
+import { templateDefaultParams, templateLabelKind, templateScope, type BookTemplate } from "@/repositories/bookTests";
 import { CUSTOM_PRACTICE_LIMITS } from "@/services/exam";
 
 /**
@@ -35,7 +35,7 @@ export function BookTests({ bookId, templates }: { bookId: string; templates: Bo
             accessibilityLabel={name}
             accessibilityState={{ disabled: !usable }}
             disabled={!usable}
-            onPress={() => router.push(href("/exam/setup", scopeParams(templateScope(tpl, bookId))))}
+            onPress={() => router.push(href("/exam/setup", { ...scopeParams(templateScope(tpl, bookId)), ...templateDefaultParams(tpl) }))}
             style={{ minHeight: 56 }}
             className="active:opacity-90"
           >

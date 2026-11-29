@@ -1,5 +1,7 @@
 # ASPECT Master QB 2026 — independent re-audit, FINAL (2026-11-29)
 
+> **Update 2026-11-29 (owner attestation).** The owner confirmed permission to digitise, transcribe, structure, store, bundle and distribute the ASPECT Master QB publication inside BD Admission App. The package now records `licenseStatus: licensed`, manifest `rights.distributable: true`, `rightsReviewedOn: 2026-11-29`, with the attestation in `licenseNote`/`rightsReference`. No named rights holder is recorded because the source does not identify one. This confirms **distribution rights only**: the 14,564 answer keys and the book content remain `unverified` (`practice_gate=open` is not verification), and the rights-blocker, `permission_pending` and `distributable:false` statements below are historical findings superseded by this note. The importer provenance/flag findings were addressed by the v2 package format (verified by `tests/master-qb-package.test.ts`). Open items: unverified answers, visual-dependent questions (the 499 supplied crops are PAUSED), and the unavailable source PDF.
+
 **Disposition: NOT import-ready.** The dataset parses and installs mechanically, but several blockers (rights, figure presentation, provenance loss, answer gating) must be resolved first. This report supersedes `ASPECT_MASTER_QB_2026_REAUDIT_CHECKPOINT_2026-11-29.md`; both it and `ASPECT_MASTER_QB_2026_IMPORT_READINESS_AUDIT.md` (2026-11-23) are kept as historical evidence.
 
 Evidence labels: **[P]** proven by a run/measurement in this audit, **[E]** estimate, **[I]** inferred from code or docs, **[U]** unknown.
@@ -170,7 +172,7 @@ Security boundary: never ship database credentials or service-role secrets in th
 
 ## 9. Rights and source fidelity
 
-- **Edition and rights: unresolved [U].** The source PDF is not on this machine, the existing RU-V ASPECT attestation covers a different publication, and the data's own flags and my montages show a third-party "ADMISSION STUFFS" watermark on scans, suggesting the scan came from a redistributed copy. A rights holder, written permission or licence for this Science Master QB edition is required before distribution. The prototype pack is therefore `permission_pending`, which the validator treats as informational; **the gating decision must be explicit, not left to that warning**.
+- **Edition and rights: unresolved at audit time [U]; distribution permission since confirmed by the owner (2026-11-29). The scan-watermark observation below is kept as a provenance note, not a contradiction of that attestation.** The source PDF is not on this machine, the existing RU-V ASPECT attestation covers a different publication, and the data's own flags and my montages show a third-party "ADMISSION STUFFS" watermark on scans, suggesting the scan came from a redistributed copy. A rights holder, written permission or licence for this Science Master QB edition is required before distribution. The prototype pack is therefore `permission_pending`, which the validator treats as informational; **the gating decision must be explicit, not left to that warning**.
 - Source fidelity: IDs, order, tags, printed/PDF pages are intact in the JSONL but not in the app database (§6). 11 printed pages are missing in the scan itself and printed page 417 was not extracted (per README).
 
 ## 10. Risk register
