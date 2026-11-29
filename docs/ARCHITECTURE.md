@@ -1,3 +1,13 @@
+## Library package delivery and resumable acquisition — 2026-11-29
+
+The app keeps SQLite as its offline content store and acquires optional full publications as versioned Package Format 2 ZIP archives. Catalogue startup sync is metadata-only. A book becomes `catalogue_only`; question rows are added only after archive integrity checks, a visible preview and explicit user confirmation. Package archives are retained under app-private document storage for offline reinstall. Package tables are additive schema v17 and have no FKs into learner-owned/content tables.
+
+Download acquisition is module-level and single-flight. `packageJobsRuntime.ts` installs one React Native AppState listener. When the app leaves active state, it checkpoints current tasks; navigating away from a screen does not own the transfer. `downloadResume.ts` stores partial data and versioned resume metadata under `Paths.document/package-downloads`. A temporary metadata slot is promoted over the main slot via same-directory move; read-back validation is required before a record is treated as durable.
+
+Expo SDK 57.0.7 semantics govern the implementation: `DownloadTask.savable()` is paused-only. The active path waits for `pauseAsync()` and a paused state before saving. An error-state task is never passed to `savable()`. Android recovery derives its range offset from actual on-disk length, backs off an unconfirmed tail, and uses `If-Range` with a strong ETag or Last-Modified where available. HTTP 416 allows one restart; the installed Android native implementation rewrites from zero if Range is ignored with HTTP 200. iOS uses only genuine opaque native pause data; no synthetic file-offset resume data is created for iOS. Process death may happen before JS receives AppState and is not guaranteed to checkpoint.
+
+The final downloaded bytes must match catalogue size and SHA-256 before preview/installation. Verified temporary download files are removed; the package manager stores the durable ZIP after install. Host tests cover lifecycle/state transitions; Android/iOS physical-device behavior remains a release QA item.
+
 ## Question issue reporting, CU localization & Profile shortcuts — 2026-11-22
 
 - **University display metadata:** src/features/catalog/universities.ts includes CU in the existing normalized bilingual-name map. This affects the language-aware catalogue display name; pack institutions, question text, paper titles and source metadata stay canonical and unchanged.
@@ -224,6 +234,6 @@ The student path is local ZIP import for the current ASPECT Master QB catalogue 
 
 Host checks at this checkpoint: TypeScript, lint, content:check and diff check pass; focused package/catalogue/startup/migration tests 38/38 pass. No EAS build or Android device QA is claimed. See `docs/library/PACKAGE_MANAGEMENT.md`.
 
-**Native limitation:** Expo SDK 57 `DownloadTask.savable()` requires a paused task. The explicit cancel path requests a pause before saving; reliable resume after network error or process death is not yet verified and the catch path requires correction/device testing.
+**Current native verification boundary (2026-11-29):** the SDK 57.0.7 pause/error semantics are handled by `src/services/downloadResume.ts` and covered by host regression tests. Android and iOS physical-device resume/background/process-recreation QA remains pending; see `docs/library/PACKAGE_MANAGEMENT.md` for platform-specific behavior and limitations.
 
 **Data-verification caveat:** The ASPECT Master QB converter hard-coded all answer/content statuses to `unverified`, despite Muse's extraction README documenting triple-checking the answer badges. This is a conversion defect, not a verified Muse verdict. The source JSONL has per-question confidence/flags but no explicit verification field. See the new answer-status reconciliation audit; do not treat `practiceGate=open` as answer verification.

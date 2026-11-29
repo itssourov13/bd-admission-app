@@ -1,5 +1,15 @@
+## Latest verified task state — ASPECT v3 + download-resume integration (2026-11-29)
 
-## Latest checkpoint — package-management integration / answer-status correction (2026-11-29)
+- Muse answer-status mapping is implemented in `scripts/lib/master-qb-status.mjs`, governed by `scripts/aspect-master-qb-rules.json`, and covered by 41 tests. Final mapping: 14,165 answer verified / 399 answer exceptions; 14,104 content verified / 460 content exceptions; 13,230 practice-gate open / 1,334 blocked. Answer exceptions are overlapping reasons, not a sum.
+- Sixteen sole-`possible_book_error` records were individually reviewed and moved off the answer-exception axis only where the key is valid for the printed question; the error remains on the content or explanation axis and the practice gate remains closed. Other answer-critical flags/conflicts remain exceptions. No source answer key or question text was rewritten.
+- ASPECT package v3 has been generated twice deterministically and copied to the permanent external workspace. ID `aspect-varsity-solution-master-qb-science-2026@3`, 2,347,198 bytes, SHA-256 `80ba08aa3653058abc75caf8a968f2c58142c82dd07e9901bb55144ffc8728e5`. The bundled catalogue and real-package fixtures now point to v3; v1/v2 archives are retained.
+- New `src/services/downloadResume.ts` is integrated into `packageRuntime.ts` / `packageJobsRuntime.ts`. The downloader uses document-private storage, persisted two-slot records, AppState singleton checkpoint, Android file-length recovery/backoff and genuine iOS pause snapshots. Network-error paths do not call paused-only `savable()`. SHA-256 is checked before package preview; temporary download files are cleaned after verification.
+- Final host verification: full test suite 446 total / 445 passed / 0 failed / 1 skipped (external RU-V staging unavailable); TypeScript and lint pass; pack validation 182 packs / 15,295 questions / 0 errors; content build/check 183 packs / 17,123 questions / 42.12 MiB; asset check 67 files / 68 references; real v3 package lifecycle 12/12; Muse mapping 41/41; download resume 16/16; 72 Markdown files / 0 broken links; diff check clean.
+- Implementation is committed locally as `023a8c7`; documentation is committed in a separate follow-up. No push. `npx expo install --check` reports eight pre-existing Expo patch-version mismatches; no broad SDK upgrade was made.
+- 499 source crops are still paused. Do not process them. Do not build an APK; the next separate phase is original visual/asset work, then APK/device QA.
+
+
+## Historical checkpoint (superseded by latest verified task state above) — package-management integration / answer-status correction
 
 This section supersedes earlier Library task lists below where they say the package manager, reader, search, test templates or catalogue are not yet implemented.
 

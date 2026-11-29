@@ -1,5 +1,17 @@
+## Current project context — ASPECT Master QB and downloadable Library packages (2026-11-29)
 
-## 2026-11-29 — Library packages and ASPECT answer-status reconciliation
+The Library package-management layer is implemented in source with schema v17, package-format 2 archive validation, preview/confirm/install/update/remove/reinstall, offline ZIP retention, catalogue sync, bilingual screens and a module-level job. The current ASPECT Master QB catalogue points to v3; question content is not in the built-in SQLite seed.
+
+Muse's documented answer-review workflow is the source of truth. The converter now derives separate per-question answer, content, explanation and practice-gate dispositions. Current v3: 14,165 answer verified / 399 answer exceptions; 14,104 content verified / 460 content exceptions; 13,230 gate-open / 1,334 blocked. The 16 reviewed `possible_book_error` records retain the relevant content/explanation warning and closed practice gate while their printed keys remain verified. Rights permission remains separate from content verification.
+
+V3 identity: `aspect-varsity-solution-master-qb-science-2026@3`; 14,564 questions, 58,917 options, 744 units, 30 parts; 2,347,198 bytes; SHA-256 `80ba08aa3653058abc75caf8a968f2c58142c82dd07e9901bb55144ffc8728e5`. It is retained in the external package workspace; v1/v2 are not overwritten.
+
+The package download runtime now uses the SDK 57.0.7-aware resumable state machine. It persists to app-private document storage, checkpoints on app background through one module-level AppState listener, and verifies SHA-256 before preview. Android can recover from a validated on-disk offset; iOS requires real saved native resume data and otherwise restarts. Host tests are not physical-device QA.
+
+The original 499 ASPECT image crops remain paused and excluded. No APK/EAS build is part of this phase. The next phase is independent original app-native visual/asset work, followed by APK build and device verification.
+
+
+## Historical checkpoint (superseded by current project context above) — Library packages and ASPECT answer-status reconciliation
 
 The Library now has source-level package-management integration on branch `feat/ju-final-import-readiness-2026-11-29`: schema v17, ZIP preview/install/update/remove/offline reinstall, local archive management, catalogue sync, install/manage routes and module-level job state. The current Master QB offer is discoverable through bundled catalogue metadata and uses local ZIP import. The 499 original source crops remain paused/excluded. See `docs/library/PACKAGE_MANAGEMENT.md`.
 

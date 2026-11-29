@@ -1,5 +1,22 @@
+## ADR-050 — Muse-derived question status and lifecycle-safe package downloads
 
-## ADR-049 — Versioned Library packages and answer-status evidence mapping (2026-11-29)
+**Status:** accepted and implemented in source; host-tested, physical-device QA pending.
+**Date:** 2026-11-29
+**Supersedes the pending work described by ADR-049.**
+
+### Status derivation
+Muse's documented review workflow is authoritative. Derive answer and content status independently from the explicit key, answer confidence, per-question flags, duplicate-key conflicts and review dispositions. Valid high/medium-confidence A–E keys are normally verified; low-confidence, missing/no-correct keys and genuine answer-critical conflicts remain exceptions. The narrowly reviewed 16 `possible_book_error` records keep verified keys while the relevant content/explanation exception remains visible and practice stays gated. Explanation availability/quality is a separate axis. Neither figure metadata, rights nor `practiceGate: open` changes answer verification.
+
+### Download lifecycle
+Use the SDK 57.0.7-aware `downloadResume.ts` state machine, persistent app-private document storage and a singleton AppState checkpoint. Save native pause data only after a confirmed paused state. Android may rebuild resume from the actual partial-file length with a bounded tail backoff and resource validator; iOS must use genuine opaque native resume data or safely restart. Check expected bytes and SHA-256 before preview; only a successful installation retains the archive as the offline package copy.
+
+### Current package
+ASPECT Master QB v3 is `aspect-varsity-solution-master-qb-science-2026@3`, 2,347,198 bytes, SHA-256 `80ba08aa3653058abc75caf8a968f2c58142c82dd07e9901bb55144ffc8728e5`. Current counts and exception details are in the v3 conversion report and `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`.
+
+Consequences: versioned publications can be installed without embedding their question data in the APK; incomplete/corrupt archives do not reach the installer; backgrounding checkpoints cooperatively but OS process death cannot be guaranteed. No visual crops are included. See `docs/library/PACKAGE_MANAGEMENT.md`.
+
+
+## Historical ADR-049 — initial package architecture and pending evidence mapping (superseded by ADR-050)
 
 **Status:** package-delivery architecture implemented in source; native verification and ASPECT status reconciliation pending.
 

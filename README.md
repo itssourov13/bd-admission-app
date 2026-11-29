@@ -82,7 +82,9 @@ Accuracy matters more than volume for exam preparation. The project follows a fe
 - **Provenance is preserved.** Every question keeps its source, paper, session and unit metadata.
 - **User data is protected.** Content updates never overwrite bookmarks, profile settings, practice history or issue reports.
 
-See [EXAM_RULE_RESEARCH.md](docs/EXAM_RULE_RESEARCH.md), [QUESTION_DATA_SCHEMA.md](docs/QUESTION_DATA_SCHEMA.md), [QUESTION_IMPORT_WORKFLOW.md](docs/QUESTION_IMPORT_WORKFLOW.md), and the [ASPECT answer-status reconciliation](docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md). The current Master QB package has a converter-induced all-unverified status that is being reconciled; do not interpret it as Muse's final per-question review.
+See [EXAM_RULE_RESEARCH.md](docs/EXAM_RULE_RESEARCH.md), [QUESTION_DATA_SCHEMA.md](docs/QUESTION_DATA_SCHEMA.md), [QUESTION_IMPORT_WORKFLOW.md](docs/QUESTION_IMPORT_WORKFLOW.md), and the [ASPECT answer-status reconciliation](docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md).
+
+**ASPECT Master QB (v3):** Muse-based mapping currently identifies 14,165 verified answers and 399 evidence-backed answer exceptions; content status and practice gating are independent (13,230 gate-open / 1,334 blocked). The v3 package is acquired separately through the Library package catalogue/local ZIP workflow, not bundled into the question seed. Its download path uses a resumable, checksum-gated lifecycle. The 499 original source image crops remain paused and excluded; no question is practice-ready solely because its gate is open.
 
 ## Android preview releases
 

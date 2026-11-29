@@ -1,3 +1,51 @@
+## Resolution addendum — Muse status mapping and package v3 (2026-11-29)
+
+The investigation above recorded the original converter defect. It has now been corrected and independently exercised by the status-mapping tests. The dataset-level Muse method statement is treated as authoritative, and the mapping uses the source key, confidence, flags, conflicts and a narrowly evidence-backed review table. The source JSONL was not rewritten and no answer key, option order or stem was changed.
+
+### Final status totals
+
+| Axis | Verified / present | Exception / absent |
+|---|---:|---:|
+| Answer verification | 14,165 verified | 399 unverified exceptions |
+| Content verification | 14,104 verified | 460 unverified exceptions |
+| Explanation verification | 10,418 verified | 223 unverified; 3,923 absent |
+| Practice gate | 13,230 open | 1,334 blocked |
+
+The source totals are 14,564 questions, 14,366 explicit A–E keys, 124 `none` dispositions and 74 missing keys. Answer confidence remains high 14,464 / medium 54 / low 46. All 46 low-confidence records have no key; therefore low confidence is not being used to demote otherwise valid keyed high/medium records.
+
+### Answer exception reasons (overlapping)
+
+- `badge_explanation_mismatch`: 118
+- `no_correct_option`: 124
+- `no_key`: 74
+- `low_answer_confidence`: 46
+- `multiple_badges`: 43
+- `possible_book_error`: 32
+- `conflicting_key`: 24
+- `possible_badge_error`: 21
+- `answer_unreadable`: 17
+- `multiple_correct_options`: 13
+- `explanation_result_conflicts_key`: 13
+- `badge_obscured`: 7
+- `answer_ambiguous`: 2
+
+The reason counts overlap and must not be summed to obtain the 399 unique exception records.
+
+### `possible_book_error` editorial review
+
+All 39 records for which `possible_book_error` was the sole answer-critical signal were individually reviewed against the printed question and explanation. Sixteen have a key that is correct for the question as printed; their issue was scoped to stem/options (9) or explanation (7), so answer status remains verified while the appropriate content/explanation flag and closed gate remain. The other 23 sole-signal records remain answer exceptions. Other records with an additional answer-critical signal are not rescued by this review. The exact reviewed IDs, evidence strings and scopes live in `scripts/aspect-master-qb-rules.json`; `scripts/tests/master-qb-status.test.mjs` validates those entries against the source.
+
+### Package v3 and importer verification
+
+- Package ID: `aspect-varsity-solution-master-qb-science-2026@3`
+- ZIP bytes: 2,347,198
+- SHA-256: `80ba08aa3653058abc75caf8a968f2c58142c82dd07e9901bb55144ffc8728e5`
+- Two independently generated archives are byte-identical. v1/v2 are preserved; the bundled catalogue and real-package test fixtures target v3.
+- Real v3 package-to-SQLite round trip passed, preserving 14,564 questions, 58,917 options, provenance, rights and the expected status/gate totals. The real app `ELIGIBLE_SQL` returns 13,230 and no answer/content exception enters the scored pool.
+- Visual-dependent set: 534 records; all 534 retain a visual-pending practice gate; 519 have verified answers and 514 have verified content. The absence of assets does not downgrade answer status.
+
+The package-status tests and the downloader lifecycle tests are host-side checks, not native-device verification. The full final release-gate result is recorded in `docs/CURRENT_STATE.md` and `docs/HANDOFF.md`. The 499 original visual crops remain paused/excluded.
+
 # ASPECT Master QB — answer-status reconciliation and converter defect
 
 **Date:** 2026-11-29
@@ -122,7 +170,7 @@ The app's `ELIGIBLE_SQL` requires all of:
 
 Since the current package hard-coded both verification fields to `unverified`, none of its questions enter the verified scored pool, even if the gate is open. This is a consequence of the converter's blanket assignment, not proof that Muse did not review answers.
 
-## Required correction before a new package is published
+## Required correction before publication (historical; completed by the resolution addendum above)
 
 1. Create a deterministic, reviewable per-question status mapping using the Muse extraction method statement, `confidence.answer`, explicit key disposition, answer-related flags, repeated-stem/conflicting-key groups and independent audit ID lists.
 2. Separate **answer verification** from **content/text verification**. Do not derive one status from the other.

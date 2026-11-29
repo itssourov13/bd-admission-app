@@ -1,5 +1,34 @@
+## 2026-11-29 — Verified checkpoint: ASPECT Master QB v3 + resumable package downloads
 
-## 2026-11-29 — Library package integration + ASPECT answer-status correction
+**Current state:** branch `feat/ju-final-import-readiness-2026-11-29`; previous documentation baseline `a52dd16`. The implementation/package work is committed locally as `023a8c7`; this separate documentation closeout records the completed host verification and handoff. No push.
+
+### ASPECT Master QB
+- Muse's review workflow remains the source of truth. The converter now maps each record independently; valid high/medium-confidence A–E keys are normally verified, with only documented answer-critical exceptions kept unverified. Answer, content, explanation, confidence, practice gate, visuals and distribution rights remain separate.
+- Final v3 report: **14,165 answer verified / 399 answer exceptions**; **14,104 content verified / 460 content exceptions**; explanation metadata 10,418 verified / 223 unverified / 3,923 absent; 13,230 practice-gate open / 1,334 blocked.
+- Exception reasons overlap. See the v3 conversion report and the answer-status reconciliation audit for exact counts and the 16-record `possible_book_error` review disposition.
+- v3 package ID: `aspect-varsity-solution-master-qb-science-2026@3`; 14,564 questions / 58,917 options / 744 units / 30 parts; ZIP 2,347,198 bytes; SHA-256 `80ba08aa3653058abc75caf8a968f2c58142c82dd07e9901bb55144ffc8728e5`.
+- Permanent artifacts: `/home/kali/gpt-workspace/bd-admission-app-data/aspect-master-qb-2026/dist/aspect-master-qb-2026.v3.zip` and `package-v3/aspect-master-qb-2026/`. v1 and v2 archives remain intact. The bundled catalogue points at v3.
+- The real v3 package-to-SQLite round-trip passed. `ELIGIBLE_SQL` yields exactly 13,230 eligible rows and excludes all answer/content exceptions. Visual-dependent records retain their answer status and remain gated pending assets.
+- The original 499 extracted image crops remain paused and excluded; no image processing or APK build was performed.
+
+### Download resume
+- The old error handler in the former downloader has been removed from the active path. `packageRuntime.ts` now uses `downloadResume.ts`, wired through the module-level package-job runtime.
+- Partial archives and two-slot resume metadata are stored under app-private `Paths.document/package-downloads`, not cache. Resume records are written to a temporary slot, promoted by same-directory move and read back before treated as durable.
+- The app-level `AppState` listener is registered once by the singleton job runtime. Leaving the foreground checkpoints active transfers; screen unmount does not own/stop them.
+- SDK 57.0.7 semantics: `savable()` is called only after the task is paused. Android can recover interrupted downloads using the real on-disk length with a bounded tail backoff and `If-Range` when a strong ETag/Last-Modified is available; HTTP 416 gets one restart, and the installed native implementation rewrites from byte zero if a server ignores Range with HTTP 200. iOS resumes only from genuine saved opaque native pause data; after network/process loss without it, it restarts from zero.
+- Final archive bytes/size are checked, and the package job verifies the catalogue SHA-256 before preview. Successfully verified temporary downloads are removed; the package manager retains the durable offline ZIP after install.
+- Host regression tests: download-resume 16/16 pass; Muse mapping 41/41 pass. These do not replace physical Android/iOS QA. OS process termination can occur before JavaScript receives an AppState event; no guarantee is claimed that every kill is checkpointed.
+- Compatibility note: `npx expo install --check` exits non-zero because eight already-declared Expo patch versions are behind the versions expected by the locally installed SDK metadata (Metro runtime, Expo core/asset/constants/router/sharing/splash-screen/SQLite). These unrelated dependencies were not upgraded in this scoped task to avoid broad SDK/native changes.
+
+### Final host verification and release boundary
+- Full `pnpm test`: **446 total / 445 passed / 0 failed / 1 skipped**. The skipped case requires the optional external RU-V ASPECT staging workspace.
+- Passed: `pnpm typecheck`; `pnpm lint` (0 errors, 0 warnings after the two new adapter warnings were removed); `pnpm packs:validate` (182 packs / 15,295 questions / 0 errors / 709 existing warnings); `pnpm content:build` and `pnpm content:check` (183 packs / 17,123 questions / 42.12 MiB seed); `pnpm question-assets:check` (67 assets / 68 refs, all resolved); real v3 package lifecycle (12/12); Muse status mapping (41/41); download-resume (16/16); Markdown links (72 files / 0 broken local links); `git diff --check`.
+- `npx expo install --check` remains non-zero because eight existing Expo patch dependencies are behind the locally installed SDK metadata. They were intentionally not upgraded in this scoped work; see the compatibility note above.
+- Implementation commit: `023a8c7` (`feat(library): finalize ASPECT v3 and resumable packages`). Documentation is committed separately. No push.
+- No EAS/APK build or physical-device resume test in this phase. The next project phase is original app-native ASPECT visual/asset work; APK build follows that phase.
+
+
+## Historical checkpoint (superseded by the latest verified state above) — Library package integration + ASPECT answer-status correction
 
 **Current source checkpoint:** branch `feat/ju-final-import-readiness-2026-11-29`, baseline HEAD `9098d45`. Package-management integration is in the worktree but is not committed. No push, EAS build or Android QA has been performed for it.
 

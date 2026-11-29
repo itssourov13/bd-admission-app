@@ -1,5 +1,30 @@
+## Handoff — ASPECT v3 and package download-resume completion (2026-11-29)
 
-## Next handoff — answer-status correction + package integration verification (2026-11-29)
+**Repo:** `/home/kali/gpt-workspace/bd-admission-app`
+**Branch:** `feat/ju-final-import-readiness-2026-11-29`
+**Node/pnpm:** 22.23.1 / 11.10.0
+**Previous documentation commit:** `a52dd16`
+
+Read first:
+1. `docs/CURRENT_STATE.md`
+2. `docs/TASK_STATE.md`
+3. `docs/library/PACKAGE_MANAGEMENT.md`
+4. `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`
+
+Current changes are intentionally local. Preserve all pre-existing package UI/schema/service work. No push.
+
+**ASPECT v3:** package `aspect-varsity-solution-master-qb-science-2026@3`, 2,347,198 bytes, SHA-256 `80ba08aa3653058abc75caf8a968f2c58142c82dd07e9901bb55144ffc8728e5`. Permanent ZIP under the external data workspace `dist/aspect-master-qb-2026.v3.zip`; extracted package `package-v3/aspect-master-qb-2026/`. Catalogue and tests point to v3; v1 and v2 remain preserved.
+
+**Muse mapping:** 14,165 answer verified / 399 exceptions; 14,104 content verified / 460 exceptions; 13,230 gate open / 1,334 blocked. Explanation: 10,418 verified / 223 unverified / 3,923 absent. Muse review method is authoritative. Keep answer/content/explanation/confidence/practice gate/rights independent. Visual presence never downgrades answer verification.
+
+**Resume implementation:** `downloadResume.ts` is integrated; document-private files, two-slot resume-record persistence, singleton AppState checkpoint, Android resume by on-disk offset with backoff/If-Range, iOS genuine native pause state only. SDK 57.0.7 `savable()` is called only while paused. Final SHA-256 gates package preview. Physical device QA is still outstanding.
+
+**Final host verification:** full suite 446 total / 445 passed / 0 failed / 1 skipped; typecheck/lint pass; pack validation 182 / 15,295 / 0 errors; content build/check 183 / 17,123 / 42.12 MiB; asset check 67 files / 68 refs; real v3 package lifecycle 12/12; Muse mapping 41/41; download resume 16/16; Markdown links 72 / 0 broken; `git diff --check` clean. `npx expo install --check` identifies eight pre-existing Expo patch-version mismatches; no SDK-wide upgrade was made.
+
+Implementation commit: `023a8c7`. Documentation is committed separately. No push. The 499 extracted visual crops remain paused/excluded. No APK was built. Next phase is original app-native visual/asset work; APK build only after that.
+
+
+## Historical handoff checkpoint (superseded by the latest handoff above) — answer-status correction + package integration verification (2026-11-29)
 
 **Read first:** `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`, then `docs/library/PACKAGE_MANAGEMENT.md`, `docs/library/BOOK_PACKAGE_FORMAT.md`, `docs/TASK_STATE.md`.
 

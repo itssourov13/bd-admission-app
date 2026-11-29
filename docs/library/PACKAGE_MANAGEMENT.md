@@ -1,115 +1,146 @@
 # Library package management
 
-**Status:** source implementation and host regression tests present; Android/native verification pending.
+**Status:** implemented in source; host regression-tested. Physical Android/iOS QA remains pending.
 **Last reviewed:** 2026-11-29
 **Branch:** `feat/ju-final-import-readiness-2026-11-29`
-**Baseline HEAD:** `9098d45` (the integration at this checkpoint is uncommitted).
+**Previous docs commit:** `a52dd16`
 
-This document describes the implemented package-delivery layer. It does not claim that a native Android build or physical-device workflow has been verified.
+This document describes the source implementation and its actual verification boundary. It does not claim that a native Android build or physical-device download-resume workflow has been tested.
 
 ## Product model
 
-The Library supports two distinct publication paths:
+The Library supports two publication paths:
 
-1. **Bundled books** ship in the SQLite seed and cannot be removed through package management.
-2. **Acquirable books** are listed by catalogue metadata. Their question content is not in the seed until the student installs a package.
+1. **Bundled books** are shipped in the SQLite seed and cannot be removed through package management.
+2. **Acquirable books** are listed by catalogue metadata. Question content is absent from the seed until the student chooses a local ZIP or a configured HTTPS download, sees the package preview and explicitly confirms installation.
 
-The historical RU-V ASPECT LibraryPack remains separate. ASPECT Master QB is a full book/question-bank publication, not a folder of historical RU-V exam sets.
+Historical RU-V ASPECT LibraryPacks remain separate from ASPECT Master QB. Master QB is a full book/question-bank publication, not a folder of historic RU-V exam sets.
 
 ## Main code map
 
 | Responsibility | Implementation |
 |---|---|
 | Schema v17 | `src/db/schema.ts` |
-| Package format 2 install | `src/services/bookPackage.ts` |
+| Package format 2 installer | `src/services/bookPackage.ts` |
 | ZIP read/limits | `src/services/packageArchive.ts` |
 | Preview/install/update/remove/reinstall/storage/history | `src/services/packageManager.ts` |
 | Catalogue validation/sync/offer resolution | `src/services/bookCatalogue.ts` |
 | Optional remote catalogue refresh | `src/services/catalogueRefresh.ts`, `src/config/catalogue.ts` |
-| Expo device adapters | `src/services/packageRuntime.ts` |
+| Device archive store, picker, hash/inflate and downloader adapters | `src/services/packageRuntime.ts` |
+| Resume state machine | `src/services/downloadResume.ts` |
 | Single-flight job state | `src/services/packageJobs.ts`, `src/services/packageJobsRuntime.ts` |
 | React subscription | `src/hooks/usePackageJob.ts` |
 | DB package queries | `src/repositories/packages.ts` |
 | Install/preview flow | `app/library/install/[id].tsx` |
-| Storage and package management | `app/library/packages.tsx` |
+| Storage/package management | `app/library/packages.tsx` |
 | Book-page install/update panel | `src/components/library/BookPackagePanel.tsx` |
 | Library acquire shelf | `app/library/index.tsx` |
 
 ## Package format and integrity
 
-Format 2 contains `manifest.json`, `book.json`, `units.json` and `questions/part-NNNN.json`.
+Format 2 contains `manifest.json`, `book.json`, `units.json` and `questions/part-NNNN.json`. Manifest entries include byte lengths and SHA-256 hashes. The app validates package identity, format/DB compatibility, paths, rights metadata, payload hashes and counts before transactional import.
 
-The manifest declares package/book IDs, content version, minimum DB version, counts, rights metadata and a SHA-256 checksum for each payload file. The ZIP reader accepts supported stored/deflate entries within explicit archive limits. The app verifies the expected whole-archive hash for catalogue downloads, verifies every manifest-listed file hash, validates package structure and counts, and only then calls the existing transactional `installLibraryPack` importer.
+For a catalogue download, the whole archive must also match the catalogue's expected byte length and SHA-256 before preview. Package job code verifies the returned bytes; it never opens a partial or checksum-mismatched file. A successful temporary download is removed after checksum verification; after the student confirms installation, the package manager stores the archive in its durable offline package store.
 
-The rights fields (`licenseStatus`, `distributable`, `reviewedOn`, `reference`) concern distribution permission only. They do not set answer or content verification status. See `BOOK_PACKAGE_FORMAT.md` and the answer-status reconciliation audit.
+Rights metadata (`licenseStatus`, `distributable`, `reviewedOn`, `reference`) describes distribution permission only. It does not set answer or content verification.
 
 ## Catalogue lifecycle
 
-On startup, after schema migration and bundled question-content sync, `DbProvider` applies `BUNDLED_CATALOGUE`. This is metadata-only: it creates a `catalogue_only` book row where needed and does not import questions.
+After schema migration and bundled content sync, `DbProvider` applies `BUNDLED_CATALOGUE`. Sync is metadata-only: it creates/updates a `catalogue_only` entry without importing question rows.
 
-A catalogue entry can include an HTTPS `downloadUrl`, archive byte length and expected SHA-256. The current bundled ASPECT Master QB entry intentionally has `downloadUrl: null`; students acquire it by choosing the ZIP from local storage. No server URL is invented or configured by default.
+A catalogue entry includes package ID/version, byte length and expected SHA-256, and may include an HTTPS `downloadUrl`. The ASPECT Master QB v3 entry intentionally has `downloadUrl: null`; current acquisition uses a local ZIP selected through the system file picker. No remote URL is invented.
 
-An optional remote JSON catalogue can be enabled at build time with `EXPO_PUBLIC_CATALOGUE_URL`. It must be HTTPS and pass catalogue format/entry checks. A failed refresh does not block startup or partially apply an index.
+An optional remote JSON catalogue can be enabled with `EXPO_PUBLIC_CATALOGUE_URL`. It must be HTTPS and pass format/entry validation. Failed refreshes do not block startup or partially apply an index.
 
 ## Student workflows
 
-- **Acquire:** choose a local ZIP (or download when a valid catalogue URL exists) → inspect book title/publisher/version/counts/rights/hash → explicitly confirm installation.
+- **Acquire:** select a local ZIP (or download when a trusted HTTPS catalogue URL exists) → inspect title/publisher/version/counts/rights/hash → confirm installation.
 - **Update:** a newer content version can replace installed content after preview. Downgrades are refused.
-- **Offline reinstall:** if the ZIP was retained in app-private `document/packages`, a removed book can be restored without a network connection.
-- **Remove content:** purge a removable installed book's content and search index while retaining the stored ZIP by default.
-- **Remove both:** purge content and delete the retained ZIP.
-- **Delete ZIP only:** preserve an already-installed book and remove its offline archive.
-- **History/storage:** show installed book and package counts, archive storage and recent package events.
+- **Offline reinstall:** if the package archive was retained, a removed book can be restored without network access.
+- **Remove content:** purge a removable book's content/search index while retaining its archive by default.
+- **Remove both:** purge content and delete the retained archive.
+- **Delete ZIP only:** preserve an installed book while deleting the offline archive.
+- **History/storage:** show package storage and recent package events.
 
-The module-level package job is single-flight and is not owned by a screen component. Leaving the install screen does not destroy its job state. Cooperative cancellation is offered while acquiring and during pre-transaction archive read/verification; once the DB installation transaction starts, the UI no longer offers cancellation.
+The module-level package job is single-flight and not owned by a React screen. Screen navigation/unmount does not terminate a download or install job. Cooperative cancellation is supported while acquiring and during pre-transaction archive read/verification; once the database transaction starts, the UI no longer offers cancellation.
 
-Learner-owned state is not part of package deletion. The purge logic keeps question rows referenced by learner tables, removes unreferenced content rows, retains reading progress (which intentionally has no content FK), and never deletes unrelated university question packs. Bundled books are not removable.
+Learner-owned state is not part of package deletion. Purge logic retains question rows referenced by learner tables, reading progress and other learner state; it never deletes unrelated publishers' question packs. Bundled books are not removable.
 
 ## Schema v17
 
-Migration v17 adds three additive tables:
+Migration v17 adds:
 
-- `book_packages`: local archive metadata and checksum, keyed by package ID.
-- `package_events`: append-only package operation history.
+- `book_packages`: local archive metadata/checksum, keyed by package ID.
+- `package_events`: package operation history.
 - `catalogue_entries`: bundled/remote catalogue metadata.
 
-These tables deliberately have no foreign keys to question content or learner data. The migration test starts with an existing v16 database containing content and learner data, runs v16→v17, checks idempotency and SQLite integrity, and confirms that existing records remain.
+These tables intentionally have no foreign keys to question content or learner data. Migration tests start with a v16 DB containing content and learner data, run v16→v17, check idempotency/SQLite integrity and verify existing records remain.
 
-## ASPECT Master QB current package
+## Download resume lifecycle (Expo SDK 57.0.7)
+
+### Durable storage
+
+Partial archives and resume records are stored under app-private `Paths.document/package-downloads`, not `Paths.cache`. The stable filename is derived from the expected archive checksum key. The resume record binds the package key, URL, expected size, expected SHA-256, actual file offset, validator, platform, phase and optional native pause state.
+
+Resume metadata uses two slots: a temporary file is written and read back, then promoted to the main slot by same-directory move with overwrite. Startup reads both valid slots and prefers the newer record. A failed write is never reported as a durable resumable state. If metadata/partial bytes are missing, invalid or mismatched, recovery safely restarts.
+
+### Task semantics
+
+- Expo SDK 57.0.7 `DownloadTask.savable()` is valid only in state `paused`. The implementation waits for `pauseAsync()` and calls `savable()` only after the task is confirmed paused. An errored task is never saved.
+- A singleton React Native AppState listener is installed from `packageJobsRuntime.ts`. When the app leaves `active`, it requests a checkpoint and awaits the transfer job's pause/record completion. Repeated lifecycle events share the in-flight pause. Navigation away from a screen has no effect on the module-level job.
+- Explicit cancellation pauses and preserves a recoverable partial where the platform provides a safe resume point.
+- A network failure is not a paused task. No invalid call to `savable()` occurs from the error path.
+
+### Platform-specific recovery
+
+**Android**
+- The installed SDK native implementation obtains resume offset from the actual destination file length, not a JS progress counter.
+- Recovery after process/network interruption uses the real on-disk size and backs off a bounded tail to avoid resuming beyond flushed bytes.
+- It sends `Range: bytes=<offset>-` through the native resume API and adds `If-Range` with a strong ETag or Last-Modified validator when available.
+- HTTP 206 continues from the requested offset. If the server ignores Range with HTTP 200, the installed native implementation rewrites from byte zero rather than appending the full response. HTTP 416 or invalid resume data allows one restart from zero, never an unbounded loop.
+- Without validators, resource identity is not guaranteed during transfer; final expected length and SHA-256 prevent wrong data from reaching preview/install.
+
+**iOS**
+- The partial data belongs to the native URL-session task; the destination file does not exist until completion.
+- Resume is supported only from genuine `DownloadPauseState` opaque native `resumeData` captured after a successful pause and persisted.
+- The implementation never synthesises iOS resume data from a file offset. After a network error or process restart without a valid saved native pause state, it starts a fresh download.
+
+**Process lifecycle boundary**
+- JavaScript may be terminated before it receives an AppState background event. Startup recovery can only use the partial bytes and metadata that actually survived. It does not promise that every OS process kill is checkpointed and does not claim OS-managed background transfer execution.
+- These platform semantics are derived from the installed `expo-file-system@57.0.7` source. Host fake-task tests do not replace physical device QA.
+
+## ASPECT Master QB v3 package
 
 | Property | Value |
 |---|---:|
 | Book ID | `aspect-varsity-solution-master-qb-science-2026` |
-| Package ID | `aspect-varsity-solution-master-qb-science-2026@1` |
-| Package format / content version | 2 / 1 |
+| Package ID | `aspect-varsity-solution-master-qb-science-2026@3` |
+| Package format / content version | 2 / 3 |
 | Questions / options | 14,564 / 58,917 |
 | Units / question parts | 744 / 30 |
-| ZIP bytes | 2,321,229 |
-| SHA-256 | `56a0165712f9dae0e4aefa247fc7d780238223a70ca9cbe108a8459f27604be1` |
-| Rights metadata | `licensed`, `distributable: true`, reviewed 2026-11-29 |
-| Download URL | none; local ZIP import |
-| Original 499 extracted image crops | excluded; remain paused |
+| ZIP bytes | 2,347,198 |
+| SHA-256 | `80ba08aa3653058abc75caf8a968f2c58142c82dd07e9901bb55144ffc8728e5` |
+| Answer verified / exceptions | 14,165 / 399 |
+| Content verified / exceptions | 14,104 / 460 |
+| Practice gate open / blocked | 13,230 / 1,334 |
+| Rights metadata | `licensed`, `distributable: true`, owner-attested 2026-11-29 |
+| Download URL | none; current route is local ZIP import |
 
-The package is text/structured data and contains no PNG, JPEG, WebP or SVG assets. The 499 source crops are not processed or shipped. Visual-dependent questions retain provenance and are blocked from practice pending original app-native visual work.
+The source JSONL contains 14,366 A–E keys, 124 `none` dispositions and 74 missing keys. Muse answer confidence is high 14,464 / medium 54 / low 46. Exception reason counts overlap; refer to the conversion report and answer-status audit. Explanation metadata (10,418 verified / 223 unverified / 3,923 absent) is independent of answer verification.
 
-**Important answer-status correction:** the current package's all-unverified status is a converter-level hard-code, not Muse's per-question review output. Muse's source README records triple-checking of circled answer badges against the book explanation and option text. The JSONL has answer confidence and flags but no per-question verification-status field; the converter hard-coded `unverified` for every question. Do not treat either `practiceGate: open` or the current all-unverified count as a definitive Muse verification outcome. A corrected status mapping and regenerated package remain outstanding.
+The package includes no PNG, JPEG, WebP or SVG assets. The 499 extracted source crops remain paused and excluded. The 534 visual-dependent records are practice-gated where a required visual is pending; this does not downgrade their answer status. Original app-native/vector visual work is a separate next phase.
 
-## Known limitations and verification boundary
+## Host-side verification boundary
 
-1. Expo SDK 57.0.7 `DownloadTask.savable()` works only when the task is paused. The explicit Cancel path requests `pauseAsync()` before persisting the snapshot. The current catch path also attempts to persist after network errors, but an errored task cannot be saved; reliable retry after connection loss or process death is not established. This needs a corrected lifecycle and device test before claiming robust resumable downloads.
-2. Picker access, `fflate` under Hermes, Expo Crypto, Expo FileSystem native byte I/O, actual download pause/resume and file persistence have not been exercised on a physical Android device.
-3. No EAS build or APK inspection has been run for this uncommitted integration.
-4. The book reader currently displays generic source-flagged/blocked notes. A dedicated explicit “visual/diagram not yet available” notice for visual-dependent questions is still needed.
-5. The package's current 14,564 unverified answer/content values were hard-coded by the converter. They are not a confirmed Muse verdict; see the reconciliation audit.
+The current focused host results include 41/41 Muse mapping tests, 16/16 download-resume state-machine tests, package-job tests and the real v3 package-to-SQLite round trip. The final complete gate summary is maintained in `docs/CURRENT_STATE.md`.
 
-## Host-side checks at this checkpoint
+`npx expo install --check` currently exits non-zero because eight pre-existing Expo patch versions are behind the locally installed SDK metadata (including Expo core, Router and SQLite). They were not upgraded in this scoped task to avoid unrelated SDK/native dependency changes.
 
-On Node 22.23.1 / pnpm 11.10.0:
+Still requires native build/device QA:
+1. Android and iOS actual pause/resume behavior and document-storage persistence across process recreation.
+2. Android/iOS Files picker and filesystem permissions.
+3. Hermes runtime compatibility for the Expo File API and digest adapter.
+4. Physical device disk pressure, network interruptions, backgrounding and relaunch tests.
+5. Reader display for visual-pending questions.
 
-- `pnpm typecheck`: pass.
-- `pnpm lint`: pass.
-- `pnpm content:check`: pass (183 packs, 17,123 questions, 42.12 MiB seed; schema v17).
-- Focused package/catalogue/startup regression set: **38/38 pass**, including real Master QB ZIP lifecycle, v16→v17 migration, package-job cancellation and startup catalogue sync.
-- `git diff --check`: pass.
-
-These are host-side checks only, not Android QA.
+No APK/EAS build is included in the current work. Next phase is original app-native asset creation; build the APK after that phase.

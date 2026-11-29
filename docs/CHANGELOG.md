@@ -1,5 +1,14 @@
+## 2026-11-29 — ASPECT Master QB v3 status reconciliation and resumable downloads
 
-## 2026-11-29 — Library package-management integration checkpoint
+- Replaced the converter's blanket `unverified` assignment with deterministic Muse-evidence mapping. Answer verification, content verification, explanation state, confidence, practice gate, visual dependency and rights remain independent. Final report: 14,165 answer verified / 399 exceptions; 14,104 content verified / 460 exceptions; 13,230 practice-gate open / 1,334 blocked. A reason may apply to multiple records.
+- Added evidence-scoped review for 16 `possible_book_error` records whose printed answer key is correct for the question as printed; the issue remains on the content or explanation axis and continues to block practice.
+- Generated deterministic ASPECT package v3 and updated the bundled catalogue plus real-package test fixtures. v1/v2 archives remain preserved. V3: 2,347,198 bytes; SHA-256 `80ba08aa3653058abc75caf8a968f2c58142c82dd07e9901bb55144ffc8728e5`.
+- Integrated the new SDK 57.0.7-aware resumable downloader into the actual package runtime/job path. Partial files and atomic two-slot state records use app-private document storage; AppState background transitions checkpoint the singleton job; native pause snapshots are only saved after pause; Android and iOS recovery follow their actual native semantics.
+- Added 16 download-resume regression tests and additional package-job cleanup assertion. Real v3 package importer round-trip passed. Final full suite: 446 total / 445 passed / 0 failed / 1 skipped; TypeScript/lint, pack/content build checks, asset integrity, documentation links and diff hygiene passed. `npx expo install --check` reports eight existing Expo patch mismatches; no broad SDK update was included. Physical Android/iOS QA remains outstanding.
+- 499 original ASPECT image crops remain paused/excluded. No APK/EAS build or push.
+
+
+## Historical checkpoint (superseded by the v3/resume update above) — Library package-management integration
 
 - Added app-side package lifecycle in source: local ZIP acquire/preview/install, update/downgrade guard, app-private archive retention, offline reinstall, remove-content/remove-both/delete-ZIP operations, storage/history, and a module-level single-flight job.
 - Added schema v17 package/catalogue/history tables, bundled catalogue startup sync and optional HTTPS remote catalogue support. Current ASPECT Master QB offer uses local ZIP import (`downloadUrl: null`).
@@ -15,7 +24,7 @@
 - Measured: the 24.3 MB Master QB package JSON becomes a **2.32 MB ZIP** (sha256 56a01657…604be1); installing that ZIP into a fresh database inserts 14,564 questions / 744 units, verifies 32 files, 0 errors, ~3.0 s on desktop Node (NOT an Android measurement). The bundled seed `assets/content/content_seed.db` is currently 44.1 MB, which supports delivering this book as a download rather than bundling it.
 - Not yet done: app-side inflater dependency choice (fflate suggested), local package storage/download-resume, catalogue provider, management screens, Android measurements.
 
-## 2026-11-29 (later) — Master QB owner-confirmed rights, template pool fix, honest LIKE-fallback test
+## Historical checkpoint — Master QB owner-confirmed rights and template pool fix (superseded by v3 update above)
 - **Owner-confirmed permission recorded.** `scripts/build-book-package.mjs` now emits `licenseStatus: licensed`, manifest `rights.distributable: true`, `rightsReviewedOn: 2026-11-29`, `licenseNote` and `rightsReference` (attestation only; no written permission document in the repo; no rights holder invented because the source names none). Package regenerated from the same source/rules: `questions/*` and `units.json` are byte-identical, only `book.json` and `manifest.json` changed; the pre-change package is backed up in the external workspace (`backups/package-v2-pre-rights-2026-11-29`).
 - Rights are NOT verification: book and all 14,564 questions remain `unverified`; `practice_gate=open` is still provisional.
 - `BookPackageManifest.rights` added; `installBookPackage` refuses a manifest whose rights disagree with `book.json` or claim `distributable` for an unlicensed book.
