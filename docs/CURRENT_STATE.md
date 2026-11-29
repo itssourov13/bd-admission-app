@@ -1,3 +1,19 @@
+
+## 2026-11-29 — Library package integration + ASPECT answer-status correction
+
+**Current source checkpoint:** branch `feat/ju-final-import-readiness-2026-11-29`, baseline HEAD `9098d45`. Package-management integration is in the worktree but is not committed. No push, EAS build or Android QA has been performed for it.
+
+- Implemented in source: schema v17 (`book_packages`, `package_events`, `catalogue_entries`), package manager and Expo device adapters, module-level single-flight job, startup bundled catalogue sync, optional remote catalogue configuration, local ZIP picker, preview/install/progress UI, Library acquire shelf, book-page panel, package storage/history and bilingual strings.
+- ASPECT Master QB metadata is discoverable in the Library catalogue. Current bundle advertises 14,564 questions / 744 units / 2.32 MB archive. Content is acquired by local ZIP import; no remote download URL is configured.
+- Package ZIP: `/home/kali/gpt-workspace/bd-admission-app-data/aspect-master-qb-2026/dist/aspect-master-qb-2026.v1.zip`; 2,321,229 bytes; SHA-256 `56a0165712f9dae0e4aefa247fc7d780238223a70ca9cbe108a8459f27604be1`. It contains 14,564 questions / 58,917 options / 744 units / 30 parts, no media files. The 499 supplied extracted PNG crops remain paused/excluded.
+- Schema v17 seed rebuilt: `pnpm content:check` reports 183 packs / 17,123 questions / 42.12 MiB and is current.
+- Host verification: `pnpm typecheck`, `pnpm lint`, `pnpm content:check`, `git diff --check`; focused regression set **38/38 pass**, including real-package lifecycle and v16→v17 migration.
+- **Important answer-state correction:** current package `unverified` answer and content values were hard-coded in `scripts/build-book-package.mjs`; they are not Muse's actual per-question review output. Muse's source README says the answer badges were triple-checked against explanation and option text. Raw JSONL has `confidence.answer` (14,464 high / 54 medium / 46 low), flags, 14,366 A–E keys, 124 `none` and 74 missing keys, but no explicit per-question verification-status field. The previous blanket “all Muse answers unverified” claim was wrong. See `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`. Do not mass-promote; reconcile statuses per question and rebuild package.
+- Not verified: Android picker/Files behavior, `fflate`/Expo Crypto under Hermes, File API native behavior, reliable resume after network failure/process death, APK install/visual UX, device storage and performance.
+- Remaining: correct status mapping and package ZIP; add explicit reader notice for visual-dependent questions; harden/test native download-resume error lifecycle; complete EAS/device QA.
+
+---
+
 ## Android preview v0.1.14 — built, installed and owner-checked (2026-11-29)
 
 - Release metadata: app / brand / package `0.1.14`, Android `versionCode 14`; `com.admissionbd.app`; existing Expo slug, EAS project and signing credentials retained.

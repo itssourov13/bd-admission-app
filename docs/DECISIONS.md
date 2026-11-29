@@ -1,3 +1,20 @@
+
+## ADR-049 — Versioned Library packages and answer-status evidence mapping (2026-11-29)
+
+**Status:** package-delivery architecture implemented in source; native verification and ASPECT status reconciliation pending.
+
+- Keep the existing on-device SQLite database as the offline store. Deliver additional publications as versioned Package Format 2 ZIP archives described by small catalogue entries.
+- Catalogue sync is metadata-only. The book becomes discoverable as `catalogue_only`; questions are imported only after local-file selection or an explicit configured HTTPS download, preview and student confirmation.
+- Keep package archives in app-private storage for optional offline reinstall. Updates are monotonic; downgrades are refused. Package tables/history do not FK into question or learner-owned rows. Purge preserves learner references and reading progress.
+- The bundled ASPECT Master QB catalogue entry uses local ZIP import (`downloadUrl: null`) until an actual trusted distribution URL is configured.
+- **Verification fields must be evidence-derived per question.** Rights metadata, answer confidence, source flags, answer status, content status and `practiceGate` are separate. Neither distribution permission nor `practiceGate=open` can set an answer verified.
+
+The current converter's blanket `unverified` assignment is a known defect: Muse's source README documents triple-checking answer badges, while the raw JSONL lacks explicit per-question status. The reconciliation audit specifies the evidence and next mapping work. No blanket promotion/demotion is accepted.
+
+Consequences: the Library can acquire and manage full books without bundling every question in the APK. Local package storage supports offline reading/reinstall. Native resume, performance and device QA remain release gates. See `docs/library/PACKAGE_MANAGEMENT.md` and `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`.
+
+---
+
 ## 2026-11-23 — Question artwork replacement policy
 
 - Exact graphs, circuits, logic gates and molecular structures are authored as deterministic SVG masters, then exported to compact PNGs for the current offline image index. SVG sources stay in the external visual-asset workspace; app runtime does not need SVG support.

@@ -1,3 +1,14 @@
+
+## Superseding correction — Muse answer review vs converter status (2026-11-29)
+
+The earlier blanket statement in this report that all 14,564 answer keys “remain unverified” is **not an authoritative statement of Muse's review outcome**. The Muse source archive README says the circled answer badges were triple-checked against the ASPECT Explanation and option text. The raw source JSONL contains per-question answer-confidence values and flags, but no explicit per-question verification-status field. Our package builder then hard-coded both answer and content status to `unverified` for every row (`scripts/build-book-package.mjs`, `convertQuestion()`), rather than mapping Muse's review evidence. Thus the current package's all-unverified status is conversion-induced.
+
+This does not mean all 14,564 rows can be mass-promoted: the source includes 124 `none` dispositions, 74 missing keys, 54 medium- and 46 low-answer-confidence records, answer-blocking flags, conflicts and other content/visual risks. The 14,212 E0 tier is an eligibility candidate (explicit A–E key + high answer confidence + no five answer-blocking flags), not a Muse status field. The E1/E2/E3 tiers are progressively stricter eligibility candidates. A deterministic per-question status map and package rebuild are still required.
+
+The detailed source evidence, exact field counts, hard-coded root cause and required correction are documented in `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`. That document supersedes this report's blanket-answer-status assertions. Existing answer/content statuses and package bytes were not changed in this documentation-only update.
+
+---
+
 # ASPECT Master QB 2026 — independent re-audit, FINAL (2026-11-29)
 
 > **Update 2026-11-29 (owner attestation).** The owner confirmed permission to digitise, transcribe, structure, store, bundle and distribute the ASPECT Master QB publication inside BD Admission App. The package now records `licenseStatus: licensed`, manifest `rights.distributable: true`, `rightsReviewedOn: 2026-11-29`, with the attestation in `licenseNote`/`rightsReference`. No named rights holder is recorded because the source does not identify one. This confirms **distribution rights only**: the 14,564 answer keys and the book content remain `unverified` (`practice_gate=open` is not verification), and the rights-blocker, `permission_pending` and `distributable:false` statements below are historical findings superseded by this note. The importer provenance/flag findings were addressed by the v2 package format (verified by `tests/master-qb-package.test.ts`). Open items: unverified answers, visual-dependent questions (the 499 supplied crops are PAUSED), and the unavailable source PDF.

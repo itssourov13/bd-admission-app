@@ -1,3 +1,19 @@
+
+## Latest checkpoint — package-management integration / answer-status correction (2026-11-29)
+
+This section supersedes earlier Library task lists below where they say the package manager, reader, search, test templates or catalogue are not yet implemented.
+
+- Repo branch `feat/ju-final-import-readiness-2026-11-29`, baseline HEAD `9098d45`. Claude's package integration is present as uncommitted worktree changes. Do not reset or overwrite it.
+- Done in source: package format 2 archive reader/writer; schema v17; Expo file picker/private store/hash/inflate adapters; package preview/install/update/remove/offline-reinstall services; module-level job controller; startup bundled catalogue; optional remote catalogue; Library shelf/book detail/install/manage screens; Bengali/English strings.
+- Host checks: typecheck PASS, lint PASS, content:check PASS (183 packs / 17,123 Q / 42.12 MiB), focused regression set 38/38 PASS, diff check PASS. Real Master QB ZIP is used in integration tests.
+- Master QB catalogue entry is present, but its ZIP download URL is null. Student acquisition currently uses local ZIP picker. Package ZIP is 2,321,229 bytes, SHA-256 `56a0165712f9dae0e4aefa247fc7d780238223a70ca9cbe108a8459f27604be1`; 14,564 Q / 58,917 options / 744 units / 30 parts; no media.
+- Rights attestation: `licensed` / `distributable: true` from owner confirmation 2026-11-29. Original 499 image crops remain PAUSED and excluded.
+- **Answer statuses require correction:** Muse's extraction README says answer badges were triple-checked against ASPECT Explanation and option text. The raw JSONL stores confidence and flags but has no per-question verification-status fields. `scripts/build-book-package.mjs` hard-codes both answer and content verification to `unverified` for every row. Therefore current 14,564 unverified statuses are conversion-induced and not a genuine Muse verdict. The previous blanket claim was wrong. Do not repeat it; do not mass-promote either. Follow `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md` to create a per-question mapping and regenerate the ZIP.
+- Remaining: visual-pending reader notice; reliable resume lifecycle after network error/process kill; EAS Android build, APK inspection and physical-device workflow QA; package/storage/performance verification.
+- No source question, answer, verification status, ZIP or seed was changed in this documentation update. No commit/push/build.
+
+---
+
 ## Update 2026-11-29 (later): templates UI, formula search, reconciliation done
 - Done: book test-template UI, v16 seed rebuilt, 744/736 and 1,059/1,065 reconciled (see CHANGELOG), H2SO4 search fixed (index rev 2), reader lint error fixed.
 - Remaining: original visual workflow, ZIP/local package manager + catalogue provider, APK duplicate-seed verification (needs x86-64/EAS), perf/storage measurements, on-device QA of reader/search/templates, docs sweep of README/AGENTS/PROJECT_CONTEXT/ARCHITECTURE.

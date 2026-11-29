@@ -1,3 +1,8 @@
+
+> **Verification-status correction (2026-11-29):** the current package's all-unverified answer/content fields were hard-coded by the converter and do not prove that Muse did not review answers. Muse's source README documents triple-checking answer badges against the book explanation and option text. The raw JSONL has confidence/flags but no explicit per-question status. See `ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`; do not mass-promote or mass-demote records without the per-question mapping.
+
+---
+
 # ASPECT Varsity Solution Master QB (Science) — Import Readiness Audit
 
 > **Update 2026-11-29 (owner attestation).** The owner confirmed permission to digitise, transcribe, structure, store, bundle and distribute the ASPECT Master QB publication inside BD Admission App. The package now records `licenseStatus: licensed`, manifest `rights.distributable: true`, `rightsReviewedOn: 2026-11-29`, with the attestation in `licenseNote`/`rightsReference`. No named rights holder is recorded because the source does not identify one. This confirms **distribution rights only**: the 14,564 answer keys and the book content remain `unverified` (`practice_gate=open` is not verification), and the rights-blocker, `permission_pending` and `distributable:false` statements below are historical findings superseded by this note. The importer provenance/flag findings were addressed by the v2 package format (verified by `tests/master-qb-package.test.ts`). Open items: unverified answers, visual-dependent questions (the 499 supplied crops are PAUSED), and the unavailable source PDF.

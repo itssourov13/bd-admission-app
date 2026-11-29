@@ -18,3 +18,9 @@ Status: **foundation implemented and tested; reader, book home, search and exam 
 
 ## Measured (aarch64 Kali host, node:sqlite, NOT a phone)
 Fresh migrate 18 ms; real-package install 3.9 s; repeat install 3.3 s (0 changed); Bengali `LIKE` search ~10 ms. Re-measure on device.
+
+## Package management (schema v17)
+
+The generalized delivery layer is now present: bundled/remote catalogue metadata, local ZIP picker, package preview/confirmation, transactional install/update, app-private archive retention, offline reinstall, remove-content/remove-both/delete-archive operations, storage/history UI and a module-level single-flight job. See `PACKAGE_MANAGEMENT.md` for the code map, lifecycle, schema and verification boundary.
+
+The ASPECT Master QB entry uses local ZIP import (`downloadUrl: null`). Do not confuse its rights attestation with content/answer verification. Its current all-unverified answer/content status is a converter hard-code under reconciliation; this is not a confirmed Muse verdict.

@@ -1,3 +1,14 @@
+
+## 2026-11-29 — Library package-management integration checkpoint
+
+- Added app-side package lifecycle in source: local ZIP acquire/preview/install, update/downgrade guard, app-private archive retention, offline reinstall, remove-content/remove-both/delete-ZIP operations, storage/history, and a module-level single-flight job.
+- Added schema v17 package/catalogue/history tables, bundled catalogue startup sync and optional HTTPS remote catalogue support. Current ASPECT Master QB offer uses local ZIP import (`downloadUrl: null`).
+- Verification: typecheck/lint/content:check pass; focused package/catalogue/startup/migration suite 38/38; `git diff --check` pass. Physical Android QA and EAS build are pending.
+- **Answer-status correction:** Muse's extraction README describes triple-checking answer badges against explanation and option text. The converter had hard-coded all 14,564 answer and content statuses to `unverified`, because the JSONL lacks explicit status fields. This is a conversion-induced blanket value, not Muse's actual per-question verdict. Added `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`; per-question mapping and ZIP regeneration remain pending.
+- Added `docs/library/PACKAGE_MANAGEMENT.md`. No answer key, question, extracted image crop, ZIP or seed was changed in this checkpoint.
+
+---
+
 ## 2026-11-29 (later still) — ZIP package archive reader and writer
 - `src/services/packageArchive.ts`: read-only ZIP `PackageReader` (stored/deflate, injected inflate so the app can choose a pure-JS inflater; path-safety, duplicate, entry-count, per-entry and total-size limits; no ZIP64/encryption). It plugs into the existing verify-then-install path, so manifest checksums, counts, rights checks and the single-transaction install are unchanged.
 - `scripts/zip-package.mjs`: deterministic ZIP writer (sorted entries, fixed timestamps; ships only manifest/book/units/questions, not reports/).

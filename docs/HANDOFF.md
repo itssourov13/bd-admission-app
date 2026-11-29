@@ -1,3 +1,18 @@
+
+## Next handoff — answer-status correction + package integration verification (2026-11-29)
+
+**Read first:** `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`, then `docs/library/PACKAGE_MANAGEMENT.md`, `docs/library/BOOK_PACKAGE_FORMAT.md`, `docs/TASK_STATE.md`.
+
+- Repo branch: `feat/ju-final-import-readiness-2026-11-29`; baseline HEAD `9098d45`. Package integration source is currently uncommitted. Preserve all current worktree changes; do not reset.
+- Typecheck, lint, content:check and diff check pass. Focused package/catalogue/startup/migration set passes 38/38. This is host-only verification.
+- Package-management screens and services are implemented, with schema v17. The ASPECT Master QB is discoverable by bundled metadata and acquired by choosing the local ZIP (no catalogue download URL configured).
+- **Critical data correction:** Muse's extraction README documents triple-checking answer badges against the book explanation and option text. The JSONL has per-record confidence/flags but no explicit verification status. Our converter nevertheless hard-coded both status fields to `unverified` on all 14,564 records. The previous blanket “all answers remain unverified” statement was wrong. This is not a valid per-question result. The new reconciliation audit documents evidence and counts. Next, fix the per-question status mapping, add converter tests/report counts, regenerate/re-hash the ZIP and verify real import; do not bulk-promote all records.
+- Still pending: reader's explicit visual-pending notice for visual-dependent records; download resume after network errors/process death (Expo SDK 57 `savable()` only works in paused state); EAS build and physical Android QA.
+- The 499 original source crops remain paused/excluded. Do not process or import them.
+- No data/code/ZIP/seed was changed by this documentation update. No push. Commit only verified, scoped changes; do not stage Claude's uncommitted app implementation with a docs-only commit.
+
+---
+
 ## Next handoff — templates UI / formula search checkpoint (2026-11-29)
 - Template cards, formula-aware search, v16 seed and count reconciliations are in; nothing has been run on a device. Next: original visual workflow, package/ZIP manager, APK seed check, device QA. Use Node 22.23.1 (`~/.nvm/versions/node/v22.23.1/bin`).
 

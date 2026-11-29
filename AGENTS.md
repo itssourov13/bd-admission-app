@@ -53,3 +53,10 @@ Build a polished, fully usable offline-first Bangladesh admission preparation ap
 - Run tests in focused groups where possible. The complete suite is already tested for this implementation; do not repeat it needlessly after documentation-only edits.
 - Use Node 22.23.1. Run typecheck, lint, pack validation and `git diff --check` for meaningful code/data changes.
 - Record Android/device QA honestly. A JS test or bundle check is not physical-device verification. Commit only after the final diff review; never push or deploy unless explicitly asked.
+
+## Publication answer-verification mapping
+
+- Never assign a publication-wide `answerVerificationStatus` by default merely because the source interchange format lacks that field. Inspect the source README, review ledger, confidence metadata and per-question flags first.
+- Keep **answer verification**, **content/text verification**, **confidence**, **practice gate**, and **distribution rights** distinct. A rights attestation does not verify content; a high-confidence value is not automatically a verified status; `practiceGate: open` is not verification.
+- When a source documents a review method but omits per-question status values, implement and document a deterministic per-question mapping. Preserve raw evidence and report counts by status/reason. Do not mass-mark all verified or all unverified to simplify conversion.
+- For ASPECT Master QB, see `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`. The existing converter's blanket `unverified` assignment is known to be non-authoritative and must be corrected before the book is treated as practice-ready.

@@ -53,7 +53,7 @@ Practice university and medical admission questions in Bangla or English — wit
 | **⚡ Flash Questions** | Timed, one-question-at-a-time practice with instant feedback and persistent history. |
 | **📝 Standard Exam** | Paper-specific exam patterns where a complete, sourced configuration exists; configurable marking profiles; review flags and result summaries. |
 | **🎯 Custom Practice** | Build sessions from any subject or scope without pretending to follow an official pattern. |
-| **📚 Publications & Books** | A separate library for standalone question-bank publications, kept apart from university exam rules. |
+| **📚 Publications & Books** | A separate publication library with book reading, chapter search, test templates and versioned ZIP package install/offline management. |
 | **🌐 Bilingual** | Bangla and English interface, mathematical notation and bundled question figures. |
 | **🌙 Light & dark themes** | Shared design tokens across both themes. |
 | **🚩 Issue reporting** | Report content problems on any question, edit them later in Profile, and share a privacy-bounded JSON export. |
@@ -69,7 +69,7 @@ Question content ships as versioned JSON packs under `data/question-packs/` and 
 | **Jahangirnagar University (JU)** | Consolidated JU question bank |
 | **HSTU** | Admission question bank with explanations |
 | **University of Dhaka (DU)** | Admission question bank |
-| **ASPECT Library** | RU-V printed sets as a standalone publication in Publications & Books |
+| **ASPECT Library** | RU-V historical printed sets remain a standalone publication; the separate ASPECT Master QB is a full 14,564-question book offered through the package catalogue and local ZIP import (not bundled in the question seed) |
 
 Exact per-collection paper, question, option and verification counts change as content is imported, so they are kept in [CURRENT_STATE.md](docs/CURRENT_STATE.md) and [APP_OVERVIEW.md](docs/APP_OVERVIEW.md) rather than here.
 
@@ -82,7 +82,7 @@ Accuracy matters more than volume for exam preparation. The project follows a fe
 - **Provenance is preserved.** Every question keeps its source, paper, session and unit metadata.
 - **User data is protected.** Content updates never overwrite bookmarks, profile settings, practice history or issue reports.
 
-See [EXAM_RULE_RESEARCH.md](docs/EXAM_RULE_RESEARCH.md), [QUESTION_DATA_SCHEMA.md](docs/QUESTION_DATA_SCHEMA.md) and [QUESTION_IMPORT_WORKFLOW.md](docs/QUESTION_IMPORT_WORKFLOW.md).
+See [EXAM_RULE_RESEARCH.md](docs/EXAM_RULE_RESEARCH.md), [QUESTION_DATA_SCHEMA.md](docs/QUESTION_DATA_SCHEMA.md), [QUESTION_IMPORT_WORKFLOW.md](docs/QUESTION_IMPORT_WORKFLOW.md), and the [ASPECT answer-status reconciliation](docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md). The current Master QB package has a converter-induced all-unverified status that is being reconciled; do not interpret it as Muse's final per-question review.
 
 ## Android preview releases
 
@@ -187,8 +187,8 @@ Manual device checks are recorded in [QA_CHECKLIST.md](docs/QA_CHECKLIST.md). Fe
 | Area | Documents |
 |---|---|
 | Product | [App overview](docs/APP_OVERVIEW.md) · [Project context](docs/PROJECT_CONTEXT.md) · [Current state](docs/CURRENT_STATE.md) · [Branding](docs/BRANDING.md) |
-| Engineering | [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md) · [Startup performance](docs/STARTUP_PERFORMANCE.md) · [Implementation log](docs/implementation/IMPLEMENTATION_LOG.md) |
-| Content | [Data schema](docs/QUESTION_DATA_SCHEMA.md) · [Import workflow](docs/QUESTION_IMPORT_WORKFLOW.md) · [Visual assets](docs/QUESTION_VISUAL_ASSETS.md) · [Quality audit](docs/QUESTION_QUALITY_AUDIT.md) · [Exam-rule research](docs/EXAM_RULE_RESEARCH.md) · [JU migration](docs/JU_COLLECTION_MIGRATION.md) · [ASPECT import](docs/RUV_ASPECT_IMPORT.md) |
+| Engineering | [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md) · [Startup performance](docs/STARTUP_PERFORMANCE.md) · [Implementation log](docs/implementation/IMPLEMENTATION_LOG.md) · [Package management](docs/library/PACKAGE_MANAGEMENT.md) |
+| Content | [Data schema](docs/QUESTION_DATA_SCHEMA.md) · [Import workflow](docs/QUESTION_IMPORT_WORKFLOW.md) · [Visual assets](docs/QUESTION_VISUAL_ASSETS.md) · [Quality audit](docs/QUESTION_QUALITY_AUDIT.md) · [Exam-rule research](docs/EXAM_RULE_RESEARCH.md) · [JU migration](docs/JU_COLLECTION_MIGRATION.md) · [ASPECT import](docs/RUV_ASPECT_IMPORT.md) · [Master QB answer-status reconciliation](docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md) |
 | Release & QA | [Android releases](docs/ANDROID_RELEASE.md) · [Build guide](docs/ANDROID_BUILD_GUIDE.md) · [QA checklist](docs/QA_CHECKLIST.md) · [Runtime issues](docs/RUNTIME_ISSUES.md) · [Changelog](docs/CHANGELOG.md) |
 | Handoff | [Task state](docs/TASK_STATE.md) · [Handoff](docs/HANDOFF.md) |
 

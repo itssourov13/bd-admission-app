@@ -1,3 +1,14 @@
+
+## 2026-11-29 — Library packages and ASPECT answer-status reconciliation
+
+The Library now has source-level package-management integration on branch `feat/ju-final-import-readiness-2026-11-29`: schema v17, ZIP preview/install/update/remove/offline reinstall, local archive management, catalogue sync, install/manage routes and module-level job state. The current Master QB offer is discoverable through bundled catalogue metadata and uses local ZIP import. The 499 original source crops remain paused/excluded. See `docs/library/PACKAGE_MANAGEMENT.md`.
+
+A critical verification metadata issue was found: Muse's extraction README says answer badges were triple-checked against the ASPECT Explanation and option text, but the raw JSONL has no explicit per-question verification-status property. Our package builder hard-coded every answer/content status to `unverified`. The package's all-unverified count therefore does not represent Muse's actual review outcome. The raw source's answer confidence distribution is high 14,464 / medium 54 / low 46; keys are A–E 14,366 / no-correct 124 / missing 74. A per-question status mapping must be reconstructed from evidence/flags and validated before regenerating the ZIP. Do not mass-promote. Full evidence and E0–E3 eligibility tiers are in `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`.
+
+Host checks at this checkpoint: TypeScript, lint and content check pass; targeted package/catalogue/startup/migration tests 38/38 pass; diff check pass. EAS build, APK inspection and Android device QA have not been done.
+
+---
+
 ## 2026-11-22 — Local implementation: CU localization, Profile actions and question issue reporting
 
 The CU catalogue card now uses the bilingual university-name map. Profile actions are ordered Bookmarks → Practice history → Marking rules → Settings, with a separate Reported questions entry.
