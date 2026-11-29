@@ -914,3 +914,21 @@ The implementation is source-gate complete and READY FOR APP BUILD. Do not treat
 - [ ] Finalize audit report and update project docs; run diff checks, inspect status and commit documentation locally only.
 
 **Do not call the audit complete or import-ready yet.** Do not implement the duplicate APK packaging fix, book reader/downloader or import the Master QB in this audit task. Owner-directed follow-on phase after audit: fix accepted issues, implement the app's book import/management experience and prepare the ASPECT book pack as a separate implementation/data-preparation task.
+
+
+## ASPECT Master QB 2026 — audit closeout and next-phase handoff (2026-11-29)
+
+- [x] Independent final audit report completed and evidence reconciled: `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md`.
+- [x] Figure inventory, role heuristics, mobile-width montages and image-size sweep completed. Original crop collection is not approved for app distribution.
+- [x] Real Library validator/importer rehearsal: 14,564 questions / 58,917 options / 736 units; fresh DB integrity and FK checks passed; idempotency, update/downgrade protection and rollback were exercised.
+- [x] APK database duplicate packaging and preliminary PostgreSQL/offline architecture assessed. No fresh APK measurement due Hermes SIGILL.
+- [x] Owner decision ADR-043 recorded: **all supplied ASPECT Master QB extracted PNG crops are excluded from app assets**; recreate only necessary visuals independently as original app-native diagrams, prioritising explanation visuals.
+- [ ] Resolve rights and obtain/verify the source edition/PDF or approved provenance.
+- [ ] Decide the final data eligibility policy; resolve conflicting keys, blocking flags and missing explanation flags without force-promoting records.
+- [ ] Implement schema/importer changes to preserve source flags and provenance; reject silently dropped fields.
+- [ ] Design and implement original figure authoring, role placement and accuracy review. Do not copy or trace source crops; do not fabricate uncertain diagrams.
+- [ ] Fix duplicate seed packaging, then rebuild and measure a fresh APK and run physical-device QA.
+- [ ] Implement versioned book packages, catalogue/download/update/remove, reader/TOC/page navigation, search and progress as separately scoped work.
+- [ ] Rehearse final import only after gates close; owner approval required before production import.
+
+**Current disposition: NOT IMPORT-READY.** The technical importer rehearsal proves mechanical acceptance only; it does not prove rights clearance, provenance preservation, answer safety or figure correctness. No Master QB data or supplied source PNGs are imported. No app source/build/version change is included in this audit closeout.

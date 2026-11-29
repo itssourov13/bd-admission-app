@@ -936,3 +936,20 @@ Next release action, only when requested: build a new Android preview and have t
 - PostgreSQL is feasible only with a non-trivial SQL/API migration; it does not itself shrink the APK. The offline SQLite requirement remains.
 
 Follow the required continuation checklist in `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_CHECKPOINT_2026-11-29.md`. Final output must include a final audit report, measured vs estimated size table, evidence/reproducibility paths, unresolved risks, phased recommendations, updated docs, verification results and clean local commit. No push. No implementation/build/content import in this audit phase. The owner intends a separate next phase for issue fixes, book import/reader/download implementation and final ASPECT pack preparation.
+
+
+## ASPECT Master QB 2026 — final audit handoff and owner figure decision (2026-11-29)
+
+Final report: `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md`. Current disposition: **NOT IMPORT-READY**.
+
+Evidence highlights:
+- Dataset: 14,564 Q / 58,917 options; real Library importer rehearsal passes mechanically (0 errors, 102 warnings; fresh DB integrity OK, FK 0, second install skips all 14,564).
+- Critical importer defect: flags and several provenance fields are silently discarded; `extraction_note` is null for every imported question. The 14,281 review-candidate result is therefore unsafe as a practice-eligibility number.
+- Rights/edition unresolved; source PDF unavailable.
+- v0.1.14 APK: 132,243,069 bytes; identical seed DB packed twice with 15,689,573 compressed bytes total. Fix not applied; real APK savings unmeasured.
+- Android export failed with Hermes SIGILL. No new APK or device QA.
+- PostgreSQL is not a drop-in replacement; architecture B (SQLite on device + versioned downloadable packages + static catalogue) is the recommended first online-capable stage. PostgreSQL publishing can be added later; user-data sync is separate.
+
+**Owner direction on images (ADR-043):** Do not import any of the 499 original extracted PNG crops. Recreate necessary visuals independently from the concepts and explicit content, especially the explanation diagrams. Use vector/app-native output where exact geometry or labels matter. The 293 heuristic `stem?` records need classification; do not blindly recreate all or assume they belong to the stem. No tracing, source crop reuse, recolouring or watermark removal. If details cannot be established, keep the item unresolved rather than inventing a diagram. This policy does not clear rights for the text/book itself.
+
+Next implementation phase should cover, in a planned sequence: rights/source gate; answer/flag reconciliation; schema/importer provenance retention and practice gating; duplicate seed packaging fix; original figure creation/role-aware rendering; downloadable versioned book/catalogue/reader features; final acceptance rehearsal. Keep audit and implementation commits distinct. Do not import the Master QB until all release gates and owner approval are satisfied.

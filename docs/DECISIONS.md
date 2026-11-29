@@ -335,3 +335,25 @@ Decision:
 - Preserve unresolved answer states. Do not infer or force answer verification as part of this data migration.
 
 Consequences: the 86 incoming JU packs become the active JU bank; the previous JU-U bank is removed from the active Varsity database after successful cutover. Student references are remapped or explicitly archived on conflicts. The old collection remains active until the import gate is met. See docs/JU_COLLECTION_MIGRATION.md and its real-data rehearsal for implementation and verification.
+
+
+## ADR-043 — Recreate ASPECT Master QB figures as original app-native visuals
+Status: accepted by owner, 2026-11-29. Scope: ASPECT Master QB 2026 only.
+
+Context: the independent re-audit found 499 extracted PNG crops for 500 figure-marked questions, 34 figure-note records without crops, and a heuristic role breakdown dominated by explanation-related visuals (174 explanation-only plus 14 mixed explanation roles). The supplied crops are generally page/region screenshots containing neighbouring question text, clipped content and a third-party watermark; many are not readable at mobile width. The source edition's distribution rights also remain unresolved.
+
+Decision:
+- Do not import, bundle, redistribute or use the supplied 499 PNG crops in the app or any downloadable book package.
+- Create new, independent, app-native visuals from the underlying educational concepts and the information required by the question/explanation. No tracing, copying, recolouring, crop reuse or watermark removal.
+- Prioritise the explanation-only and mixed explanation visuals. Classify the 293 heuristic unclassified items before deciding whether they require a figure.
+- Prefer structured math and vector/app-native diagrams for exact graphs, geometry, circuits, ray diagrams, chemical structures and labelled processes. Require subject-level correctness review and mobile device QA.
+- Explicitly model each visual's placement (stem, option key, explanation). Never attach option/explanation visuals to the whole question merely due to current importer limitations.
+- If exact geometry/data/labels cannot be established, do not invent a replacement; keep the item unresolved pending source/manual review.
+- Keep source crops only in the external audit evidence archive where permitted; never place them in app source, seed, download package or release artifact.
+
+Consequences: ADR-036's generic source-bitmap preference remains for its original context, but this decision is a scoped exception for the ASPECT Master QB 2026 collection. The existing shared renderer/asset-pipeline requirement is unchanged. Recreated diagrams do not clear the separate rights status for the book's questions, explanations, publisher compilation or source edition. The Master QB remains NOT IMPORT-READY until rights, provenance, answer gating and figure acceptance gates are closed.
+
+Evidence:
+- `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md`
+- `docs/audits/ASPECT_MASTER_QB_2026_FIGURE_RECREATION_POLICY_2026-11-29.md`
+- External evidence: `bd-admission-app-data/aspect-master-qb-2026/reaudit-2026-11-29/v2/out/figure_audit.json`, `figure_roles.json`, `figure_problem_ids.txt`, and four mobile-width montages.

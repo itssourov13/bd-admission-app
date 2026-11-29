@@ -798,3 +798,11 @@
 - Documented preliminary dataset risks, current SQLite/Library implementation gaps and PostgreSQL migration implications in a dated audit checkpoint.
 - Figure analysis, final APK-size scenarios, real TypeScript importer rehearsal and final verification remain pending. The audit is not complete or import-approved.
 - No app runtime/source, content pack, seed, schema, version, APK or EAS build changed.
+
+
+## 2026-11-29 — ASPECT Master QB final re-audit and figure-recreation decision
+
+- Recorded the final independent audit: 14,564-question dataset mechanically imports into a fresh Library DB, but rights, source provenance/flag retention, answer gating and figure correctness keep it **NOT IMPORT-READY**.
+- Confirmed v0.1.14 packages the same seed DB twice (15,689,573 compressed bytes combined); no fix or APK rebuild was performed. Hermes export failed with SIGILL, so APK savings are not measured.
+- Owner decision ADR-043: exclude all 499 supplied ASPECT Master QB extracted PNG crops from app assets and recreate necessary educational visuals independently, prioritising explanation diagrams. Added a dedicated creation/QA policy and updated project handoff/architecture docs.
+- No question data, source image, app code, version, seed or release artifact was changed.

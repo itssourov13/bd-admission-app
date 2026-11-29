@@ -149,3 +149,10 @@ The active Varsity source now contains 86 JU packs / 7,253 questions. Answer sta
 Existing-install startup imports all new JU packs before running the transactional legacy cutover. Question/source ownership adoption is restricted to the exact 37 old JU batch IDs plus the batch-ju-unverified-% prefix; arbitrary retired university batches cannot be adopted. Bookmarks, session questions/answers, issue reports, Library memberships and practice-session filters are remapped or archived on conflicts before JU-U content is removed. Details: docs/JU_COLLECTION_MIGRATION.md.
 
 Verification on Node 22.23.1: 334 tests / 333 pass / 0 fail / 1 skipped; typecheck, lint, pack validation, content check, diff check and real-data V13-to-V14 rehearsal all pass. The rehearsal uses a disposable SQLite database populated from the old packs at Git HEAD and synthetic student rows; it is not a production-device database test. No APK/build, version bump, production DB modification or push was performed.
+
+
+## ASPECT Master QB 2026 — final audit and media policy (2026-11-29)
+
+The independent re-audit concludes the Master QB is **NOT IMPORT-READY**. Mechanical import into a fresh SQLite DB passed, but provenance/flags are dropped by the current importer, answer gating therefore cannot be trusted, rights for this edition remain unresolved, and the source PDF was unavailable. See `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md`.
+
+Owner decision ADR-043: do not import the 499 supplied extracted figure PNGs into the app or downloadable package. Recreate only required visuals independently from the educational concepts and explicit facts, particularly the explanation diagrams. Prefer original vector/app-native diagrams, use explicit stem/option/explanation placement, review all unknown roles, and do not fabricate source-dependent geometry or labels. This does not clear the separate rights status of question text, explanations or the book itself. Policy: `docs/audits/ASPECT_MASTER_QB_2026_FIGURE_RECREATION_POLICY_2026-11-29.md`.
