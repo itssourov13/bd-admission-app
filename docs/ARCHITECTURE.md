@@ -199,3 +199,12 @@ contentManager.ts layers manifest validation, planning and integrity-verified in
 The JU replacement is a startup seed-sync migration, not a source-file-only swap. Schema v14 adds provenance columns and durable remap/conflict/run ledgers without retiring existing collections. Seed format 2 carries the JU-U-to-JU mapping. Seed sync imports the replacement packs first, then executes the transactional legacy cutover only when the entire required collection has succeeded. Failed imports block cleanup and leave startup pending for retry.
 
 Ownership transfer is restricted to the JU-specific allowlist (37 exact legacy JU batch IDs plus the batch-ju-unverified-% prefix). The final transaction remaps supported student references, archives collisions, verifies there are no dangling references, and removes the old JU-U active content. A completed run is idempotent. See docs/JU_COLLECTION_MIGRATION.md for the schema, startup sequence, table coverage, rollback and acceptance tests.
+
+
+## Library book delivery and online-backend boundary — audited, not yet implemented (2026-11-29)
+
+The current app is still SQLite-first: bundled seed sync populates local question and Library tables, and local SQLite remains necessary for offline practice and downloaded-book access. The existing Library importer/catalogue types do not yet amount to a complete student-facing remote catalogue, download/remove/resume flow or structured book reader. Recursive unit data is present, but current TOC presentation is depth-indented rather than a collapsible book navigation system. Dynamic downloaded file-URI figure rendering and some source/extraction provenance fields also need implementation work.
+
+The 2026-11-29 ASPECT Master QB re-audit found the current seed database packaged twice in v0.1.14 APK; this remains an unimplemented packaging finding pending fresh-build measurement. Direct-SQL size rehearsals and the preliminary PostgreSQL feasibility assessment are recorded in `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_CHECKPOINT_2026-11-29.md`.
+
+An online roadmap should distinguish the server-side canonical publishing/catalogue system from the mobile offline store. PostgreSQL may serve the future server/API/CMS layer, but it does not replace on-device SQLite where offline books, practice and local progress are required. Do not treat the SQL abstraction as database-dialect portability: a PostgreSQL backend would need an explicit repository/query dialect and API/security design. This is an audit observation, not an approved migration or a completed implementation.

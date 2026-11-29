@@ -789,3 +789,12 @@
 - Updated collection regression tests for the current JU/HSTU/RU and seed counts. Full suite: 333 passed / 0 failed / 1 skipped; typecheck, pack validation, content check, lint and diff checks passed.
 - Real-data rehearsal: old JU-U active tables emptied, new 86-pack JU active, synthetic bookmarks/session questions/session answers/issue reports preserved, zero dangling references/FK violations, and second launch was a no-op.
 - Added docs/JU_COLLECTION_MIGRATION.md and updated project context/state/architecture/decision/handoff documentation. No production/device DB, app version, Android build, EAS submission, push or deployment was changed by this task.
+
+
+## 2026-11-29 — ASPECT Master QB independent re-audit checkpoint (in progress)
+
+- Rechecked the external 2026 Master QB archive and its 14,564-question / 58,917-option dataset; audited current app Library and inspected the v0.1.14 APK.
+- Identified a duplicate packaged seed DB candidate (two APK entries totalling 15,689,573 compressed bytes) and measured direct-SQL Library DB layout scenarios. These are findings/rehearsals only; no packaging fix or book import was performed.
+- Documented preliminary dataset risks, current SQLite/Library implementation gaps and PostgreSQL migration implications in a dated audit checkpoint.
+- Figure analysis, final APK-size scenarios, real TypeScript importer rehearsal and final verification remain pending. The audit is not complete or import-approved.
+- No app runtime/source, content pack, seed, schema, version, APK or EAS build changed.

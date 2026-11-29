@@ -898,3 +898,19 @@ Final report: `/home/kali/gpt-workspace/bd-admission-app-data/CU/CU_Science_AI_I
 - [ ] Push/merge. Not performed; no push was requested.
 
 The implementation is source-gate complete and READY FOR APP BUILD. Do not treat the disposable synthetic-user-data rehearsal as a production-device migration.
+
+
+## ASPECT Master QB independent re-audit — continuation required (2026-11-29)
+
+- [x] Reconfirm source archive, JSONL totals and prior-audit deltas.
+- [x] Inspect current app/Library code and actual v0.1.14 APK.
+- [x] Build direct-SQL candidate DB size rehearsals and preliminary PostgreSQL/architecture analysis.
+- [ ] Finish figure-analysis job; last observed PID 13484 was still running at ~98% CPU with no completed inventory/montage output.
+- [ ] Complete APK size/duplicate-packaging analysis and measure all requested book/figure distribution scenarios.
+- [ ] Reconcile every previous audit discrepancy and distinguish confirmed / corrected / superseded / unresolved.
+- [ ] Run the real LibraryPack validator/importer against a fresh SQLite DB; test counts, metadata, relations, integrity, idempotency and rollback.
+- [ ] Complete source-edition/rights/provenance and data-quality disposition.
+- [ ] Finish PostgreSQL architecture comparison with current primary documentation references.
+- [ ] Finalize audit report and update project docs; run diff checks, inspect status and commit documentation locally only.
+
+**Do not call the audit complete or import-ready yet.** Do not implement the duplicate APK packaging fix, book reader/downloader or import the Master QB in this audit task. Owner-directed follow-on phase after audit: fix accepted issues, implement the app's book import/management experience and prepare the ASPECT book pack as a separate implementation/data-preparation task.

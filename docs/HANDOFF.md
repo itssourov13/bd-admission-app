@@ -920,3 +920,19 @@ Evidence:
 - Real-data rehearsal from old Git-HEAD JU/JU-U packs through genuine V13-to-V14 migration and current seed: 86 active JU packs / 7,253 questions; zero old JU-U records in active tables; 674 synthetic bookmarks, 400 session questions, 400 answers and 225 reports preserved; FK check zero; quick_check=ok; second launch no-op.
 
 Next release action, only when requested: build a new Android preview and have the owner install/update it for device smoke testing. This task did not run an app build, change version metadata, touch a production/device database, submit EAS, push or deploy. See docs/JU_COLLECTION_MIGRATION.md.
+
+
+## ASPECT Master QB 2026 — independent re-audit handoff (2026-11-29)
+
+**Current state: audit incomplete.** Start from the existing workspace; do not repeat completed APK download, archive extraction, dataset parse or direct-SQL candidate generation unless verification shows their outputs are invalid.
+
+- Audit workspace: `/home/kali/gpt-workspace/bd-admission-app-data/aspect-master-qb-2026/reaudit-2026-11-29/`
+- Existing draft reports: `report_s3_s5.md`, `report_s4_s7.md`, `report_s9_s11.md`
+- Existing APK: `v0.1.14.apk` (132,243,069 bytes); archive/source baseline and output details are in the new checkpoint report.
+- Current app repo at checkpoint: `/home/kali/gpt-workspace/bd-admission-app`, branch `feat/ju-final-import-readiness-2026-11-29`, HEAD `70d60a2`.
+- Figure script process was still running at PID 13484 (~98% CPU, >10 minutes) and the output file `out/05_figures.txt` was empty. First inspect process/progress/logs and script complexity. Resume or optimize safely; do not blindly launch duplicate figure jobs.
+- Key finding to validate end-to-end: identical current seed appears twice in v0.1.14 APK; compressed entry sizes total 15,689,573 bytes. The runtime `require` copy appears to be used while Expo config also packages a second copy. This has **not** been fixed.
+- Candidate DB figures are direct-SQL rehearsal only. A real TypeScript LibraryPack validator/importer rehearsal and Android artifact measurement remain required.
+- PostgreSQL is feasible only with a non-trivial SQL/API migration; it does not itself shrink the APK. The offline SQLite requirement remains.
+
+Follow the required continuation checklist in `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_CHECKPOINT_2026-11-29.md`. Final output must include a final audit report, measured vs estimated size table, evidence/reproducibility paths, unresolved risks, phased recommendations, updated docs, verification results and clean local commit. No push. No implementation/build/content import in this audit phase. The owner intends a separate next phase for issue fixes, book import/reader/download implementation and final ASPECT pack preparation.
