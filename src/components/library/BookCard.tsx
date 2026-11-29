@@ -4,7 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Card, Txt } from "@/components/ui";
 import { BookChips } from "@/components/library/BookMeta";
 import { href } from "@/features/navigation/links";
-import { bookPracticeState, localizedName } from "@/features/library/model";
+import { bookPracticeState, isBookAvailable, localizedName } from "@/features/library/model";
 import { useLang, useNum, useT } from "@/i18n";
 import { useTheme } from "@/settings";
 import type { BookSummary } from "@/types/domain";
@@ -26,7 +26,7 @@ export function BookCard({ book: b, showPublisher = false }: { book: BookSummary
           <Ionicons name="chevron-forward" size={19} color={colors.ink400} />
         </View>
         {meta ? <Txt className="text-ink-700 text-xs leading-5">{meta}</Txt> : null}
-        <Txt className="text-ink-500 text-xs leading-5">{practice === "provisional"
+        <Txt className="text-ink-500 text-xs leading-5">{!isBookAvailable(b.installState) ? (b.questionCount > 0 ? t("library.questionsCount", { n: num(b.questionCount) }) : "") : practice === "provisional"
           ? t("library.provisionalStats", { total: num(b.questionCount), candidates: num(b.reviewCandidateCount) })
           : t("library.questionStats", { total: num(b.questionCount), eligible: num(b.eligibleCount) })}</Txt>
         <BookChips book={b} />

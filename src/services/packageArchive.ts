@@ -56,7 +56,9 @@ export function openZip(bytes: Uint8Array, inflate: Inflate, limits: ZipLimits =
     entries.set(name, { name, method, compressedSize, size, offset });
   }
 
-  const decoder = new TextDecoder("utf-8", { fatal: true });
+  // Some JS engines reject the `fatal` option; the manifest checksums remain the integrity authority either way.
+  let decoder: TextDecoder;
+  try { decoder = new TextDecoder("utf-8", { fatal: true }); } catch { decoder = new TextDecoder("utf-8"); }
   return {
     names: () => [...entries.keys()],
     async readText(path: string): Promise<string> {

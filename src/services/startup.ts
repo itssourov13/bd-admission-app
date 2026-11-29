@@ -19,6 +19,11 @@ export interface StartupHooks {
    * Must report real per-pack progress through `onProgress` and resolve with one outcome per bundled pack.
    */
   syncContent?(db: SqlDb, onProgress: SyncProgressListener, now: number): Promise<SyncOutcome[]>;
+  /**
+   * Publishes the bundled book catalogue (metadata only, never question data) so downloadable books are discoverable. Runs after
+   * migrations and the content sync; a failure is counted but never blocks startup, because the catalogue is re-applied on every launch.
+   */
+  syncCatalogue?(db: SqlDb, now: number): Promise<unknown>;
   /** Legacy path (per-row importer), kept for tests, the benchmark and tooling. Ignored when `syncContent` is set. */
   loadPacks?(): Promise<readonly unknown[]>;
   /** Startup timings and counters. Defaults to a no-op sink. */
@@ -102,6 +107,11 @@ export async function runStartup(db: SqlDb, hooks: StartupHooks): Promise<Startu
   } catch (error) {
     if (firstRun) throw error;
     importIssues.push(error instanceof Error ? error.message : String(error));
+  }
+
+  if (hooks.syncCatalogue) {
+    try { await metrics.span("catalogue.sync", () => hooks.syncCatalogue!(db, now)); }
+    catch { metrics.count("catalogue.sync.failed"); }
   }
 
   hooks.report({ stage: "finalizing", fraction: overallFraction("finalizing") });

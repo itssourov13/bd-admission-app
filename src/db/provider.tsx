@@ -15,6 +15,9 @@ import {
 } from "../services/startupProgress";
 import { BUNDLED_MANIFEST } from "../content/bundledManifest";
 import { openBundledSeed } from "../content/bundledSeed";
+import { BUNDLED_CATALOGUE } from "../content/bundledCatalogue";
+import { syncCatalogue } from "../services/bookCatalogue";
+import { attachPackageDb } from "../services/packageJobsRuntime";
 
 export const DB_NAME = "bd-admission.db";
 
@@ -153,8 +156,10 @@ export function DbProvider({ children }: { children: ReactNode }) {
             metrics: startupMetrics,
             waitForSetupScreen: () => setupScreenGate.promise,
             syncContent: (target, onProgress, now) =>
-              syncFromSeed(target, { manifest: BUNDLED_MANIFEST, openSeed: openBundledSeed, now, onProgress, metrics: startupMetrics })
+              syncFromSeed(target, { manifest: BUNDLED_MANIFEST, openSeed: openBundledSeed, now, onProgress, metrics: startupMetrics }),
+            syncCatalogue: (target, now) => syncCatalogue(target, BUNDLED_CATALOGUE, "bundled", now)
           });
+          attachPackageDb(db);
           report({ stage: "ready", fraction: overallFraction("ready") });
           emit(true);
           startupMetrics.mark("ready");

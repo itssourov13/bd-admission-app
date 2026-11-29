@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { compileRules, deriveQuestionStatus, findConflictingKeyIds } from "./lib/master-qb-status.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -23,9 +24,10 @@ const sha8 = (s) => createHash("sha1").update(s).digest("hex").slice(0, 8);
 
 const BOOK_ID = "aspect-varsity-solution-master-qb-science-2026";
 const SOURCE_DOC = "src-aspect-master-qb-2026";
-const CONTENT_VERSION = Number(opt("content-version", "1"));
+const CONTENT_VERSION = Number(opt("content-version", "3"));
 // Owner-confirmed distribution permission (recorded in this project on 2026-11-29). This is a rights attestation only:
-// it does NOT verify the 14,564 printed answer keys or the book content, which stay "unverified" below.
+// it is independent of every verification status. Answer/content statuses come from Muse's per-question review evidence
+// (scripts/lib/master-qb-status.mjs), never from the licence.
 const RIGHTS_REVIEWED_ON = "2026-11-29";
 const LICENSE_NOTE = `Owner confirmed on ${RIGHTS_REVIEWED_ON} that permission has been obtained to digitise, transcribe, structure, store, bundle and distribute the ASPECT Master QB publication inside BD Admission App. This confirms distribution rights only; it does not verify the printed answer keys or the book content.`;
 const RIGHTS_REFERENCE = `Owner attestation recorded ${RIGHTS_REVIEWED_ON} (see docs/audits/ASPECT_MASTER_QB_IMPORT_AUDIT_2026-11-13.md and docs/audits/ASPECT_LIBRARY_UX_RUNTIME_AUDIT_2026-11-17.md). No written permission document is stored in the repository; the source does not identify a named rights holder, so none is recorded.`;
@@ -67,59 +69,49 @@ function parseTag(tag, primary) {
   return refs;
 }
 
-// ---- gate derivation ----
-const BLOCK = new Set(rules.answerBlockingFlags);
-const DOUBT = new Set(rules.contentDoubtFlags);
-const DOUBT_RE = rules.contentDoubtFlagPatterns.map((p) => new RegExp(p));
-const isDoubt = (f) => DOUBT.has(f) || DOUBT_RE.some((r) => r.test(f));
-const groupKey = (r) => `${nfc(r.stem)}|${Object.keys(r.options).sort().map((k) => nfc(r.options[k])).join("|")}`;
-const groups = new Map();
-for (const r of rows) { const k = groupKey(r); (groups.get(k) ?? groups.set(k, []).get(k)).push(r); }
-const conflictIds = new Set();
-for (const g of groups.values()) if (g.length > 1 && new Set(g.map((x) => String(x.answer))).size > 1) g.forEach((x) => conflictIds.add(x.id));
+// ---- status / gate derivation (pure rules live in scripts/lib/master-qb-status.mjs) ----
+const statusRules = compileRules(rules.statusRules);
+const conflictIds = findConflictingKeyIds(rows);
 
 const visualRoles = rules.visualRolesFile ? JSON.parse(readFileSync(resolve(dirname(rulesPath), rules.visualRolesFile), "utf8")) : {};
 
+const derivedById = new Map();
 function convertQuestion(r, subj, leafId) {
   const keys = Object.keys(r.options).sort();
   const options = keys.map((k, i) => ({ id: k.toLowerCase(), text: String(r.options[k]), order: i + 1 }));
   const a = r.answer;
-  const keyed = typeof a === "string" && /^[A-E]$/.test(a) && keys.includes(a);
-  const none = a === "none";
+  const d = deriveQuestionStatus(r, { rules: statusRules, conflictIds, visualRoles: visualRoles[r.id] ?? null });
+  derivedById.set(r.id, d);
+  const keyed = d.keyState === "keyed";
+  const none = d.keyState === "none_correct";
   const answerSourceState = keyed ? "keyed" : none ? "none_correct" : "missing";
   const explanation = typeof r.explanation === "string" && r.explanation.trim() ? r.explanation : null;
-  const reasons = [];
   const flags = r.flags ?? [];
-  if (flags.some((f) => BLOCK.has(f))) reasons.push("answer_blocking_flag");
-  if (!keyed && !none) reasons.push("no_key");
-  if (none) reasons.push("no_correct_option");
-  if (conflictIds.has(r.id)) reasons.push("conflicting_key");
-  if (new Set(options.map((o) => nfc(o.text))).size < options.length) reasons.push("identical_options");
-  if (rules.lowConfidenceBlocksPractice && r.confidence?.answer === "low") reasons.push("low_answer_confidence");
-  if (flags.some(isDoubt)) reasons.push("content_doubt_flag");
-  if ([r.stem, ...Object.values(r.options), explanation ?? ""].some((t) => t.includes("\uFFFD"))) reasons.push("text_corrupt");
-  const visual = r.figure || r.figure_note;
+  const visual = d.visualDependent;
   const role = visualRoles[r.id] ?? null;
-  // A question whose stem/option needs a picture that the app does not ship must not be practised; an explanation-only
-  // picture does not change the question itself. Unknown role is treated as needing the picture.
-  if (visual && !(Array.isArray(role) && role.length > 0 && role.every((x) => x === "explanation"))) reasons.push("visual_pending");
   const extra = {};
   if (r.confidence) extra.confidence = r.confidence;
   for (const k of ["university_block", "continued_from_pdf_page", "explanation_continues_to_pdf_page"]) if (r[k] != null) extra[k] = r[k];
   if (visual) extra.visual = { sourceFigure: !!r.figure, note: r.figure_note ?? null, roles: role };
+  const exceptions = {};
+  if (d.answerExceptions.length) exceptions.answer = d.answerExceptions;
+  if (d.contentExceptions.length) exceptions.content = d.contentExceptions;
+  if (d.explanationReasons.length) exceptions.explanation = d.explanationReasons;
+  if (Object.keys(exceptions).length) extra.statusExceptions = exceptions;
   const refs = parseTag(r.source_tag, r.university);
   const seqNum = /(\d+)\D*$/.exec(r.seq ?? "");
   return {
     id: r.id, text: r.stem, type: "single_choice", category: "varsity", subject: subj.title, topic: r.topic, options,
     correctOptionIds: keyed ? [a.toLowerCase()] : none ? [] : null,
     ...(none ? { answerDisposition: "no_correct_option" } : {}),
-    answerVerificationStatus: "unverified", contentVerificationStatus: "unverified",
+    answerVerificationStatus: d.answerVerificationStatus, contentVerificationStatus: d.contentVerificationStatus,
+    ...(d.explanationVerification ? { explanationVerification: d.explanationVerification } : {}),
     source: { documentId: SOURCE_DOC, pageNumber: r.printed_page ?? null, questionNumber: seqNum ? Number(seqNum[1]) : null },
     explanation,
     ...(r.figure_note ? { extractionNote: r.figure_note } : {}),
     unitIds: [leafId],
-    practiceGate: reasons.length ? "blocked" : "open",
-    gateReasons: reasons,
+    practiceGate: d.practiceGate,
+    gateReasons: d.gateReasons,
     answerConfidence: r.confidence?.answer ?? null,
     provenance: {
       sourceRef: r.seq ?? null, sourcePage: r.printed_page ?? null, sourceFilePage: r.pdf_page ?? null, sourceTag: r.source_tag ?? null,
@@ -181,7 +173,7 @@ const book = {
     id: BOOK_ID, title: "ASPECT Varsity Solution — Master Question Bank (Science)", titleBn: "অ্যাসপেক্ট ভার্সিটি সলিউশন — মাস্টার প্রশ্নব্যাংক (বিজ্ঞান)",
     edition: "2026", publicationYear: 2026, subject: "Science", language: "bn", targetCategory: "varsity", contentType: "mixed",
     verificationStatus: "unverified", contentVersion: CONTENT_VERSION, versionLabel: `master-qb-2026.${CONTENT_VERSION}`,
-    sourceNote: "Topic-wise university question bank with explanations, converted from the structured extraction of the printed book; answers are printed source keys and remain unverified.",
+    sourceNote: "Topic-wise university question bank with explanations, converted from the structured extraction of the printed book. Answer keys are the printed circled badges, checked by the extraction review against the explanations and option text; each question carries its own answer/content verification status, and records with a documented answer or text exception stay unverified and out of scored practice.",
     licenseStatus: "licensed", licenseNote: LICENSE_NOTE, rightsReference: RIGHTS_REFERENCE, rightsReviewedOn: RIGHTS_REVIEWED_ON,
     collection: "ASPECT", examRelevance: ["varsity"], coverageNote: "Printed pages 1-984; 11 printed pages are missing from the scan and printed page 417 was not extracted."
   },
@@ -201,11 +193,37 @@ for (let i = 0; i < parts; i++) emit(`questions/part-${String(i + 1).padStart(4,
 const tally = (f) => { const m = {}; for (const q of questions) for (const k of f(q)) m[k] = (m[k] ?? 0) + 1; return Object.fromEntries(Object.entries(m).sort((a, b) => b[1] - a[1])); };
 const open = questions.filter((q) => q.practiceGate === "open").length;
 const report = {
-  generatedFrom: { sourceSha256: sha(sourceBytes), rulesSha256: sha(rulesRaw), script: "scripts/build-book-package.mjs" },
+  generatedFrom: { sourceSha256: sha(sourceBytes), rulesSha256: sha(rulesRaw), statusModuleSha256: sha(readFileSync(join(here, "lib/master-qb-status.mjs"))), script: "scripts/build-book-package.mjs" },
   counts: { questions: questions.length, options: questions.reduce((n, q) => n + q.options.length, 0), units: unitList.length, parts, subjects: subjectCounts },
   subjectNormalisation: Object.fromEntries(Object.entries(rows.reduce((m, r) => { const k = `${r.subject}->${subjectOf(r.subject).title}`; m[k] = (m[k] ?? 0) + 1; return m; }, {}))),
   practiceGate: { open, blocked: questions.length - open, reasons: tally((q) => q.gateReasons) },
   answerSourceState: tally((q) => [q.provenance.answerSourceState]),
+  verification: {
+    answer: tally((q) => [q.answerVerificationStatus]),
+    content: tally((q) => [q.contentVerificationStatus]),
+    explanation: tally((q) => [q.explanationVerification ?? "absent"]),
+    answerAndContentVerified: questions.filter((q) => q.answerVerificationStatus === "verified" && q.contentVerificationStatus === "verified").length,
+    answerExceptionReasons: tally((q) => q.provenance.extra.statusExceptions?.answer ?? []),
+    answerExceptionRecords: questions.filter((q) => q.answerVerificationStatus !== "verified").length,
+    contentExceptionReasons: tally((q) => q.provenance.extra.statusExceptions?.content ?? []),
+    contentExceptionRecords: questions.filter((q) => q.contentVerificationStatus !== "verified").length,
+    explanationExceptionReasons: tally((q) => q.provenance.extra.statusExceptions?.explanation ?? []),
+    answerConfidence: tally((q) => [q.answerConfidence ?? "none"]),
+    stemConfidence: tally((q) => [q.provenance.extra.confidence?.stem ?? "none"]),
+    optionsConfidence: tally((q) => [q.provenance.extra.confidence?.options ?? "none"]),
+    explanationConfidence: tally((q) => [q.provenance.extra.confidence?.explanation ?? "none"]),
+    answerKeyStateByConfidence: tally((q) => [`${q.provenance.answerSourceState}|${q.answerConfidence ?? "none"}|${q.answerVerificationStatus}`]),
+    missingKey: questions.filter((q) => q.provenance.answerSourceState === "missing").length,
+    noCorrectOption: questions.filter((q) => q.provenance.answerSourceState === "none_correct").length,
+    scoredPoolCandidates: questions.filter((q) => q.answerVerificationStatus === "verified" && q.contentVerificationStatus === "verified" && q.practiceGate === "open" && q.correctOptionIds?.length === 1).length
+  },
+  visualDependency: {
+    visualRecords: questions.filter((q) => q.provenance.extra.visual).length,
+    visualPendingGate: questions.filter((q) => q.gateReasons.includes("visual_pending")).length,
+    visualRecordsAnswerVerified: questions.filter((q) => q.provenance.extra.visual && q.answerVerificationStatus === "verified").length,
+    visualRecordsContentVerified: questions.filter((q) => q.provenance.extra.visual && q.contentVerificationStatus === "verified").length,
+    visualOnlyBlockedByVisual: questions.filter((q) => q.gateReasons.length === 1 && q.gateReasons[0] === "visual_pending").length
+  },
   explanationState: tally((q) => [q.provenance.explanationState]),
   explanationAbsentWithoutSourceFlag: questions.filter((q) => q.provenance.explanationState === "absent" && !q.provenance.flags.some((f) => /no_explanation/.test(f))).length,
   conflictingKeyRecords: conflictIds.size,

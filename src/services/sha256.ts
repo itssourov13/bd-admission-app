@@ -22,8 +22,13 @@ function utf8(text: string): Uint8Array {
   return Uint8Array.from(out);
 }
 
+/** SHA-256 of a string's UTF-8 bytes. */
 export function sha256Hex(text: string): string {
-  const data = utf8(text);
+  return sha256Bytes(utf8(text));
+}
+
+/** SHA-256 of raw bytes (used for whole-archive checksums). */
+export function sha256Bytes(data: Uint8Array): string {
   const bitLen = data.length * 8;
   const padded = new Uint8Array(((data.length + 9 + 63) >> 6) << 6);
   padded.set(data);

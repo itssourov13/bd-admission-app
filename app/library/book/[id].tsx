@@ -20,6 +20,8 @@ import { useTheme } from "@/settings";
 import { getBook, listUnits } from "@/repositories/library";
 import { getBookOverview, getResumeTarget, getUnitProgress } from "@/repositories/bookReader";
 import { listBookTemplates } from "@/repositories/bookTests";
+import { getBookPackageContext } from "@/repositories/packages";
+import { BookPackagePanel } from "@/components/library/BookPackagePanel";
 import { BookTests } from "@/components/library/BookTests";
 import { TocPanel } from "@/components/library/TocPanel";
 import { CUSTOM_PRACTICE_LIMITS } from "@/services/exam";
@@ -35,14 +37,15 @@ export default function BookScreen() {
   const q = useQuery(async (db) => {
     const [book, units] = await Promise.all([getBook(db, id), listUnits(db, id)]);
     const [overview, resume, progress, templates] = book ? await Promise.all([getBookOverview(db, id), getResumeTarget(db, id), getUnitProgress(db, id), listBookTemplates(db, id)]) : [null, null, null, []];
-    return { book, units, overview, resume, progress, templates };
+    const pkg = book ? await getBookPackageContext(db, id) : null;
+    return { book, units, overview, resume, progress, templates, pkg };
   }, [id]);
   const [tocOpen, setTocOpen] = useState(false);
   const [open, setOpen] = useState<Record<string, boolean>>({});
 
   if (q.loading) return <Screen edges={["top"]}><ScreenHeader title="" /><LoadingView /></Screen>;
   if (q.error && !q.data) return <Screen edges={["top"]}><ScreenHeader title="" /><ErrorView onRetry={q.reload} /></Screen>;
-  const { book, units, overview, resume, progress, templates } = q.data!;
+  const { book, units, overview, resume, progress, templates, pkg } = q.data!;
   if (!book) return <Screen edges={["top"]}><ScreenHeader title="" /><EmptyView title={t("library.notFound")} actionLabel={t("common.back")} onAction={() => router.back()} /></Screen>;
 
   const available = isBookAvailable(book.installState);
@@ -96,9 +99,12 @@ export default function BookScreen() {
               <BookProvenance book={book} />
             </Card>
             {!available ? (
-              <EmptyView icon="cloud-offline-outline" title={t("library.bookUnavailableTitle")} body={t("library.bookUnavailableBody")} />
+              pkg && (pkg.offer || pkg.storedCount > 0)
+                ? <BookPackagePanel book={book} ctx={pkg} />
+                : <EmptyView icon="cloud-offline-outline" title={t("library.bookUnavailableTitle")} body={t("library.bookUnavailableBody")} />
             ) : (
               <>
+                {pkg ? <BookPackagePanel book={book} ctx={pkg} /> : null}
                 {practice === "provisional" ? <Card className="p-3.5"><Txt className="text-ink-700 text-sm leading-5">{t("library.provisionalNote")}</Txt></Card> : null}
                 {practice === "none" ? <Card className="p-3.5"><Txt className="text-ink-700 text-sm leading-5">{t("library.noPracticeNote")}</Txt></Card> : null}
                 <View className="gap-2.5">

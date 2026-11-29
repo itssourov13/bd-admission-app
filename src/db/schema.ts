@@ -671,6 +671,53 @@ CREATE TABLE book_question_seen (
 ) WITHOUT ROWID;
 CREATE INDEX idx_book_seen_recent ON book_question_seen(book_id, last_seen_at DESC);
 `
+  },
+  {
+    version: 17,
+    name: "package_management",
+    sql: `
+-- Package management (docs/library/PACKAGE_MANAGEMENT.md). Additive only. None of these tables references the content or learner
+-- tables, so removing, updating or reinstalling a book can never cascade into stored packages, history or learner data.
+-- book_packages: archives kept on this device so a removed or damaged book can be reinstalled offline.
+CREATE TABLE book_packages (
+  package_id TEXT PRIMARY KEY NOT NULL,
+  book_id TEXT NOT NULL,
+  content_version INTEGER NOT NULL,
+  source TEXT NOT NULL CHECK (source IN ('import','catalogue','link')),
+  file_name TEXT NOT NULL,
+  bytes INTEGER NOT NULL,
+  archive_sha256 TEXT NOT NULL,
+  question_count INTEGER NOT NULL DEFAULT 0,
+  stored_at INTEGER NOT NULL
+);
+CREATE INDEX idx_book_packages_book ON book_packages(book_id, content_version DESC);
+-- package_events: append-only install history (what happened, never question content).
+CREATE TABLE package_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  book_id TEXT,
+  package_id TEXT,
+  action TEXT NOT NULL CHECK (action IN ('install','update','reinstall','remove','delete_package','refused')),
+  from_version INTEGER,
+  to_version INTEGER,
+  ok INTEGER NOT NULL,
+  code TEXT,
+  detail TEXT,
+  at INTEGER NOT NULL
+);
+CREATE INDEX idx_package_events_recent ON package_events(at DESC);
+-- catalogue_entries: packages a student can acquire (bundled catalogue, a remote catalogue index or a local discovery).
+CREATE TABLE catalogue_entries (
+  book_id TEXT PRIMARY KEY NOT NULL,
+  package_id TEXT NOT NULL,
+  content_version INTEGER NOT NULL,
+  source TEXT NOT NULL CHECK (source IN ('bundled','remote')),
+  archive_bytes INTEGER,
+  archive_sha256 TEXT,
+  download_url TEXT,
+  entry_json TEXT NOT NULL,
+  fetched_at INTEGER NOT NULL
+);
+`
   }
 ];
 
