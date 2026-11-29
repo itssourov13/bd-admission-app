@@ -85,9 +85,15 @@ A normal bytecode-generating Android export previously stopped in the local `her
 - The 709 package-validator warnings were counted but not individually investigated in this focused task.
 - Provisional placement mappings are still not scientific/pedagogical approvals.
 
+## Release version and EAS submission outcome (2026-11-30)
+
+The app/package/brand version was bumped to `0.1.15` and Android `versionCode` to `15`. Commits: `4d02468` (visual integration) and `8079a3f` (version metadata). Node 22.23.1, pnpm 11.10.0, EAS CLI 27.11.0, frozen-lockfile install, EAS project linkage, asset-index and content checks passed.
+
+The EAS `preview` archive compressed to 49.1 MB and uploaded successfully in 1m49s. EAS rejected cloud job creation because the Free-plan monthly Android build allowance was exhausted. A subsequent build list confirmed there is no v0.1.15 build record or build ID; the latest accepted build remains v0.1.14. EAS reported the allowance resets on 2026-12-01. No billing or paid-plan change was made. The preview APK is therefore not yet built or available. After quota reset, retry with the pinned command in `docs/ANDROID_BUILD_GUIDE.md` and verify the resulting ID.
+
 ## Git handoff
 
-Changes remain uncommitted on the existing branch. No version bump, APK/EAS release or push was performed. Keep the changes available for owner/device review; commit after the actual app UI/offline check is accepted.
+The implementation is committed locally as `4d02468` and version metadata as `8079a3f` on the existing branch. No push was performed. Source version is `0.1.15` / Android `versionCode 15`; EAS upload completed but no cloud build was accepted because the Free-plan monthly Android quota was exhausted. No v0.1.15 APK exists yet. Physical-device UI/offline review remains pending.
 
 ## Changed implementation files
 
@@ -95,4 +101,4 @@ Changes remain uncommitted on the existing branch. No version bump, APK/EAS rele
 
 ## Recommended next action
 
-Install/run the normal Android preview build on a device, open representative stem/option/explanation examples (including a blocked question) in Browse Question, verify blocked questions remain excluded from Practice/Exam, then repeat with network disabled. After owner acceptance, commit the already-verified changes.
+After the v0.1.15 EAS quota reset and accepted preview build, install the APK on a device. Open representative stem/option/explanation examples (including a blocked question) in Browse Question, verify blocked questions remain excluded from Practice/Exam, then repeat with network disabled. Commit only any subsequent fixes after owner acceptance.

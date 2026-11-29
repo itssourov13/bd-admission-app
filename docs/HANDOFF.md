@@ -1,8 +1,18 @@
+## Handoff — v0.1.15 source ready; EAS build submission awaits quota reset (2026-11-30)
+
+The source is committed locally on `feat/ju-final-import-readiness-2026-11-29`: `4d02468` visual integration, `8079a3f` version bump. Package/brand/Expo metadata agree at `0.1.15`; Android `versionCode 15`. Existing package ID, slug, EAS project and EAS-managed keystore are unchanged.
+
+The documented EAS CLI 27.11.0 `preview` command compressed and uploaded the 49.1 MB archive successfully. EAS then rejected build creation because the Free-plan monthly Android build allowance was exhausted. A fresh build list contains no v0.1.15 record; last accepted build remains v0.1.14. EAS reported quota reset on 2026-12-01. No plan upgrade, payment or duplicate submission was attempted. After reset, use `docs/ANDROID_BUILD_GUIDE.md`, run the same PTY submission, then `build:view` the returned ID and stop at QUEUED/IN_PROGRESS as documented.
+
+The visual integration host checks remain green (94 compatibility tests, 43 targeted tests, lint/TypeScript, asset index, content/package checks and Android Metro export). Physical-device UI/offline QA remains pending.
+
+---
+
 ## Handoff — ASPECT visual integration host verification (2026-11-30)
 
 The app contains all 668 WebP files under `data/question-packs/assets/aspect-master-qb-2026/`; overlay metadata is in `data/asset-overlays/aspect-master-qb-2026.json`. The integration adds 662 references across 543 question IDs (297 stem / 128 option / 237 explanation); six suspicious option mappings are held. Existing practice gates and question verification metadata were preserved.
 
-Host verification passes: ESLint, TypeScript, 94 compatibility tests, 43 targeted integration/library tests, asset-index/checksum validation, content check, package validator (0 errors; 709 warnings), and Android Metro export with `--no-bytecode` (668 WebP files emitted). Normal Hermes bytecode export hit local `hermesc` SIGILL. No ADB/emulator is available, so install-level Browse rendering and airplane-mode QA remain the next owner/device check. Do not treat Metro export as a production APK. No commit/push yet. Full handoff/evidence: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+Host verification passes: ESLint, TypeScript, 94 compatibility tests, 43 targeted integration/library tests, asset-index/checksum validation, content check, package validator (0 errors; 709 warnings), and Android Metro export with `--no-bytecode` (668 WebP files emitted). Normal Hermes bytecode export hit local `hermesc` SIGILL. No ADB/emulator is available, so install-level Browse rendering and airplane-mode QA remain the next owner/device check. Do not treat Metro export as a production APK. The integration is committed locally as `4d02468`; the version bump is `8079a3f`. No push. Full handoff/evidence: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
 
 ---
 

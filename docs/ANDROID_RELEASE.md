@@ -1,3 +1,14 @@
+## Latest source release attempt — 2026-11-30 (v0.1.15; EAS build not accepted)
+
+- Source metadata is upgraded consistently: package / brand / Expo app version `0.1.15`, Android `versionCode 15`; application ID `com.admissionbd.app`, Expo slug `bd-admission-app`, EAS project ID `16ba69b8-96d7-4856-a197-77acddebe1ec` remain unchanged.
+- Local commits: visual integration `4d02468` and version bump `8079a3f` on `feat/ju-final-import-readiness-2026-11-29`.
+- Preflight passed: Node `22.23.1`, pnpm `11.10.0`, EAS CLI `27.11.0`, frozen-lockfile install, project:info, asset index and content consistency checks. The existing EAS-managed Android Keystore `Build Credentials 594v98UCsW` was selected and retained.
+- EAS `preview` submission compressed a 49.1 MB project archive and completed the upload (`Uploaded to EAS 1m 49s`). EAS then rejected job creation because this Free-plan account had exhausted its monthly Android build allowance. CLI exit code 1; no build ID was returned.
+- A subsequent `eas build:list --platform android --limit 10 --json` showed no `0.1.15` record; the newest accepted build remains v0.1.14 (`dccfc882-d3f2-4c94-92b6-7685cdfd4508`). Do not treat upload completion as build acceptance. No APK was produced and no cloud build is queued.
+- EAS reported the Free-plan allowance resets on **2026-12-01**. Re-run the canonical preview submission from the same committed source after the allowance resets, then verify the new build ID with `build:view`. No paid plan change or billing action was made; no duplicate build was submitted.
+
+---
+
 ## Current Android preview — 2026-11-29 (v0.1.14; FINISHED, installed and owner-checked)
 
 - Release metadata: app / brand / package `0.1.14`, Android `versionCode 14`; application ID `com.admissionbd.app`; existing Expo slug, EAS project ID `16ba69b8-96d7-4856-a197-77acddebe1ec` and EAS-managed Android signing identity are retained.

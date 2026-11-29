@@ -1,8 +1,14 @@
+## Latest release state — v0.1.15 source committed; EAS quota blocked build acceptance (2026-11-30)
+
+App/package/brand version `0.1.15`, Android `versionCode 15`; source commits `4d02468` and `8079a3f`. Preview archive upload completed at 49.1 MB, but EAS rejected the build because the Free-plan monthly Android build allowance was exhausted. `build:list` confirms no v0.1.15 build record. Quota reset reported for 2026-12-01. No build ID/APK, no billing change, no duplicate submission. Retry the canonical build guide after reset.
+
+---
+
 ## Latest verified task state — ASPECT visual assets integrated (2026-11-30)
 
 **Implemented:** 668 WebP runtime files, 662 placed references and 6 held mappings; 543 questions receive mapped visuals through the asset overlay. Stem/option/explanation placement counts are 297/128/237. Blocked questions remain Browse-visible through the shared question view; practice/exam eligibility is unchanged.
 
-**Verified:** lint pass; 94 compatibility tests and 43 targeted tests pass; TypeScript, asset-index, content consistency, question-pack validation and Android Metro export (`--no-bytecode`) pass. Package validation has 0 errors and 709 warnings. Physical-device visual/offline QA remains pending. Changes are uncommitted and not pushed pending owner review. See `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+**Verified:** lint pass; 94 compatibility tests and 43 targeted tests pass; TypeScript, asset-index, content consistency, question-pack validation and Android Metro export (`--no-bytecode`) pass. Package validation has 0 errors and 709 warnings. Physical-device visual/offline QA remains pending. The implementation is committed as `4d02468` and version metadata as `8079a3f`; neither was pushed. EAS v0.1.15 build acceptance remains blocked by the Free-plan quota until its reported 2026-12-01 reset. See `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
 
 ---
 

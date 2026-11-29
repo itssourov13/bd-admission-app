@@ -1,3 +1,12 @@
+## 2026-11-30 — v0.1.15 Android preview source version and EAS quota outcome
+
+- Bumped package/brand/Expo app version from `0.1.14` to `0.1.15` and Android `versionCode` from `14` to `15`.
+- Committed source as `4d02468` (ASPECT visual integration) and `8079a3f` (version metadata).
+- EAS preview archive upload completed (49.1 MB), but the Free-plan monthly Android build allowance was exhausted before a build job was accepted. `build:list` confirmed no v0.1.15 build record. EAS reported allowance reset on 2026-12-01; no paid plan change was made.
+- Retry the pinned EAS CLI 27.11.0 preview submission after the quota reset; do not treat the upload as a submitted build.
+
+---
+
 ## 2026-11-30 — ASPECT Master QB visual asset integration
 
 - Added 668 lossless WebP assets to the bundled offline asset tree; 662 placements are active and 6 suspect option mappings are held.

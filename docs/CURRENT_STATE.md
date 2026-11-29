@@ -1,6 +1,12 @@
+## 2026-11-30 — Release source upgraded to v0.1.15; EAS acceptance pending quota reset
+
+Source metadata is committed as app `0.1.15` / Android `versionCode 15`; commits `4d02468` (visual integration) and `8079a3f` (version bump). The EAS `preview` archive upload completed (49.1 MB), but EAS rejected job creation because the Free-plan monthly Android build allowance was exhausted. `build:list` confirmed no v0.1.15 build record; latest accepted build remains v0.1.14. EAS reported quota reset on 2026-12-01. No billing change was made and no APK is available yet. Canonical retry procedure: `docs/ANDROID_BUILD_GUIDE.md`.
+
+---
+
 ## 2026-11-30 — Verified checkpoint: ASPECT Master QB visual integration
 
-The 668 regenerated WebP assets are integrated through a bundled offline asset overlay. Runtime placements: 297 stem, 128 option and 237 explanation across 543 question IDs; 6 suspicious option assets remain held but bundled. Existing answer/content/explanation statuses and the 1,334 blocked practice gates were preserved. Relevant validation: ESLint, TypeScript, 94 compatibility tests, 43 targeted tests, asset-index, content check, package validator (0 errors; 709 warnings), and Android Metro export with `--no-bytecode` all pass. Native device UI/offline QA remains pending because ADB/emulator access is unavailable in this environment. No version bump, commit or push. Full evidence: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+The 668 regenerated WebP assets are integrated through a bundled offline asset overlay. Runtime placements: 297 stem, 128 option and 237 explanation across 543 question IDs; 6 suspicious option assets remain held but bundled. Existing answer/content/explanation statuses and the 1,334 blocked practice gates were preserved. Relevant validation: ESLint, TypeScript, 94 compatibility tests, 43 targeted tests, asset-index, content check, package validator (0 errors; 709 warnings), and Android Metro export with `--no-bytecode` all pass. Native device UI/offline QA remains pending because ADB/emulator access is unavailable in this environment. The integration was later committed as `4d02468`, followed by source version bump commit `8079a3f`; neither was pushed. Full evidence: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
 
 ---
 

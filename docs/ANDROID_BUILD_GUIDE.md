@@ -2,6 +2,13 @@
 
 This is the canonical, repeatable procedure for preparing and submitting Android builds from this repository. It captures the host-specific EAS upload issue found on 2026-11-22 and the pseudo-terminal workflow that resolved it.
 
+## Current source version and latest submission status
+
+- Current committed source metadata: `0.1.15` / Android `versionCode 15` (commits `4d02468` visual integration and `8079a3f` version bump).
+- Latest accepted/finished EAS artifact remains v0.1.14, build `dccfc882-d3f2-4c94-92b6-7685cdfd4508`.
+- A v0.1.15 `preview` archive upload (49.1 MB) completed on 2026-11-30, but EAS rejected build creation because the Free-plan monthly Android build allowance was exhausted. `build:list` verified no v0.1.15 build ID exists. The allowance reset was reported as 2026-12-01. No billing/plan change was made.
+- Do not submit a duplicate for the completed upload. After the quota reset, rerun the canonical pseudo-TTY submission below and verify the newly returned build ID with `build:view`.
+
 ## Current completed build
 
 - App version: `0.1.14`
