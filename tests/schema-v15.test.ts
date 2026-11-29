@@ -6,11 +6,12 @@ import { importQuestionPack } from "../src/services/importer.ts";
 import { ELIGIBLE_SQL, REVIEW_CANDIDATE_SQL } from "../src/repositories/content.ts";
 
 const V14 = MIGRATIONS.filter((m) => m.version <= 14);
+const V15 = MIGRATIONS.filter((m) => m.version <= 15);
 const n = async (db: ReturnType<typeof openMemoryDb>, sql: string): Promise<number> => Number((await db.getFirstAsync<{ n: number }>(sql))?.n ?? 0);
 
 test("v15 is the latest migration and is named library_book_platform", () => {
-  assert.equal(LATEST_VERSION, 15);
-  assert.equal(MIGRATIONS.at(-1)?.name, "library_book_platform");
+  assert.ok(LATEST_VERSION >= 15);
+  assert.equal(MIGRATIONS.find((m) => m.version === 15)?.name, "library_book_platform");
 });
 
 test("v14 -> v15 upgrade keeps content and learner data byte-identical and adds only additive objects", async () => {
@@ -24,7 +25,7 @@ test("v14 -> v15 upgrade keeps content and learner data byte-identical and adds 
     await db.getAllAsync("SELECT * FROM bookmarks")
   ]);
   const before = await snap();
-  assert.equal(await migrate(db), 15);
+  assert.equal(await migrate(db, V15), 15);
   assert.equal(await snap(), before, "v15 must not change existing rows");
   // Existing rows take the previous behaviour: gate open, no confidence, no hierarchy role.
   assert.equal(await n(db, "SELECT COUNT(*) AS n FROM questions WHERE practice_gate = 'open' AND answer_confidence IS NULL"), 3);
@@ -33,7 +34,7 @@ test("v14 -> v15 upgrade keeps content and learner data byte-identical and adds 
   }
   const unitCols = (await db.getAllAsync<{ name: string }>("PRAGMA table_info(content_units)")).map((c) => c.name);
   for (const c of ["role", "code", "page_start", "page_end", "subject_key"]) assert.ok(unitCols.includes(c), c);
-  assert.equal(await migrate(db), 15, "re-running is a no-op");
+  assert.equal(await migrate(db, V15), 15, "re-running is a no-op");
   assert.deepEqual(await db.getAllAsync("PRAGMA foreign_key_check"), []);
 });
 

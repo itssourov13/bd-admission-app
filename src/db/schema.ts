@@ -653,6 +653,24 @@ CREATE TABLE book_installations (
   question_count INTEGER NOT NULL DEFAULT 0
 );
 `
+  },
+  {
+    version: 16,
+    name: "book_reader_activity",
+    sql: `
+-- Reader activity (docs/library/BOOK_READER.md). Learner state only; like book_reading_progress it has NO foreign keys so a
+-- book update, removal or reinstall never deletes or blocks the learner's history. Rows are validated against the current
+-- hierarchy when read. One row per question the learner actually opened in the reader (drives chapter/subject progress).
+CREATE TABLE book_question_seen (
+  book_id TEXT NOT NULL,
+  question_id TEXT NOT NULL,
+  first_seen_at INTEGER NOT NULL,
+  last_seen_at INTEGER NOT NULL,
+  view_count INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (book_id, question_id)
+) WITHOUT ROWID;
+CREATE INDEX idx_book_seen_recent ON book_question_seen(book_id, last_seen_at DESC);
+`
   }
 ];
 

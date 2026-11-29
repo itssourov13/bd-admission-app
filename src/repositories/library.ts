@@ -139,8 +139,8 @@ const UNIT_TREE_SQL = `WITH RECURSIVE tree(id) AS (
  * set-based recursive query (a question filed under both a chapter and its section is counted once).
  */
 export async function listUnits(db: SqlDb, bookId: string): Promise<UnitRow[]> {
-  const rows = await db.getAllAsync<{ id: string; book_id: string; parent_id: string | null; kind: UnitRow["kind"]; title: string; title_bn: string | null; sort_order: number }>(
-    "SELECT id, book_id, parent_id, kind, title, title_bn, sort_order FROM content_units WHERE book_id = ?", [bookId]
+  const rows = await db.getAllAsync<{ id: string; book_id: string; parent_id: string | null; kind: UnitRow["kind"]; title: string; title_bn: string | null; sort_order: number; role: string | null; code: string | null; page_start: number | null; page_end: number | null; subject_key: string | null }>(
+    "SELECT id, book_id, parent_id, kind, title, title_bn, sort_order, role, code, page_start, page_end, subject_key FROM content_units WHERE book_id = ?", [bookId]
   );
   if (rows.length === 0) return [];
   const counts = await db.getAllAsync<{ root: string; n: number }>(
@@ -154,7 +154,8 @@ export async function listUnits(db: SqlDb, bookId: string): Promise<UnitRow[]> {
   const n = new Map(counts.map((c) => [c.root, Number(c.n)]));
   return orderUnitTree(rows.map((r) => ({
     id: r.id, bookId: r.book_id, parentId: r.parent_id, kind: r.kind, title: r.title, titleBn: r.title_bn, sortOrder: Number(r.sort_order),
-    questionCount: n.get(r.id) ?? 0
+    questionCount: n.get(r.id) ?? 0,
+    role: r.role, code: r.code, pageStart: r.page_start, pageEnd: r.page_end, subjectKey: r.subject_key
   }))) as UnitRow[];
 }
 
