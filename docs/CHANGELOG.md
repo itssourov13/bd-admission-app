@@ -1,3 +1,8 @@
+## 2026-11-29 — Book reader, progress and in-book search
+- Schema v16 `book_reader_activity` (book_question_seen, learner state, no FKs). v15 untouched.
+- New: `src/features/library/toc.ts`, `src/repositories/bookReader.ts`, `src/repositories/bookSearch.ts`, `TocPanel`, routes `library/read/[id]` and `library/search/[id]`; publication home gains Read/Continue, Search, Contents and subject progress for hierarchical books. UnitRow now exposes role/code/page range.
+- Tests: tests/book-reader.test.ts, tests/book-search.test.ts; full suite 350 total / 349 pass / 0 fail / 1 skipped before search (search adds 6).
+
 ## 2026-11-29 — Android preview v0.1.14 built and owner-verified
 - Upgraded app / brand / package version to `0.1.14` and Android `versionCode` to `14`; retained application ID `com.admissionbd.app`, Expo slug, EAS project and existing Android signing credentials.
 - Local gates on Node 22.23.1 passed: frozen-lockfile install, resolved Expo config, TypeScript, ESLint, full suite 333 passed / 0 failed / 1 skipped (external RU-V ASPECT staging test unavailable), focused Issue Report tests 10/10, and `git diff --check`.

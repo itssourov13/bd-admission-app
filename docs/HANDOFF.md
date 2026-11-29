@@ -1,3 +1,7 @@
+## Next handoff — Library reader/search checkpoint (2026-11-29)
+- Read docs/library/BOOK_READER.md first. Reader and search are code-complete and unit-tested but have NOT been exercised on a device. The bundled seed is still v15 until `pnpm content:build` is re-run (v16 adds a table); the Master QB package is installed from an external package, not bundled.
+- Next: book test templates, original visuals, package/ZIP manager, APK/v14 migration evidence (see TASK_STATE).
+
 ## Next handoff — Android preview v0.1.14 built and owner-checked (2026-11-29)
 
 - Current branch: `feat/ju-final-import-readiness-2026-11-29`; release metadata commit `d7d45f7`; documentation/README commit `6de0cb6`; version `0.1.14` / Android `versionCode 14`.

@@ -366,3 +366,9 @@ A clean source key never becomes `verified`. `practice_gate = 'blocked'` hides a
 
 ## ADR-046 - Seed is packaged once
 `app.config.js` no longer lists the seed in the `expo-asset` plugin; `bundledSeed.ts` requires it once. Previously an Android APK held it twice (assets/content_seed.db and res/wr.db). Saving is NOT yet measured on a built APK.
+
+## ADR-047 - In-book search uses a lazily created FTS5 index with LIKE fallback
+The index is not a migration: FTS5 availability differs by device build and a failed migration would block app start. `ensureBookSearchIndex` builds per-book rows when stale, `searchBooks` falls back to LIKE on any failure. Bengali works with `unicode61` because spacing vowel signs only fragment tokens, and quoted-phrase matching of fragments stays exact; highlights are repaired by `extendHits`. Rejected: trigram tokenizer (index size, not guaranteed in the Android SQLite build).
+
+## ADR-048 - Reader activity is learner state without foreign keys (schema v16)
+`book_question_seen` joins `book_reading_progress` as learner-owned state with no FKs so book update/purge/reinstall never loses a learner's place. Reads re-validate against the current hierarchy. v15 was not rewritten; v16 is additive.
