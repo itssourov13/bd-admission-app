@@ -11,7 +11,7 @@ import { groupExamPatterns, patternScope, type ExamPatternOption, type PatternPa
  * type: exactly one for single_choice, two or more for multiple_choice. Verified no-correct-option records (zero correct
  * options) are a separate disposition and never enter scored pools.
  */
-export const ELIGIBLE_SQL = `q.answer_status = 'verified' AND q.content_status = 'verified'
+export const ELIGIBLE_SQL = `q.answer_status = 'verified' AND q.content_status = 'verified' AND q.practice_gate = 'open'
   AND (SELECT COUNT(*) FROM question_options o WHERE o.question_id = q.id) >= 2
   AND (
     (q.type = 'single_choice' AND (SELECT COUNT(*) FROM question_options o WHERE o.question_id = q.id AND o.is_correct = 1) = 1)
@@ -23,7 +23,7 @@ export const ELIGIBLE_SQL = `q.answer_status = 'verified' AND q.content_status =
   )`;
 
 /** Source-key candidates remain unverified. Exclude ambiguous or structurally unsupported options. */
-export const REVIEW_CANDIDATE_SQL = `(q.answer_status <> 'verified' OR q.content_status <> 'verified') AND q.type = 'single_choice'
+export const REVIEW_CANDIDATE_SQL = `(q.answer_status <> 'verified' OR q.content_status <> 'verified') AND q.type = 'single_choice' AND q.practice_gate = 'open'
   AND (SELECT COUNT(*) FROM question_options o WHERE o.question_id = q.id) >= 2
   AND (SELECT COUNT(*) FROM question_options o WHERE o.question_id = q.id AND o.is_correct = 1) = 1
   AND NOT EXISTS (

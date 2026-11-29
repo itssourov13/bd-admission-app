@@ -1,5 +1,5 @@
 import type { SqlDb, SqlParam } from "../db/types.ts";
-import type { LibraryPack } from "../types/library-pack.ts";
+import type { LibraryPack, LibraryPackQuestion } from "../types/library-pack.ts";
 import type { QuestionPackItem } from "../types/question-pack.ts";
 import { contentHash } from "./importer.ts";
 import { validateLibraryPack } from "./libraryPackValidator.ts";
@@ -21,9 +21,27 @@ export interface LibraryInstallOptions {
   /** 'bundled' for packs shipped inside the app, 'installed' (default) for downloaded/imported packs. */
   installState?: "bundled" | "installed";
   now?: number;
+  /**
+   * Runs inside the install transaction after the book, units and questions are written and counts refreshed.
+   * It receives the active transaction handle; if it throws, the whole installation rolls back and the report is a failure.
+   */
+  onInstalled?: (tx: SqlDb, report: LibraryInstallReport) => Promise<void>;
 }
 
 export const libraryBatchId = (bookId: string): string => `lib-${bookId}`;
+
+/**
+ * Change-detection hash of a library question. v1 packs hash exactly as before (existing installs keep their hashes);
+ * v2 fields (gate, confidence, provenance) are appended only when present, so a corrected flag or gate triggers an update.
+ */
+export function libraryQuestionHash(q: LibraryPackQuestion): string {
+  const base = contentHash(q as unknown as QuestionPackItem);
+  if (q.practiceGate === undefined && q.provenance === undefined) return base;
+  const payload = JSON.stringify([q.practiceGate ?? null, q.gateReasons ?? null, q.answerConfidence ?? null, q.provenance ?? null]);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < payload.length; i++) h = Math.imul(h ^ payload.charCodeAt(i), 16777619) >>> 0;
+  return `${base}.${h.toString(16).padStart(8, "0")}${payload.length.toString(16)}`;
+}
 
 const MAX_PARAMS = 900;
 
@@ -132,8 +150,9 @@ export async function installLibraryPack(db: SqlDb, pack: unknown, opts: Library
       const parentOf = new Map(p.units.map((u) => [u.id, u.parentId ?? null]));
       const depthOf = (id: string): number => { let d = 0; let c = parentOf.get(id) ?? null; while (c !== null && d < 64) { d++; c = parentOf.get(c) ?? null; } return d; };
       const orderedUnits = p.units.slice().sort((a, b) => depthOf(a.id) - depthOf(b.id));
-      await insertRows(tx, "INSERT INTO content_units (id, book_id, parent_id, kind, title, title_bn, sort_order)", "", 7,
-        orderedUnits.map((u) => [u.id, bookId, u.parentId ?? null, u.kind, u.title, u.titleBn ?? null, u.sortOrder]));
+      await insertRows(tx, "INSERT INTO content_units (id, book_id, parent_id, kind, title, title_bn, sort_order, role, code, page_start, page_end, subject_key)", "", 12,
+        orderedUnits.map((u) => [u.id, bookId, u.parentId ?? null, u.kind, u.title, u.titleBn ?? null, u.sortOrder,
+          u.role ?? null, u.code ?? null, u.pageStart ?? null, u.pageEnd ?? null, u.subjectKey ?? null]));
       report.units = p.units.length;
 
       // Classify questions against what is already stored (one chunked lookup, not one query per question).
@@ -147,7 +166,7 @@ export async function installLibraryPack(db: SqlDb, pack: unknown, opts: Library
       }
       const fresh: SqlParam[][] = []; const optionRows: SqlParam[][] = [];
       for (const q of p.questions) {
-        const hash = contentHash(q as unknown as QuestionPackItem);
+        const hash = libraryQuestionHash(q);
         const prior = stored.get(q.id);
         if (prior && prior.batch_id !== batchId) throw new Error(`Question ${q.id} already exists in batch ${prior.batch_id}; ids must be unique across batches.`);
         if (prior && prior.content_hash === hash) { report.questions.skipped++; continue; }
@@ -156,18 +175,20 @@ export async function installLibraryPack(db: SqlDb, pack: unknown, opts: Library
         const explAssets = q.explanationAssetPaths?.length ? JSON.stringify(q.explanationAssetPaths) : null;
         if (prior) {
           await tx.runAsync(
-            "UPDATE questions SET category = ?, text = ?, type = ?, subject = ?, topic = ?, answer_status = ?, content_status = ?, explanation = ?, asset_paths = ?, explanation_asset_paths = ?, content_hash = ? WHERE id = ?",
-            [q.category, q.text, q.type, q.subject ?? null, q.topic ?? null, q.answerVerificationStatus, q.contentVerificationStatus, q.explanation ?? null, assets, explAssets, hash, q.id]
+            "UPDATE questions SET category = ?, text = ?, type = ?, subject = ?, topic = ?, answer_status = ?, content_status = ?, explanation = ?, asset_paths = ?, explanation_asset_paths = ?, content_hash = ?, extraction_note = ?, explanation_source = ?, explanation_verification = ?, answer_confidence = ?, practice_gate = ? WHERE id = ?",
+            [q.category, q.text, q.type, q.subject ?? null, q.topic ?? null, q.answerVerificationStatus, q.contentVerificationStatus, q.explanation ?? null, assets, explAssets, hash,
+              q.extractionNote ?? null, q.explanationSource ?? null, q.explanationVerification ?? null, q.answerConfidence ?? null, q.practiceGate ?? "open", q.id]
           );
           await tx.runAsync("DELETE FROM question_options WHERE question_id = ?", [q.id]);
           report.questions.updated++;
         } else {
-          fresh.push([q.id, batchId, q.category, q.text, q.type, q.subject ?? null, q.topic ?? null, q.answerVerificationStatus, q.contentVerificationStatus, q.explanation ?? null, assets, explAssets, hash]);
+          fresh.push([q.id, batchId, q.category, q.text, q.type, q.subject ?? null, q.topic ?? null, q.answerVerificationStatus, q.contentVerificationStatus, q.explanation ?? null, assets, explAssets, hash,
+            q.extractionNote ?? null, q.explanationSource ?? null, q.explanationVerification ?? null, q.answerConfidence ?? null, q.practiceGate ?? "open"]);
           report.questions.inserted++;
         }
         for (const o of q.options) optionRows.push([q.id, o.id, o.text, o.order, correct.has(o.id) ? 1 : 0, o.assetPaths?.length ? JSON.stringify(o.assetPaths) : null]);
       }
-      await insertRows(tx, "INSERT INTO questions (id, batch_id, category, text, type, subject, topic, answer_status, content_status, explanation, asset_paths, explanation_asset_paths, content_hash)", "", 13, fresh);
+      await insertRows(tx, "INSERT INTO questions (id, batch_id, category, text, type, subject, topic, answer_status, content_status, explanation, asset_paths, explanation_asset_paths, content_hash, extraction_note, explanation_source, explanation_verification, answer_confidence, practice_gate)", "", 18, fresh);
       await insertRows(tx, "INSERT INTO question_options (question_id, option_key, text, sort_order, is_correct, asset_paths)", "", 6, optionRows);
       await insertRows(tx, "INSERT INTO question_sources (question_id, source_document_id, page_number, question_number)",
         " ON CONFLICT(question_id) DO UPDATE SET source_document_id = excluded.source_document_id, page_number = excluded.page_number, question_number = excluded.question_number", 4,
@@ -178,7 +199,26 @@ export async function installLibraryPack(db: SqlDb, pack: unknown, opts: Library
       await insertRows(tx, "INSERT INTO content_unit_questions (unit_id, book_id, question_id, position)", "", 4, membership);
       report.memberships = membership.length;
 
+      // v2 provenance is replaced wholesale for the book (derived data, never user-owned); v1 packs carry none.
+      await tx.runAsync("DELETE FROM question_flags WHERE question_id IN (SELECT question_id FROM question_provenance WHERE book_id = ?)", [bookId]);
+      await tx.runAsync("DELETE FROM question_source_refs WHERE question_id IN (SELECT question_id FROM question_provenance WHERE book_id = ?)", [bookId]);
+      await tx.runAsync("DELETE FROM question_provenance WHERE book_id = ?", [bookId]);
+      await tx.runAsync("DELETE FROM book_test_templates WHERE book_id = ?", [bookId]);
+      const withProv = p.questions.filter((q) => q.provenance);
+      await insertRows(tx, "INSERT INTO question_provenance (question_id, book_id, source_ref, source_page, source_file_page, source_tag, source_institution, source_year, subject_raw, subsection, answer_source_state, explanation_state, gate_reasons_json, extra_json)", "", 14,
+        withProv.map((q) => { const v = q.provenance!; return [q.id, bookId, v.sourceRef ?? null, v.sourcePage ?? null, v.sourceFilePage ?? null, v.sourceTag ?? null, v.sourceInstitution ?? null, v.sourceYear ?? null,
+          v.subjectRaw ?? null, v.subsection ?? null, v.answerSourceState, v.explanationState, q.gateReasons && q.gateReasons.length > 0 ? JSON.stringify(q.gateReasons) : null,
+          v.extra && Object.keys(v.extra).length > 0 ? JSON.stringify(v.extra) : null]; }));
+      await insertRows(tx, "INSERT INTO question_flags (question_id, flag)", "", 2,
+        withProv.flatMap((q) => [...new Set(q.provenance!.flags)].map((f): SqlParam[] => [q.id, f])));
+      await insertRows(tx, "INSERT INTO question_source_refs (question_id, ordinal, institution, exam_year, session_label)", "", 5,
+        withProv.flatMap((q) => (q.provenance!.sourceRefs ?? []).map((r, i): SqlParam[] => [q.id, i + 1, r.institution, r.examYear ?? null, r.sessionLabel ?? null])));
+      await insertRows(tx, "INSERT INTO book_test_templates (id, book_id, kind, title, title_bn, unit_id, subject_key, question_count, duration_seconds, marking_json, selection_json, official, sort_order)", "", 13,
+        (p.tests ?? []).map((t, i) => [t.id, bookId, t.kind, t.title, t.titleBn ?? null, t.unitId ?? null, t.subjectKey ?? null, t.questionCount ?? null, t.durationSeconds ?? null,
+          t.marking ? JSON.stringify(t.marking) : null, t.selection ? JSON.stringify(t.selection) : null, t.official ? 1 : 0, t.sortOrder ?? i]));
+
       await refreshBookCounts(tx, bookId);
+      if (opts.onInstalled) await opts.onInstalled(tx, report);
     });
     report.ok = true;
     return report;

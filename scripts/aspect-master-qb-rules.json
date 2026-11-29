@@ -1,0 +1,17 @@
+{
+  "$comment": "Editorial rules for the ASPECT Master QB conversion. Changing a rule changes the derived package (and its rulesSha256); the source records are never edited.",
+  "subjects": {
+    "Physics": { "key": "physics", "code": "PHY", "title": "Physics", "titleBn": "পদার্থবিজ্ঞান" },
+    "Chemistry": { "key": "chemistry", "code": "CHEM", "title": "Chemistry", "titleBn": "রসায়ন" },
+    "Mathematics": { "key": "mathematics", "code": "MATH", "title": "Mathematics", "titleBn": "গণিত" },
+    "MATH": { "alias": "Mathematics" },
+    "Biology": { "key": "biology", "code": "BIO", "title": "Biology", "titleBn": "জীববিজ্ঞান" },
+    "BIO": { "alias": "Biology" }
+  },
+  "answerBlockingFlags": ["badge_explanation_mismatch", "possible_badge_error", "answer_unreadable", "multiple_correct_options", "no_correct_option"],
+  "contentDoubtFlags": ["possible_book_error", "option_text_uncertain", "option_text_possible_misprint", "option_printed_misprint", "explanation_reasoning_error", "stem_text_uncertain", "stem_text_unclear", "figure_not_visible_in_scan"],
+  "contentDoubtFlagPatterns": ["^possible_misprint_option_[A-E]$"],
+  "lowConfidenceBlocksPractice": true,
+  "questionsPerPart": 500,
+  "visualRolesFile": null
+}

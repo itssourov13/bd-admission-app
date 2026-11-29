@@ -130,6 +130,7 @@ function insertLegacyPack(db: FileDb, pk: QuestionPack, now: number): void {
 }
 
 const V13 = MIGRATIONS.filter((m) => m.version <= 13);
+const V14 = MIGRATIONS.filter((m) => m.version <= 14);
 /** A GENUINE v13 installation: migrated only to v13, then old content and student data inserted. No v14 object exists yet. */
 async function v13Install(dir: string, name = "user.db"): Promise<FileDb> {
   const db = openDbAt(join(dir, name));
@@ -161,7 +162,8 @@ async function upgradeToV14(db: FileDb): Promise<void> {
   const students = userSnapshot(db);
   const ownership = JSON.stringify(all(db, "SELECT id, batch_id FROM questions ORDER BY id"));
   const batches = JSON.stringify(all(db, "SELECT id, retired_at FROM question_batches ORDER BY id"));
-  assert.equal(await migrate(db), LATEST_VERSION);
+  // This helper proves the v13 -> v14 step in isolation, so it stops at v14 (later migrations are covered by their own tests).
+  assert.equal(await migrate(db, V14), 14);
   assert.equal(Number(text(db, "PRAGMA user_version")), 14);
   assert.ok(all(db, "PRAGMA table_info(questions)").some((c) => c.name === "extraction_note"), "v14 column exists after migration");
   assert.equal(all(db, "SELECT name FROM sqlite_master WHERE name IN ('legacy_question_remap', 'legacy_remap_conflicts', 'legacy_cutover_runs')").length, 3);

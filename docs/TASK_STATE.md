@@ -932,3 +932,7 @@ The implementation is source-gate complete and READY FOR APP BUILD. Do not treat
 - [ ] Rehearse final import only after gates close; owner approval required before production import.
 
 **Current disposition: NOT IMPORT-READY.** The technical importer rehearsal proves mechanical acceptance only; it does not prove rights clearance, provenance preservation, answer safety or figure correctness. No Master QB data or supplied source PNGs are imported. No app source/build/version change is included in this audit closeout.
+
+## 2026-11-29 - Library platform & ASPECT Master QB
+Done: tx hook fix, typecheck/lint/content:check/question-assets:check/tests green (347 tests incl. 10 new), real package install verified (14,564 q).
+Not started: reader, book home, FTS search, exam templates UI, visual pipeline, remote catalogue, APK size measurement, 736 vs 744 reconciliation.

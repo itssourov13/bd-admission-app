@@ -806,3 +806,8 @@
 - Confirmed v0.1.14 packages the same seed DB twice (15,689,573 compressed bytes combined); no fix or APK rebuild was performed. Hermes export failed with SIGILL, so APK savings are not measured.
 - Owner decision ADR-043: exclude all 499 supplied ASPECT Master QB extracted PNG crops from app assets and recreate necessary educational visuals independently, prioritising explanation diagrams. Added a dedicated creation/QA policy and updated project handoff/architecture docs.
 - No question data, source image, app code, version, seed or release artifact was changed.
+
+## 2026-11-29 - Library platform foundation (checkpoint 1, unreleased)
+- Schema v15, LibraryPack v2, book package installer with SHA-256 verification, transactional installation record, purge.
+- Tests: book-package (7), schema-v15 (3); JU cutover helper scoped to v14.
+- Seed rebuilt at v15. No version bump.

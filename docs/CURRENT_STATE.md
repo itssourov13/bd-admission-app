@@ -658,3 +658,6 @@ Data-side re-audit confirms 14,564 questions / 58,917 options and highlights fla
 - APK v0.1.14 is 132,243,069 bytes. The same 43,917,312-byte seed is present in two APK entries with a combined 15,689,573 compressed bytes. Duplicate removal remains unimplemented and actual APK savings are unmeasured. Hermes export failed with SIGILL; no fresh APK/device size measurement was produced.
 - Owner decision ADR-043: **do not import any of the 499 supplied extracted figure PNGs**. Create original app-native visuals independently from educational concepts, prioritising explanation figures. No tracing, crop reuse, recolouring or watermark removal. The 293 unclassified roles must be reviewed; ambiguous diagrams must not be fabricated. See `docs/audits/ASPECT_MASTER_QB_2026_FIGURE_RECREATION_POLICY_2026-11-29.md`.
 - Next phase remains separate: resolve rights/source and answer blockers; implement provenance-safe Library import, optional book packages/catalogue/downloader/reader and figure placement/rendering; independently create and verify needed visuals; then run a final import rehearsal. No Master QB content or source PNGs have been imported.
+
+## 2026-11-29 Library platform foundation
+Schema v15 is the latest. The ASPECT Master QB package installs in tests but no reader UI exists yet; do not describe it as a delivered feature.

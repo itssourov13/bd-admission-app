@@ -550,6 +550,109 @@ CREATE TABLE legacy_cutover_runs (
 -- cutover (services/legacyCutover.ts) retires and removes the rest only after every new JU pack is present and every
 -- student reference has been moved. A v13 install therefore never loses access to its old collection early.
 `
+  },
+  {
+    version: 15,
+    name: "library_book_platform",
+    sql: `
+-- Book platform foundations (docs/library/LIBRARY_PLATFORM.md, ADR-044..ADR-046). Everything here is ADDITIVE: no existing
+-- table is rebuilt and no CHECK is changed. RU-V and university rows keep their exact behaviour because every new column is
+-- nullable or defaults to the previous behaviour (practice_gate = 'open').
+
+-- Hierarchy semantics. content_units.kind stays the coarse legacy kind used by existing screens; role carries the
+-- publication's own vocabulary (part, paper, subject, chapter, topic, subtopic, set, ...) without a CHECK so a new
+-- publication type never needs a schema change. code is the publisher's stable numbering; pages are printed pages.
+ALTER TABLE content_units ADD COLUMN role TEXT;
+ALTER TABLE content_units ADD COLUMN code TEXT;
+ALTER TABLE content_units ADD COLUMN page_start INTEGER;
+ALTER TABLE content_units ADD COLUMN page_end INTEGER;
+ALTER TABLE content_units ADD COLUMN subject_key TEXT;
+
+-- answer_status keeps meaning "editorially verified". The source's own confidence in its printed key is answer_confidence
+-- (informational). practice_gate is the explicit, package-derived decision that a record must NOT be offered in any practice
+-- pool, even as a provisional candidate (answer-blocking flags, conflicting keys, ...). Default 'open' = unchanged behaviour.
+ALTER TABLE questions ADD COLUMN answer_confidence TEXT;
+ALTER TABLE questions ADD COLUMN practice_gate TEXT NOT NULL DEFAULT 'open' CHECK (practice_gate IN ('open','blocked'));
+
+-- Raw + derived source provenance per library question. Raw values are stored as given; display fields are normalised by
+-- the package conversion layer, never silently here. gate_reasons_json lists why practice_gate = 'blocked'.
+CREATE TABLE question_provenance (
+  question_id TEXT PRIMARY KEY NOT NULL REFERENCES questions(id),
+  book_id TEXT NOT NULL REFERENCES content_books(id) ON DELETE CASCADE,
+  source_ref TEXT,
+  source_page INTEGER,
+  source_file_page INTEGER,
+  source_tag TEXT,
+  source_institution TEXT,
+  source_year INTEGER,
+  subject_raw TEXT,
+  subsection TEXT,
+  answer_source_state TEXT NOT NULL CHECK (answer_source_state IN ('keyed','none_correct','missing')),
+  explanation_state TEXT NOT NULL CHECK (explanation_state IN ('present','absent')),
+  gate_reasons_json TEXT,
+  extra_json TEXT
+);
+CREATE INDEX idx_provenance_book_source ON question_provenance(book_id, source_institution, source_year);
+CREATE INDEX idx_provenance_book_page ON question_provenance(book_id, source_page);
+
+-- Source review flags kept verbatim (one row per flag) so editorial queries and corrections can use them.
+CREATE TABLE question_flags (
+  question_id TEXT NOT NULL REFERENCES questions(id),
+  flag TEXT NOT NULL,
+  PRIMARY KEY (question_id, flag)
+) WITHOUT ROWID;
+CREATE INDEX idx_question_flags_flag ON question_flags(flag, question_id);
+
+-- Every institution/session a question was printed for (one question can carry several source tags).
+CREATE TABLE question_source_refs (
+  question_id TEXT NOT NULL REFERENCES questions(id),
+  ordinal INTEGER NOT NULL,
+  institution TEXT NOT NULL,
+  exam_year INTEGER,
+  session_label TEXT,
+  PRIMARY KEY (question_id, ordinal)
+) WITHOUT ROWID;
+CREATE INDEX idx_source_refs_inst ON question_source_refs(institution, exam_year, question_id);
+
+-- Learner state. Deliberately NO foreign keys: units are replaced on a book update and a book may be removed, but the
+-- learner's place must survive (it is validated against the current hierarchy when read).
+CREATE TABLE book_reading_progress (
+  book_id TEXT PRIMARY KEY NOT NULL,
+  unit_id TEXT,
+  question_id TEXT,
+  source_page INTEGER,
+  updated_at INTEGER NOT NULL
+);
+
+-- Test definitions a publication ships. official = 1 only when the publisher states it is a real model/mock paper;
+-- a historical question set is never assumed to be a complete official exam.
+CREATE TABLE book_test_templates (
+  id TEXT PRIMARY KEY NOT NULL,
+  book_id TEXT NOT NULL REFERENCES content_books(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL CHECK (kind IN ('chapter','subject','full','model','custom')),
+  title TEXT NOT NULL,
+  title_bn TEXT,
+  unit_id TEXT,
+  subject_key TEXT,
+  question_count INTEGER,
+  duration_seconds INTEGER,
+  marking_json TEXT,
+  selection_json TEXT,
+  official INTEGER NOT NULL DEFAULT 0 CHECK (official IN (0,1)),
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX idx_book_tests_book ON book_test_templates(book_id, sort_order);
+
+-- Package lifecycle record: which package/version/checksum a book was installed from.
+CREATE TABLE book_installations (
+  book_id TEXT PRIMARY KEY NOT NULL REFERENCES content_books(id) ON DELETE CASCADE,
+  package_format INTEGER NOT NULL,
+  package_id TEXT NOT NULL,
+  package_sha256 TEXT,
+  installed_at INTEGER NOT NULL,
+  question_count INTEGER NOT NULL DEFAULT 0
+);
+`
   }
 ];
 

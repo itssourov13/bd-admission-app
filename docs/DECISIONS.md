@@ -357,3 +357,12 @@ Evidence:
 - `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md`
 - `docs/audits/ASPECT_MASTER_QB_2026_FIGURE_RECREATION_POLICY_2026-11-29.md`
 - External evidence: `bd-admission-app-data/aspect-master-qb-2026/reaudit-2026-11-29/v2/out/figure_audit.json`, `figure_roles.json`, `figure_problem_ids.txt`, and four mobile-width montages.
+
+## ADR-044 - Shared SQLite database for books (not one database per book)
+Books install into the one content database. Reasons: cross-book search, bookmarks, history and exams join across questions; per-book files would need ATTACH and break foreign keys. Removal is `purgeBookContent` (keeps learner-referenced questions); storage is reclaimed with VACUUM. Revisit only if a single book exceeds practical size. A future PostgreSQL publishing backend only has to emit the same package format.
+
+## ADR-045 - practice_gate is separate from answer verification
+A clean source key never becomes `verified`. `practice_gate = 'blocked'` hides a record from every practice/test pool; `open` plus `unverified` is a provisional candidate. Source flags and confidence are stored verbatim.
+
+## ADR-046 - Seed is packaged once
+`app.config.js` no longer lists the seed in the `expo-asset` plugin; `bundledSeed.ts` requires it once. Previously an Android APK held it twice (assets/content_seed.db and res/wr.db). Saving is NOT yet measured on a built APK.
