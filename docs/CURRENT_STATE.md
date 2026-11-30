@@ -1,6 +1,6 @@
-## 2026-11-30 — Release source upgraded to v0.1.15; EAS acceptance pending quota reset
+## 2026-12-01 — v0.1.15 source committed; EAS acceptance still blocked by Free-plan quota
 
-Source metadata is committed as app `0.1.15` / Android `versionCode 15`; commits `4d02468` (visual integration) and `8079a3f` (version bump). The EAS `preview` archive upload completed (49.1 MB), but EAS rejected job creation because the Free-plan monthly Android build allowance was exhausted. `build:list` confirmed no v0.1.15 build record; latest accepted build remains v0.1.14. EAS reported quota reset on 2026-12-01. No billing change was made and no APK is available yet. Canonical retry procedure: `docs/ANDROID_BUILD_GUIDE.md`.
+Source metadata remains committed as app `0.1.15` / Android `versionCode 15`; commits `4d02468` (visual integration) and `8079a3f` (version bump). The canonical EAS `preview` retry compressed and uploaded the 49.1 MB archive, but EAS again rejected build-job creation because the Free-plan monthly Android build allowance was still exhausted. At 00:22:36 Asia/Dhaka, EAS reported the quota reset would occur in 5 hours on Tue 2026-12-01. The post-attempt `build:list` has no v0.1.15 record; latest accepted build remains v0.1.14. No build ID or APK exists for v0.1.15. No plan/billing or keystore change and no further duplicate retry. Retry only after the EAS-reported reset has passed; follow `docs/ANDROID_BUILD_GUIDE.md` and verify a new build ID before claiming acceptance.
 
 ---
 

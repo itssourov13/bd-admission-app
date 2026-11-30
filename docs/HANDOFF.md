@@ -1,4 +1,16 @@
-## Handoff — v0.1.15 source ready; EAS build submission awaits quota reset (2026-11-30)
+## Handoff — v0.1.15 source ready; EAS Free-plan quota still blocks build submission (2026-12-01)
+
+The source remains committed locally on `feat/ju-final-import-readiness-2026-11-29`: `4d02468` visual integration and `8079a3f` version bump. Package/brand/Expo metadata agree at `0.1.15`; Android `versionCode 15`. Package ID `com.admissionbd.app`, Expo slug, EAS project and EAS-managed Android signing key were retained.
+
+The canonical retry used Node `22.23.1`, pnpm `11.10.0` and EAS CLI `27.11.0`. EAS compressed and fully uploaded the 49.1 MB archive, then rejected build-job creation because the Free-plan monthly Android build allowance was still exhausted. At 00:22:36 Asia/Dhaka the server reported reset in 5 hours on Tue 2026-12-01. The post-attempt Android build list contains no v0.1.15 record. **There is no accepted/queued build ID and no v0.1.15 APK.**
+
+No billing/plan change, keystore change, or further retry was made. Next action: after the EAS-reported quota reset has passed, rerun the canonical pseudo-TTY command in `docs/ANDROID_BUILD_GUIDE.md`, verify the returned ID using `build:view`, and stop monitoring once it is QUEUED/IN_PROGRESS. Do not mistake archive upload completion for EAS acceptance. Last accepted artifact remains v0.1.14 (`dccfc882-d3f2-4c94-92b6-7685cdfd4508`).
+
+The v0.1.15 visual-integration host checks remain green (94 compatibility tests, 43 targeted tests, lint/TypeScript, asset index, content/package checks and Android Metro export). Physical-device UI/offline QA remains pending.
+
+---
+
+## Previous handoff — v0.1.15 source ready; EAS build submission awaits quota reset (2026-11-30)
 
 The source is committed locally on `feat/ju-final-import-readiness-2026-11-29`: `4d02468` visual integration, `8079a3f` version bump. Package/brand/Expo metadata agree at `0.1.15`; Android `versionCode 15`. Existing package ID, slug, EAS project and EAS-managed keystore are unchanged.
 

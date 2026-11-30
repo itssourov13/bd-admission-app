@@ -1,4 +1,14 @@
-## Latest source release attempt — 2026-11-30 (v0.1.15; EAS build not accepted)
+## Latest source release attempt — 2026-12-01 (v0.1.15; EAS build not accepted — quota still exhausted)
+
+- The committed source remains package / brand / Expo version `0.1.15`, Android `versionCode 15`; app ID, slug and EAS project remain unchanged.
+- Re-ran the canonical `preview` submission using Node `22.23.1`, pnpm `11.10.0`, EAS CLI `27.11.0` and the existing EAS-managed Android Keystore `Build Credentials 594v98UCsW`.
+- EAS compressed and uploaded the 49.1 MB archive completely. At 2026-12-01 00:22:36 Asia/Dhaka, EAS rejected build creation: the Free-plan monthly Android build allowance was still exhausted and the server reported reset “in 5 hours (on Tue Dec 01 2026)”. CLI exit code 1; **no build ID was returned**.
+- A read-only post-attempt `build:list --platform android` returned the existing historical builds and no v0.1.15 build record. No job is queued, no APK exists for v0.1.15, and upload completion must not be described as successful submission.
+- No billing/plan upgrade, keystore change or further duplicate retry was made. Retry only after the EAS-reported reset has passed, then verify the returned ID with `build:view` and stop at QUEUED/IN_PROGRESS.
+
+---
+
+## Previous source release attempt — 2026-11-30 (v0.1.15; EAS build not accepted)
 
 - Source metadata is upgraded consistently: package / brand / Expo app version `0.1.15`, Android `versionCode 15`; application ID `com.admissionbd.app`, Expo slug `bd-admission-app`, EAS project ID `16ba69b8-96d7-4856-a197-77acddebe1ec` remain unchanged.
 - Local commits: visual integration `4d02468` and version bump `8079a3f` on `feat/ju-final-import-readiness-2026-11-29`.

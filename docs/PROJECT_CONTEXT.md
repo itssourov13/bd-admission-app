@@ -1,3 +1,9 @@
+## Current release context — v0.1.15 EAS submission blocked by Free-plan quota (2026-12-01)
+
+The source release is committed at app/package/brand `0.1.15`, Android `versionCode 15` (commits `4d02468` and `8079a3f`). The canonical EAS Android `preview` retry uploaded its complete 49.1 MB archive but EAS rejected build creation because the Free-plan monthly Android build quota was still exhausted. At 00:22:36 Asia/Dhaka, EAS reported reset in 5 hours on Tue 2026-12-01. No v0.1.15 build ID/job/APK exists; last accepted build remains v0.1.14. No billing or keystore change was made. Retry only after the reported quota reset has passed; details in `docs/ANDROID_BUILD_GUIDE.md` and `docs/ANDROID_RELEASE.md`.
+
+---
+
 ## Current project context — ASPECT Master QB visual asset integration (2026-11-30)
 
 ASPECT Master QB v3 now has 668 regenerated lossless WebP runtime assets in the app. The overlay is applied by question ID when loading question views; it changes only asset path lists and leaves question text, options, answers and verification/practice metadata untouched. Blocked and unverified questions can display their mapped visuals in Browse, while practice/exam gates remain authoritative. 662 placements are active and 6 suspect option placements remain held. The 232 medium/low-confidence mapping dossier was not manually re-reviewed; mappings remain provisional. Host tests and Android Metro asset export pass; physical-device UI/offline verification and owner review remain outstanding. Detailed record: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.

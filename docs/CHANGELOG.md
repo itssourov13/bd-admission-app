@@ -1,3 +1,10 @@
+## 2026-12-01 — v0.1.15 EAS retry still blocked by Free-plan Android quota
+- Re-ran the canonical EAS Android `preview` submission with Node 22.23.1 and pinned EAS CLI 27.11.0. EAS compressed and uploaded the full 49.1 MB archive, then rejected build-job creation because the monthly Free-plan Android build allowance was still exhausted.
+- At 00:22:36 Asia/Dhaka, EAS reported the quota reset was in 5 hours on Tue 2026-12-01. Post-attempt `build:list` showed no v0.1.15 build; no build ID, queued job or APK exists. Do not treat upload completion as acceptance.
+- No paid plan/billing or keystore change was made and no further retry was attempted. Retry only after the server-reported reset has passed.
+
+---
+
 ## 2026-11-30 — v0.1.15 Android preview source version and EAS quota outcome
 
 - Bumped package/brand/Expo app version from `0.1.14` to `0.1.15` and Android `versionCode` from `14` to `15`.

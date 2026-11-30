@@ -6,8 +6,8 @@ This is the canonical, repeatable procedure for preparing and submitting Android
 
 - Current committed source metadata: `0.1.15` / Android `versionCode 15` (commits `4d02468` visual integration and `8079a3f` version bump).
 - Latest accepted/finished EAS artifact remains v0.1.14, build `dccfc882-d3f2-4c94-92b6-7685cdfd4508`.
-- A v0.1.15 `preview` archive upload (49.1 MB) completed on 2026-11-30, but EAS rejected build creation because the Free-plan monthly Android build allowance was exhausted. `build:list` verified no v0.1.15 build ID exists. The allowance reset was reported as 2026-12-01. No billing/plan change was made.
-- Do not submit a duplicate for the completed upload. After the quota reset, rerun the canonical pseudo-TTY submission below and verify the newly returned build ID with `build:view`.
+- v0.1.15 `preview` attempts on 2026-11-30 and 2026-12-01 each compressed and uploaded a 49.1 MB archive, but EAS rejected job creation because the Free-plan monthly Android build allowance was still exhausted. The 2026-12-01 attempt ended at 00:22:36 Asia/Dhaka with EAS reporting the quota would reset in 5 hours on Tue 2026-12-01. Both attempts returned no build ID; the post-attempt `build:list` contains no v0.1.15 build. Upload completion is not build acceptance.
+- No billing/plan change, keystore change, or duplicate build was made. Do not retry until EAS's reported quota reset has passed. Then rerun the canonical pseudo-TTY submission below and verify the returned build ID with `build:view`; stop monitoring at QUEUED/IN_PROGRESS.
 
 ## Current completed build
 
