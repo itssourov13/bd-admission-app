@@ -1,6 +1,6 @@
-## Latest release state — v0.1.15 source committed; EAS Free-plan quota still blocks acceptance (2026-12-01)
+## Latest release state — v0.1.15 EAS Android preview accepted (2026-12-01)
 
-App/package/brand version `0.1.15`, Android `versionCode 15`; source commits `4d02468` and `8079a3f`. The 2026-12-01 canonical EAS `preview` retry uploaded the complete 49.1 MB archive, but EAS rejected build-job creation because the Free-plan monthly Android build allowance remained exhausted. At 00:22:36 Asia/Dhaka, EAS reported reset “in 5 hours” on Tue 2026-12-01. Post-attempt `build:list` shows no v0.1.15 build record. No build ID/APK/queued job; no billing or credential change and no additional retry. Resume only after the EAS-reported reset has passed; then follow `docs/ANDROID_BUILD_GUIDE.md` and stop once EAS confirms QUEUED/IN_PROGRESS.
+App/package/brand version `0.1.15`, Android `versionCode 15`; source commits `4d02468` and `8079a3f`. EAS accepted the Android `preview` / `INTERNAL` APK as build `367d7ea0-2553-4edf-b4c5-1c8275484294`. Fresh `build:view` confirmed **IN_PROGRESS** at 2026-12-01 11:30:10 Asia/Dhaka with Android, profile, distribution, application ID and version fields matching. Archive upload: 49.1 MB (`Uploaded to EAS 1m 56s`). Existing Android Keystore reused. Per owner instruction, monitoring stopped at acceptance; no APK URL or completed build exists yet. Physical-device QA remains pending. No billing/plan change and no push.
 
 ---
 

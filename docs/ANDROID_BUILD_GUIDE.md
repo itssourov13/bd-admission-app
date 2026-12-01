@@ -5,9 +5,10 @@ This is the canonical, repeatable procedure for preparing and submitting Android
 ## Current source version and latest submission status
 
 - Current committed source metadata: `0.1.15` / Android `versionCode 15` (commits `4d02468` visual integration and `8079a3f` version bump).
-- Latest accepted/finished EAS artifact remains v0.1.14, build `dccfc882-d3f2-4c94-92b6-7685cdfd4508`.
-- v0.1.15 `preview` attempts on 2026-11-30 and 2026-12-01 each compressed and uploaded a 49.1 MB archive, but EAS rejected job creation because the Free-plan monthly Android build allowance was still exhausted. The 2026-12-01 attempt ended at 00:22:36 Asia/Dhaka with EAS reporting the quota would reset in 5 hours on Tue 2026-12-01. Both attempts returned no build ID; the post-attempt `build:list` contains no v0.1.15 build. Upload completion is not build acceptance.
-- No billing/plan change, keystore change, or duplicate build was made. Do not retry until EAS's reported quota reset has passed. Then rerun the canonical pseudo-TTY submission below and verify the returned build ID with `build:view`; stop monitoring at QUEUED/IN_PROGRESS.
+- Latest accepted EAS build: v0.1.15, `IN_PROGRESS`, build `367d7ea0-2553-4edf-b4c5-1c8275484294`. Fresh `build:view` confirmed Android / `preview` / `INTERNAL` / `com.admissionbd.app` / app version `0.1.15` / build version `15` at 2026-12-01 11:30:10 Asia/Dhaka. [Open EAS build](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/367d7ea0-2553-4edf-b4c5-1c8275484294).
+- The 2026-12-01 accepted submission compressed and uploaded the 49.1 MB archive; EAS reported `Uploaded to EAS 1m 56s`. The existing Android Keystore `Build Credentials 594v98UCsW` was reused. No quota/billing or credential changes were made.
+- Per owner instruction, monitoring stopped immediately after `build:view` confirmed `IN_PROGRESS`. This is an accepted cloud build, **not yet a finished build or downloadable APK**. The previous v0.1.14 remains the latest completed artifact until a later completion check.
+- Earlier quota-rejected attempts on 2026-11-30 and 2026-12-01 00:22 Asia/Dhaka are retained in `ANDROID_RELEASE.md` as historical attempts; neither created a build record.
 
 ## Current completed build
 

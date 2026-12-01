@@ -1,4 +1,16 @@
-## Latest source release attempt — 2026-12-01 (v0.1.15; EAS build not accepted — quota still exhausted)
+## Latest accepted submission — 2026-12-01 (v0.1.15 Android preview)
+
+- Source version / Android build number: `0.1.15` / `15`; package `com.admissionbd.app`; Expo slug `bd-admission-app`; EAS project `16ba69b8-96d7-4856-a197-77acddebe1ec`.
+- Submitted the canonical EAS Android `preview` / `INTERNAL` APK using Node `22.23.1`, pnpm `11.10.0`, EAS CLI `27.11.0`, and the documented pseudo-TTY wrapper.
+- EAS compressed and fully uploaded the 49.1 MB project archive; upload completed in 1m 56s. The existing EAS-managed Android Keystore `Build Credentials 594v98UCsW` was reused.
+- **Accepted build ID:** `367d7ea0-2553-4edf-b4c5-1c8275484294`. [Open EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/367d7ea0-2553-4edf-b4c5-1c8275484294).
+- Fresh `eas build:view 367d7ea0-2553-4edf-b4c5-1c8275484294 --json` verification returned **`IN_PROGRESS`** at 2026-12-01 05:30:10 UTC / 11:30:10 Asia/Dhaka. Verified: platform `ANDROID`, profile `preview`, distribution `INTERNAL`, package `com.admissionbd.app`, app version `0.1.15`, build version `15`, expected EAS project.
+- EAS has accepted the cloud job. Per owner instruction, monitoring stopped at `IN_PROGRESS`; no further build polling was performed. The `build:view` response had no artifact URL (`artifacts: {}`), so no v0.1.15 APK is available yet. Build completion, APK download, installation and physical-device QA are **not** claimed.
+- No paid plan/billing change, keystore change or credential rotation was made. This is an internal preview APK build, not a production AAB or Google Play submission.
+
+---
+
+## Previous quota-blocked retry — 2026-12-01 00:22 Asia/Dhaka (v0.1.15; EAS build not accepted)
 
 - The committed source remains package / brand / Expo version `0.1.15`, Android `versionCode 15`; app ID, slug and EAS project remain unchanged.
 - Re-ran the canonical `preview` submission using Node `22.23.1`, pnpm `11.10.0`, EAS CLI `27.11.0` and the existing EAS-managed Android Keystore `Build Credentials 594v98UCsW`.

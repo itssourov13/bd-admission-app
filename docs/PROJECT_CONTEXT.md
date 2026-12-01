@@ -1,6 +1,10 @@
-## Current release context — v0.1.15 EAS submission blocked by Free-plan quota (2026-12-01)
+## Current release context — v0.1.15 Android preview accepted by EAS (2026-12-01)
 
-The source release is committed at app/package/brand `0.1.15`, Android `versionCode 15` (commits `4d02468` and `8079a3f`). The canonical EAS Android `preview` retry uploaded its complete 49.1 MB archive but EAS rejected build creation because the Free-plan monthly Android build quota was still exhausted. At 00:22:36 Asia/Dhaka, EAS reported reset in 5 hours on Tue 2026-12-01. No v0.1.15 build ID/job/APK exists; last accepted build remains v0.1.14. No billing or keystore change was made. Retry only after the reported quota reset has passed; details in `docs/ANDROID_BUILD_GUIDE.md` and `docs/ANDROID_RELEASE.md`.
+The source release is committed at app/package/brand `0.1.15`, Android `versionCode 15` (commits `4d02468` and `8079a3f`). After the Free-plan quota reset, EAS accepted Android `preview` / `INTERNAL` APK build `367d7ea0-2553-4edf-b4c5-1c8275484294`. `build:view` confirmed `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka with the expected platform, profile, distribution, package and version tuple. The complete 49.1 MB archive uploaded in 1m 56s. Existing keystore retained; no billing or credential changes. Per owner instruction, monitoring stopped at acceptance. No APK artifact URL or build completion is available yet; device QA remains pending. See `docs/ANDROID_BUILD_GUIDE.md`, `docs/ANDROID_RELEASE.md` and `docs/HANDOFF.md`.
+
+---
+
+## Historical quota-blocked release context — v0.1.15 (2026-12-01 earlier attempt)
 
 ---
 

@@ -1,4 +1,14 @@
-## Handoff — v0.1.15 source ready; EAS Free-plan quota still blocks build submission (2026-12-01)
+## Handoff — v0.1.15 EAS Android preview accepted (2026-12-01)
+
+The source remains committed locally on `feat/ju-final-import-readiness-2026-11-29`: `4d02468` visual integration and `8079a3f` version bump. Package/brand/Expo metadata agree at `0.1.15`; Android `versionCode 15`. Package ID `com.admissionbd.app`, Expo slug, EAS project and EAS-managed Android signing key were retained.
+
+After the reported Free-plan quota reset, the canonical pseudo-TTY EAS `preview` submission compressed and uploaded the 49.1 MB archive (`Uploaded to EAS 1m 56s`). EAS accepted build `367d7ea0-2553-4edf-b4c5-1c8275484294`. [Open build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/367d7ea0-2553-4edf-b4c5-1c8275484294). Fresh `build:view` verification returned **IN_PROGRESS** at 2026-12-01 11:30:10 Asia/Dhaka; Android / `preview` / `INTERNAL` / `com.admissionbd.app` / `0.1.15` / build version `15` all match.
+
+Per owner instruction, monitoring stopped at `IN_PROGRESS`. No `artifacts` URL was returned, so the APK is not available yet; build completion and device QA are not claimed. No paid plan/billing or keystore change was made. Next manual step when owner requests it: check build completion/download APK, then install and perform device QA. Last completed artifact remains v0.1.14 (`dccfc882-d3f2-4c94-92b6-7685cdfd4508`).
+
+---
+
+## Previous handoff — v0.1.15 source ready; EAS Free-plan quota still blocks build submission (2026-12-01)
 
 The source remains committed locally on `feat/ju-final-import-readiness-2026-11-29`: `4d02468` visual integration and `8079a3f` version bump. Package/brand/Expo metadata agree at `0.1.15`; Android `versionCode 15`. Package ID `com.admissionbd.app`, Expo slug, EAS project and EAS-managed Android signing key were retained.
 
