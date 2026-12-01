@@ -1,9 +1,11 @@
+import { Buffer } from "node:buffer";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkRefs, collectPackRefs, renderIndex, scanAssets } from "../lib/asset-index.mjs";
+import { checkOverlays, checkRefs, collectPackRefs, renderIndex, renderOverlayModule, scanAssets } from "../lib/asset-index.mjs";
 
 function fixture(setup) {
   const root = mkdtempSync(join(tmpdir(), "asset-index-"));
@@ -57,4 +59,55 @@ test("a reference to a missing file or an invalid path is an error", () => {
     assert.equal(errors.length, 2);
     assert.equal(errors.some((e) => e.includes("does not exist")), true);
   } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+// ---- Asset placement overlays (data/asset-overlays/*.json) ----
+const sha = (buf) => createHash("sha256").update(buf).digest("hex");
+const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+function overlayFixture(mutate = (doc) => doc) {
+  return fixture((r) => {
+    for (const f of ["stem.png", "oa.png", "ex.png", "held.png"]) png(r, `assets/ns-a/${f}`);
+    mkdirSync(join(r, "data/asset-overlays"), { recursive: true });
+    const meta = (questionId, placement, optionId, status = "placed") => ({ questionId, placement, optionId, status, sha256: sha(PNG), ...(status === "held" ? { holdReason: "test" } : {}) });
+    const doc = {
+      schemaVersion: 1,
+      questions: { Q1: { assetPaths: ["assets/ns-a/stem.png"], optionAssetPaths: { a: ["assets/ns-a/oa.png"] }, explanationAssetPaths: ["assets/ns-a/ex.png"] } },
+      assets: {
+        "assets/ns-a/stem.png": meta("Q1", "stem", null), "assets/ns-a/oa.png": meta("Q1", "option", "a"),
+        "assets/ns-a/ex.png": meta("Q1", "explanation", null), "assets/ns-a/held.png": meta("Q2", "option", "a", "held")
+      }
+    };
+    writeFileSync(join(r, "data/asset-overlays/test.json"), JSON.stringify(mutate(doc)));
+  });
+}
+
+test("overlay references count as references; held overlay assets are accounted for, not orphans", () => {
+  const root = overlayFixture();
+  try {
+    const refs = collectPackRefs(root);
+    assert.deepEqual(refs.map((x) => [x.origin, x.kind, x.optionId ?? null]), [["asset-overlay", "question", null], ["asset-overlay", "option", "a"], ["asset-overlay", "explanation", null]]);
+    const result = checkRefs(root);
+    assert.deepEqual(result.errors, []);
+    assert.deepEqual(result.warnings, []);
+    assert.equal(result.heldCount, 1);
+    assert.deepEqual(result.overlay, { questions: 1, stem: 1, option: 1, explanation: 1, held: 1, assets: 4 });
+    const module = renderOverlayModule(root);
+    assert.match(module, /"Q1": \{"assetPaths":\["assets\/ns-a\/stem\.png"\]/);
+    assert.equal(module.includes("held.png"), false, "held assets never reach the runtime module");
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("overlay errors: wrong placement role, wrong option, referenced held asset, duplicate reference, checksum mismatch", () => {
+  const cases = [
+    [(d) => { d.assets["assets/ns-a/stem.png"].placement = "explanation"; return d; }, /disagrees with its asset record/],
+    [(d) => { d.questions.Q1.optionAssetPaths = { b: ["assets/ns-a/oa.png"] }; return d; }, /disagrees with its asset record/],
+    [(d) => { d.questions.Q1.assetPaths.push("assets/ns-a/held.png"); return d; }, /held asset .* must not be referenced/],
+    [(d) => { d.questions.Q3 = { assetPaths: ["assets/ns-a/stem.png"] }; return d; }, /referenced more than once/],
+    [(d) => { d.assets["assets/ns-a/ex.png"].sha256 = "0".repeat(64); return d; }, /SHA-256 does not match/],
+    [(d) => { delete d.questions.Q1.explanationAssetPaths; return d; }, /placed asset .* is not referenced/]
+  ];
+  for (const [mutate, pattern] of cases) {
+    const root = overlayFixture(mutate);
+    try { assert.ok(checkOverlays(root).errors.some((e) => pattern.test(e)), String(pattern)); } finally { rmSync(root, { recursive: true, force: true }); }
+  }
 });

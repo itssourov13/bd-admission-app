@@ -1,3 +1,90 @@
+## Handoff — v0.1.15 Android preview installed and owner-checked (2026-12-01)
+
+The source remains committed locally on `feat/ju-final-import-readiness-2026-11-29`: `4d02468` (ASPECT visual integration) and `8079a3f` (version bump). Package/brand/Expo metadata are `0.1.15`; Android `versionCode 15`; package ID `com.admissionbd.app`. EAS accepted build `367d7ea0-2553-4edf-b4c5-1c8275484294`. Its initial `build:view` snapshot was `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka.
+
+**Owner follow-up:** owner confirms that the v0.1.15 APK was subsequently built and installed on the Android device and that the app checks performed are all working. Overall manual device smoke QA is therefore recorded as PASS. The later EAS completion state and APK artifact URL were not independently captured in this documentation pass; handset model, Android version, detailed case matrix and screenshots were not supplied. Do not expand this report into exhaustive accessibility, every-image or dedicated airplane-mode certification.
+
+The build source contains the 668 WebP ASPECT visual bundle and the status-independent question-ID asset overlay. Existing six held placements and provisional mapping caveats are unchanged. Generic Format 2 package import, image-asset delivery and future online compatibility limitations are recorded in `docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`; this record makes no future architecture or implementation decision. EAS signing identity was retained. No paid-plan change, production AAB, Play submission or push.
+
+---
+
+## Previous handoff — v0.1.15 source ready; EAS Free-plan quota still blocks build submission (2026-12-01)
+
+The source remains committed locally on `feat/ju-final-import-readiness-2026-11-29`: `4d02468` visual integration and `8079a3f` version bump. Package/brand/Expo metadata agree at `0.1.15`; Android `versionCode 15`. Package ID `com.admissionbd.app`, Expo slug, EAS project and EAS-managed Android signing key were retained.
+
+The canonical retry used Node `22.23.1`, pnpm `11.10.0` and EAS CLI `27.11.0`. EAS compressed and fully uploaded the 49.1 MB archive, then rejected build-job creation because the Free-plan monthly Android build allowance was still exhausted. At 00:22:36 Asia/Dhaka the server reported reset in 5 hours on Tue 2026-12-01. The post-attempt Android build list contains no v0.1.15 record. **There is no accepted/queued build ID and no v0.1.15 APK.**
+
+No billing/plan change, keystore change, or further retry was made. Next action: after the EAS-reported quota reset has passed, rerun the canonical pseudo-TTY command in `docs/ANDROID_BUILD_GUIDE.md`, verify the returned ID using `build:view`, and stop monitoring once it is QUEUED/IN_PROGRESS. Do not mistake archive upload completion for EAS acceptance. Last accepted artifact remains v0.1.14 (`dccfc882-d3f2-4c94-92b6-7685cdfd4508`).
+
+The v0.1.15 visual-integration host checks remain green (94 compatibility tests, 43 targeted tests, lint/TypeScript, asset index, content/package checks and Android Metro export). At this earlier 00:22 quota-retry checkpoint, physical-device UI/offline QA was still pending; the later owner-reported v0.1.15 install/smoke PASS is recorded in the current handoff at the top of this file.
+
+---
+
+## Previous handoff — v0.1.15 source ready; EAS build submission awaits quota reset (2026-11-30)
+
+The source is committed locally on `feat/ju-final-import-readiness-2026-11-29`: `4d02468` visual integration, `8079a3f` version bump. Package/brand/Expo metadata agree at `0.1.15`; Android `versionCode 15`. Existing package ID, slug, EAS project and EAS-managed keystore are unchanged.
+
+The documented EAS CLI 27.11.0 `preview` command compressed and uploaded the 49.1 MB archive successfully. EAS then rejected build creation because the Free-plan monthly Android build allowance was exhausted. A fresh build list contains no v0.1.15 record; last accepted build remains v0.1.14. EAS reported quota reset on 2026-12-01. No plan upgrade, payment or duplicate submission was attempted. After reset, use `docs/ANDROID_BUILD_GUIDE.md`, run the same PTY submission, then `build:view` the returned ID and stop at QUEUED/IN_PROGRESS as documented.
+
+The visual integration host checks remain green (94 compatibility tests, 43 targeted tests, lint/TypeScript, asset index, content/package checks and Android Metro export). Physical-device UI/offline QA remains pending.
+
+---
+
+## Handoff — ASPECT visual integration host verification (2026-11-30)
+
+The app contains all 668 WebP files under `data/question-packs/assets/aspect-master-qb-2026/`; overlay metadata is in `data/asset-overlays/aspect-master-qb-2026.json`. The integration adds 662 references across 543 question IDs (297 stem / 128 option / 237 explanation); six suspicious option mappings are held. Existing practice gates and question verification metadata were preserved.
+
+Host verification passes: ESLint, TypeScript, 94 compatibility tests, 43 targeted integration/library tests, asset-index/checksum validation, content check, package validator (0 errors; 709 warnings), and Android Metro export with `--no-bytecode` (668 WebP files emitted). Normal Hermes bytecode export hit local `hermesc` SIGILL. No ADB/emulator is available, so install-level Browse rendering and airplane-mode QA remain the next owner/device check. Do not treat Metro export as a production APK. The integration is committed locally as `4d02468`; the version bump is `8079a3f`. No push. Full handoff/evidence: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+
+---
+
+## Handoff — ASPECT v3 and package download-resume completion (2026-11-29)
+
+**Repo:** `/home/kali/gpt-workspace/bd-admission-app`
+**Branch:** `feat/ju-final-import-readiness-2026-11-29`
+**Node/pnpm:** 22.23.1 / 11.10.0
+**Previous documentation commit:** `a52dd16`
+
+Read first:
+1. `docs/CURRENT_STATE.md`
+2. `docs/TASK_STATE.md`
+3. `docs/library/PACKAGE_MANAGEMENT.md`
+4. `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`
+
+Current changes are intentionally local. Preserve all pre-existing package UI/schema/service work. No push.
+
+**ASPECT v3:** package `aspect-varsity-solution-master-qb-science-2026@3`, 2,347,198 bytes, SHA-256 `80ba08aa3653058abc75caf8a968f2c58142c82dd07e9901bb55144ffc8728e5`. Permanent ZIP under the external data workspace `dist/aspect-master-qb-2026.v3.zip`; extracted package `package-v3/aspect-master-qb-2026/`. Catalogue and tests point to v3; v1 and v2 remain preserved.
+
+**Muse mapping:** 14,165 answer verified / 399 exceptions; 14,104 content verified / 460 exceptions; 13,230 gate open / 1,334 blocked. Explanation: 10,418 verified / 223 unverified / 3,923 absent. Muse review method is authoritative. Keep answer/content/explanation/confidence/practice gate/rights independent. Visual presence never downgrades answer verification.
+
+**Resume implementation:** `downloadResume.ts` is integrated; document-private files, two-slot resume-record persistence, singleton AppState checkpoint, Android resume by on-disk offset with backoff/If-Range, iOS genuine native pause state only. SDK 57.0.7 `savable()` is called only while paused. Final SHA-256 gates package preview. Physical device QA is still outstanding.
+
+**Final host verification:** full suite 446 total / 445 passed / 0 failed / 1 skipped; typecheck/lint pass; pack validation 182 / 15,295 / 0 errors; content build/check 183 / 17,123 / 42.12 MiB; asset check 67 files / 68 refs; real v3 package lifecycle 12/12; Muse mapping 41/41; download resume 16/16; Markdown links 72 / 0 broken; `git diff --check` clean. `npx expo install --check` identifies eight pre-existing Expo patch-version mismatches; no SDK-wide upgrade was made.
+
+Implementation commit: `023a8c7`. Documentation is committed separately. No push. The 499 extracted visual crops remain paused/excluded. No APK was built. Next phase is original app-native visual/asset work; APK build only after that.
+
+
+## Historical handoff checkpoint (superseded by the latest handoff above) — answer-status correction + package integration verification (2026-11-29)
+
+**Read first:** `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`, then `docs/library/PACKAGE_MANAGEMENT.md`, `docs/library/BOOK_PACKAGE_FORMAT.md`, `docs/TASK_STATE.md`.
+
+- Repo branch: `feat/ju-final-import-readiness-2026-11-29`; baseline HEAD `9098d45`. Package integration source is currently uncommitted. Preserve all current worktree changes; do not reset.
+- Typecheck, lint, content:check and diff check pass. Focused package/catalogue/startup/migration set passes 38/38. This is host-only verification.
+- Package-management screens and services are implemented, with schema v17. The ASPECT Master QB is discoverable by bundled metadata and acquired by choosing the local ZIP (no catalogue download URL configured).
+- **Critical data correction:** Muse's extraction README documents triple-checking answer badges against the book explanation and option text. The JSONL has per-record confidence/flags but no explicit verification status. Our converter nevertheless hard-coded both status fields to `unverified` on all 14,564 records. The previous blanket “all answers remain unverified” statement was wrong. This is not a valid per-question result. The new reconciliation audit documents evidence and counts. Next, fix the per-question status mapping, add converter tests/report counts, regenerate/re-hash the ZIP and verify real import; do not bulk-promote all records.
+- Still pending: reader's explicit visual-pending notice for visual-dependent records; download resume after network errors/process death (Expo SDK 57 `savable()` only works in paused state); EAS build and physical Android QA.
+- The 499 original source crops remain paused/excluded. Do not process or import them.
+- No data/code/ZIP/seed was changed by this documentation update. No push. Commit only verified, scoped changes; do not stage Claude's uncommitted app implementation with a docs-only commit.
+
+---
+
+## Next handoff — templates UI / formula search checkpoint (2026-11-29)
+- Template cards, formula-aware search, v16 seed and count reconciliations are in; nothing has been run on a device. Next: original visual workflow, package/ZIP manager, APK seed check, device QA. Use Node 22.23.1 (`~/.nvm/versions/node/v22.23.1/bin`).
+
+## Next handoff — Library reader/search checkpoint (2026-11-29)
+- Read docs/library/BOOK_READER.md first. Reader and search are code-complete and unit-tested but have NOT been exercised on a device. The bundled seed is still v15 until `pnpm content:build` is re-run (v16 adds a table); the Master QB package is installed from an external package, not bundled.
+- Next: book test templates, original visuals, package/ZIP manager, APK/v14 migration evidence (see TASK_STATE).
+
 ## Next handoff — Android preview v0.1.14 built and owner-checked (2026-11-29)
 
 - Current branch: `feat/ju-final-import-readiness-2026-11-29`; release metadata commit `d7d45f7`; documentation/README commit `6de0cb6`; version `0.1.14` / Android `versionCode 14`.
@@ -920,3 +1007,39 @@ Evidence:
 - Real-data rehearsal from old Git-HEAD JU/JU-U packs through genuine V13-to-V14 migration and current seed: 86 active JU packs / 7,253 questions; zero old JU-U records in active tables; 674 synthetic bookmarks, 400 session questions, 400 answers and 225 reports preserved; FK check zero; quick_check=ok; second launch no-op.
 
 Next release action, only when requested: build a new Android preview and have the owner install/update it for device smoke testing. This task did not run an app build, change version metadata, touch a production/device database, submit EAS, push or deploy. See docs/JU_COLLECTION_MIGRATION.md.
+
+
+## ASPECT Master QB 2026 — independent re-audit handoff (2026-11-29)
+
+**Current state: audit incomplete.** Start from the existing workspace; do not repeat completed APK download, archive extraction, dataset parse or direct-SQL candidate generation unless verification shows their outputs are invalid.
+
+- Audit workspace: `/home/kali/gpt-workspace/bd-admission-app-data/aspect-master-qb-2026/reaudit-2026-11-29/`
+- Existing draft reports: `report_s3_s5.md`, `report_s4_s7.md`, `report_s9_s11.md`
+- Existing APK: `v0.1.14.apk` (132,243,069 bytes); archive/source baseline and output details are in the new checkpoint report.
+- Current app repo at checkpoint: `/home/kali/gpt-workspace/bd-admission-app`, branch `feat/ju-final-import-readiness-2026-11-29`, HEAD `70d60a2`.
+- Figure script process was still running at PID 13484 (~98% CPU, >10 minutes) and the output file `out/05_figures.txt` was empty. First inspect process/progress/logs and script complexity. Resume or optimize safely; do not blindly launch duplicate figure jobs.
+- Key finding to validate end-to-end: identical current seed appears twice in v0.1.14 APK; compressed entry sizes total 15,689,573 bytes. The runtime `require` copy appears to be used while Expo config also packages a second copy. This has **not** been fixed.
+- Candidate DB figures are direct-SQL rehearsal only. A real TypeScript LibraryPack validator/importer rehearsal and Android artifact measurement remain required.
+- PostgreSQL is feasible only with a non-trivial SQL/API migration; it does not itself shrink the APK. The offline SQLite requirement remains.
+
+Follow the required continuation checklist in `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_CHECKPOINT_2026-11-29.md`. Final output must include a final audit report, measured vs estimated size table, evidence/reproducibility paths, unresolved risks, phased recommendations, updated docs, verification results and clean local commit. No push. No implementation/build/content import in this audit phase. The owner intends a separate next phase for issue fixes, book import/reader/download implementation and final ASPECT pack preparation.
+
+
+## ASPECT Master QB 2026 — final audit handoff and owner figure decision (2026-11-29)
+
+Final report: `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md`. Disposition at audit time: **NOT IMPORT-READY**; the rights blocker was resolved by owner attestation on 2026-11-29 (answers remain unverified; the 499-crop visual work is paused).
+
+Evidence highlights:
+- Dataset: 14,564 Q / 58,917 options; real Library importer rehearsal passes mechanically (0 errors, 102 warnings; fresh DB integrity OK, FK 0, second install skips all 14,564).
+- Critical importer defect: flags and several provenance fields are silently discarded; `extraction_note` is null for every imported question. The 14,281 review-candidate result is therefore unsafe as a practice-eligibility number.
+- Rights/edition unresolved; source PDF unavailable.
+- v0.1.14 APK: 132,243,069 bytes; identical seed DB packed twice with 15,689,573 compressed bytes total. Fix not applied; real APK savings unmeasured.
+- Android export failed with Hermes SIGILL. No new APK or device QA.
+- PostgreSQL is not a drop-in replacement; architecture B (SQLite on device + versioned downloadable packages + static catalogue) is the recommended first online-capable stage. PostgreSQL publishing can be added later; user-data sync is separate.
+
+**Owner direction on images (ADR-043):** Do not import any of the 499 original extracted PNG crops. Recreate necessary visuals independently from the concepts and explicit content, especially the explanation diagrams. Use vector/app-native output where exact geometry or labels matter. The 293 heuristic `stem?` records need classification; do not blindly recreate all or assume they belong to the stem. No tracing, source crop reuse, recolouring or watermark removal. If details cannot be established, keep the item unresolved rather than inventing a diagram. This policy does not clear rights for the text/book itself.
+
+Next implementation phase should cover, in a planned sequence: rights/source gate; answer/flag reconciliation; schema/importer provenance retention and practice gating; duplicate seed packaging fix; original figure creation/role-aware rendering; downloadable versioned book/catalogue/reader features; final acceptance rehearsal. Keep audit and implementation commits distinct. Do not import the Master QB until all release gates and owner approval are satisfied.
+
+## 2026-11-29 checkpoint 1
+Branch feat/ju-final-import-readiness-2026-11-29. Run gates with Node 22.23.1 (nvm). Rebuild seed with `pnpm content:build` after any schema change. Next: reader UI on app/library/book/[id].tsx, then search, exams, visuals. See docs/library/.

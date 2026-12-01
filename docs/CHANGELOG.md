@@ -1,3 +1,97 @@
+## 2026-12-01 — v0.1.15 owner device QA and Library asset-boundary documentation
+
+- Owner confirmed the v0.1.15 Android preview APK was built and installed; all app checks performed are reported working. Recorded an overall owner-reported manual smoke PASS in QA, release, current-state and handoff documents.
+- Kept the initial EAS `IN_PROGRESS` observation separate from the later owner-reported completion/install result; no later `build:view` response or APK artifact URL was captured. No exhaustive per-screen, per-image, accessibility or dedicated airplane-mode coverage is claimed.
+- Added `docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md` recording the generic Format 2 import route, archive path allowlist, ASPECT static asset bundle/overlay boundary, existing remote catalogue/download behavior and unverified future online-asset compatibility.
+- Updated Library package format/management/platform notes and ASPECT visual integration QA state. This is documentation-only; no app code, question data, package, asset, dependency or architecture decision changed.
+
+---
+
+## 2026-12-01 — v0.1.15 Android preview accepted by EAS
+- Submitted Android `preview` / `INTERNAL` APK with Node 22.23.1 and pinned EAS CLI 27.11.0 after the Free-plan quota reset.
+- EAS compressed and uploaded the full 49.1 MB archive (`Uploaded to EAS 1m 56s`) and accepted build `367d7ea0-2553-4edf-b4c5-1c8275484294`.
+- Fresh `build:view` verified `IN_PROGRESS`: Android / `preview` / `INTERNAL` / `com.admissionbd.app` / app `0.1.15` / build `15`. Monitoring stopped at acceptance as instructed. No APK artifact URL or completion is claimed; device QA remains pending.
+- Existing EAS-managed Android keystore was reused. No paid plan/billing or credential change.
+
+---
+
+## 2026-12-01 — Earlier v0.1.15 EAS retry blocked by Free-plan Android quota
+- Re-ran the canonical EAS Android `preview` submission with Node 22.23.1 and pinned EAS CLI 27.11.0. EAS compressed and uploaded the full 49.1 MB archive, then rejected build-job creation because the monthly Free-plan Android build allowance was still exhausted.
+- At 00:22:36 Asia/Dhaka, EAS reported the quota reset was in 5 hours on Tue 2026-12-01. Post-attempt `build:list` showed no v0.1.15 build; no build ID, queued job or APK exists. Do not treat upload completion as acceptance.
+- No paid plan/billing or keystore change was made and no further retry was attempted. Retry only after the server-reported reset has passed.
+
+---
+
+## 2026-11-30 — v0.1.15 Android preview source version and EAS quota outcome
+
+- Bumped package/brand/Expo app version from `0.1.14` to `0.1.15` and Android `versionCode` from `14` to `15`.
+- Committed source as `4d02468` (ASPECT visual integration) and `8079a3f` (version metadata).
+- EAS preview archive upload completed (49.1 MB), but the Free-plan monthly Android build allowance was exhausted before a build job was accepted. `build:list` confirmed no v0.1.15 build record. EAS reported allowance reset on 2026-12-01; no paid plan change was made.
+- Retry the pinned EAS CLI 27.11.0 preview submission after the quota reset; do not treat the upload as a submitted build.
+
+---
+
+## 2026-11-30 — ASPECT Master QB visual asset integration
+
+- Added 668 lossless WebP assets to the bundled offline asset tree; 662 placements are active and 6 suspect option mappings are held.
+- Added question-ID keyed stem/option/explanation overlays and overlay-aware asset index validation; option mappings use option IDs.
+- Preserved all source question content, answer keys, verification metadata and practice gates.
+- Validation: 94 compatibility tests, 43 targeted tests, lint, TypeScript, asset-index and content checks pass; pack validator has 0 errors (709 warnings); Android Metro export includes all 668 WebP assets with `--no-bytecode`.
+- Physical-device UI/offline QA remains pending. See `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+
+---
+
+## 2026-11-29 — ASPECT Master QB v3 status reconciliation and resumable downloads
+
+- Replaced the converter's blanket `unverified` assignment with deterministic Muse-evidence mapping. Answer verification, content verification, explanation state, confidence, practice gate, visual dependency and rights remain independent. Final report: 14,165 answer verified / 399 exceptions; 14,104 content verified / 460 exceptions; 13,230 practice-gate open / 1,334 blocked. A reason may apply to multiple records.
+- Added evidence-scoped review for 16 `possible_book_error` records whose printed answer key is correct for the question as printed; the issue remains on the content or explanation axis and continues to block practice.
+- Generated deterministic ASPECT package v3 and updated the bundled catalogue plus real-package test fixtures. v1/v2 archives remain preserved. V3: 2,347,198 bytes; SHA-256 `80ba08aa3653058abc75caf8a968f2c58142c82dd07e9901bb55144ffc8728e5`.
+- Integrated the new SDK 57.0.7-aware resumable downloader into the actual package runtime/job path. Partial files and atomic two-slot state records use app-private document storage; AppState background transitions checkpoint the singleton job; native pause snapshots are only saved after pause; Android and iOS recovery follow their actual native semantics.
+- Added 16 download-resume regression tests and additional package-job cleanup assertion. Real v3 package importer round-trip passed. Final full suite: 446 total / 445 passed / 0 failed / 1 skipped; TypeScript/lint, pack/content build checks, asset integrity, documentation links and diff hygiene passed. `npx expo install --check` reports eight existing Expo patch mismatches; no broad SDK update was included. Physical Android/iOS QA remains outstanding.
+- 499 original ASPECT image crops remain paused/excluded. No APK/EAS build or push.
+
+
+## Historical checkpoint (superseded by the v3/resume update above) — Library package-management integration
+
+- Added app-side package lifecycle in source: local ZIP acquire/preview/install, update/downgrade guard, app-private archive retention, offline reinstall, remove-content/remove-both/delete-ZIP operations, storage/history, and a module-level single-flight job.
+- Added schema v17 package/catalogue/history tables, bundled catalogue startup sync and optional HTTPS remote catalogue support. Current ASPECT Master QB offer uses local ZIP import (`downloadUrl: null`).
+- Verification: typecheck/lint/content:check pass; focused package/catalogue/startup/migration suite 38/38; `git diff --check` pass. Physical Android QA and EAS build are pending.
+- **Answer-status correction:** Muse's extraction README describes triple-checking answer badges against explanation and option text. The converter had hard-coded all 14,564 answer and content statuses to `unverified`, because the JSONL lacks explicit status fields. This is a conversion-induced blanket value, not Muse's actual per-question verdict. Added `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`; per-question mapping and ZIP regeneration remain pending.
+- Added `docs/library/PACKAGE_MANAGEMENT.md`. No answer key, question, extracted image crop, ZIP or seed was changed in this checkpoint.
+
+---
+
+## 2026-11-29 (later still) — ZIP package archive reader and writer
+- `src/services/packageArchive.ts`: read-only ZIP `PackageReader` (stored/deflate, injected inflate so the app can choose a pure-JS inflater; path-safety, duplicate, entry-count, per-entry and total-size limits; no ZIP64/encryption). It plugs into the existing verify-then-install path, so manifest checksums, counts, rights checks and the single-transaction install are unchanged.
+- `scripts/zip-package.mjs`: deterministic ZIP writer (sorted entries, fixed timestamps; ships only manifest/book/units/questions, not reports/).
+- Measured: the 24.3 MB Master QB package JSON becomes a **2.32 MB ZIP** (sha256 56a01657…604be1); installing that ZIP into a fresh database inserts 14,564 questions / 744 units, verifies 32 files, 0 errors, ~3.0 s on desktop Node (NOT an Android measurement). The bundled seed `assets/content/content_seed.db` is currently 44.1 MB, which supports delivering this book as a download rather than bundling it.
+- Not yet done: app-side inflater dependency choice (fflate suggested), local package storage/download-resume, catalogue provider, management screens, Android measurements.
+
+## Historical checkpoint — Master QB owner-confirmed rights and template pool fix (superseded by v3 update above)
+- **Owner-confirmed permission recorded.** `scripts/build-book-package.mjs` now emits `licenseStatus: licensed`, manifest `rights.distributable: true`, `rightsReviewedOn: 2026-11-29`, `licenseNote` and `rightsReference` (attestation only; no written permission document in the repo; no rights holder invented because the source names none). Package regenerated from the same source/rules: `questions/*` and `units.json` are byte-identical, only `book.json` and `manifest.json` changed; the pre-change package is backed up in the external workspace (`backups/package-v2-pre-rights-2026-11-29`).
+- Rights are NOT verification: book and all 14,564 questions remain `unverified`; `practice_gate=open` is still provisional.
+- `BookPackageManifest.rights` added; `installBookPackage` refuses a manifest whose rights disagree with `book.json` or claim `distributable` for an unlicensed book.
+- New `tests/master-qb-package.test.ts` (skips when the external package is absent): real-package round trip — 14,564 questions, 58,917 options, 744 units, 14,564 provenance rows, 13,416 open / 1,148 blocked, 10,641 explanations, 0 verified answers, 0 FK violations, rights columns as above.
+- Fixed `listBookTemplates()`: chapter/unit templates now count their own unit subtree (same recursive scope as the practice engine) instead of the whole-book pool; new test.
+- Fixed the formula-search test: it now genuinely disables FTS (index dropped, `CREATE VIRTUAL TABLE` refused) and asserts `mode === "like"` for ASCII and Unicode spellings.
+- Docs: supersession notes added to the Master QB audit documents; TASK_STATE, PROJECT_CONTEXT, CURRENT_STATE, HANDOFF and LIBRARY_PLATFORM corrected. **The 499 supplied image crops are PAUSED by owner decision; do not restart that work until the owner resumes it.**
+
+## 2026-11-29 — Book test templates UI, formula search, reader lint fix, count reconciliation
+- New `BookTests` section on the publication home (`app/library/book/[id].tsx`): template cards open the shared exam setup scoped to the book (and subject). Only a publisher-declared official model paper is labelled as such; all else "Unscored practice"; provisional pools say answers are not verified; pools below the custom-practice minimum are disabled. Repository: `src/repositories/bookTests.ts` (tests/book-templates.test.ts).
+- In-book search: formulae are printed with Unicode sub/superscript digits (2,312 Master QB records contain subscripts, none contain plain `H2SO4`). The FTS index now folds those digits to ASCII at build time and queries fold the same way; the LIKE fallback searches ASCII/subscript/superscript spellings. Index revision 2 (stored as `content_version*10+rev`) makes older indexes rebuild lazily. Trade-off: FTS snippets show folded ASCII digits.
+- Lint: fixed 4 pre-existing React-compiler lint errors from the reader/search commits (`set-state-in-effect`, refs read during render) in `app/library/read/[id].tsx` and `app/library/search/[id].tsx`; one duplicate import removed. Behaviour intended unchanged, not yet exercised on a device.
+- Verification on Node 22.23.1: typecheck pass; lint pass; full suite 359 total / 358 pass / 0 fail / 1 skipped; content:check pass.
+- Bundled seed rebuilt with `pnpm content:build`: schema v16, integrity ok, 0 FK violations, `content:check` passes.
+- Data reconciliation (no data changed): 744 vs 736 units = 8 paper-level nodes (736 = 4 subjects + 75 chapters + 657 sections; 744 adds 8 papers). 1,059 vs 1,065 = converter rule `/no_explanation/` vs audit rule `answer_only_no_explanation`; 6 records carry other `*no_explanation*` flags.
+
+## 2026-11-29 — Real v14 database migration rehearsal
+- v14 seed backup migrated to v16 on an isolated copy: 0 differences across 28 existing tables, quick_check ok, foreign_key_check empty, idempotent, source untouched. Details: docs/library/MIGRATION_V14_REHEARSAL.md. Script: scripts/dev/migrate-rehearsal.ts.
+
+## 2026-11-29 — Book reader, progress and in-book search
+- Schema v16 `book_reader_activity` (book_question_seen, learner state, no FKs). v15 untouched.
+- New: `src/features/library/toc.ts`, `src/repositories/bookReader.ts`, `src/repositories/bookSearch.ts`, `TocPanel`, routes `library/read/[id]` and `library/search/[id]`; publication home gains Read/Continue, Search, Contents and subject progress for hierarchical books. UnitRow now exposes role/code/page range.
+- Tests: tests/book-reader.test.ts, tests/book-search.test.ts; full suite 350 total / 349 pass / 0 fail / 1 skipped before search (search adds 6).
+
 ## 2026-11-29 — Android preview v0.1.14 built and owner-verified
 - Upgraded app / brand / package version to `0.1.14` and Android `versionCode` to `14`; retained application ID `com.admissionbd.app`, Expo slug, EAS project and existing Android signing credentials.
 - Local gates on Node 22.23.1 passed: frozen-lockfile install, resolved Expo config, TypeScript, ESLint, full suite 333 passed / 0 failed / 1 skipped (external RU-V ASPECT staging test unavailable), focused Issue Report tests 10/10, and `git diff --check`.
@@ -789,3 +883,25 @@
 - Updated collection regression tests for the current JU/HSTU/RU and seed counts. Full suite: 333 passed / 0 failed / 1 skipped; typecheck, pack validation, content check, lint and diff checks passed.
 - Real-data rehearsal: old JU-U active tables emptied, new 86-pack JU active, synthetic bookmarks/session questions/session answers/issue reports preserved, zero dangling references/FK violations, and second launch was a no-op.
 - Added docs/JU_COLLECTION_MIGRATION.md and updated project context/state/architecture/decision/handoff documentation. No production/device DB, app version, Android build, EAS submission, push or deployment was changed by this task.
+
+
+## 2026-11-29 — ASPECT Master QB independent re-audit checkpoint (in progress)
+
+- Rechecked the external 2026 Master QB archive and its 14,564-question / 58,917-option dataset; audited current app Library and inspected the v0.1.14 APK.
+- Identified a duplicate packaged seed DB candidate (two APK entries totalling 15,689,573 compressed bytes) and measured direct-SQL Library DB layout scenarios. These are findings/rehearsals only; no packaging fix or book import was performed.
+- Documented preliminary dataset risks, current SQLite/Library implementation gaps and PostgreSQL migration implications in a dated audit checkpoint.
+- Figure analysis, final APK-size scenarios, real TypeScript importer rehearsal and final verification remain pending. The audit is not complete or import-approved.
+- No app runtime/source, content pack, seed, schema, version, APK or EAS build changed.
+
+
+## 2026-11-29 — ASPECT Master QB final re-audit and figure-recreation decision
+
+- Recorded the final independent audit: 14,564-question dataset mechanically imports into a fresh Library DB, but rights, source provenance/flag retention, answer gating and figure correctness keep it **NOT IMPORT-READY**.
+- Confirmed v0.1.14 packages the same seed DB twice (15,689,573 compressed bytes combined); no fix or APK rebuild was performed. Hermes export failed with SIGILL, so APK savings are not measured.
+- Owner decision ADR-043: exclude all 499 supplied ASPECT Master QB extracted PNG crops from app assets and recreate necessary educational visuals independently, prioritising explanation diagrams. Added a dedicated creation/QA policy and updated project handoff/architecture docs.
+- No question data, source image, app code, version, seed or release artifact was changed.
+
+## 2026-11-29 - Library platform foundation (checkpoint 1, unreleased)
+- Schema v15, LibraryPack v2, book package installer with SHA-256 verification, transactional installation record, purge.
+- Tests: book-package (7), schema-v15 (3); JU cutover helper scoped to v14.
+- Seed rebuilt at v15. No version bump.

@@ -14,7 +14,7 @@ module.exports = {
   ios: { supportsTablet: true, bundleIdentifier: brand.applicationId },
   android: {
     package: brand.applicationId,
-    versionCode: 14,
+    versionCode: 15,
     permissions: [],
     blockedPermissions: ["android.permission.SYSTEM_ALERT_WINDOW"],
     adaptiveIcon: {
@@ -23,7 +23,9 @@ module.exports = {
     }
   },
   plugins: [
-    ["expo-asset", { assets: ["./assets/content/content_seed.db"] }],
+    // The content seed is deliberately NOT listed in the expo-asset plugin: src/content/bundledSeed.ts loads it through
+    // require() + Asset.fromModule(), so Metro already packages it once (Android res/raw). Registering it here as well
+    // made the plugin copy it into native assets/ a second time (~7.7 MB compressed, never read at runtime). See ADR-046.
     "expo-router",
     ["expo-sqlite", { enableFTS: true }],
     "expo-font",

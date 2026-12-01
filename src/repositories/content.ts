@@ -5,13 +5,15 @@ import type {
 } from "../types/domain.ts";
 import { resolveRule, UNCONFIGURED_RULE, type ScoringRule } from "../services/scoring.ts";
 import { groupExamPatterns, patternScope, type ExamPatternOption, type PatternPaper } from "../services/exam.ts";
+import { applyAssetOverlays } from "../services/assetOverlay.ts";
+import { QUESTION_ASSET_OVERLAYS } from "../content/questionAssetOverlays.ts";
 
 /**
  * Scored-practice questions require verified content and key, 2+ options and a correct-option count that matches the
  * type: exactly one for single_choice, two or more for multiple_choice. Verified no-correct-option records (zero correct
  * options) are a separate disposition and never enter scored pools.
  */
-export const ELIGIBLE_SQL = `q.answer_status = 'verified' AND q.content_status = 'verified'
+export const ELIGIBLE_SQL = `q.answer_status = 'verified' AND q.content_status = 'verified' AND q.practice_gate = 'open'
   AND (SELECT COUNT(*) FROM question_options o WHERE o.question_id = q.id) >= 2
   AND (
     (q.type = 'single_choice' AND (SELECT COUNT(*) FROM question_options o WHERE o.question_id = q.id AND o.is_correct = 1) = 1)
@@ -23,7 +25,7 @@ export const ELIGIBLE_SQL = `q.answer_status = 'verified' AND q.content_status =
   )`;
 
 /** Source-key candidates remain unverified. Exclude ambiguous or structurally unsupported options. */
-export const REVIEW_CANDIDATE_SQL = `(q.answer_status <> 'verified' OR q.content_status <> 'verified') AND q.type = 'single_choice'
+export const REVIEW_CANDIDATE_SQL = `(q.answer_status <> 'verified' OR q.content_status <> 'verified') AND q.type = 'single_choice' AND q.practice_gate = 'open'
   AND (SELECT COUNT(*) FROM question_options o WHERE o.question_id = q.id) >= 2
   AND (SELECT COUNT(*) FROM question_options o WHERE o.question_id = q.id AND o.is_correct = 1) = 1
   AND NOT EXISTS (
@@ -396,7 +398,9 @@ export async function loadQuestions(db: SqlDb, ids: string[]): Promise<QuestionV
       byId.get(a.question_id)?.appearances.push(view);
     }
   }
-  return ids.map((id) => byId.get(id)).filter((q): q is QuestionView => Boolean(q));
+  // Bundled offline asset overlays (e.g. ASPECT Master QB visuals) attach to installed Library questions here, so Browse,
+  // Practice, Exam review and reports all see the same figures. Visibility never depends on status or practice gate.
+  return applyAssetOverlays(ids.map((id) => byId.get(id)).filter((q): q is QuestionView => Boolean(q)), QUESTION_ASSET_OVERLAYS);
 }
 
 interface RuleRow {

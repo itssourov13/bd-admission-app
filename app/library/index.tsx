@@ -10,7 +10,7 @@ import { BookCard } from "@/components/library/BookCard";
 import { useQuery } from "@/hooks/useQuery";
 import { href } from "@/features/navigation/links";
 import { presentPublishers } from "@/features/library/presentation";
-import { filterBooks, isFilterActive, listCollections, localizedName, type BookFilter } from "@/features/library/model";
+import { filterBooks, isBookAvailable as bookIsAvailable, isFilterActive, listCollections, localizedName, type BookFilter } from "@/features/library/model";
 import { useLang, useNum, useT } from "@/i18n";
 import { useTheme } from "@/settings";
 import { listAllBooks, listPublishers } from "@/repositories/library";
@@ -45,9 +45,17 @@ export default function LibraryScreen() {
     : presentPublishers(q.data?.publishers ?? [], books ?? []).map((p) => ({ kind: "publisher" as const, p })), [filtering, filter, books, q.data]);
   const set = (patch: Partial<BookFilter>) => setFilter((f) => ({ ...f, ...patch }));
   const showBar = (books?.length ?? 0) > 0;
+  const shelf = useMemo(() => (books ?? []).filter((b) => !bookIsAvailable(b.installState)), [books]);
   const header = (
     <View className="mb-4 gap-3">
       <Txt className="text-ink-500 text-sm leading-6">{t("library.subtitle")}</Txt>
+      {!filtering && shelf.length > 0 ? (
+        <View className="gap-2.5">
+          <Txt weight="bold" className="text-ink-900 text-base">{t("pkg.shelfTitle")}</Txt>
+          <Txt className="text-ink-500 text-xs leading-5">{t("pkg.shelfBody")}</Txt>
+          {shelf.map((b) => <BookCard key={b.id} book={b} showPublisher />)}
+        </View>
+      ) : null}
       {showBar ? (
         <>
           <TextField value={filter.text ?? ""} onChangeText={(text) => set({ text })} placeholder={t("library.searchPlaceholder")} accessibilityLabel={t("library.searchLabel")} returnKeyType="search" autoCorrect={false} />
@@ -64,7 +72,11 @@ export default function LibraryScreen() {
 
   return (
     <Screen edges={["top", "bottom"]}>
-      <ScreenHeader title={t("library.title")} />
+      <ScreenHeader title={t("library.title")} right={
+        <Pressable accessibilityRole="button" accessibilityLabel={t("pkg.manage")} onPress={() => router.push(href("/library/packages"))} hitSlop={8} className="w-11 h-11 rounded-full items-center justify-center active:bg-sand-100">
+          <Ionicons name="file-tray-stacked-outline" size={22} color={colors.ink900} />
+        </Pressable>
+      } />
       {q.loading ? <LoadingView /> : q.error && !q.data ? <ErrorView onRetry={q.reload} /> : (
         <FlatList
           data={rows}

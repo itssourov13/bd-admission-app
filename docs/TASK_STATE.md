@@ -1,3 +1,58 @@
+## Latest release state — v0.1.15 Android preview installed and owner-checked (2026-12-01)
+
+App/package/brand version `0.1.15`, Android `versionCode 15`; source commits `4d02468` and `8079a3f`. EAS build `367d7ea0-2553-4edf-b4c5-1c8275484294` was accepted and initially verified `IN_PROGRESS` at 11:30:10 Asia/Dhaka. Owner subsequently confirmed the APK was built and installed, and that the app checks performed are working correctly. Record as owner-reported completion/install and overall device smoke PASS; no later EAS status response, artifact URL, handset details or exhaustive test matrix were captured. The 668-image visual integration is present; validation of every individual image and dedicated airplane-mode coverage are not claimed. No billing/credential change, production AAB or push.
+
+---
+
+## Previous release state — v0.1.15 source committed; EAS quota blocked build acceptance (2026-11-30)
+
+---
+
+## Historical task checkpoint — ASPECT visual assets integrated (2026-11-30; superseded by v0.1.15 owner QA)
+
+**Implemented:** 668 WebP runtime files, 662 placed references and 6 held mappings; 543 questions receive mapped visuals through the asset overlay. Stem/option/explanation placement counts are 297/128/237. Blocked questions remain Browse-visible through the shared question view; practice/exam eligibility is unchanged.
+
+**Verified:** lint pass; 94 compatibility tests and 43 targeted tests pass; TypeScript, asset-index, content consistency, question-pack validation and Android Metro export (`--no-bytecode`) pass. Package validation has 0 errors and 709 warnings. At this 2026-11-30 checkpoint, physical-device visual/offline QA was pending and EAS acceptance was blocked by the Free-plan quota. Both release-status statements are superseded by the 2026-12-01 accepted-build and owner-reported install/QA update above. The implementation is committed as `4d02468` and version metadata as `8079a3f`; neither was pushed. See `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+
+---
+
+## Latest verified task state — ASPECT v3 + download-resume integration (2026-11-29)
+
+- Muse answer-status mapping is implemented in `scripts/lib/master-qb-status.mjs`, governed by `scripts/aspect-master-qb-rules.json`, and covered by 41 tests. Final mapping: 14,165 answer verified / 399 answer exceptions; 14,104 content verified / 460 content exceptions; 13,230 practice-gate open / 1,334 blocked. Answer exceptions are overlapping reasons, not a sum.
+- Sixteen sole-`possible_book_error` records were individually reviewed and moved off the answer-exception axis only where the key is valid for the printed question; the error remains on the content or explanation axis and the practice gate remains closed. Other answer-critical flags/conflicts remain exceptions. No source answer key or question text was rewritten.
+- ASPECT package v3 has been generated twice deterministically and copied to the permanent external workspace. ID `aspect-varsity-solution-master-qb-science-2026@3`, 2,347,198 bytes, SHA-256 `80ba08aa3653058abc75caf8a968f2c58142c82dd07e9901bb55144ffc8728e5`. The bundled catalogue and real-package fixtures now point to v3; v1/v2 archives are retained.
+- New `src/services/downloadResume.ts` is integrated into `packageRuntime.ts` / `packageJobsRuntime.ts`. The downloader uses document-private storage, persisted two-slot records, AppState singleton checkpoint, Android file-length recovery/backoff and genuine iOS pause snapshots. Network-error paths do not call paused-only `savable()`. SHA-256 is checked before package preview; temporary download files are cleaned after verification.
+- Final host verification: full test suite 446 total / 445 passed / 0 failed / 1 skipped (external RU-V staging unavailable); TypeScript and lint pass; pack validation 182 packs / 15,295 questions / 0 errors; content build/check 183 packs / 17,123 questions / 42.12 MiB; asset check 67 files / 68 references; real v3 package lifecycle 12/12; Muse mapping 41/41; download resume 16/16; 72 Markdown files / 0 broken links; diff check clean.
+- Implementation is committed locally as `023a8c7`; documentation is committed in a separate follow-up. No push. `npx expo install --check` reports eight pre-existing Expo patch-version mismatches; no broad SDK upgrade was made.
+- 499 source crops are still paused. Do not process them. Do not build an APK; the next separate phase is original visual/asset work, then APK/device QA.
+
+
+## Historical checkpoint (superseded by latest verified task state above) — package-management integration / answer-status correction
+
+This section supersedes earlier Library task lists below where they say the package manager, reader, search, test templates or catalogue are not yet implemented.
+
+- Repo branch `feat/ju-final-import-readiness-2026-11-29`, baseline HEAD `9098d45`. Claude's package integration is present as uncommitted worktree changes. Do not reset or overwrite it.
+- Done in source: package format 2 archive reader/writer; schema v17; Expo file picker/private store/hash/inflate adapters; package preview/install/update/remove/offline-reinstall services; module-level job controller; startup bundled catalogue; optional remote catalogue; Library shelf/book detail/install/manage screens; Bengali/English strings.
+- Host checks: typecheck PASS, lint PASS, content:check PASS (183 packs / 17,123 Q / 42.12 MiB), focused regression set 38/38 PASS, diff check PASS. Real Master QB ZIP is used in integration tests.
+- Master QB catalogue entry is present, but its ZIP download URL is null. Student acquisition currently uses local ZIP picker. Package ZIP is 2,321,229 bytes, SHA-256 `56a0165712f9dae0e4aefa247fc7d780238223a70ca9cbe108a8459f27604be1`; 14,564 Q / 58,917 options / 744 units / 30 parts; no media.
+- Rights attestation: `licensed` / `distributable: true` from owner confirmation 2026-11-29. Original 499 image crops remain PAUSED and excluded.
+- **Answer statuses require correction:** Muse's extraction README says answer badges were triple-checked against ASPECT Explanation and option text. The raw JSONL stores confidence and flags but has no per-question verification-status fields. `scripts/build-book-package.mjs` hard-codes both answer and content verification to `unverified` for every row. Therefore current 14,564 unverified statuses are conversion-induced and not a genuine Muse verdict. The previous blanket claim was wrong. Do not repeat it; do not mass-promote either. Follow `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md` to create a per-question mapping and regenerate the ZIP.
+- Remaining: visual-pending reader notice; reliable resume lifecycle after network error/process kill; EAS Android build, APK inspection and physical-device workflow QA; package/storage/performance verification.
+- No source question, answer, verification status, ZIP or seed was changed in this documentation update. No commit/push/build.
+
+---
+
+## Update 2026-11-29 (later): templates UI, formula search, reconciliation done
+- Done: book test-template UI, v16 seed rebuilt, 744/736 and 1,059/1,065 reconciled (see CHANGELOG), H2SO4 search fixed (index rev 2), reader lint error fixed.
+- Remaining: original visual workflow, ZIP/local package manager + catalogue provider, APK duplicate-seed verification (needs x86-64/EAS), perf/storage measurements, on-device QA of reader/search/templates, docs sweep of README/AGENTS/PROJECT_CONTEXT/ARCHITECTURE.
+- Master QB: rights CLEARED by owner attestation 2026-11-29 (licensed, distributable:true); answers/content remain unverified (practice_gate=open is not verified). Not yet in the bundled seed; package-management flow in progress. The 499 supplied image crops are PAUSED by owner decision (do not restart that work until the owner resumes it).
+
+## Library platform continuation — in progress (2026-11-29)
+- Branch feat/ju-final-import-readiness-2026-11-29, continuing from 0519e4e. Done: schema v16 (book_question_seen), TOC logic, reading progress/resume, book reader + publication home actions, offline in-book search (lazy FTS5 + LIKE fallback). See docs/library/BOOK_READER.md.
+- Real v14->v16 migration rehearsal DONE (docs/library/MIGRATION_V14_REHEARSAL.md).
+- Remaining (in order): book test-template integration, original visual workflow, ZIP/local package manager + catalogue provider, APK duplicate-seed verification (needs x86-64/EAS), Master QB 744/736 and 1,059/1,065 reconciliation, perf/storage measurements, device QA checklist.
+- Never promote Master QB answers to verified; practice_gate=open is not verified; templates are not official.
+
 ## Current delivery state — v0.1.14 built and owner-verified (2026-11-29)
 
 - Version: Expo/package/brand `0.1.14`; Android `versionCode 14`; package `com.admissionbd.app`.
@@ -898,3 +953,41 @@ Final report: `/home/kali/gpt-workspace/bd-admission-app-data/CU/CU_Science_AI_I
 - [ ] Push/merge. Not performed; no push was requested.
 
 The implementation is source-gate complete and READY FOR APP BUILD. Do not treat the disposable synthetic-user-data rehearsal as a production-device migration.
+
+
+## ASPECT Master QB independent re-audit — continuation required (2026-11-29)
+
+- [x] Reconfirm source archive, JSONL totals and prior-audit deltas.
+- [x] Inspect current app/Library code and actual v0.1.14 APK.
+- [x] Build direct-SQL candidate DB size rehearsals and preliminary PostgreSQL/architecture analysis.
+- [ ] Finish figure-analysis job; last observed PID 13484 was still running at ~98% CPU with no completed inventory/montage output.
+- [ ] Complete APK size/duplicate-packaging analysis and measure all requested book/figure distribution scenarios.
+- [ ] Reconcile every previous audit discrepancy and distinguish confirmed / corrected / superseded / unresolved.
+- [ ] Run the real LibraryPack validator/importer against a fresh SQLite DB; test counts, metadata, relations, integrity, idempotency and rollback.
+- [ ] Complete source-edition/rights/provenance and data-quality disposition.
+- [ ] Finish PostgreSQL architecture comparison with current primary documentation references.
+- [ ] Finalize audit report and update project docs; run diff checks, inspect status and commit documentation locally only.
+
+**Do not call the audit complete or import-ready yet.** Do not implement the duplicate APK packaging fix, book reader/downloader or import the Master QB in this audit task. Owner-directed follow-on phase after audit: fix accepted issues, implement the app's book import/management experience and prepare the ASPECT book pack as a separate implementation/data-preparation task.
+
+
+## ASPECT Master QB 2026 — audit closeout and next-phase handoff (2026-11-29)
+
+- [x] Independent final audit report completed and evidence reconciled: `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md`.
+- [x] Figure inventory, role heuristics, mobile-width montages and image-size sweep completed. Original crop collection is not approved for app distribution.
+- [x] Real Library validator/importer rehearsal: 14,564 questions / 58,917 options / 736 units; fresh DB integrity and FK checks passed; idempotency, update/downgrade protection and rollback were exercised.
+- [x] APK database duplicate packaging and preliminary PostgreSQL/offline architecture assessed. No fresh APK measurement due Hermes SIGILL.
+- [x] Owner decision ADR-043 recorded: **all supplied ASPECT Master QB extracted PNG crops are excluded from app assets**; recreate only necessary visuals independently as original app-native diagrams, prioritising explanation visuals.
+- [ ] Resolve rights and obtain/verify the source edition/PDF or approved provenance.
+- [ ] Decide the final data eligibility policy; resolve conflicting keys, blocking flags and missing explanation flags without force-promoting records.
+- [ ] Implement schema/importer changes to preserve source flags and provenance; reject silently dropped fields.
+- [ ] Design and implement original figure authoring, role placement and accuracy review. Do not copy or trace source crops; do not fabricate uncertain diagrams.
+- [ ] Fix duplicate seed packaging, then rebuild and measure a fresh APK and run physical-device QA.
+- [ ] Implement versioned book packages, catalogue/download/update/remove, reader/TOC/page navigation, search and progress as separately scoped work.
+- [ ] Rehearse final import only after gates close; owner approval required before production import.
+
+**Disposition at 2026-11-29 audit time (rights portion superseded by owner attestation, see top of the audit): NOT IMPORT-READY.** The technical importer rehearsal proves mechanical acceptance only; it does not prove rights clearance, provenance preservation, answer safety or figure correctness. No Master QB data or supplied source PNGs are imported. No app source/build/version change is included in this audit closeout.
+
+## 2026-11-29 - Library platform & ASPECT Master QB
+Done: tx hook fix, typecheck/lint/content:check/question-assets:check/tests green (347 tests incl. 10 new), real package install verified (14,564 q).
+Not started: reader, book home, FTS search, exam templates UI, visual pipeline, remote catalogue, APK size measurement, 736 vs 744 reconciliation.

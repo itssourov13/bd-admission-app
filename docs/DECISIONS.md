@@ -1,3 +1,47 @@
+## ADR-051 — ASPECT Master QB visuals are bundled as a status-independent overlay (2026-11-30)
+
+**Decision:** Keep the installed JSON question records and their answer/content/explanation verification fields unchanged. Store generated WebP files in the shared offline asset tree and attach mapped references through a question-ID keyed overlay when question views load. Browse visibility is independent of practice eligibility; existing practice/exam gates remain the eligibility authority.
+
+**Placement:** Option assets are keyed by option ID. Keep the six suspect option placements held (four on RU-09; A/D on CoU-01), while retaining their binary files in the asset bundle. The remaining candidate placements are provisional and must not be represented as scientific/pedagogical sign-off.
+
+**Verification boundary:** Host tests and Metro Android export with bytecode disabled verify import/index/bundle behavior. Physical-device Browse rendering and airplane-mode QA remain pending; do not treat the host export as a release build.
+
+---
+
+## ADR-050 — Muse-derived question status and lifecycle-safe package downloads
+
+**Status:** accepted and implemented in source; host-tested, physical-device QA pending.
+**Date:** 2026-11-29
+**Supersedes the pending work described by ADR-049.**
+
+### Status derivation
+Muse's documented review workflow is authoritative. Derive answer and content status independently from the explicit key, answer confidence, per-question flags, duplicate-key conflicts and review dispositions. Valid high/medium-confidence A–E keys are normally verified; low-confidence, missing/no-correct keys and genuine answer-critical conflicts remain exceptions. The narrowly reviewed 16 `possible_book_error` records keep verified keys while the relevant content/explanation exception remains visible and practice stays gated. Explanation availability/quality is a separate axis. Neither figure metadata, rights nor `practiceGate: open` changes answer verification.
+
+### Download lifecycle
+Use the SDK 57.0.7-aware `downloadResume.ts` state machine, persistent app-private document storage and a singleton AppState checkpoint. Save native pause data only after a confirmed paused state. Android may rebuild resume from the actual partial-file length with a bounded tail backoff and resource validator; iOS must use genuine opaque native resume data or safely restart. Check expected bytes and SHA-256 before preview; only a successful installation retains the archive as the offline package copy.
+
+### Current package
+ASPECT Master QB v3 is `aspect-varsity-solution-master-qb-science-2026@3`, 2,347,198 bytes, SHA-256 `80ba08aa3653058abc75caf8a968f2c58142c82dd07e9901bb55144ffc8728e5`. Current counts and exception details are in the v3 conversion report and `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`.
+
+Consequences: versioned publications can be installed without embedding their question data in the APK; incomplete/corrupt archives do not reach the installer; backgrounding checkpoints cooperatively but OS process death cannot be guaranteed. No visual crops are included. See `docs/library/PACKAGE_MANAGEMENT.md`.
+
+
+## Historical ADR-049 — initial package architecture and pending evidence mapping (superseded by ADR-050)
+
+**Status:** package-delivery architecture implemented in source; native verification and ASPECT status reconciliation pending.
+
+- Keep the existing on-device SQLite database as the offline store. Deliver additional publications as versioned Package Format 2 ZIP archives described by small catalogue entries.
+- Catalogue sync is metadata-only. The book becomes discoverable as `catalogue_only`; questions are imported only after local-file selection or an explicit configured HTTPS download, preview and student confirmation.
+- Keep package archives in app-private storage for optional offline reinstall. Updates are monotonic; downgrades are refused. Package tables/history do not FK into question or learner-owned rows. Purge preserves learner references and reading progress.
+- The bundled ASPECT Master QB catalogue entry uses local ZIP import (`downloadUrl: null`) until an actual trusted distribution URL is configured.
+- **Verification fields must be evidence-derived per question.** Rights metadata, answer confidence, source flags, answer status, content status and `practiceGate` are separate. Neither distribution permission nor `practiceGate=open` can set an answer verified.
+
+The current converter's blanket `unverified` assignment is a known defect: Muse's source README documents triple-checking answer badges, while the raw JSONL lacks explicit per-question status. The reconciliation audit specifies the evidence and next mapping work. No blanket promotion/demotion is accepted.
+
+Consequences: the Library can acquire and manage full books without bundling every question in the APK. Local package storage supports offline reading/reinstall. Native resume, performance and device QA remain release gates. See `docs/library/PACKAGE_MANAGEMENT.md` and `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`.
+
+---
+
 ## 2026-11-23 — Question artwork replacement policy
 
 - Exact graphs, circuits, logic gates and molecular structures are authored as deterministic SVG masters, then exported to compact PNGs for the current offline image index. SVG sources stay in the external visual-asset workspace; app runtime does not need SVG support.
@@ -335,3 +379,47 @@ Decision:
 - Preserve unresolved answer states. Do not infer or force answer verification as part of this data migration.
 
 Consequences: the 86 incoming JU packs become the active JU bank; the previous JU-U bank is removed from the active Varsity database after successful cutover. Student references are remapped or explicitly archived on conflicts. The old collection remains active until the import gate is met. See docs/JU_COLLECTION_MIGRATION.md and its real-data rehearsal for implementation and verification.
+
+
+## ADR-043 — Recreate ASPECT Master QB figures as original app-native visuals
+Status: accepted by owner, 2026-11-29. Scope: ASPECT Master QB 2026 only.
+
+Context: the independent re-audit found 499 extracted PNG crops for 500 figure-marked questions, 34 figure-note records without crops, and a heuristic role breakdown dominated by explanation-related visuals (174 explanation-only plus 14 mixed explanation roles). The supplied crops are generally page/region screenshots containing neighbouring question text, clipped content and a third-party watermark; many are not readable at mobile width. The source edition's distribution rights also remain unresolved.
+
+Decision:
+- Do not import, bundle, redistribute or use the supplied 499 PNG crops in the app or any downloadable book package.
+- Create new, independent, app-native visuals from the underlying educational concepts and the information required by the question/explanation. No tracing, copying, recolouring, crop reuse or watermark removal.
+- Prioritise the explanation-only and mixed explanation visuals. Classify the 293 heuristic unclassified items before deciding whether they require a figure.
+- Prefer structured math and vector/app-native diagrams for exact graphs, geometry, circuits, ray diagrams, chemical structures and labelled processes. Require subject-level correctness review and mobile device QA.
+- Explicitly model each visual's placement (stem, option key, explanation). Never attach option/explanation visuals to the whole question merely due to current importer limitations.
+- If exact geometry/data/labels cannot be established, do not invent a replacement; keep the item unresolved pending source/manual review.
+- Keep source crops only in the external audit evidence archive where permitted; never place them in app source, seed, download package or release artifact.
+
+Consequences: ADR-036's generic source-bitmap preference remains for its original context, but this decision is a scoped exception for the ASPECT Master QB 2026 collection. The existing shared renderer/asset-pipeline requirement is unchanged. Recreated diagrams do not clear the separate rights status for the book's questions, explanations, publisher compilation or source edition. The Master QB remains NOT IMPORT-READY until rights, provenance, answer gating and figure acceptance gates are closed.
+
+Evidence:
+- `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md`
+- `docs/audits/ASPECT_MASTER_QB_2026_FIGURE_RECREATION_POLICY_2026-11-29.md`
+- External evidence: `bd-admission-app-data/aspect-master-qb-2026/reaudit-2026-11-29/v2/out/figure_audit.json`, `figure_roles.json`, `figure_problem_ids.txt`, and four mobile-width montages.
+
+## ADR-044 - Shared SQLite database for books (not one database per book)
+Books install into the one content database. Reasons: cross-book search, bookmarks, history and exams join across questions; per-book files would need ATTACH and break foreign keys. Removal is `purgeBookContent` (keeps learner-referenced questions); storage is reclaimed with VACUUM. Revisit only if a single book exceeds practical size. A future PostgreSQL publishing backend only has to emit the same package format.
+
+## ADR-045 - practice_gate is separate from answer verification
+A clean source key never becomes `verified`. `practice_gate = 'blocked'` hides a record from every practice/test pool; `open` plus `unverified` is a provisional candidate. Source flags and confidence are stored verbatim.
+
+## ADR-046 - Seed is packaged once
+`app.config.js` no longer lists the seed in the `expo-asset` plugin; `bundledSeed.ts` requires it once. Previously an Android APK held it twice (assets/content_seed.db and res/wr.db). Saving is NOT yet measured on a built APK.
+
+## ADR-047 - In-book search uses a lazily created FTS5 index with LIKE fallback
+The index is not a migration: FTS5 availability differs by device build and a failed migration would block app start. `ensureBookSearchIndex` builds per-book rows when stale, `searchBooks` falls back to LIKE on any failure. Bengali works with `unicode61` because spacing vowel signs only fragment tokens, and quoted-phrase matching of fragments stays exact; highlights are repaired by `extendHits`. Rejected: trigram tokenizer (index size, not guaranteed in the Android SQLite build).
+
+## ADR-048 - Reader activity is learner state without foreign keys (schema v16)
+`book_question_seen` joins `book_reading_progress` as learner-owned state with no FKs so book update/purge/reinstall never loses a learner's place. Reads re-validate against the current hierarchy. v15 was not rewritten; v16 is additive.
+
+
+## ADR-049 - Formula search folds sub/superscript digits at index time
+Source text uses Unicode digits (H₂SO₄) while learners type ASCII. `unicode61` does not keep both spellings in one token, so the index folds them to ASCII when built and queries fold identically; the LIKE fallback searches all spellings over raw text. Index revision is stored in `book_search_state.content_version` (`version*10+rev`) so existing indexes rebuild lazily without a migration. Cost: snippets show ASCII digits. Charge/oxidation superscripts (Fe³⁺) fold to digits and may collide with typed ASCII digits.
+
+## ADR-050 - Test templates are presets over the existing practice pool
+A template never holds its own question list. Cards deep-link to the shared exam setup with book/subject scope, so blocked questions, provisional labelling and verification rules cannot be bypassed. Stored question counts/durations are not yet applied by setup (learner chooses).

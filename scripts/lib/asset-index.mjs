@@ -1,8 +1,9 @@
 // Shared offline asset pipeline helpers: scan the asset tree, render the Metro index, and cross-check references from
 // every content origin (university packs in data/question-packs, LibraryPacks in data/library-packs).
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
-import { assetPathProblem, collectQuestionAssetRefs } from "../../src/services/assetRefs.mjs";
+import { assetPathProblem, collectQuestionAssetRefs, validateAssetList } from "../../src/services/assetRefs.mjs";
 
 export const DATA_ROOT = (root) => resolve(root, "data/question-packs");
 export const ASSET_ROOT = (root) => join(DATA_ROOT(root), "assets");
@@ -39,7 +40,113 @@ export function collectPackRefs(root) {
   };
   read(DATA_ROOT(root), (n) => n.endsWith(".json"), "question-pack");
   read(LIBRARY_PACK_DIR(root), (n) => n.endsWith(".json"), "library-pack");
+  for (const { name, doc } of loadOverlays(root)) {
+    for (const [question, entry] of Object.entries(doc.questions ?? {})) {
+      for (const r of overlayEntryRefs(entry)) refs.push({ origin: "asset-overlay", pack: name, question, ...r });
+    }
+  }
   return refs;
+}
+
+/**
+ * Asset placement overlays (data/asset-overlays/*.json) attach bundled assets to questions that arrive through installed
+ * Library packages (e.g. the ASPECT Master QB ZIP), without rewriting the question records. See src/services/assetOverlay.ts.
+ */
+export const OVERLAY_DIR = (root) => resolve(root, "data/asset-overlays");
+
+export function loadOverlays(root) {
+  const dir = OVERLAY_DIR(root);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((n) => n.endsWith(".json")).sort().map((name) => ({ name, doc: JSON.parse(readFileSync(join(dir, name), "utf8")) }));
+}
+
+/** The stem / option / explanation references of one overlay question entry, in render order. */
+export function overlayEntryRefs(entry) {
+  const refs = [];
+  for (const path of entry?.assetPaths ?? []) refs.push({ kind: "question", optionId: undefined, path });
+  for (const [optionId, list] of Object.entries(entry?.optionAssetPaths ?? {})) for (const path of list ?? []) refs.push({ kind: "option", optionId, path });
+  for (const path of entry?.explanationAssetPaths ?? []) refs.push({ kind: "explanation", optionId: undefined, path });
+  return refs;
+}
+
+const PLACEMENT_OF_KIND = { question: "stem", option: "option", explanation: "explanation" };
+
+/**
+ * Structural + integrity checks for overlays: valid lists, each referenced path described in `assets` with the same
+ * question / placement / option, every reference used once, held assets never referenced, declared SHA-256 matching the
+ * bundled file. Returns { errors, held: Set<path>, placed, counts }.
+ */
+export function checkOverlays(root, { verifyHashes = true } = {}) {
+  const errors = [];
+  const held = new Set();
+  const counts = { questions: 0, stem: 0, option: 0, explanation: 0, held: 0, assets: 0 };
+  for (const { name, doc } of loadOverlays(root)) {
+    if (doc.schemaVersion !== 1) { errors.push(`${name}: unsupported schemaVersion ${doc.schemaVersion}.`); continue; }
+    const assets = doc.assets ?? {};
+    const used = new Map();
+    for (const [question, entry] of Object.entries(doc.questions ?? {})) {
+      counts.questions++;
+      errors.push(...validateAssetList(entry.assetPaths, `${name} ${question} question`));
+      errors.push(...validateAssetList(entry.explanationAssetPaths, `${name} ${question} explanation`));
+      for (const [optionId, list] of Object.entries(entry.optionAssetPaths ?? {})) errors.push(...validateAssetList(list, `${name} ${question} option ${optionId}`));
+      for (const r of overlayEntryRefs(entry)) {
+        const meta = assets[r.path];
+        if (used.has(r.path)) errors.push(`${name} ${question}: asset "${r.path}" is referenced more than once (also by ${used.get(r.path)}).`);
+        used.set(r.path, question);
+        if (!meta) { errors.push(`${name} ${question}: asset "${r.path}" has no entry in "assets".`); continue; }
+        if (meta.status !== "placed") errors.push(`${name} ${question}: held asset "${r.path}" must not be referenced.`);
+        if (meta.questionId !== question || meta.placement !== PLACEMENT_OF_KIND[r.kind] || (meta.optionId ?? undefined) !== r.optionId) {
+          errors.push(`${name} ${question}: ${r.kind}${r.optionId ? " " + r.optionId : ""} reference "${r.path}" disagrees with its asset record (${meta.questionId} ${meta.placement}${meta.optionId ? " " + meta.optionId : ""}).`);
+        }
+        counts[PLACEMENT_OF_KIND[r.kind]]++;
+      }
+    }
+    for (const [path, meta] of Object.entries(assets)) {
+      counts.assets++;
+      const problem = assetPathProblem(path);
+      if (problem) { errors.push(`${name}: asset "${path}" ${problem}.`); continue; }
+      const file = join(DATA_ROOT(root), path);
+      if (!existsSync(file)) { errors.push(`${name}: asset "${path}" does not exist.`); continue; }
+      if (verifyHashes && meta.sha256 && sha256File(file) !== meta.sha256) errors.push(`${name}: asset "${path}" SHA-256 does not match the overlay record.`);
+      if (meta.status === "held") { held.add(path); counts.held++; if (!meta.holdReason) errors.push(`${name}: held asset "${path}" needs a holdReason.`); }
+      else if (meta.status === "placed") { if (!used.has(path)) errors.push(`${name}: placed asset "${path}" is not referenced by any overlay question.`); }
+      else errors.push(`${name}: asset "${path}" has unknown status "${meta.status}".`);
+    }
+  }
+  return { errors, held, counts };
+}
+
+function sha256File(file) {
+  return createHash("sha256").update(readFileSync(file)).digest("hex");
+}
+
+/** Renders src/content/questionAssetOverlays.ts: question id -> placed references only (held assets are never emitted). */
+export function renderOverlayModule(root) {
+  const merged = {};
+  for (const { doc } of loadOverlays(root)) {
+    for (const id of Object.keys(doc.questions ?? {}).sort()) {
+      const e = doc.questions[id];
+      const out = {};
+      if (e.assetPaths?.length) out.assetPaths = e.assetPaths;
+      if (e.optionAssetPaths && Object.keys(e.optionAssetPaths).length) out.optionAssetPaths = Object.fromEntries(Object.entries(e.optionAssetPaths).sort());
+      if (e.explanationAssetPaths?.length) out.explanationAssetPaths = e.explanationAssetPaths;
+      merged[id] = out;
+    }
+  }
+  const ids = Object.keys(merged).sort();
+  return [
+    "// GENERATED by scripts/build-question-assets.mjs from data/asset-overlays/*.json. Do not edit by hand.",
+    'import type { QuestionAssetOverlay } from "../services/assetOverlay.ts";',
+    "",
+    "// Provisional asset placements for questions installed from Library packages. Keyed by question id; option",
+    "// placements are keyed by option id (never by position). Held assets are bundled but deliberately absent here.",
+    "export const QUESTION_ASSET_OVERLAYS: Readonly<Record<string, QuestionAssetOverlay>> = {",
+    ...ids.map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(merged[id])},`),
+    "};",
+    "",
+    "export const QUESTION_ASSET_OVERLAY_COUNT = " + ids.length + ";",
+    ""
+  ].join("\n");
 }
 
 /** Reference problems: missing files, invalid paths. Orphans (unreferenced files) are reported separately as warnings. */
@@ -53,9 +160,15 @@ export function checkRefs(root) {
     if (p) errors.push(`${r.pack} ${r.question}: asset "${r.path}" ${p}.`);
     else if (!have.has(r.path)) errors.push(`${r.pack} ${r.question}: ${r.kind} asset "${r.path}" does not exist.`);
   }
+  const overlays = checkOverlays(root);
+  errors.push(...overlays.errors);
   const used = new Set(refs.map((r) => r.path));
-  const orphans = keys.filter((k) => !used.has(k));
-  return { errors, warnings: orphans.map((k) => `Asset "${k}" is not referenced by any pack.`), refCount: refs.length, uniqueRefs: used.size, assetCount: keys.length };
+  // Held overlay assets are intentionally bundled but unplaced; they are accounted for, not reported as orphans.
+  const orphans = keys.filter((k) => !used.has(k) && !overlays.held.has(k));
+  return {
+    errors, warnings: orphans.map((k) => `Asset "${k}" is not referenced by any pack.`), refCount: refs.length, uniqueRefs: used.size, assetCount: keys.length,
+    heldCount: overlays.held.size, overlay: overlays.counts
+  };
 }
 
 /** Renders src/content/questionAssets.ts for the given keys. */

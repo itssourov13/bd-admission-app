@@ -1,3 +1,60 @@
+## 2026-12-01 — v0.1.15 Android preview built, installed and owner-checked
+
+App/package/brand metadata is `0.1.15`, Android `versionCode 15`; source commits `4d02468` (ASPECT visual integration) and `8079a3f` (version bump). EAS accepted preview build `367d7ea0-2553-4edf-b4c5-1c8275484294`; the initial `build:view` snapshot was `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka. The owner subsequently confirmed the APK was built, installed and the app checks performed are working. This supersedes the earlier device-QA-pending note. No later EAS `build:view` response or APK URL was captured, so build completion/installation is recorded as owner-reported. Overall manual smoke QA is PASS; detailed device/case matrix, all-668 image certification and explicit airplane-mode coverage are not claimed. No production AAB/Play release. See `QA_CHECKLIST.md`, `ANDROID_RELEASE.md` and `audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`.
+
+---
+
+## Historical checkpoint — ASPECT Master QB visual integration (2026-11-30; superseded by v0.1.15 owner QA)
+
+The 668 regenerated WebP assets are integrated through a bundled offline asset overlay. Runtime placements: 297 stem, 128 option and 237 explanation across 543 question IDs; 6 suspicious option assets remain held but bundled. Existing answer/content/explanation statuses and the 1,334 blocked practice gates were preserved. Relevant validation: ESLint, TypeScript, 94 compatibility tests, 43 targeted tests, asset-index, content check, package validator (0 errors; 709 warnings), and Android Metro export with `--no-bytecode` all pass. At this checkpoint, native device UI/offline QA remained pending because ADB/emulator access was unavailable in this environment; the owner subsequently installed v0.1.15 and reported an overall app smoke pass (see the current release status above). The integration was later committed as `4d02468`, followed by source version bump commit `8079a3f`; neither was pushed. Full evidence: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+
+---
+
+## 2026-11-29 — Verified checkpoint: ASPECT Master QB v3 + resumable package downloads
+
+**Current state:** branch `feat/ju-final-import-readiness-2026-11-29`; previous documentation baseline `a52dd16`. The implementation/package work is committed locally as `023a8c7`; this separate documentation closeout records the completed host verification and handoff. No push.
+
+### ASPECT Master QB
+- Muse's review workflow remains the source of truth. The converter now maps each record independently; valid high/medium-confidence A–E keys are normally verified, with only documented answer-critical exceptions kept unverified. Answer, content, explanation, confidence, practice gate, visuals and distribution rights remain separate.
+- Final v3 report: **14,165 answer verified / 399 answer exceptions**; **14,104 content verified / 460 content exceptions**; explanation metadata 10,418 verified / 223 unverified / 3,923 absent; 13,230 practice-gate open / 1,334 blocked.
+- Exception reasons overlap. See the v3 conversion report and the answer-status reconciliation audit for exact counts and the 16-record `possible_book_error` review disposition.
+- v3 package ID: `aspect-varsity-solution-master-qb-science-2026@3`; 14,564 questions / 58,917 options / 744 units / 30 parts; ZIP 2,347,198 bytes; SHA-256 `80ba08aa3653058abc75caf8a968f2c58142c82dd07e9901bb55144ffc8728e5`.
+- Permanent artifacts: `/home/kali/gpt-workspace/bd-admission-app-data/aspect-master-qb-2026/dist/aspect-master-qb-2026.v3.zip` and `package-v3/aspect-master-qb-2026/`. v1 and v2 archives remain intact. The bundled catalogue points at v3.
+- The real v3 package-to-SQLite round-trip passed. `ELIGIBLE_SQL` yields exactly 13,230 eligible rows and excludes all answer/content exceptions. Visual-dependent records retain their answer status and remain gated pending assets.
+- The original 499 extracted image crops remain paused and excluded; no image processing or APK build was performed.
+
+### Download resume
+- The old error handler in the former downloader has been removed from the active path. `packageRuntime.ts` now uses `downloadResume.ts`, wired through the module-level package-job runtime.
+- Partial archives and two-slot resume metadata are stored under app-private `Paths.document/package-downloads`, not cache. Resume records are written to a temporary slot, promoted by same-directory move and read back before treated as durable.
+- The app-level `AppState` listener is registered once by the singleton job runtime. Leaving the foreground checkpoints active transfers; screen unmount does not own/stop them.
+- SDK 57.0.7 semantics: `savable()` is called only after the task is paused. Android can recover interrupted downloads using the real on-disk length with a bounded tail backoff and `If-Range` when a strong ETag/Last-Modified is available; HTTP 416 gets one restart, and the installed native implementation rewrites from byte zero if a server ignores Range with HTTP 200. iOS resumes only from genuine saved opaque native pause data; after network/process loss without it, it restarts from zero.
+- Final archive bytes/size are checked, and the package job verifies the catalogue SHA-256 before preview. Successfully verified temporary downloads are removed; the package manager retains the durable offline ZIP after install.
+- Host regression tests: download-resume 16/16 pass; Muse mapping 41/41 pass. These do not replace physical Android/iOS QA. OS process termination can occur before JavaScript receives an AppState event; no guarantee is claimed that every kill is checkpointed.
+- Compatibility note: `npx expo install --check` exits non-zero because eight already-declared Expo patch versions are behind the versions expected by the locally installed SDK metadata (Metro runtime, Expo core/asset/constants/router/sharing/splash-screen/SQLite). These unrelated dependencies were not upgraded in this scoped task to avoid broad SDK/native changes.
+
+### Final host verification and release boundary
+- Full `pnpm test`: **446 total / 445 passed / 0 failed / 1 skipped**. The skipped case requires the optional external RU-V ASPECT staging workspace.
+- Passed: `pnpm typecheck`; `pnpm lint` (0 errors, 0 warnings after the two new adapter warnings were removed); `pnpm packs:validate` (182 packs / 15,295 questions / 0 errors / 709 existing warnings); `pnpm content:build` and `pnpm content:check` (183 packs / 17,123 questions / 42.12 MiB seed); `pnpm question-assets:check` (67 assets / 68 refs, all resolved); real v3 package lifecycle (12/12); Muse status mapping (41/41); download-resume (16/16); Markdown links (72 files / 0 broken local links); `git diff --check`.
+- `npx expo install --check` remains non-zero because eight existing Expo patch dependencies are behind the locally installed SDK metadata. They were intentionally not upgraded in this scoped work; see the compatibility note above.
+- Implementation commit: `023a8c7` (`feat(library): finalize ASPECT v3 and resumable packages`). Documentation is committed separately. No push.
+- No EAS/APK build or physical-device resume test in this phase. The next project phase is original app-native ASPECT visual/asset work; APK build follows that phase.
+
+
+## Historical checkpoint (superseded by the latest verified state above) — Library package integration + ASPECT answer-status correction
+
+**Current source checkpoint:** branch `feat/ju-final-import-readiness-2026-11-29`, baseline HEAD `9098d45`. Package-management integration is in the worktree but is not committed. No push, EAS build or Android QA has been performed for it.
+
+- Implemented in source: schema v17 (`book_packages`, `package_events`, `catalogue_entries`), package manager and Expo device adapters, module-level single-flight job, startup bundled catalogue sync, optional remote catalogue configuration, local ZIP picker, preview/install/progress UI, Library acquire shelf, book-page panel, package storage/history and bilingual strings.
+- ASPECT Master QB metadata is discoverable in the Library catalogue. Current bundle advertises 14,564 questions / 744 units / 2.32 MB archive. Content is acquired by local ZIP import; no remote download URL is configured.
+- Package ZIP: `/home/kali/gpt-workspace/bd-admission-app-data/aspect-master-qb-2026/dist/aspect-master-qb-2026.v1.zip`; 2,321,229 bytes; SHA-256 `56a0165712f9dae0e4aefa247fc7d780238223a70ca9cbe108a8459f27604be1`. It contains 14,564 questions / 58,917 options / 744 units / 30 parts, no media files. The 499 supplied extracted PNG crops remain paused/excluded.
+- Schema v17 seed rebuilt: `pnpm content:check` reports 183 packs / 17,123 questions / 42.12 MiB and is current.
+- Host verification: `pnpm typecheck`, `pnpm lint`, `pnpm content:check`, `git diff --check`; focused regression set **38/38 pass**, including real-package lifecycle and v16→v17 migration.
+- **Important answer-state correction:** current package `unverified` answer and content values were hard-coded in `scripts/build-book-package.mjs`; they are not Muse's actual per-question review output. Muse's source README says the answer badges were triple-checked against explanation and option text. Raw JSONL has `confidence.answer` (14,464 high / 54 medium / 46 low), flags, 14,366 A–E keys, 124 `none` and 74 missing keys, but no explicit per-question verification-status field. The previous blanket “all Muse answers unverified” claim was wrong. See `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`. Do not mass-promote; reconcile statuses per question and rebuild package.
+- Not verified: Android picker/Files behavior, `fflate`/Expo Crypto under Hermes, File API native behavior, reliable resume after network failure/process death, APK install/visual UX, device storage and performance.
+- Remaining: correct status mapping and package ZIP; add explicit reader notice for visual-dependent questions; harden/test native download-resume error lifecycle; complete EAS/device QA.
+
+---
+
 ## Android preview v0.1.14 — built, installed and owner-checked (2026-11-29)
 
 - Release metadata: app / brand / package `0.1.14`, Android `versionCode 14`; `com.admissionbd.app`; existing Expo slug, EAS project and signing credentials retained.
@@ -637,3 +694,27 @@ This section supersedes the earlier audit-only JU readiness checkpoint below. Th
 - Automated verification (Node 22.23.1): full suite 334 tests / 333 passed / 0 failed / 1 skipped. The skipped test is the isolated RU-V ASPECT staging test because its external staging pack is not present. Typecheck, lint, pack validation, content check and git diff check passed.
 - Real-data rehearsal: genuine V13 fixture from the old packs committed at Git HEAD, then V14, current bundled seed and cutover. Before: 50 JU + 84 JU-U packs, 6,537 questions; 674 synthetic bookmarks, 400 session questions, 400 session answers, 225 issue reports. After: 86 active JU packs / 7,253 questions; JU-U batches/questions/papers/institution/options/appearances all zero; all synthetic student counts unchanged; missing references 0; FK violations 0; quick_check=ok; second launch no-op.
 - Boundary: rehearsal student data is synthetic, and no production/device database was accessed or modified. No Android build, version change, EAS submission, push or deployment was performed. Source implementation is READY FOR APP BUILD; device install/update smoke testing remains a separate release check.
+
+
+## ASPECT Master QB independent re-audit — preliminary checkpoint (2026-11-29)
+
+The independent re-audit is still **IN PROGRESS**, not an import approval. Working evidence is in `/home/kali/gpt-workspace/bd-admission-app-data/aspect-master-qb-2026/reaudit-2026-11-29/`; repo snapshot at audit start was branch `feat/ju-final-import-readiness-2026-11-29`, HEAD `70d60a2`. Current app baseline: v0.1.14 / Android versionCode 14, 183 seed entries / 17,123 questions / 41.88 MiB. The seed now includes the separately bundled RU-V ASPECT Library book (1,828 questions / 26 units), so older statements that the app has no Library content are superseded.
+
+Fresh APK dissection found the 43,917,312-byte seed packaged in both `assets/content_seed.db` (7,984,301 compressed bytes) and `res/wr.db` (7,705,272 compressed bytes), a 15,689,573-byte combined archive payload candidate. Code evidence points to the `require`-loaded copy as runtime source and an additional Expo asset inclusion. **No fix has been applied**; actual APK savings must be measured on a fresh build.
+
+Direct-SQL Library rehearsals measured candidate DBs at 69,578,752–84,234,240 bytes depending on metadata/membership layout. A standalone book DB without FTS was 31,535,104 bytes raw / 5,291,408 gzip-9; the FTS-enabled DB was 33,918,976 bytes. These are not real importer or APK measurements. PostgreSQL feasibility appears positive with a significant SQLite-dialect/API rewrite; PostgreSQL alone does not reduce APK size. Keep device-side SQLite for offline books and practice in any future online architecture.
+
+Data-side re-audit confirms 14,564 questions / 58,917 options and highlights flag/explanation inconsistencies, answer conflicts, 1,572 cross-source stem overlaps, figure-role gaps, source-page mismatches and other items. The final figure analysis and APK sizing report are incomplete. See `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_CHECKPOINT_2026-11-29.md` for exact preliminary counts, evidence, caveats and continuation gates. No app code, packs, seed, version or build were changed.
+
+
+## ASPECT Master QB 2026 — final independent audit and owner figure decision (2026-11-29)
+
+- Final audit: `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md`; disposition at audit time **NOT IMPORT-READY** (rights portion superseded: owner attestation 2026-11-29, package `licensed`/`distributable: true`; provenance/flag retention now provided by the v2 package). The source dataset has 14,564 questions / 58,917 options. The real Library validator/importer accepted the prototype pack (0 validation errors, 102 warnings); a fresh DB had 14,564 Q, 58,917 options, 736 units, 14,564 memberships, integrity OK and 0 FK violations. Second install was idempotent; version update/downgrade protection and rollback were exercised.
+- Importer gap: source flags, confidence and several provenance fields (PDF page, original sequence, source tag, university/subsection/continuation metadata) are not preserved by the current importer; extraction_note remained null for 14,564/14,564. The review-candidate query returned 14,281 because those flags were lost. Zero questions were promoted to verified; do not treat E0/E1/E2/E3 (14,212 / 14,118 / 13,998 / 13,492) as approved answer-verification counts.
+- Rights for this exact Science Master QB edition remain unresolved. The existing RU-V ASPECT attestation is for a different publication. The source PDF was unavailable for edition/page verification.
+- APK v0.1.14 is 132,243,069 bytes. The same 43,917,312-byte seed is present in two APK entries with a combined 15,689,573 compressed bytes. Duplicate removal remains unimplemented and actual APK savings are unmeasured. Hermes export failed with SIGILL; no fresh APK/device size measurement was produced.
+- Owner decision ADR-043: **do not import any of the 499 supplied extracted figure PNGs**. Create original app-native visuals independently from educational concepts, prioritising explanation figures. No tracing, crop reuse, recolouring or watermark removal. The 293 unclassified roles must be reviewed; ambiguous diagrams must not be fabricated. See `docs/audits/ASPECT_MASTER_QB_2026_FIGURE_RECREATION_POLICY_2026-11-29.md`.
+- Next phase remains separate: resolve rights/source and answer blockers; implement provenance-safe Library import, optional book packages/catalogue/downloader/reader and figure placement/rendering; independently create and verify needed visuals; then run a final import rehearsal. No Master QB content or source PNGs have been imported.
+
+## 2026-11-29 Library platform foundation
+Schema v15 is the latest. The ASPECT Master QB package installs in tests but no reader UI exists yet; do not describe it as a delivered feature.

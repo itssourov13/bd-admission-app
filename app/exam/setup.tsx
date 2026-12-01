@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Alert, Pressable, ScrollView, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { templateDefaultsFromParams } from "@/repositories/bookTests";
 import { Button, Card, Screen, Txt } from "@/components/ui";
 import { ScreenHeader } from "@/components/common/ScreenHeader";
 import { RuleNotice } from "@/components/common/RuleNotice";
@@ -29,7 +30,9 @@ export default function ExamSetup() {
   const num = useNum();
   const db = useDb();
   const router = useRouter();
-  const scope = scopeFromParams(useLocalSearchParams());
+  const rawParams = useLocalSearchParams();
+  const scope = scopeFromParams(rawParams);
+  const tplDefaults = templateDefaultsFromParams(rawParams);
   const [category, setCategory] = useState<QuestionCategory | undefined>(scope.category);
   // Section selection for "choose N of M subjects" papers (paper-specific pattern); unchanged behaviour.
   const [subjectSelection, setSubjectSelection] = useState<{ scopeKey: string; subjects: string[] }>({ scopeKey: "", subjects: [] });
@@ -37,8 +40,8 @@ export default function ExamSetup() {
   const [selected, setSelected] = useState<string[]>(() => selectedSubjectsOf(scope));
   const [busy, setBusy] = useState(false);
   const [profileId, setProfileId] = useState<string | null>(null);
-  const [customQuestions, setCustomQuestions] = useState<number | null>(null);
-  const [customMinutes, setCustomMinutes] = useState<number | null>(null);
+  const [customQuestions, setCustomQuestions] = useState<number | null>(tplDefaults.questions);
+  const [customMinutes, setCustomMinutes] = useState<number | null>(tplDefaults.minutes);
   const locked = Boolean(scope.institutionId || scope.institutionIds?.length || scope.paperId || scope.retrySessionId || scope.bookId);
   // University scope (no exact paper/book/retry): the exam runs one of the university's stored patterns or Custom Practice.
   const institutionIdsKey = (scope.institutionIds ?? []).join(",");

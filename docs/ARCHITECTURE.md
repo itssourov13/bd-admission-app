@@ -1,3 +1,24 @@
+## Bundled question visual overlays — 2026-11-30
+
+ASPECT Master QB v3 keeps its JSON question package unchanged and stores generated runtime WebP files under `data/question-packs/assets/aspect-master-qb-2026/`. Placement metadata lives in `data/asset-overlays/aspect-master-qb-2026.json`. `scripts/build-question-assets.mjs` validates both normal pack refs and overlay refs, including asset checksums, placement role, option ID, duplicates and held entries, then generates the static Metro asset registry and the question overlay module. `src/services/assetOverlay.ts` applies the overlay to `QuestionView` objects in `src/repositories/content.ts` `loadQuestions`. Option placement is keyed by option ID. This layer modifies only asset path arrays; eligibility/status rules remain in the existing repository/practice services. Held files are still bundled/indexed but are not attached to question locations. The owner later installed v0.1.15 and reported an overall app smoke pass; per-placement visual and dedicated airplane-mode coverage are not exhaustively recorded. Evidence: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+
+## Current book-package and visual-asset boundary — 2026-12-01
+
+The generic Library local import route accepts a valid Format 2 book package without requiring a prior catalogue entry. Format 2's current payload allowlist contains `book.json`, `units.json` and `questions/part-NNNN.json`; it does not include package-contained media binaries. Question asset-path metadata is validated separately from the package file payload. ASPECT Master QB's 668 WebP visuals are currently APK-bundled through the generated static Metro `require()` registry and applied through a question-ID keyed overlay; they are not included in the ASPECT v3 book ZIP. The Library has optional remote catalogue refresh and HTTPS package download support, but the current repository has no corresponding per-book remote image-asset synchronization path. Compatibility with a future online account/sync and future dynamic book-asset model has not been verified. Full source-level limitations: `docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`.
+
+---
+
+
+## Library package delivery and resumable acquisition — 2026-11-29
+
+The app keeps SQLite as its offline content store and acquires optional full publications as versioned Package Format 2 ZIP archives. Catalogue startup sync is metadata-only. A book becomes `catalogue_only`; question rows are added only after archive integrity checks, a visible preview and explicit user confirmation. Package archives are retained under app-private document storage for offline reinstall. Package tables are additive schema v17 and have no FKs into learner-owned/content tables.
+
+Download acquisition is module-level and single-flight. `packageJobsRuntime.ts` installs one React Native AppState listener. When the app leaves active state, it checkpoints current tasks; navigating away from a screen does not own the transfer. `downloadResume.ts` stores partial data and versioned resume metadata under `Paths.document/package-downloads`. A temporary metadata slot is promoted over the main slot via same-directory move; read-back validation is required before a record is treated as durable.
+
+Expo SDK 57.0.7 semantics govern the implementation: `DownloadTask.savable()` is paused-only. The active path waits for `pauseAsync()` and a paused state before saving. An error-state task is never passed to `savable()`. Android recovery derives its range offset from actual on-disk length, backs off an unconfirmed tail, and uses `If-Range` with a strong ETag or Last-Modified where available. HTTP 416 allows one restart; the installed Android native implementation rewrites from zero if Range is ignored with HTTP 200. iOS uses only genuine opaque native pause data; no synthetic file-offset resume data is created for iOS. Process death may happen before JS receives AppState and is not guaranteed to checkpoint.
+
+The final downloaded bytes must match catalogue size and SHA-256 before preview/installation. Verified temporary download files are removed; the package manager stores the durable ZIP after install. Host tests cover lifecycle/state transitions; Android/iOS physical-device behavior remains a release QA item.
+
 ## Question issue reporting, CU localization & Profile shortcuts — 2026-11-22
 
 - **University display metadata:** src/features/catalog/universities.ts includes CU in the existing normalized bilingual-name map. This affects the language-aware catalogue display name; pack institutions, question text, paper titles and source metadata stay canonical and unchanged.
@@ -199,3 +220,31 @@ contentManager.ts layers manifest validation, planning and integrity-verified in
 The JU replacement is a startup seed-sync migration, not a source-file-only swap. Schema v14 adds provenance columns and durable remap/conflict/run ledgers without retiring existing collections. Seed format 2 carries the JU-U-to-JU mapping. Seed sync imports the replacement packs first, then executes the transactional legacy cutover only when the entire required collection has succeeded. Failed imports block cleanup and leave startup pending for retry.
 
 Ownership transfer is restricted to the JU-specific allowlist (37 exact legacy JU batch IDs plus the batch-ju-unverified-% prefix). The final transaction remaps supported student references, archives collisions, verifies there are no dangling references, and removes the old JU-U active content. A completed run is idempotent. See docs/JU_COLLECTION_MIGRATION.md for the schema, startup sequence, table coverage, rollback and acceptance tests.
+
+
+## Library book delivery and online-backend boundary — audited, not yet implemented (2026-11-29)
+
+The current app is still SQLite-first: bundled seed sync populates local question and Library tables, and local SQLite remains necessary for offline practice and downloaded-book access. The existing Library importer/catalogue types do not yet amount to a complete student-facing remote catalogue, download/remove/resume flow or structured book reader. Recursive unit data is present, but current TOC presentation is depth-indented rather than a collapsible book navigation system. Dynamic downloaded file-URI figure rendering and some source/extraction provenance fields also need implementation work.
+
+The 2026-11-29 ASPECT Master QB re-audit found the current seed database packaged twice in v0.1.14 APK; this remains an unimplemented packaging finding pending fresh-build measurement. Direct-SQL size rehearsals and the preliminary PostgreSQL feasibility assessment are recorded in `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_CHECKPOINT_2026-11-29.md`.
+
+An online roadmap should distinguish the server-side canonical publishing/catalogue system from the mobile offline store. PostgreSQL may serve the future server/API/CMS layer, but it does not replace on-device SQLite where offline books, practice and local progress are required. Do not treat the SQL abstraction as database-dialect portability: a PostgreSQL backend would need an explicit repository/query dialect and API/security design. This is an audit observation, not an approved migration or a completed implementation.
+
+
+## ASPECT Master QB — original app-native figure pipeline (owner decision ADR-043, 2026-11-29)
+
+For the ASPECT Master QB 2026 collection, do not package the 499 supplied extracted PNG crops. They are page-region screenshots with watermark/adjacent text and many are not mobile-readable. Required visuals should be independently authored from the educational concepts and verified facts; do not trace or transform source crop pixels. Prioritise explanation visuals, explicitly classify stem/option/explanation placement, and prefer vector/app-native structured diagrams or math for exact labels/geometry. Ambiguous source-dependent diagrams remain unresolved rather than being guessed.
+
+A future Library package should carry only original app-owned visual assets with stable IDs, explicit placement metadata, source/derivation notes and review status. The shared renderer/asset pipeline should support question stem, individual option and explanation placements and local/downloaded assets. This is a scoped content policy and does not alter the existing RU-V bitmap archive. It also does not grant rights to redistribute the source book's question text or explanations. See `docs/audits/ASPECT_MASTER_QB_2026_FIGURE_RECREATION_POLICY_2026-11-29.md`.
+
+## Library package delivery — implemented in source, Android QA pending (2026-11-29)
+
+The package lifecycle is implemented around `src/services/packageManager.ts` and the existing transactional `installBookPackage` importer. `src/services/bookCatalogue.ts` stores metadata-only bundled/remote catalogue entries; startup applies the bundled catalogue after migrations and question-seed sync. `packageRuntime.ts` provides Expo SDK 57 byte-oriented archive I/O, document picker, private archive storage, hashing and download adapters. `packageJobs.ts` owns one module-level single-flight job so acquisition/preview/install state survives route navigation. The Library screen, book detail panel, install route and package-management route expose the lifecycle. Schema v17 adds `book_packages`, `package_events` and `catalogue_entries` without FKs into question or learner-owned tables.
+
+The student path is local ZIP import for the current ASPECT Master QB catalogue entry; no download URL is configured. Updates are monotonic and downgrades are refused. Removing content keeps learner-referenced question rows and reading progress; archive retention is optional.
+
+Host checks at this checkpoint: TypeScript, lint, content:check and diff check pass; focused package/catalogue/startup/migration tests 38/38 pass. No EAS build or Android device QA is claimed. See `docs/library/PACKAGE_MANAGEMENT.md`.
+
+**Current native verification boundary (2026-11-29):** the SDK 57.0.7 pause/error semantics are handled by `src/services/downloadResume.ts` and covered by host regression tests. Android and iOS physical-device resume/background/process-recreation QA remains pending; see `docs/library/PACKAGE_MANAGEMENT.md` for platform-specific behavior and limitations.
+
+**Data-verification caveat:** The ASPECT Master QB converter hard-coded all answer/content statuses to `unverified`, despite Muse's extraction README documenting triple-checking the answer badges. This is a conversion defect, not a verified Muse verdict. The source JSONL has per-question confidence/flags but no explicit verification field. See the new answer-status reconciliation audit; do not treat `practiceGate=open` as answer verification.

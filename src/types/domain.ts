@@ -221,4 +221,11 @@ export interface UnitRow {
   /** Distinct questions in this unit and all of its descendants. */
   questionCount: number;
   depth: number;
+  /** Publication's own vocabulary (v15): part, paper, subject, chapter, topic, subtopic, set... Null for legacy books. */
+  role?: string | null;
+  code?: string | null;
+  /** Printed page range of the unit in the source publication, when known. */
+  pageStart?: number | null;
+  pageEnd?: number | null;
+  subjectKey?: string | null;
 }

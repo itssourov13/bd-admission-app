@@ -14,6 +14,13 @@ const LICENSES = ["licensed", "public_domain", "owner_created", "permission_pend
 const UNIT_KINDS = ["chapter", "unit", "section", "test"];
 const PUBLISHER_KINDS = ["publisher", "coaching", "institution", "community"];
 const MAX_ERRORS = 50;
+const V2_QUESTION_KEYS = new Set(["id", "text", "type", "category", "subject", "topic", "options", "correctOptionIds", "answerDisposition", "answerVerificationStatus",
+  "contentVerificationStatus", "source", "explanation", "assetPaths", "explanationAssetPaths", "extractionNote", "explanationSource", "explanationVerification",
+  "unitIds", "practiceGate", "gateReasons", "answerConfidence", "provenance"]);
+const GATE = ["open", "blocked"];
+const CONFIDENCE = ["high", "medium", "low"];
+const ANSWER_STATES = ["keyed", "none_correct", "missing"];
+const TEST_KINDS = ["chapter", "subject", "full", "model", "custom"];
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const nonEmpty = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
@@ -27,7 +34,8 @@ export function validateLibraryPack(pack: unknown): LibraryValidation {
   const warnings: string[] = [];
   const err = (m: string) => { if (errors.length < MAX_ERRORS) errors.push(m); };
   if (!isObj(pack)) return { valid: false, errors: ["Pack must be an object."], warnings };
-  if (pack.schemaVersion !== 1) err("schemaVersion must be 1.");
+  if (pack.schemaVersion !== 1 && pack.schemaVersion !== 2) err("schemaVersion must be 1 or 2.");
+  const v2 = pack.schemaVersion === 2;
   if (pack.kind !== "library") err('kind must be "library".');
 
   const pub = pack.publisher;
@@ -82,6 +90,10 @@ export function validateLibraryPack(pack: unknown): LibraryValidation {
     if (!nonEmpty(u.title)) err(`Unit ${u.id} has no title.`);
     if (!UNIT_KINDS.includes(String(u.kind))) err(`Unit ${u.id} has an invalid kind.`);
     if (!Number.isInteger(u.sortOrder)) err(`Unit ${u.id} needs an integer sortOrder.`);
+    if (v2) {
+      for (const f of ["role", "code", "subjectKey"] as const) if (u[f] != null && typeof u[f] !== "string") err(`Unit ${u.id} ${f} must be a string.`);
+      for (const f of ["pageStart", "pageEnd"] as const) if (u[f] != null && !Number.isInteger(u[f])) err(`Unit ${u.id} ${f} must be an integer.`);
+    }
     parents.set(u.id, typeof u.parentId === "string" ? u.parentId : null);
   }
   for (const [id, parent] of parents) {
@@ -144,7 +156,45 @@ export function validateLibraryPack(pack: unknown): LibraryValidation {
     if (qUnits.length === 0) err(`Question ${q.id} must belong to at least one unit.`);
     for (const uid of qUnits) if (typeof uid !== "string" || !unitIds.has(uid)) err(`Question ${q.id} references missing unit ${String(uid)}.`);
     if (!isObj(q.source) || typeof q.source.documentId !== "string" || !docIds.has(q.source.documentId)) err(`Question ${q.id} references a missing source document.`);
+    if (v2) validateV2Question(q, err);
+  }
+  if (v2) {
+    const tests = pack.tests === undefined ? [] : pack.tests;
+    if (!Array.isArray(tests)) err("tests must be an array.");
+    else {
+      const tIds = new Set<string>();
+      for (const t of tests as unknown[]) {
+        if (!isObj(t) || typeof t.id !== "string" || !ID.test(t.id) || !nonEmpty(t.title) || !TEST_KINDS.includes(String(t.kind))) { err("A test template is invalid."); continue; }
+        if (tIds.has(t.id)) err(`Duplicate test id ${t.id}.`);
+        tIds.add(t.id);
+        if (t.unitId != null && (typeof t.unitId !== "string" || !unitIds.has(t.unitId))) err(`Test ${t.id} references a missing unit.`);
+        for (const f of ["questionCount", "durationSeconds"] as const) if (t[f] != null && (!Number.isInteger(t[f]) || (t[f] as number) < 1)) err(`Test ${t.id} ${f} must be a positive integer.`);
+      }
+    }
   }
   if (unverified > 0) warnings.push(`${unverified} question(s) have unverified or unknown answers; they are practised only as provisional candidates.`);
   return { valid: errors.length === 0, errors, warnings };
+}
+
+/** schemaVersion 2 questions must state their practice decision and provenance explicitly; unknown fields are rejected, never dropped. */
+function validateV2Question(q: Record<string, unknown>, err: (m: string) => void): void {
+  for (const k of Object.keys(q)) if (!V2_QUESTION_KEYS.has(k)) err(`Question ${String(q.id)} has unknown field ${k}.`);
+  if (!GATE.includes(String(q.practiceGate))) err(`Question ${String(q.id)} needs practiceGate open|blocked.`);
+  const reasons = q.gateReasons;
+  const hasReasons = Array.isArray(reasons) && reasons.length > 0 && reasons.every((r) => typeof r === "string" && r.length > 0);
+  if (q.practiceGate === "blocked" && !hasReasons) err(`Question ${String(q.id)} is blocked without gateReasons.`);
+  if (q.practiceGate === "open" && reasons != null && !(Array.isArray(reasons) && reasons.length === 0)) err(`Question ${String(q.id)} is open but lists gateReasons.`);
+  if (q.answerConfidence != null && !CONFIDENCE.includes(String(q.answerConfidence))) err(`Question ${String(q.id)} has an invalid answerConfidence.`);
+  const p = q.provenance;
+  if (!isObj(p)) { err(`Question ${String(q.id)} needs provenance.`); return; }
+  if (!ANSWER_STATES.includes(String(p.answerSourceState))) err(`Question ${String(q.id)} has an invalid provenance.answerSourceState.`);
+  if (p.explanationState !== "present" && p.explanationState !== "absent") err(`Question ${String(q.id)} has an invalid provenance.explanationState.`);
+  if (!Array.isArray(p.flags) || p.flags.some((f) => typeof f !== "string" || f.length === 0 || f.length > 120)) err(`Question ${String(q.id)} needs provenance.flags as strings.`);
+  const hasExplanation = typeof q.explanation === "string" && q.explanation.trim().length > 0;
+  if ((p.explanationState === "present") !== hasExplanation) err(`Question ${String(q.id)} explanationState disagrees with its explanation text.`);
+  const correct = Array.isArray(q.correctOptionIds) ? q.correctOptionIds : null;
+  const derived = correct && correct.length > 0 ? "keyed" : q.answerDisposition === "no_correct_option" ? "none_correct" : "missing";
+  if (p.answerSourceState !== derived) err(`Question ${String(q.id)} answerSourceState disagrees with its key (${derived}).`);
+  if (Array.isArray(p.sourceRefs)) for (const r of p.sourceRefs as unknown[]) if (!isObj(r) || !nonEmpty(r.institution)) err(`Question ${String(q.id)} has an invalid sourceRef.`);
+  if (p.extra != null && (!isObj(p.extra) || JSON.stringify(p.extra).length > 4000)) err(`Question ${String(q.id)} provenance.extra must be a small object.`);
 }

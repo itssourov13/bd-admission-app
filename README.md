@@ -53,7 +53,7 @@ Practice university and medical admission questions in Bangla or English — wit
 | **⚡ Flash Questions** | Timed, one-question-at-a-time practice with instant feedback and persistent history. |
 | **📝 Standard Exam** | Paper-specific exam patterns where a complete, sourced configuration exists; configurable marking profiles; review flags and result summaries. |
 | **🎯 Custom Practice** | Build sessions from any subject or scope without pretending to follow an official pattern. |
-| **📚 Publications & Books** | A separate library for standalone question-bank publications, kept apart from university exam rules. |
+| **📚 Publications & Books** | A separate publication library with book reading, chapter search, test templates and versioned ZIP package install/offline management. |
 | **🌐 Bilingual** | Bangla and English interface, mathematical notation and bundled question figures. |
 | **🌙 Light & dark themes** | Shared design tokens across both themes. |
 | **🚩 Issue reporting** | Report content problems on any question, edit them later in Profile, and share a privacy-bounded JSON export. |
@@ -69,7 +69,7 @@ Question content ships as versioned JSON packs under `data/question-packs/` and 
 | **Jahangirnagar University (JU)** | Consolidated JU question bank |
 | **HSTU** | Admission question bank with explanations |
 | **University of Dhaka (DU)** | Admission question bank |
-| **ASPECT Library** | RU-V printed sets as a standalone publication in Publications & Books |
+| **ASPECT Library** | RU-V historical printed sets remain a standalone publication; the separate ASPECT Master QB is a full 14,564-question book offered through the package catalogue and local ZIP import (not bundled in the question seed) |
 
 Exact per-collection paper, question, option and verification counts change as content is imported, so they are kept in [CURRENT_STATE.md](docs/CURRENT_STATE.md) and [APP_OVERVIEW.md](docs/APP_OVERVIEW.md) rather than here.
 
@@ -82,7 +82,9 @@ Accuracy matters more than volume for exam preparation. The project follows a fe
 - **Provenance is preserved.** Every question keeps its source, paper, session and unit metadata.
 - **User data is protected.** Content updates never overwrite bookmarks, profile settings, practice history or issue reports.
 
-See [EXAM_RULE_RESEARCH.md](docs/EXAM_RULE_RESEARCH.md), [QUESTION_DATA_SCHEMA.md](docs/QUESTION_DATA_SCHEMA.md) and [QUESTION_IMPORT_WORKFLOW.md](docs/QUESTION_IMPORT_WORKFLOW.md).
+See [EXAM_RULE_RESEARCH.md](docs/EXAM_RULE_RESEARCH.md), [QUESTION_DATA_SCHEMA.md](docs/QUESTION_DATA_SCHEMA.md), [QUESTION_IMPORT_WORKFLOW.md](docs/QUESTION_IMPORT_WORKFLOW.md), and the [ASPECT answer-status reconciliation](docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md).
+
+**ASPECT Master QB (v3):** Muse-based mapping currently identifies 14,165 verified answers and 399 evidence-backed answer exceptions; content status and practice gating are independent (13,230 gate-open / 1,334 blocked). The v3 package is acquired separately through the Library package catalogue/local ZIP workflow, not bundled into the question seed. Its download path uses a resumable, checksum-gated lifecycle. The 499 original source image crops remain paused and excluded; no question is practice-ready solely because its gate is open.
 
 ## Android preview releases
 
@@ -187,8 +189,8 @@ Manual device checks are recorded in [QA_CHECKLIST.md](docs/QA_CHECKLIST.md). Fe
 | Area | Documents |
 |---|---|
 | Product | [App overview](docs/APP_OVERVIEW.md) · [Project context](docs/PROJECT_CONTEXT.md) · [Current state](docs/CURRENT_STATE.md) · [Branding](docs/BRANDING.md) |
-| Engineering | [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md) · [Startup performance](docs/STARTUP_PERFORMANCE.md) · [Implementation log](docs/implementation/IMPLEMENTATION_LOG.md) |
-| Content | [Data schema](docs/QUESTION_DATA_SCHEMA.md) · [Import workflow](docs/QUESTION_IMPORT_WORKFLOW.md) · [Visual assets](docs/QUESTION_VISUAL_ASSETS.md) · [Quality audit](docs/QUESTION_QUALITY_AUDIT.md) · [Exam-rule research](docs/EXAM_RULE_RESEARCH.md) · [JU migration](docs/JU_COLLECTION_MIGRATION.md) · [ASPECT import](docs/RUV_ASPECT_IMPORT.md) |
+| Engineering | [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md) · [Startup performance](docs/STARTUP_PERFORMANCE.md) · [Implementation log](docs/implementation/IMPLEMENTATION_LOG.md) · [Package management](docs/library/PACKAGE_MANAGEMENT.md) |
+| Content | [Data schema](docs/QUESTION_DATA_SCHEMA.md) · [Import workflow](docs/QUESTION_IMPORT_WORKFLOW.md) · [Visual assets](docs/QUESTION_VISUAL_ASSETS.md) · [Quality audit](docs/QUESTION_QUALITY_AUDIT.md) · [Exam-rule research](docs/EXAM_RULE_RESEARCH.md) · [JU migration](docs/JU_COLLECTION_MIGRATION.md) · [ASPECT import](docs/RUV_ASPECT_IMPORT.md) · [Master QB answer-status reconciliation](docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md) |
 | Release & QA | [Android releases](docs/ANDROID_RELEASE.md) · [Build guide](docs/ANDROID_BUILD_GUIDE.md) · [QA checklist](docs/QA_CHECKLIST.md) · [Runtime issues](docs/RUNTIME_ISSUES.md) · [Changelog](docs/CHANGELOG.md) |
 | Handoff | [Task state](docs/TASK_STATE.md) · [Handoff](docs/HANDOFF.md) |
 
@@ -201,3 +203,8 @@ Admission question content, institutional names and logos, and other third-party
 <div align="center">
 <sub>Built for students preparing for admission in Bangladesh.</sub>
 </div>
+
+
+## ASPECT Master QB visual assets
+
+The ASPECT Master QB v3 visual collection is bundled offline as 668 lossless WebP assets. Question-specific stem, option and explanation visuals are resolved through an asset overlay, so mapped visuals remain available in Browse Question even when a question is practice-blocked; existing practice and exam eligibility rules are unchanged. Six suspicious option placements remain held rather than attached to an incorrect option. Integration details and verification evidence are in [`docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`](docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md). The owner installed v0.1.15 and reports an overall app QA pass; a per-placement audit of all 668 images and a separately enumerated airplane-mode matrix are not claimed. See [`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md) and [`docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`](docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md).

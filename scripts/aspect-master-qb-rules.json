@@ -1,0 +1,189 @@
+{
+  "$comment": "Editorial rules for the ASPECT Master QB conversion. Changing a rule changes the derived package (and its rulesSha256); the source records are never edited. Status semantics: scripts/lib/master-qb-status.mjs and docs/library/BOOK_PACKAGE_FORMAT.md.",
+  "subjects": {
+    "Physics": {
+      "key": "physics",
+      "code": "PHY",
+      "title": "Physics",
+      "titleBn": "পদার্থবিজ্ঞান"
+    },
+    "Chemistry": {
+      "key": "chemistry",
+      "code": "CHEM",
+      "title": "Chemistry",
+      "titleBn": "রসায়ন"
+    },
+    "Mathematics": {
+      "key": "mathematics",
+      "code": "MATH",
+      "title": "Mathematics",
+      "titleBn": "গণিত"
+    },
+    "MATH": {
+      "alias": "Mathematics"
+    },
+    "Biology": {
+      "key": "biology",
+      "code": "BIO",
+      "title": "Biology",
+      "titleBn": "জীববিজ্ঞান"
+    },
+    "BIO": {
+      "alias": "Biology"
+    }
+  },
+  "statusRules": {
+    "$comment": "Muse's README: answers were triple-checked against the Explanation and option text. A valid A-E key with answer confidence high or medium is verified unless one of the answer exceptions below applies. Flags that only concern the explanation, visuals, topic placement or source tags never change answer status.",
+    "verifiableAnswerConfidence": [
+      "high",
+      "medium"
+    ],
+    "lowConfidenceValues": [
+      "low"
+    ],
+    "answerExceptionFlags": [
+      {
+        "pattern": "^badge_explanation_mismatch$",
+        "reason": "badge_explanation_mismatch"
+      },
+      {
+        "pattern": "^(possible_badge_error|badge_possible_error)$",
+        "reason": "possible_badge_error"
+      },
+      {
+        "pattern": "^answer_unreadable$",
+        "reason": "answer_unreadable"
+      },
+      {
+        "pattern": "^(multiple_correct_options|possible_multiple_correct_options|question_has_two_correct_options|possible_second_correct_option_.*)$",
+        "reason": "multiple_correct_options"
+      },
+      {
+        "pattern": "^(double_badge|triple_badge|multiple_answers_badged)",
+        "reason": "multiple_badges"
+      },
+      {
+        "pattern": "^no_correct_option$",
+        "reason": "no_correct_option"
+      },
+      {
+        "pattern": "^possible_book_error",
+        "reason": "possible_book_error"
+      },
+      {
+        "pattern": "^(watermark_over_badge|badge_obscured_by_watermark|badge_at_page_edge)$",
+        "reason": "badge_obscured"
+      },
+      {
+        "pattern": "^duplicate_stem_conflicting_badge$",
+        "reason": "conflicting_key"
+      },
+      {
+        "pattern": "^(computed_value_not_among_options|explanation_final_result_(not_among_options|differs_from_calculation|not_matching_option))$",
+        "reason": "explanation_result_conflicts_key"
+      },
+      {
+        "pattern": "^(answer_ambiguous_in_explanation|answer_is_blank_option)$",
+        "reason": "answer_ambiguous"
+      }
+    ],
+    "contentExceptionFlags": [
+      "^(stem|option|options|question)_[A-Za-z0-9_]*(uncertain|unclear|misprint|print_error|typo|garbled|incomplete|truncated|cut|obscured|ambiguous|suspect|faint|wrong|error|missing|mismatch|differs|inconsisten|identical)",
+      "^possible_[A-Za-z0-9_]*(misprint|print_error|symbol_error)",
+      "^(book_text_misprint|printed_misprint|option_value_suspect)$"
+    ],
+    "contentExceptionExclude": [
+      "as_printed",
+      "_verified_",
+      "_confirmed",
+      "recovered",
+      "spelling_variant",
+      "print_quirk",
+      "print_duplication",
+      "repeated_word",
+      "item_numbering",
+      "positions_from_figure",
+      "^question_number",
+      "^possible_[A-Za-z0-9_]*(explanation|source_tag)"
+    ],
+    "contentExceptionForce": [
+      "^(stem|option|options)_[A-Za-z0-9_]*(truncated|incomplete|garbled)"
+    ],
+    "explanationDoubtFlags": [
+      "^explanation_(reasoning_error|arithmetic_slip|print_slip|text_slip|notation_slip|formula_misprint|word_uncertain|text_unclear|text_uncertain|does_not_directly_derive_answer|partly_obscured|final_result_)",
+      "^possible_[A-Za-z0-9_]*explanation"
+    ],
+    "gateExplanationDoubtFlags": [
+      "explanation_reasoning_error"
+    ],
+    "possibleBookErrorReview": {
+      "ASP-CHEM2-C03-P439-CoU-01": {
+        "scope": "content",
+        "evidence": "Key A (HNO2 is both oxidising and reducing) is chemically correct and matches the explanation; the concern is the stem, which is cut at the scan edge."
+      },
+      "ASP-CHEM2-C03-P442-RU-03": {
+        "scope": "content",
+        "evidence": "Key C (i and iii) is correct for the printed statements: Mn goes +7 to +2, Mn2+ is a product and takes no electrons, n = 10. The concern is the statement/explanation wording, not the key."
+      },
+      "ASP-CHEM2-C04-P452-JU-08": {
+        "scope": "content",
+        "evidence": "Key A equals Z = W/(I t) computed from the printed stem values (74.06e-6 kg/C) and matches the explanation; the concern is the implausible printed mass in the stem."
+      },
+      "ASP-MATH1-C10-P610-RU-06": {
+        "scope": "explanation",
+        "evidence": "Key A (3/5) is correct: 1/2[sin5x/5 + sin x] from 0 to pi/2 = 3/5. The printed explanation writes (1/10) sin x, an arithmetic slip; the key is unaffected."
+      },
+      "ASP-MATH1-C10-P611-KU-02": {
+        "scope": "explanation",
+        "evidence": "Key D (8/15) is correct (Wallis integral). The printed explanation squares the integrand twice, a typesetting slip; the key is unaffected."
+      },
+      "ASP-MATH1-C10-P612-SUST-05": {
+        "scope": "content",
+        "evidence": "Key D (4*sqrt2) is correct under the printed reading 3*sqrt(1-cos x): integral of 3(1-cos x)^(1/2) sin x over 0..pi = 2*2^(3/2). The concern is the ambiguous 3-root glyph in the stem."
+      },
+      "ASP-MATH2-C01-P621-SUST-01": {
+        "scope": "explanation",
+        "evidence": "Key C (-1, 1) is correct: |x|^2 + |x| - 2 = 0 gives |x| = 1. The explanation has a stray 2y - y step; the key is unaffected."
+      },
+      "ASP-MATH2-C01-P621-RU-03": {
+        "scope": "explanation",
+        "evidence": "Key C (-4,-2) U (0,2) is correct: the printed S1 and S2 intersect to exactly that. The explanation has a stray |m+1| symbol; the key is unaffected."
+      },
+      "ASP-MATH2-C04-P646-BSMRSTU-08": {
+        "scope": "content",
+        "evidence": "Key D (4a = 11b) is correct: 4a^2 - 19ab + 22b^2 = 0 factors to (4a - 11b)(a - 2b) and only 4a = 11b is offered. The concern is a garbled option (C), not the key."
+      },
+      "ASP-MATH2-C04-P655-RU-06": {
+        "scope": "content",
+        "evidence": "Key D (x^3 - x^2 + x + 39 = 0) is correct: sum 1, pairwise sum 1, product -39 for roots -3, 2+3i, 2-3i. The concern is a garbled option (B), not the key."
+      },
+      "ASP-MATH2-C05-P667-CoU-01": {
+        "scope": "content",
+        "evidence": "Key D (x = y + y^2 + y^3 + ...) is correct: y = x/(1+x) gives x = y/(1-y). The concern is the printed series terminator, not the key."
+      },
+      "ASP-MATH2-C06-P668-DU-01": {
+        "scope": "content",
+        "evidence": "Key A (hyperbola) is correct: x^2 and y^2 coefficients have opposite signs and the conic is non-degenerate for both printed constants (199 in the stem, 129 in the explanation)."
+      },
+      "ASP-MATH2-C06-P669-CU-01": {
+        "scope": "explanation",
+        "evidence": "Key D (ellipse) is correct: h^2 - ab = 1 - 289 < 0, a = b but h != 0, and the conic is real (value at the centre is negative). The explanation drops the -140y term; the key is unaffected."
+      },
+      "ASP-MATH2-C06-P678-JU-15": {
+        "scope": "content",
+        "evidence": "Key D (sqrt7 x = +-16) is correct: e = sqrt7/4 and the directrices are x = +-a/e = +-16/sqrt7, matching the explanation. Muse's concern could not be tied to the key."
+      },
+      "ASP-MATH2-C06-P685-RU-10": {
+        "scope": "explanation",
+        "evidence": "Key D (3y = +-5) is correct: y^2/5 - x^2/4 = 1, e = 3/sqrt5, directrices y = +-a/e. The explanation has a notation slip (= 0 for = 1); the key is unaffected."
+      },
+      "ASP-MATH2-C06-P688-RU-02-T16": {
+        "scope": "explanation",
+        "evidence": "Key C (3x - 5y - 26 = 0, 3x + 5y + 14 = 0) is correct for 5(y+4) = +-3(x-2). The explanation has an (x+4) slip and option A is garbled; the key is unaffected."
+      }
+    },
+    "possibleBookErrorReviewComment": "Editorial review (2026-11-29) of every record whose ONLY answer-critical signal was possible_book_error (39 records). A record is listed here only when the printed key was re-derived as correct for the question as printed and the book error lies in the stem/option text (scope content) or only in the printed explanation (scope explanation). The flag stays visible: content scope keeps the content exception, explanation scope keeps the explanation exception; both keep the practice gate closed. Every other possible_book_error record (23 sole-flag records plus those with other answer exceptions) remains an answer exception."
+  },
+  "questionsPerPart": 500,
+  "visualRolesFile": null
+}

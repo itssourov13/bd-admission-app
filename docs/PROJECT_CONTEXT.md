@@ -1,3 +1,42 @@
+## Current release context — v0.1.15 Android preview built, installed and owner-checked (2026-12-01)
+
+The source release is committed at app/package/brand `0.1.15`, Android `versionCode 15` (commits `4d02468` and `8079a3f`). EAS accepted Android `preview` / `INTERNAL` build `367d7ea0-2553-4edf-b4c5-1c8275484294`; the initial `build:view` snapshot confirmed `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka. The owner subsequently confirmed that the v0.1.15 APK was built and installed and that the app checks performed are working. Record this as an overall owner-reported manual device smoke PASS. No later `build:view` payload or APK artifact URL, handset details or exhaustive test matrix were captured. The 49.1 MB archive uploaded in 1m 56s; existing keystore retained; no billing or credential changes. No production AAB or Play submission. See `docs/ANDROID_BUILD_GUIDE.md`, `docs/ANDROID_RELEASE.md`, `docs/HANDOFF.md` and `docs/QA_CHECKLIST.md`.
+
+---
+
+## Historical quota-blocked release context — v0.1.15 (2026-12-01 earlier attempt)
+
+---
+
+## Historical checkpoint — ASPECT Master QB visual asset integration (2026-11-30; superseded by v0.1.15 owner QA)
+
+ASPECT Master QB v3 now has 668 regenerated lossless WebP runtime assets in the app. The overlay is applied by question ID when loading question views; it changes only asset path lists and leaves question text, options, answers and verification/practice metadata untouched. Blocked and unverified questions can display their mapped visuals in Browse, while practice/exam gates remain authoritative. 662 placements are active and 6 suspect option placements remain held. The 232 medium/low-confidence mapping dossier was not manually re-reviewed; mappings remain provisional. Host tests and Android Metro asset export passed at this checkpoint. The owner later reported an overall v0.1.15 device smoke pass; individual image-placement and airplane-mode coverage are not exhaustively recorded. Detailed record: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+
+---
+
+## Current project context — ASPECT Master QB and downloadable Library packages (2026-11-29)
+
+The Library package-management layer is implemented in source with schema v17, package-format 2 archive validation, preview/confirm/install/update/remove/reinstall, offline ZIP retention, catalogue sync, bilingual screens and a module-level job. The current ASPECT Master QB catalogue points to v3; question content is not in the built-in SQLite seed.
+
+Muse's documented answer-review workflow is the source of truth. The converter now derives separate per-question answer, content, explanation and practice-gate dispositions. Current v3: 14,165 answer verified / 399 answer exceptions; 14,104 content verified / 460 content exceptions; 13,230 gate-open / 1,334 blocked. The 16 reviewed `possible_book_error` records retain the relevant content/explanation warning and closed practice gate while their printed keys remain verified. Rights permission remains separate from content verification.
+
+V3 identity: `aspect-varsity-solution-master-qb-science-2026@3`; 14,564 questions, 58,917 options, 744 units, 30 parts; 2,347,198 bytes; SHA-256 `80ba08aa3653058abc75caf8a968f2c58142c82dd07e9901bb55144ffc8728e5`. It is retained in the external package workspace; v1/v2 are not overwritten.
+
+The package download runtime now uses the SDK 57.0.7-aware resumable state machine. It persists to app-private document storage, checkpoints on app background through one module-level AppState listener, and verifies SHA-256 before preview. Android can recover from a validated on-disk offset; iOS requires real saved native resume data and otherwise restarts. Host tests are not physical-device QA.
+
+The original 499 ASPECT image crops remain paused and excluded. No APK/EAS build is part of this phase. The next phase is independent original app-native visual/asset work, followed by APK build and device verification.
+
+
+## Historical checkpoint (superseded by current project context above) — Library packages and ASPECT answer-status reconciliation
+
+The Library now has source-level package-management integration on branch `feat/ju-final-import-readiness-2026-11-29`: schema v17, ZIP preview/install/update/remove/offline reinstall, local archive management, catalogue sync, install/manage routes and module-level job state. The current Master QB offer is discoverable through bundled catalogue metadata and uses local ZIP import. The 499 original source crops remain paused/excluded. See `docs/library/PACKAGE_MANAGEMENT.md`.
+
+A critical verification metadata issue was found: Muse's extraction README says answer badges were triple-checked against the ASPECT Explanation and option text, but the raw JSONL has no explicit per-question verification-status property. Our package builder hard-coded every answer/content status to `unverified`. The package's all-unverified count therefore does not represent Muse's actual review outcome. The raw source's answer confidence distribution is high 14,464 / medium 54 / low 46; keys are A–E 14,366 / no-correct 124 / missing 74. A per-question status mapping must be reconstructed from evidence/flags and validated before regenerating the ZIP. Do not mass-promote. Full evidence and E0–E3 eligibility tiers are in `docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md`.
+
+Host checks at this checkpoint: TypeScript, lint and content check pass; targeted package/catalogue/startup/migration tests 38/38 pass; diff check pass. EAS build, APK inspection and Android device QA have not been done.
+
+---
+
 ## 2026-11-22 — Local implementation: CU localization, Profile actions and question issue reporting
 
 The CU catalogue card now uses the bilingual university-name map. Profile actions are ordered Bookmarks → Practice history → Marking rules → Settings, with a separate Reported questions entry.
@@ -149,3 +188,10 @@ The active Varsity source now contains 86 JU packs / 7,253 questions. Answer sta
 Existing-install startup imports all new JU packs before running the transactional legacy cutover. Question/source ownership adoption is restricted to the exact 37 old JU batch IDs plus the batch-ju-unverified-% prefix; arbitrary retired university batches cannot be adopted. Bookmarks, session questions/answers, issue reports, Library memberships and practice-session filters are remapped or archived on conflicts before JU-U content is removed. Details: docs/JU_COLLECTION_MIGRATION.md.
 
 Verification on Node 22.23.1: 334 tests / 333 pass / 0 fail / 1 skipped; typecheck, lint, pack validation, content check, diff check and real-data V13-to-V14 rehearsal all pass. The rehearsal uses a disposable SQLite database populated from the old packs at Git HEAD and synthetic student rows; it is not a production-device database test. No APK/build, version bump, production DB modification or push was performed.
+
+
+## ASPECT Master QB 2026 — final audit and media policy (2026-11-29)
+
+The independent re-audit (2026-11-29) concluded NOT IMPORT-READY. Since then: the owner confirmed distribution permission (package `licensed`, `distributable: true`, no named rights holder invented), and the v2 package format/importer retains provenance, flags and gate metadata (real-package round trip tested). Still open: all answer keys are unverified (provisional practice only), visual-dependent questions await reconstruction (the 499 supplied crops are PAUSED), and the source PDF is unavailable. See `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md`.
+
+Owner decision ADR-043: do not import the 499 supplied extracted figure PNGs into the app or downloadable package. Recreate only required visuals independently from the educational concepts and explicit facts, particularly the explanation diagrams. Prefer original vector/app-native diagrams, use explicit stem/option/explanation placement, review all unknown roles, and do not fabricate source-dependent geometry or labels. This does not clear the separate rights status of question text, explanations or the book itself. Policy: `docs/audits/ASPECT_MASTER_QB_2026_FIGURE_RECREATION_POLICY_2026-11-29.md`.
