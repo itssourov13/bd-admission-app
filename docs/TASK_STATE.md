@@ -1,6 +1,6 @@
-## Latest release state — v0.1.15 EAS Android preview accepted (2026-12-01)
+## Latest release state — v0.1.15 Android preview installed and owner-checked (2026-12-01)
 
-App/package/brand version `0.1.15`, Android `versionCode 15`; source commits `4d02468` and `8079a3f`. EAS accepted the Android `preview` / `INTERNAL` APK as build `367d7ea0-2553-4edf-b4c5-1c8275484294`. Fresh `build:view` confirmed **IN_PROGRESS** at 2026-12-01 11:30:10 Asia/Dhaka with Android, profile, distribution, application ID and version fields matching. Archive upload: 49.1 MB (`Uploaded to EAS 1m 56s`). Existing Android Keystore reused. Per owner instruction, monitoring stopped at acceptance; no APK URL or completed build exists yet. Physical-device QA remains pending. No billing/plan change and no push.
+App/package/brand version `0.1.15`, Android `versionCode 15`; source commits `4d02468` and `8079a3f`. EAS build `367d7ea0-2553-4edf-b4c5-1c8275484294` was accepted and initially verified `IN_PROGRESS` at 11:30:10 Asia/Dhaka. Owner subsequently confirmed the APK was built and installed, and that the app checks performed are working correctly. Record as owner-reported completion/install and overall device smoke PASS; no later EAS status response, artifact URL, handset details or exhaustive test matrix were captured. The 668-image visual integration is present; validation of every individual image and dedicated airplane-mode coverage are not claimed. No billing/credential change, production AAB or push.
 
 ---
 
@@ -8,11 +8,11 @@ App/package/brand version `0.1.15`, Android `versionCode 15`; source commits `4d
 
 ---
 
-## Latest verified task state — ASPECT visual assets integrated (2026-11-30)
+## Historical task checkpoint — ASPECT visual assets integrated (2026-11-30; superseded by v0.1.15 owner QA)
 
 **Implemented:** 668 WebP runtime files, 662 placed references and 6 held mappings; 543 questions receive mapped visuals through the asset overlay. Stem/option/explanation placement counts are 297/128/237. Blocked questions remain Browse-visible through the shared question view; practice/exam eligibility is unchanged.
 
-**Verified:** lint pass; 94 compatibility tests and 43 targeted tests pass; TypeScript, asset-index, content consistency, question-pack validation and Android Metro export (`--no-bytecode`) pass. Package validation has 0 errors and 709 warnings. Physical-device visual/offline QA remains pending. The implementation is committed as `4d02468` and version metadata as `8079a3f`; neither was pushed. EAS v0.1.15 build acceptance remains blocked by the Free-plan quota until its reported 2026-12-01 reset. See `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+**Verified:** lint pass; 94 compatibility tests and 43 targeted tests pass; TypeScript, asset-index, content consistency, question-pack validation and Android Metro export (`--no-bytecode`) pass. Package validation has 0 errors and 709 warnings. At this 2026-11-30 checkpoint, physical-device visual/offline QA was pending and EAS acceptance was blocked by the Free-plan quota. Both release-status statements are superseded by the 2026-12-01 accepted-build and owner-reported install/QA update above. The implementation is committed as `4d02468` and version metadata as `8079a3f`; neither was pushed. See `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
 
 ---
 

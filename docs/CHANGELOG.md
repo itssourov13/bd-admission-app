@@ -1,3 +1,12 @@
+## 2026-12-01 — v0.1.15 owner device QA and Library asset-boundary documentation
+
+- Owner confirmed the v0.1.15 Android preview APK was built and installed; all app checks performed are reported working. Recorded an overall owner-reported manual smoke PASS in QA, release, current-state and handoff documents.
+- Kept the initial EAS `IN_PROGRESS` observation separate from the later owner-reported completion/install result; no later `build:view` response or APK artifact URL was captured. No exhaustive per-screen, per-image, accessibility or dedicated airplane-mode coverage is claimed.
+- Added `docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md` recording the generic Format 2 import route, archive path allowlist, ASPECT static asset bundle/overlay boundary, existing remote catalogue/download behavior and unverified future online-asset compatibility.
+- Updated Library package format/management/platform notes and ASPECT visual integration QA state. This is documentation-only; no app code, question data, package, asset, dependency or architecture decision changed.
+
+---
+
 ## 2026-12-01 — v0.1.15 Android preview accepted by EAS
 - Submitted Android `preview` / `INTERNAL` APK with Node 22.23.1 and pinned EAS CLI 27.11.0 after the Free-plan quota reset.
 - EAS compressed and uploaded the full 49.1 MB archive (`Uploaded to EAS 1m 56s`) and accepted build `367d7ea0-2553-4edf-b4c5-1c8275484294`.

@@ -1,6 +1,6 @@
 # Library platform (schema v17, LibraryPack v2, package format 2)
 
-**Status:** reader, book home, in-book search, test templates, package acquisition/management and local archive lifecycle are implemented in source. Host regression tests pass; native Android/iOS QA for picker, storage, background pause and resume remains pending.
+**Status:** reader, book home, in-book search, test templates, package acquisition/management and local archive lifecycle are implemented in source. Host regression tests pass. The owner reports an overall v0.1.15 Android installation/smoke pass; individual picker, package lifecycle, pause/resume and per-image cases are not separately enumerated. Current package/media and online/offline boundaries: [`../audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`](../audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md).
 
 ## Three distinct publication/data paths
 1. **Historical RU-V ASPECT question sets** — the separate archived university-set publication. Do not merge it with Master QB.

@@ -2,15 +2,19 @@
 
 This is the canonical, repeatable procedure for preparing and submitting Android builds from this repository. It captures the host-specific EAS upload issue found on 2026-11-22 and the pseudo-terminal workflow that resolved it.
 
-## Current source version and latest submission status
+## Current source version and latest device status
 
 - Current committed source metadata: `0.1.15` / Android `versionCode 15` (commits `4d02468` visual integration and `8079a3f` version bump).
-- Latest accepted EAS build: v0.1.15, `IN_PROGRESS`, build `367d7ea0-2553-4edf-b4c5-1c8275484294`. Fresh `build:view` confirmed Android / `preview` / `INTERNAL` / `com.admissionbd.app` / app version `0.1.15` / build version `15` at 2026-12-01 11:30:10 Asia/Dhaka. [Open EAS build](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/367d7ea0-2553-4edf-b4c5-1c8275484294).
-- The 2026-12-01 accepted submission compressed and uploaded the 49.1 MB archive; EAS reported `Uploaded to EAS 1m 56s`. The existing Android Keystore `Build Credentials 594v98UCsW` was reused. No quota/billing or credential changes were made.
-- Per owner instruction, monitoring stopped immediately after `build:view` confirmed `IN_PROGRESS`. This is an accepted cloud build, **not yet a finished build or downloadable APK**. The previous v0.1.14 remains the latest completed artifact until a later completion check.
+- EAS accepted build: v0.1.15, build `367d7ea0-2553-4edf-b4c5-1c8275484294`, Android / `preview` / `INTERNAL` / `com.admissionbd.app`, app version `0.1.15`, build version `15`. Initial `build:view` confirmed `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka. [Open EAS build](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/367d7ea0-2553-4edf-b4c5-1c8275484294).
+- **Owner follow-up:** the owner confirms the v0.1.15 APK was later built and installed, and all app checks performed are working. Overall owner-reported device smoke QA is PASS. No subsequent `build:view` payload or APK artifact URL was captured in this documentation pass; the latest precise EAS API snapshot remains the earlier `IN_PROGRESS` observation.
+- No handset model/Android version, per-screen case matrix, screenshots, all-668-image audit or dedicated airplane-mode cases were supplied. This is not exhaustive QA. The release remains an internal preview; no production AAB or Play submission.
+- The 49.1 MB archive uploaded in 1m 56s and the existing EAS-managed Android Keystore was reused. No billing or credential change was made.
 - Earlier quota-rejected attempts on 2026-11-30 and 2026-12-01 00:22 Asia/Dhaka are retained in `ANDROID_RELEASE.md` as historical attempts; neither created a build record.
 
-## Current completed build
+See [ANDROID_RELEASE.md](ANDROID_RELEASE.md), [HANDOFF.md](HANDOFF.md), [CURRENT_STATE.md](CURRENT_STATE.md), [TASK_STATE.md](TASK_STATE.md), [QA_CHECKLIST.md](QA_CHECKLIST.md), and the [Library package/asset limitation snapshot](audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md).
+
+## Previous completed build with captured artifact details
+
 
 - App version: `0.1.14`
 - Android versionCode: `14`

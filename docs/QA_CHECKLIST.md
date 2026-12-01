@@ -1,3 +1,18 @@
+## Android preview v0.1.15 — built, installed and owner-checked — 2026-12-01
+
+| Check | Result | Evidence |
+|---|---|---|
+| Release metadata | [x] Pass | App / brand / package `0.1.15`; Android `versionCode 15`; application ID `com.admissionbd.app`; existing Expo slug, EAS project and signing identity retained. |
+| EAS Android preview build | [x] Owner-confirmed complete | Build `367d7ea0-2553-4edf-b4c5-1c8275484294` was accepted by EAS and initially observed `IN_PROGRESS` at 11:30:10 Asia/Dhaka. Owner subsequently confirmed the v0.1.15 APK had been built. No later `build:view` response or artifact URL was captured in this documentation update. |
+| APK installation | [x] Owner-reported pass | Owner confirms the new v0.1.15 APK was installed on the Android device. |
+| Overall physical-device smoke QA | [x] Owner-reported pass | Owner reports that the app is working correctly and all checks performed are OK; no new blocking issue was reported. This is a manual smoke pass, not exhaustive screen/accessibility certification. |
+| ASPECT visual integration | [x] Included in installed source; overall QA pass | Release source includes the 668 WebP static asset bundle and question-ID overlays. Overall app smoke QA is owner-confirmed; no per-question/per-placement checklist or screenshot set was supplied, so individual validation of all 668 files is not claimed. |
+| Explicit airplane-mode matrix | [ ] Not separately recorded | Offline-first/static asset implementation is present, but the owner did not explicitly report a dedicated airplane-mode test case in this update. |
+| Device details / case matrix | [ ] Not supplied | Handset model, Android version, test timestamps and individual screen/case list were not provided. |
+| Google Play production release | [ ] Not requested | Internal preview APK only; no production AAB or Play submission. |
+
+---
+
 ## Android preview v0.1.14 — built, installed and owner-checked — 2026-11-29
 
 | Check | Result | Evidence |

@@ -1,11 +1,11 @@
 # Library package management
 
-**Status:** implemented in source; host regression-tested. Physical Android/iOS QA remains pending.
-**Last reviewed:** 2026-11-29
+**Status:** implemented in source; host regression-tested. The owner reports the v0.1.15 app was installed and the app checks performed are working. That overall smoke pass does not independently establish every package picker, download-resume, update/remove or native storage lifecycle case.
+**Last reviewed:** 2026-12-01
 **Branch:** `feat/ju-final-import-readiness-2026-11-29`
 **Previous docs commit:** `a52dd16`
 
-This document describes the source implementation and its actual verification boundary. It does not claim that a native Android build or physical-device download-resume workflow has been tested.
+This document describes the source implementation and its actual verification boundary. It does not claim that all native Library package lifecycle paths have been individually exercised on a physical device. Current package/media and online/offline boundaries are recorded in [`../audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`](../audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md).
 
 ## Product model
 

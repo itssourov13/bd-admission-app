@@ -9,6 +9,10 @@ reports/                 conversion reports (not installed)
 ```
 Allowed paths are only `book.json`, `units.json`, `questions/part-NNNN.json`. The installer reads through a `PackageReader`, so a bundled folder, an archive or a future download share one implementation. Built by `scripts/build-book-package.mjs` with `scripts/aspect-master-qb-rules.json`; a real-package check lives in `scripts/dev/install-package-check.ts`.
 
+## Current visual-asset boundary (reviewed 2026-12-01)
+
+Format 2's allowed payload paths do not include package-contained image/media files. Although current question records and the validator understand asset-path metadata, the ZIP contract does not deliver the referenced binaries or provide a per-book asset directory. ASPECT Master QB v3 therefore ships structured question data in its ZIP while its 668 WebP visuals are separately included in the APK's static Metro asset registry and connected through a question-ID overlay. Generic local import does not make a different publisher's new image binaries available to that registry. The exact current behavior and the unverified online-compatibility boundary are recorded in [`../audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`](../audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md).
+
 ## Verification and lifecycle semantics
 
 `answerVerificationStatus` and `contentVerificationStatus` are separate per-question source fields. `answerConfidence` is informational and is not a substitute for a verification status. `practiceGate` is a separate exclusion decision: `open` means no gate reason was generated, not that the answer/content is verified. Scored eligibility still requires both answer and content status to be `verified` plus the normal structural and gate predicates.

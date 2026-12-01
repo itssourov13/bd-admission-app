@@ -4,7 +4,7 @@
 **Repository:** `/home/kali/gpt-workspace/bd-admission-app`
 **Branch:** `feat/ju-final-import-readiness-2026-11-29`
 **Base HEAD:** `b20a45206dd3e6078b4fa17ea4d4083001b994b4`
-**Delivery state:** Integrated and host-validated; physical-device visual QA and owner review remain pending.
+**Delivery state:** Integrated and host-validated; v0.1.15 installed-device overall smoke QA is owner-reported PASS (2026-12-01). Individual visual-placement and airplane-mode coverage are not exhaustively recorded.
 
 ## Outcome
 
@@ -81,24 +81,23 @@ A normal bytecode-generating Android export previously stopped in the local `her
 ## Remaining verification boundary
 
 - `adb` is not installed in the connected Kali environment; no physical Android device or emulator UI session was available.
-- Therefore the final native screen rendering, scrolling/layout on-device, and airplane-mode launch after installation have **not** been directly observed. Host-side integration tests and offline Metro asset bundling pass, but they are not substitutes for device QA.
+- The owner subsequently confirmed that the v0.1.15 APK was built, installed and the app checks performed are working. Record this as an overall owner-reported physical-device smoke PASS.
+- No handset model/Android version, screenshots, per-question visual checklist or dedicated airplane-mode test cases were supplied. The report does not claim that all 668 files / every placement were individually inspected on-device.
 - The 709 package-validator warnings were counted but not individually investigated in this focused task.
 - Provisional placement mappings are still not scientific/pedagogical approvals.
 
-## Release version and EAS submission outcome (2026-11-30)
+## Release version and owner device QA outcome (2026-12-01)
 
-The app/package/brand version was bumped to `0.1.15` and Android `versionCode` to `15`. Commits: `4d02468` (visual integration) and `8079a3f` (version metadata). Node 22.23.1, pnpm 11.10.0, EAS CLI 27.11.0, frozen-lockfile install, EAS project linkage, asset-index and content checks passed.
+The app/package/brand version is `0.1.15` and Android `versionCode` is `15`. Commits: `4d02468` (visual integration) and `8079a3f` (version metadata). EAS accepted Android `preview` build `367d7ea0-2553-4edf-b4c5-1c8275484294`; the initial `build:view` snapshot returned `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka.
 
-The EAS `preview` archive compressed to 49.1 MB and uploaded successfully in 1m49s. EAS rejected cloud job creation because the Free-plan monthly Android build allowance was exhausted. A subsequent build list confirmed there is no v0.1.15 build record or build ID; the latest accepted build remains v0.1.14. EAS reported the allowance resets on 2026-12-01. No billing or paid-plan change was made. The preview APK is therefore not yet built or available. After quota reset, retry with the pinned command in `docs/ANDROID_BUILD_GUIDE.md` and verify the resulting ID.
+The owner subsequently confirmed that the v0.1.15 APK was built and installed and that the app checks performed work correctly. This is an owner-reported overall manual device smoke PASS. No later EAS status payload, artifact URL, device details, screenshot set or individual visual test matrix was captured in this documentation update. The six held option placements and the provisional confidence mappings are unchanged. No Google Play submission or push.
 
-## Git handoff
-
-The implementation is committed locally as `4d02468` and version metadata as `8079a3f` on the existing branch. No push was performed. Source version is `0.1.15` / Android `versionCode 15`; EAS upload completed but no cloud build was accepted because the Free-plan monthly Android quota was exhausted. No v0.1.15 APK exists yet. Physical-device UI/offline review remains pending.
+See the current package/media boundary and online-compatibility evidence in `LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`.
 
 ## Changed implementation files
 
 `scripts/build-question-assets.mjs`, `scripts/lib/asset-index.mjs`, `scripts/tests/asset-index.test.mjs`, `scripts/stage-aspect-master-qb-visuals.mjs`, `data/asset-overlays/aspect-master-qb-2026.json`, `data/question-packs/assets/aspect-master-qb-2026/*`, `src/content/questionAssets.ts`, `src/content/questionAssetOverlays.ts`, `src/services/assetOverlay.ts`, `src/repositories/content.ts`, `tests/aspect-visual-integration.test.ts`.
 
-## Recommended next action
+## Post-release QA record
 
-After the v0.1.15 EAS quota reset and accepted preview build, install the APK on a device. Open representative stem/option/explanation examples (including a blocked question) in Browse Question, verify blocked questions remain excluded from Practice/Exam, then repeat with network disabled. Commit only any subsequent fixes after owner acceptance.
+The owner has since confirmed that v0.1.15 was built, installed and passed the app checks performed. The exact device details and case list were not supplied. This report contains no further implementation or architecture direction; the current limitations and unverified online/media compatibility are documented separately in `LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`.

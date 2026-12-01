@@ -1,12 +1,11 @@
-## Latest accepted submission — 2026-12-01 (v0.1.15 Android preview)
+## Latest Android preview — 2026-12-01 (v0.1.15; built, installed and owner-checked)
 
-- Source version / Android build number: `0.1.15` / `15`; package `com.admissionbd.app`; Expo slug `bd-admission-app`; EAS project `16ba69b8-96d7-4856-a197-77acddebe1ec`.
-- Submitted the canonical EAS Android `preview` / `INTERNAL` APK using Node `22.23.1`, pnpm `11.10.0`, EAS CLI `27.11.0`, and the documented pseudo-TTY wrapper.
-- EAS compressed and fully uploaded the 49.1 MB project archive; upload completed in 1m 56s. The existing EAS-managed Android Keystore `Build Credentials 594v98UCsW` was reused.
-- **Accepted build ID:** `367d7ea0-2553-4edf-b4c5-1c8275484294`. [Open EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/367d7ea0-2553-4edf-b4c5-1c8275484294).
-- Fresh `eas build:view 367d7ea0-2553-4edf-b4c5-1c8275484294 --json` verification returned **`IN_PROGRESS`** at 2026-12-01 05:30:10 UTC / 11:30:10 Asia/Dhaka. Verified: platform `ANDROID`, profile `preview`, distribution `INTERNAL`, package `com.admissionbd.app`, app version `0.1.15`, build version `15`, expected EAS project.
-- EAS has accepted the cloud job. Per owner instruction, monitoring stopped at `IN_PROGRESS`; no further build polling was performed. The `build:view` response had no artifact URL (`artifacts: {}`), so no v0.1.15 APK is available yet. Build completion, APK download, installation and physical-device QA are **not** claimed.
-- No paid plan/billing change, keystore change or credential rotation was made. This is an internal preview APK build, not a production AAB or Google Play submission.
+- Source / Android build number: `0.1.15` / `15`; application ID `com.admissionbd.app`; Expo slug `bd-admission-app`; EAS project `16ba69b8-96d7-4856-a197-77acddebe1ec`.
+- EAS accepted build `367d7ea0-2553-4edf-b4c5-1c8275484294` from the canonical Android `preview` / `INTERNAL` submission. The initial fresh `build:view` snapshot returned `IN_PROGRESS` at 2026-12-01 05:30:10 UTC / 11:30:10 Asia/Dhaka, with the expected Android/profile/distribution/package/version tuple.
+- **Owner follow-up:** the owner subsequently confirmed that the v0.1.15 APK was built and installed on the Android device, and that the app checks performed are working correctly. This updates the earlier submission-time pending state. No later `build:view` output or APK artifact URL was captured here; completion/installation status is owner-reported, not independently re-polled in this documentation pass.
+- Device result: owner-reported overall manual smoke PASS. Handset model, Android version, individual test cases and screenshots were not supplied. The 668-asset ASPECT visual integration is included in the source and is covered only by the owner's overall app QA statement; all-file/per-question visual certification and a separately enumerated airplane-mode matrix are not claimed.
+- Archive upload: 49.1 MB; EAS reported upload in 1m 56s. Existing EAS-managed Android Keystore `Build Credentials 594v98UCsW` was reused. No paid plan/billing or credential changes were made.
+- This is an internal preview APK, not a production AAB or Google Play submission.
 
 ---
 

@@ -1,6 +1,6 @@
-## Current release context — v0.1.15 Android preview accepted by EAS (2026-12-01)
+## Current release context — v0.1.15 Android preview built, installed and owner-checked (2026-12-01)
 
-The source release is committed at app/package/brand `0.1.15`, Android `versionCode 15` (commits `4d02468` and `8079a3f`). After the Free-plan quota reset, EAS accepted Android `preview` / `INTERNAL` APK build `367d7ea0-2553-4edf-b4c5-1c8275484294`. `build:view` confirmed `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka with the expected platform, profile, distribution, package and version tuple. The complete 49.1 MB archive uploaded in 1m 56s. Existing keystore retained; no billing or credential changes. Per owner instruction, monitoring stopped at acceptance. No APK artifact URL or build completion is available yet; device QA remains pending. See `docs/ANDROID_BUILD_GUIDE.md`, `docs/ANDROID_RELEASE.md` and `docs/HANDOFF.md`.
+The source release is committed at app/package/brand `0.1.15`, Android `versionCode 15` (commits `4d02468` and `8079a3f`). EAS accepted Android `preview` / `INTERNAL` build `367d7ea0-2553-4edf-b4c5-1c8275484294`; the initial `build:view` snapshot confirmed `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka. The owner subsequently confirmed that the v0.1.15 APK was built and installed and that the app checks performed are working. Record this as an overall owner-reported manual device smoke PASS. No later `build:view` payload or APK artifact URL, handset details or exhaustive test matrix were captured. The 49.1 MB archive uploaded in 1m 56s; existing keystore retained; no billing or credential changes. No production AAB or Play submission. See `docs/ANDROID_BUILD_GUIDE.md`, `docs/ANDROID_RELEASE.md`, `docs/HANDOFF.md` and `docs/QA_CHECKLIST.md`.
 
 ---
 
@@ -8,9 +8,9 @@ The source release is committed at app/package/brand `0.1.15`, Android `versionC
 
 ---
 
-## Current project context — ASPECT Master QB visual asset integration (2026-11-30)
+## Historical checkpoint — ASPECT Master QB visual asset integration (2026-11-30; superseded by v0.1.15 owner QA)
 
-ASPECT Master QB v3 now has 668 regenerated lossless WebP runtime assets in the app. The overlay is applied by question ID when loading question views; it changes only asset path lists and leaves question text, options, answers and verification/practice metadata untouched. Blocked and unverified questions can display their mapped visuals in Browse, while practice/exam gates remain authoritative. 662 placements are active and 6 suspect option placements remain held. The 232 medium/low-confidence mapping dossier was not manually re-reviewed; mappings remain provisional. Host tests and Android Metro asset export pass; physical-device UI/offline verification and owner review remain outstanding. Detailed record: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
+ASPECT Master QB v3 now has 668 regenerated lossless WebP runtime assets in the app. The overlay is applied by question ID when loading question views; it changes only asset path lists and leaves question text, options, answers and verification/practice metadata untouched. Blocked and unverified questions can display their mapped visuals in Browse, while practice/exam gates remain authoritative. 662 placements are active and 6 suspect option placements remain held. The 232 medium/low-confidence mapping dossier was not manually re-reviewed; mappings remain provisional. Host tests and Android Metro asset export passed at this checkpoint. The owner later reported an overall v0.1.15 device smoke pass; individual image-placement and airplane-mode coverage are not exhaustively recorded. Detailed record: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
 
 ---
 

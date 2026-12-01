@@ -1,10 +1,10 @@
-## Handoff — v0.1.15 EAS Android preview accepted (2026-12-01)
+## Handoff — v0.1.15 Android preview installed and owner-checked (2026-12-01)
 
-The source remains committed locally on `feat/ju-final-import-readiness-2026-11-29`: `4d02468` visual integration and `8079a3f` version bump. Package/brand/Expo metadata agree at `0.1.15`; Android `versionCode 15`. Package ID `com.admissionbd.app`, Expo slug, EAS project and EAS-managed Android signing key were retained.
+The source remains committed locally on `feat/ju-final-import-readiness-2026-11-29`: `4d02468` (ASPECT visual integration) and `8079a3f` (version bump). Package/brand/Expo metadata are `0.1.15`; Android `versionCode 15`; package ID `com.admissionbd.app`. EAS accepted build `367d7ea0-2553-4edf-b4c5-1c8275484294`. Its initial `build:view` snapshot was `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka.
 
-After the reported Free-plan quota reset, the canonical pseudo-TTY EAS `preview` submission compressed and uploaded the 49.1 MB archive (`Uploaded to EAS 1m 56s`). EAS accepted build `367d7ea0-2553-4edf-b4c5-1c8275484294`. [Open build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/367d7ea0-2553-4edf-b4c5-1c8275484294). Fresh `build:view` verification returned **IN_PROGRESS** at 2026-12-01 11:30:10 Asia/Dhaka; Android / `preview` / `INTERNAL` / `com.admissionbd.app` / `0.1.15` / build version `15` all match.
+**Owner follow-up:** owner confirms that the v0.1.15 APK was subsequently built and installed on the Android device and that the app checks performed are all working. Overall manual device smoke QA is therefore recorded as PASS. The later EAS completion state and APK artifact URL were not independently captured in this documentation pass; handset model, Android version, detailed case matrix and screenshots were not supplied. Do not expand this report into exhaustive accessibility, every-image or dedicated airplane-mode certification.
 
-Per owner instruction, monitoring stopped at `IN_PROGRESS`. No `artifacts` URL was returned, so the APK is not available yet; build completion and device QA are not claimed. No paid plan/billing or keystore change was made. Next manual step when owner requests it: check build completion/download APK, then install and perform device QA. Last completed artifact remains v0.1.14 (`dccfc882-d3f2-4c94-92b6-7685cdfd4508`).
+The build source contains the 668 WebP ASPECT visual bundle and the status-independent question-ID asset overlay. Existing six held placements and provisional mapping caveats are unchanged. Generic Format 2 package import, image-asset delivery and future online compatibility limitations are recorded in `docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`; this record makes no future architecture or implementation decision. EAS signing identity was retained. No paid-plan change, production AAB, Play submission or push.
 
 ---
 
@@ -16,7 +16,7 @@ The canonical retry used Node `22.23.1`, pnpm `11.10.0` and EAS CLI `27.11.0`. E
 
 No billing/plan change, keystore change, or further retry was made. Next action: after the EAS-reported quota reset has passed, rerun the canonical pseudo-TTY command in `docs/ANDROID_BUILD_GUIDE.md`, verify the returned ID using `build:view`, and stop monitoring once it is QUEUED/IN_PROGRESS. Do not mistake archive upload completion for EAS acceptance. Last accepted artifact remains v0.1.14 (`dccfc882-d3f2-4c94-92b6-7685cdfd4508`).
 
-The v0.1.15 visual-integration host checks remain green (94 compatibility tests, 43 targeted tests, lint/TypeScript, asset index, content/package checks and Android Metro export). Physical-device UI/offline QA remains pending.
+The v0.1.15 visual-integration host checks remain green (94 compatibility tests, 43 targeted tests, lint/TypeScript, asset index, content/package checks and Android Metro export). At this earlier 00:22 quota-retry checkpoint, physical-device UI/offline QA was still pending; the later owner-reported v0.1.15 install/smoke PASS is recorded in the current handoff at the top of this file.
 
 ---
 
