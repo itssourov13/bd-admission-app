@@ -6,6 +6,17 @@ The source remains committed locally on `feat/ju-final-import-readiness-2026-11-
 
 The build source contains the 668 WebP ASPECT visual bundle and the status-independent question-ID asset overlay. Existing six held placements and provisional mapping caveats are unchanged. Generic Format 2 package import, image-asset delivery and future online compatibility limitations are recorded in `docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`; this record makes no future architecture or implementation decision. EAS signing identity was retained. No paid-plan change, production AAB, Play submission or push.
 
+## Handoff — Direct Telegram question-report send audit (2026-12-02; audit only)
+
+Read `docs/audits/QUESTION_REPORT_DIRECT_TELEGRAM_SEND_AUDIT_2026-12-02.md` before implementing report delivery.
+
+- Baseline: branch `feat/ju-final-import-readiness-2026-11-29`, HEAD `f3dd4c3`, app `0.1.15` / Android `versionCode 15`; worktree was clean before audit docs were created.
+- Current report flow is complete offline capture + SQLite storage + versioned JSON + manual OS Sharesheet. It does not send to Telegram directly.
+- Recommended path: a separate online-only Send to Telegram action -> private HTTPS relay -> server-held Telegram bot token -> one `sendDocument` JSON + caption. Never place bot credentials in the APK. Preserve manual Share JSON and local report data.
+- Keep report saving independent of network; add distinct delivery state, consent, dedupe/retry and a provider-neutral delivery interface for later online sync. ZIP only when binary attachments are required.
+- Confirm `BDAdmissionCommunity` type and bot posting permission before coding. Actual Telegram post, native send performance and device QA have not been tested. Existing WhatsApp delay remains open/unmeasured as `RUNTIME-001`.
+- This checkpoint changed documentation only. No code, schema, package, app version, build, bot, server or remote delivery was changed. No push.
+
 ---
 
 ## Previous handoff — v0.1.15 source ready; EAS Free-plan quota still blocks build submission (2026-12-01)

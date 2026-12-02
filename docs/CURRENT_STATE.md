@@ -2,6 +2,14 @@
 
 App/package/brand metadata is `0.1.15`, Android `versionCode 15`; source commits `4d02468` (ASPECT visual integration) and `8079a3f` (version bump). EAS accepted preview build `367d7ea0-2553-4edf-b4c5-1c8275484294`; the initial `build:view` snapshot was `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka. The owner subsequently confirmed the APK was built, installed and the app checks performed are working. This supersedes the earlier device-QA-pending note. No later EAS `build:view` response or APK URL was captured, so build completion/installation is recorded as owner-reported. Overall manual smoke QA is PASS; detailed device/case matrix, all-668 image certification and explicit airplane-mode coverage are not claimed. No production AAB/Play release. See `QA_CHECKLIST.md`, `ANDROID_RELEASE.md` and `audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`.
 
+## 2026-12-02 — Direct Telegram question-report send audit (audit only)
+
+- Owner observation confirmed: question reports are saved locally and shared only through the OS Sharesheet today; there is no direct Telegram delivery path.
+- Audit recommendation: add a separate online-only **Send to Telegram** action through a private HTTPS relay + server-side Bot API `sendDocument` (versioned JSON attachment + short caption). Keep report capture/storage offline-first and retain manual Share JSON as fallback. Do not bundle a Bot token in the APK; do not ZIP a single JSON report.
+- Keep delivery status separate from `exportedAt` (which only means the Sharesheet was opened). Require clear destination/privacy consent; keep retries safe and deduplicated. Future online sync should remain an additive adapter/outbox over local SQLite.
+- Detailed evidence, source trace, Telegram API constraints, performance findings and Claude-agent acceptance checklist: `docs/audits/QUESTION_REPORT_DIRECT_TELEGRAM_SEND_AUDIT_2026-12-02.md`.
+- **Audit only:** no app code, schema, dependency, version, APK or server changed; no bot/delivery test was performed. The actual `BDAdmissionCommunity` chat type and bot permissions still need owner confirmation.
+
 ---
 
 ## Historical checkpoint — ASPECT Master QB visual integration (2026-11-30; superseded by v0.1.15 owner QA)

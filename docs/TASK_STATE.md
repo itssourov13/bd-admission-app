@@ -2,6 +2,16 @@
 
 App/package/brand version `0.1.15`, Android `versionCode 15`; source commits `4d02468` and `8079a3f`. EAS build `367d7ea0-2553-4edf-b4c5-1c8275484294` was accepted and initially verified `IN_PROGRESS` at 11:30:10 Asia/Dhaka. Owner subsequently confirmed the APK was built and installed, and that the app checks performed are working correctly. Record as owner-reported completion/install and overall device smoke PASS; no later EAS status response, artifact URL, handset details or exhaustive test matrix were captured. The 668-image visual integration is present; validation of every individual image and dedicated airplane-mode coverage are not claimed. No billing/credential change, production AAB or push.
 
+## Direct Telegram question-report send — audit complete (2026-12-02; implementation NOT started)
+
+- Confirmed existing issue-report capture/edit/list/storage is offline SQLite; current `Share JSON` uses Expo's native Sharesheet and does not deliver anything automatically to Telegram.
+- Recommended design: separate user-triggered online send to the fixed support community through a private HTTPS relay that owns the Bot API token and posts one versioned `.json` document with a short caption. Keep manual Share JSON available; ZIP is unnecessary until genuine binary attachments are included.
+- Offline reports must remain saved and retryable; `exported_at` is not Telegram delivery state. Add distinct sent/failed state and relay-side idempotency. The app must not contain the Bot token.
+- Confirm the target chat type (group/supergroup/channel/private) and least-privilege bot permissions before implementation. First-send privacy notice must explain the report snapshot/note is visible to community members.
+- Performance note: one report can use its stored snapshot without an extra question query. Existing all-report query is limited to 500; batch pagination/count should be addressed. WhatsApp preparation delay remains unmeasured under `RUNTIME-001`.
+- Full audit and Claude-agent checklist: `docs/audits/QUESTION_REPORT_DIRECT_TELEGRAM_SEND_AUDIT_2026-12-02.md`.
+- No source/schema/dependency/build changes and no Telegram delivery attempt. Next: Claude agent plans implementation from this audit; this task itself does not authorize implementation.
+
 ---
 
 ## Previous release state — v0.1.15 source committed; EAS quota blocked build acceptance (2026-11-30)
