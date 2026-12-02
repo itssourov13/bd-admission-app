@@ -6,6 +6,18 @@ The source remains committed locally on `feat/ju-final-import-readiness-2026-11-
 
 The build source contains the 668 WebP ASPECT visual bundle and the status-independent question-ID asset overlay. Existing six held placements and provisional mapping caveats are unchanged. Generic Format 2 package import, image-asset delivery and future online compatibility limitations are recorded in `docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`; this record makes no future architecture or implementation decision. EAS signing identity was retained. No paid-plan change, production AAB, Play submission or push.
 
+## Handoff — Neon vs Supabase future backend audit (2026-12-02; recommendation only)
+
+Read `docs/audits/NEON_VS_SUPABASE_FUTURE_BACKEND_AUDIT_2026-12-02.md` and proposed ADR-052 before starting general online-backend work.
+
+- Current state remains offline-first: Expo SDK 57 / SQLite v17, no auth or general cloud sync. Local practice, learner state and installed content must continue to work without a network.
+- Recommended direction: Neon PostgreSQL + Neon Functions + Managed Better Auth + Neon Object Storage. Prefer Singapore (ap-southeast-1) when available for both DB and matching Functions; measure from real Bangladesh devices before treating it as final.
+- Use Postgres for account-linked cloud state, sync metadata, catalogue/publication metadata and delivery records; use Object Storage for versioned book ZIPs/assets. Keep SQLite as the device store and continue local package import/checksum/offline retention.
+- Supabase remains the stronger alternative if mature built-in Realtime and a more turnkey integrated Expo BaaS become top priority. Neon Realtime is Beta; do not rely on it for sync correctness. Evaluate pull/push outbox sync first; PowerSync supports Neon but would require an existing-SQLite compatibility proof.
+- Better Auth Expo integration must be proven against Expo SDK 57 before account rollout. No Neon project, DB, Functions, Auth, storage or app integration has been provisioned/implemented in this audit.
+
+---
+
 ## Handoff — Direct Telegram question-report send audit (2026-12-02; audit only)
 
 Read `docs/audits/QUESTION_REPORT_DIRECT_TELEGRAM_SEND_AUDIT_2026-12-02.md` before implementing report delivery.

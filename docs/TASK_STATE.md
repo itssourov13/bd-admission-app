@@ -2,6 +2,16 @@
 
 App/package/brand version `0.1.15`, Android `versionCode 15`; source commits `4d02468` and `8079a3f`. EAS build `367d7ea0-2553-4edf-b4c5-1c8275484294` was accepted and initially verified `IN_PROGRESS` at 11:30:10 Asia/Dhaka. Owner subsequently confirmed the APK was built and installed, and that the app checks performed are working correctly. Record as owner-reported completion/install and overall device smoke PASS; no later EAS status response, artifact URL, handset details or exhaustive test matrix were captured. The 668-image visual integration is present; validation of every individual image and dedicated airplane-mode coverage are not claimed. No billing/credential change, production AAB or push.
 
+## Future backend provider audit — Neon recommended over Supabase (2026-12-02; no provisioning)
+
+- Audited current app source/docs and official Neon/Supabase product, pricing, Auth, Functions, Storage, Realtime and offline-sync documentation.
+- Baseline confirmed: Expo SDK 57 / React Native 0.86, SQLite schema v17, local question/practice/report/Library state, versioned package imports and resumable downloads; no account service or general cloud sync exists.
+- Recommendation: Neon PostgreSQL + Neon Functions + Managed Better Auth + Object Storage. Keep SQLite as the offline operational store; do not replace it with remote queries. Store cloud user state/catalogue metadata in Postgres and ZIPs/assets in object storage.
+- Supabase is more turnkey and has mature built-in Realtime; Neon Realtime remains Beta. For eventual cross-device offline sync, define an outbox/cursor protocol first and evaluate PowerSync with Neon only when useful.
+- Full audit: `docs/audits/NEON_VS_SUPABASE_FUTURE_BACKEND_AUDIT_2026-12-02.md`; proposed direction recorded as ADR-052. No project/service/account was provisioned and no application code was changed.
+
+---
+
 ## Direct Telegram question-report send — audit complete (2026-12-02; implementation NOT started)
 
 - Confirmed existing issue-report capture/edit/list/storage is offline SQLite; current `Share JSON` uses Expo's native Sharesheet and does not deliver anything automatically to Telegram.

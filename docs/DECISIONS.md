@@ -1,3 +1,19 @@
+## ADR-052 — Neon is the preferred future cloud backend; SQLite remains the offline store (2026-12-02)
+
+**Status:** Proposed architecture direction from the 2026-12-02 provider audit; no Neon project or migration has been provisioned. Full comparison: `docs/audits/NEON_VS_SUPABASE_FUTURE_BACKEND_AUDIT_2026-12-02.md`.
+
+**Recommendation:** Use Neon PostgreSQL + Neon Node.js Functions + Managed Better Auth + Neon Object Storage as the preferred BD Admission cloud backend. Do not create a parallel Supabase backend for the same core application data unless future requirements materially favour Supabase's mature integrated Realtime/BaaS capabilities.
+
+**Local/offline boundary:** keep the current Expo SQLite v17 database as the mobile operational store for question practice, installed content, learner state and downloaded books. Cloud PostgreSQL is for cross-device/account-linked state, catalogue/publication metadata, sync cursors and server-side operations. Keep large book archives and media in object storage, not PostgreSQL rows. Existing local ZIP validation, checksum, import and offline retention remain the device content path.
+
+**Online boundary:** use server-side Neon Functions for API/domain operations and Telegram delivery; keep database-owner credentials and Telegram secrets off-device. Use Managed Better Auth when login is introduced, after proving the Expo SDK 57 integration. Add an explicit sync protocol (outbox, cursor, stable IDs, tombstones, idempotency and entity-specific conflict rules) rather than assuming a remote database automatically syncs SQLite.
+
+**Trade-off:** Supabase remains stronger today for an integrated Expo/BaaS experience and mature built-in Realtime. Neon Realtime is currently Beta. Do not depend on Neon Realtime for sync correctness; evaluate pull/push APIs first and PowerSync later if live SQLite sync becomes valuable. Recheck current provider quotas and service maturity before production launch.
+
+**No implementation implied:** this recommendation does not enable sign-in, migrate SQLite, create a Neon project, deploy Functions or provision object storage. The Direct Telegram implementation should use the selected Neon direction if/when that implementation begins.
+
+---
+
 ## ADR-051 — ASPECT Master QB visuals are bundled as a status-independent overlay (2026-11-30)
 
 **Decision:** Keep the installed JSON question records and their answer/content/explanation verification fields unchanged. Store generated WebP files in the shared offline asset tree and attach mapped references through a question-ID keyed overlay when question views load. Browse visibility is independent of practice eligibility; existing practice/exam gates remain the eligibility authority.

@@ -228,7 +228,17 @@ The current app is still SQLite-first: bundled seed sync populates local questio
 
 The 2026-11-29 ASPECT Master QB re-audit found the current seed database packaged twice in v0.1.14 APK; this remains an unimplemented packaging finding pending fresh-build measurement. Direct-SQL size rehearsals and the preliminary PostgreSQL feasibility assessment are recorded in `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_CHECKPOINT_2026-11-29.md`.
 
-An online roadmap should distinguish the server-side canonical publishing/catalogue system from the mobile offline store. PostgreSQL may serve the future server/API/CMS layer, but it does not replace on-device SQLite where offline books, practice and local progress are required. Do not treat the SQL abstraction as database-dialect portability: a PostgreSQL backend would need an explicit repository/query dialect and API/security design. This is an audit observation, not an approved migration or a completed implementation.
+An online roadmap should distinguish the server-side canonical publishing/catalogue system from the mobile offline store. PostgreSQL may serve the future server/API/CMS layer, but it does not replace on-device SQLite where offline books, practice and local progress are required. Do not treat the SQL abstraction as database-dialect portability: a PostgreSQL backend would need an explicit repository/query dialect and API/security design.
+
+## Future cloud backend direction — Neon preferred (audit 2026-12-02)
+
+The Neon-vs-Supabase audit recommends Neon PostgreSQL as the primary future cloud backend for this app, paired with Neon Functions, Managed Better Auth and Neon Object Storage. This is a proposed direction, not a provisioned service or an implemented migration. Supabase remains a credible alternative if mature integrated Realtime and a more turnkey mobile BaaS become more important than PostgreSQL-first portability and Neon branching.
+
+Preserve the existing mobile SQLite database as the local operational source for offline practice, learner state and installed books. Use cloud PostgreSQL for account-linked cross-device state, sync metadata, catalogue/publication records and backend operations. Store package ZIPs/assets in object storage. Do not move the bundled question seed or core practice queries behind a mandatory network API.
+
+The future sync protocol must be explicit: local outbox, stable IDs, incremental cursor, tombstones, idempotent retries and entity-specific conflict rules. Neon Realtime is Beta as of the audit and must not be required for sync correctness. Consider a pull/push API first and evaluate PowerSync later; PowerSync lists Neon as a supported Postgres provider, but adoption would need a compatibility proof against the existing Expo SQLite v17 data layer.
+
+Neon Functions + Managed Better Auth + Object Storage are now available, but their Expo SDK 57 integration, staging behavior, usage quotas, restore process and real Dhaka-network latency must be validated before production use. Details and current provider comparisons are in `docs/audits/NEON_VS_SUPABASE_FUTURE_BACKEND_AUDIT_2026-12-02.md`.
 
 
 ## ASPECT Master QB — original app-native figure pipeline (owner decision ADR-043, 2026-11-29)

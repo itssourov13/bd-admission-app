@@ -1,3 +1,9 @@
+## 2026-12-02 — Recommended future cloud backend direction
+
+A read-only comparison of the current app roadmap and official Neon/Supabase documentation recommends **Neon PostgreSQL + Neon Functions + Managed Better Auth + Neon Object Storage** as BD Admission's preferred future cloud backend. This is an architecture recommendation, not a provisioned project or an online migration. Keep the existing Expo SQLite database as the offline operational store for question practice, learner state and installed books. Use Neon PostgreSQL for account-linked cloud state, sync metadata and catalogue/publication metadata, Functions for API/Telegram operations, and Object Storage for versioned ZIP packages and assets. Supabase remains a strong alternative if mature integrated Realtime/turnkey BaaS becomes more important; Neon Realtime is currently Beta. See `docs/audits/NEON_VS_SUPABASE_FUTURE_BACKEND_AUDIT_2026-12-02.md` and proposed ADR-052.
+
+---
+
 ## Current release context — v0.1.15 Android preview built, installed and owner-checked (2026-12-01)
 
 The source release is committed at app/package/brand `0.1.15`, Android `versionCode 15` (commits `4d02468` and `8079a3f`). EAS accepted Android `preview` / `INTERNAL` build `367d7ea0-2553-4edf-b4c5-1c8275484294`; the initial `build:view` snapshot confirmed `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka. The owner subsequently confirmed that the v0.1.15 APK was built and installed and that the app checks performed are working. Record this as an overall owner-reported manual device smoke PASS. No later `build:view` payload or APK artifact URL, handset details or exhaustive test matrix were captured. The 49.1 MB archive uploaded in 1m 56s; existing keystore retained; no billing or credential changes. No production AAB or Play submission. See `docs/ANDROID_BUILD_GUIDE.md`, `docs/ANDROID_RELEASE.md`, `docs/HANDOFF.md` and `docs/QA_CHECKLIST.md`.

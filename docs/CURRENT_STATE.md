@@ -2,6 +2,16 @@
 
 App/package/brand metadata is `0.1.15`, Android `versionCode 15`; source commits `4d02468` (ASPECT visual integration) and `8079a3f` (version bump). EAS accepted preview build `367d7ea0-2553-4edf-b4c5-1c8275484294`; the initial `build:view` snapshot was `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka. The owner subsequently confirmed the APK was built, installed and the app checks performed are working. This supersedes the earlier device-QA-pending note. No later EAS `build:view` response or APK URL was captured, so build completion/installation is recorded as owner-reported. Overall manual smoke QA is PASS; detailed device/case matrix, all-668 image certification and explicit airplane-mode coverage are not claimed. No production AAB/Play release. See `QA_CHECKLIST.md`, `ANDROID_RELEASE.md` and `audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`.
 
+## 2026-12-02 — Future cloud backend provider audit (Neon vs Supabase)
+
+- Audited the actual app architecture and current Neon/Supabase official product documentation/pricing. Current app remains Expo SDK 57 + SQLite schema v17, offline-first, with local question/practice data, learner state and installed book packages; no account or general cloud sync backend is implemented.
+- **Recommendation:** Neon PostgreSQL + Neon Functions + Managed Better Auth + Neon Object Storage as the preferred future backend. Keep SQLite as the local operational store; use Postgres for account-linked cloud state/sync metadata/catalogue, Functions for APIs/Telegram, and Object Storage for book ZIPs/assets.
+- Supabase remains stronger for mature integrated Realtime and a turnkey Expo BaaS. Neon Realtime is currently Beta, so future sync correctness should use an explicit outbox/cursor API (or evaluate PowerSync later), not depend on Neon Realtime.
+- Exact provider quotas, technical trade-offs, future sync model and staged adoption guidance: `docs/audits/NEON_VS_SUPABASE_FUTURE_BACKEND_AUDIT_2026-12-02.md`; proposed ADR-052 added to `docs/DECISIONS.md`.
+- This is an architecture recommendation only. No Neon/Supabase project, database, auth, function, storage bucket, migration or code was provisioned/changed.
+
+---
+
 ## 2026-12-02 — Direct Telegram question-report send audit (audit only)
 
 - Owner observation confirmed: question reports are saved locally and shared only through the OS Sharesheet today; there is no direct Telegram delivery path.
