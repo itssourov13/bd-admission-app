@@ -1069,4 +1069,10 @@ Branch feat/ju-final-import-readiness-2026-11-29. Run gates with Node 22.23.1 (n
 
 ## Handoff — Direct Telegram question reporting (2026-12-03)
 
-The app and relay implementation is committed locally on `feat/ju-final-import-readiness-2026-11-29`; nothing has been pushed. Use `git log -1` for the current commit ID. App-side TypeScript passed, the final root lint log records `EXIT 0`, and the focused Telegram tests were reported as 22/22 passing under Node 22.23.1. The full root test run did **not** complete: `/tmp/test.log` ends at test 308 of 359 with `EXIT 143`; no failing test is recorded in the captured output, but this is not a full-suite pass. The relay's 61 backend tests passed earlier and backend files were not changed in the latest app-integration session. Deployment steps are in `docs/backend/TELEGRAM_REPORT_DELIVERY.md` ("Remaining setup"). Neon provisioning, bot configuration, device QA and actual Telegram delivery remain pending.
+The app and relay implementation is committed locally; implementation baseline commit: `685ded5`, branch `feat/ju-final-import-readiness-2026-11-29`. A documentation-only verification follow-up records the completed root suite below; nothing has been pushed.
+
+- **Full root suite (2026-12-03): PASS** — `pnpm test` under Node `22.23.1` / pnpm `11.10.0`: **474 total / 473 passed / 0 failed / 1 skipped / 0 cancelled**, exit code `0`. Log: `/tmp/test-rerun-20261203.log`.
+- The sole skip is `RU-V ASPECT pack: validates and dry-runs into an isolated database`; the external staging pack is not present.
+- The earlier `308/359`, `EXIT 143` log was caused by the recorded `pkill -f "node --test"` command while the test process was active, not by an assertion failure. The fresh run completed normally and contains no `not ok` records.
+- Root TypeScript passed, root lint recorded `EXIT 0`, and focused Telegram app tests passed `22/22`. The backend relay's `61/61` tests passed in an earlier backend run; they were not rerun in this docs-only follow-up.
+- Neon provisioning, bot configuration/permissions, physical-device QA and actual Telegram delivery remain pending. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md` ("Remaining setup").

@@ -3,6 +3,8 @@
 - Added "Send to community" for saved question reports: report detail and list screens (single and bulk), per-report delivery status, one-time privacy consent, offline/failed/uncertain/edited handling in Bangla and English. The manual JSON Share is unchanged and its `exportedAt` stays independent of Telegram state.
 - SQLite migration v18 adds `telegram_report_deliveries` and `telegram_report_meta`; `question_issue_reports` is untouched.
 - Relay source lives in `backend/telegram-reports/` (Neon Function + Postgres + Bot API `sendDocument`), excluded from root TypeScript/ESLint. Added `tests/telegram-labels.test.ts` and `tests/telegram-delivery.test.ts`.
+- **Final root test run (2026-12-03, Node 22.23.1): 474 total / 473 passed / 0 failed / 1 skipped / 0 cancelled; `pnpm test` exit 0.** The one skip is the RU-V ASPECT staging dry-run because the external staging pack is absent. Full log: `/tmp/test-rerun-20261203.log`.
+- Previous `EXIT 143` was due to an explicit `pkill -f "node --test"` during the earlier run; no assertion failure caused it. The subsequent fresh full suite completed successfully.
 - Neon is not provisioned, no bot credentials exist and nothing was delivered to the real community. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.
 
 ---

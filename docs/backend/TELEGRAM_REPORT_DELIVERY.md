@@ -142,6 +142,14 @@ To try the app against a local/dev relay, set `EXPO_PUBLIC_TELEGRAM_REPORT_URL` 
 
 The relay is additive and optional: practice, bookmarks, exams, Library packages and manual JSON export work without it and without internet. It deliberately reuses the planned Neon stack (Neon Functions + Postgres) but does not touch question-pack storage, catalogue or auth; those remain separate future work.
 
+## Local verification — 2026-12-03
+
+- Root app suite: `pnpm test` on Node `22.23.1` / pnpm `11.10.0` — **474 total / 473 passed / 0 failed / 1 skipped / 0 cancelled**, exit `0`. The skipped case is the RU-V ASPECT isolated staging/dry-run test because the external staging pack is absent. Full log: `/tmp/test-rerun-20261203.log`.
+- Focused Telegram app tests: `22/22` passed. Root TypeScript passed and the final root lint run recorded `EXIT 0`.
+- Relay backend tests: `61/61` passed in an earlier session; they were not rerun as part of this documentation-only verification follow-up.
+- The first root-suite attempt ending at test 308 with `EXIT 143` was interrupted by an explicit `pkill -f "node --test"` while the test worker was active; no test assertion failure was recorded. A fresh full run then completed successfully.
+- These are local automated checks only. They do not establish Neon deployment, bot permissions, real Telegram delivery or physical-device behavior.
+
 ## Completion status
 
 | Item | Status |

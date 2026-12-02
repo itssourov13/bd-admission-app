@@ -12,7 +12,7 @@ App/package/brand version `0.1.15`, Android `versionCode 15`; source commits `4d
 
 ---
 
-## Direct Telegram question-report send — audit complete (2026-12-02; implementation NOT started)
+## Historical audit snapshot — Direct Telegram question-report send (2026-12-02; superseded by implementation below)
 
 - Confirmed existing issue-report capture/edit/list/storage is offline SQLite; current `Share JSON` uses Expo's native Sharesheet and does not deliver anything automatically to Telegram.
 - Recommended design: separate user-triggered online send to the fixed support community through a private HTTPS relay that owns the Bot API token and posts one versioned `.json` document with a short caption. Keep manual Share JSON available; ZIP is unnecessary until genuine binary attachments are included.
@@ -1014,7 +1014,9 @@ Not started: reader, book home, FTS search, exam templates UI, visual pipeline, 
 
 ## Direct Telegram question reporting — 2026-12-03
 
-- Done locally: backend relay (earlier sessions, 61 backend tests passed), app services/repository/schema v18, labels + focused tests, detail and list UI integration, consent, translations and dedicated setup guide.
-- App verification: root TypeScript passed; root lint log records `EXIT 0`; focused Telegram tests were reported as 22/22 passing under Node 22.23.1. Full root test suite is **incomplete**: `/tmp/test.log` ends at test 308/359 with `EXIT 143`; no test failure appears in the captured output, but no full-suite PASS can be claimed.
-- Git: implementation and documentation are committed locally; no push. Use `git log -1` for the current commit ID.
+- Done locally: backend relay (61 backend tests passed in the earlier backend verification), app services/repository/schema v18, labels + focused tests, detail and list UI integration, consent, translations and setup guide.
+- Root verification completed 2026-12-03 on Node `22.23.1` / pnpm `11.10.0`: `pnpm test` **474 total / 473 passed / 0 failed / 1 skipped / 0 cancelled**, exit `0`. The only skip is the RU-V ASPECT isolated staging/dry-run test; its external staging pack is absent. Evidence: `/tmp/test-rerun-20261203.log`.
+- Additional app checks already recorded for this implementation: root TypeScript passed; root lint log recorded `EXIT 0`; focused Telegram app tests **22/22 passed**. Backend's 61 tests were passed in an earlier run and were not rerun as part of this documentation-only follow-up.
+- The earlier `308/359` / `EXIT 143` attempt was terminated by the recorded `pkill -f "node --test"` command while the test worker was active; it was not a test assertion failure. The subsequent fresh full run completed with exit `0`.
+- Implementation baseline: `685ded5`; this follow-up changes documentation only. Local commits only; no push.
 - Pending (needs credentials/owner): create bot and add to BDAdmissionCommunity, run `telegram-check`, provision Neon, apply migration, deploy, set `EXPO_PUBLIC_TELEGRAM_REPORT_URL`, physical-device QA and real delivery check. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.

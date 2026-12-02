@@ -12,7 +12,7 @@ App/package/brand metadata is `0.1.15`, Android `versionCode 15`; source commits
 
 ---
 
-## 2026-12-02 — Direct Telegram question-report send audit (audit only)
+## Historical audit snapshot — Direct Telegram question-report send (2026-12-02; superseded by implementation below)
 
 - Owner observation confirmed: question reports are saved locally and shared only through the OS Sharesheet today; there is no direct Telegram delivery path.
 - Audit recommendation: add a separate online-only **Send to Telegram** action through a private HTTPS relay + server-side Bot API `sendDocument` (versioned JSON attachment + short caption). Keep report capture/storage offline-first and retain manual Share JSON as fallback. Do not bundle a Bot token in the APK; do not ZIP a single JSON report.
@@ -739,6 +739,8 @@ Schema v15 is the latest. The ASPECT Master QB package installs in tests but no 
 
 ## Direct Telegram question reporting (2026-12-03)
 
-- **Implemented locally:** app UI on `app/reports/index.tsx` and `app/reports/[id].tsx`, `src/features/reports/` (`telegramLabels.ts`, `DeliveryStatusLine.tsx`, `useTelegramSend.ts`), `src/services/telegramReports/`, `src/repositories/telegramDelivery.ts`, SQLite schema v18, translations, relay in `backend/telegram-reports/`.
+- **Implemented locally:** app UI on `app/reports/index.tsx` and `app/reports/[id].tsx`, `src/features/reports/` (`telegramLabels.ts`, `DeliveryStatusLine.tsx`, `useTelegramSend.ts`), `src/services/telegramReports/`, `src/repositories/telegramDelivery.ts`, SQLite schema v18, translations, relay in `backend/telegram-reports/`. Implementation baseline commit: `685ded5` (local branch; no push).
+- **Root test suite — verified 2026-12-03:** `pnpm test`, Node `22.23.1`, pnpm `11.10.0`: **474 tests / 473 passed / 0 failed / 1 skipped / 0 cancelled**, exit code `0`. The one skip is `RU-V ASPECT pack: validates and dry-runs into an isolated database`, because the external staging pack is not present. Log: `/tmp/test-rerun-20261203.log`.
+- The earlier `308/359`, `EXIT 143` record was an interrupted run, not an assertion failure: execution history shows `pkill -f "node --test"` was issued while the test worker was running. The fresh run completed normally with no `not ok` records.
 - **Not done:** Neon project/migration/deploy, Telegram bot and community permissions (group vs channel unknown), real delivery, on-device check. Send buttons stay hidden until `EXPO_PUBLIC_TELEGRAM_REPORT_URL` is set at build time.
 - Guide: `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.
