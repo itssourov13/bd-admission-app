@@ -1,6 +1,6 @@
-## Audit handoff — shared Publication Browse and Contents UX (2026-12-03)
+## Handoff — shared Publication Browse and Contents UX (audit + fix, 2026-12-03)
 
-**Status: AUDIT COMPLETE; both reported issues confirmed; implementation not started.**
+**Status: AUDIT COMPLETE → IMPLEMENTED (2026-12-03). Both issues fixed in code with regression tests; on-device visual/interaction check still pending.**
 
 - BRW-01: same-selected subject tap leaves Browse in `loading` because `changeSubject` changes the loading state but the subject value (and `first` effect dependency) remains unchanged. This shared screen serves book/unit and paper scopes.
 - TOC-01: `TocPanel` gives chevron and title separate actions. Chevron expands/collapses; title closes Contents and selects the unit in the reader. The screenshots show Subject → Paper → Chapter → Topic. The expand affordance is only the small chevron and no textual child-count cue is present.

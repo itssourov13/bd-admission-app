@@ -1,3 +1,14 @@
+## 2026-12-03 — Fix Browse re-select loading bug and redesign Contents UX (BRW-01, TOC-01)
+
+- **BRW-01 fixed:** re-selecting the active subject chip (including All) is now a no-op before Browse enters `loading`. The shared book/unit and paper Browse route therefore cannot become stuck because a same-value `setSubject` fails to retrigger the first-page effect. Request gating, search debounce, pagination and bookmarks remain unchanged.
+- **TOC-01 fixed:** rows with nested content now expand/collapse when their row body is tapped; a distinct, labelled **Open** control navigates to the reader. Leaf rows open on tap. The shared, data-driven Contents UI adds a disclosure affordance, direct-child count, expanded-state tint, current-row accent, legend, accessible labels/hints/states, and Bangla/English strings. Hierarchy handling is generic and contains no ASPECT/book/publisher-specific logic.
+- Added pure helpers in `src/services/filterSelection.ts` and `src/features/library/toc.ts`; added regression coverage in `tests/browse-filter-reselect.test.ts` (4 tests) and `tests/library-contents-ux.test.ts` (9 tests).
+- Verification on Node 22.23.1 / pnpm 11.10.0: full test suite **487 total / 486 passed / 0 failed / 1 skipped**, exit 0; the one expected skip is `RU-V ASPECT pack: validates and dry-runs into an isolated database` because the external staging pack is not present. Focused related suite **31/31 passed**; `pnpm typecheck` passed; project lint `pnpm lint` passed.
+- Android build and physical-device/visual verification were not performed. Device review of Browse re-selection and Contents interactions in Bangla/English and light/dark themes remains outstanding.
+- No database schema, question data, package format, dependency, app version, backend configuration or release artifact changed.
+
+---
+
 ## 2026-12-03 — Publication Browse and Contents UX audit (audit only)
 
 - Audited the reported same-subject loading behavior and Publication Contents expansion/navigation affordance against source code and four supplied Android screenshots. Both findings are confirmed and shared across compatible Library imports; Browse is also shared with paper question scopes.

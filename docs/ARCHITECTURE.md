@@ -1,4 +1,11 @@
-## Shared Library Browse and Contents behavior — audit findings (2026-12-03)
+## Shared Library Browse and Contents behavior — resolved (2026-12-03)
+
+- **Browse (BRW-01)**: `app/browse.tsx` `changeSubject` now returns early unless `isFilterChange(subject, value)` (`src/services/filterSelection.ts`). Re-pressing the active subject chip or All is a no-op, so the screen can never enter `loading` without a dependency change that re-runs the first-page effect. The request gate, debounce, pagination and bookmark logic are untouched; book/unit and paper scopes share the fix.
+- **Contents (TOC-01)**: `TocPanel` follows one pure rule (`tocBodyAction`): rows with nested content expand/collapse on body tap and expose an explicit labelled **Open** button; leaf rows open on tap. `visibleTocRows` now also returns `childCount`; `toggleExpanded` and `tocIndentLevel` are pure helpers. Nothing depends on a book ID, publisher, or level names, so bundled, imported and future online-delivered publications (all of which land in the same local SQLite unit hierarchy) behave identically. Details: `docs/library/BOOK_READER.md`.
+
+---
+
+## Shared Library Browse and Contents behavior — audit findings (2026-12-03, historical)
 
 `app/browse.tsx` serves both book/unit browsing (`listBookQuestionIds`) and paper browsing (`listPaperQuestionIds`). Subject chips and the first-page request effect are shared. The audit confirmed that re-pressing the active subject enters loading without changing the subject dependency that would retrigger the loader. The finding is in shared screen state handling, not publication package data.
 

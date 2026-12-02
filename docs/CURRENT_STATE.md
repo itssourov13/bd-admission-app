@@ -1,10 +1,9 @@
-## 2026-12-03 — Publication Browse and Contents UX audit (audit only)
+## 2026-12-03 — Browse re-select fix and Contents UX redesign (implemented; device check pending)
 
-- Confirmed two owner observations in the shared app UI: re-pressing the selected Browse subject sets the screen to loading without changing the dependency that triggers the first-page loader; in Contents, the chevron expands while the row title selects/navigates into the reader.
-- Both issues are shared across compatible book imports; Browse also shares its route with paper scopes. They are not ASPECT package-specific data defects.
-- Four supplied Contents screenshots were reviewed. The code trace, screenshot mapping, affected routes, offline-first boundary, test coverage and limitations are recorded in `docs/audits/ASPECT_PUBLICATION_BROWSE_AND_CONTENTS_UX_AUDIT_2026-12-03.md`.
-- Focused existing tests: 18/18 PASS on Node 22.23.1. No physical-device Browse reproduction or broad suite/device test is claimed.
-- Audit-only: no application/data/schema/dependency/version/build change. Both findings remain open; no implementation recommendation or Claude prompt was prepared.
+- BRW-01 and TOC-01 are fixed in the shared Browse and Library Contents components; implementation evidence and acceptance details are in `docs/CHANGELOG.md`, `docs/ARCHITECTURE.md`, and `docs/library/BOOK_READER.md`.
+- Browse ignores a same-value subject selection before entering loading. Contents branch rows expand/collapse on body tap and use an explicit Open action for navigation; leaf rows open directly. The model is hierarchy-agnostic and supports future compatible imports.
+- Automated verification: full suite 487 total / 486 passed / 0 failed / 1 expected skip; focused related tests 31/31; TypeScript and `pnpm lint` passed.
+- Physical Android build/device/visual QA remains pending. No schema, content, dependencies, version, or release artifact changed.
 
 ---
 

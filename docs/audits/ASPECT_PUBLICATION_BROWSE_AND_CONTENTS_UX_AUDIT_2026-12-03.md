@@ -1,7 +1,7 @@
 # ASPECT Master QB 2026 — Publication Browse and Contents UX Audit
 
 **Audit date:** 2026-12-03 (Asia/Dhaka)
-**Status:** Audit complete; application implementation unchanged
+**Status:** Audit complete; application implementation unchanged at audit time. **Resolved afterwards** — see `docs/ARCHITECTURE.md` ("resolved") and `docs/CHANGELOG.md` 2026-12-03 implementation entry.
 **Repository:** `feat/ju-final-import-readiness-2026-11-29` at `09af9fd` (`docs(test): record complete root suite results`)
 **Audit mode:** Read-only source inspection, supplied screenshot review, focused existing-test review/execution
 
