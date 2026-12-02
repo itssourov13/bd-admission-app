@@ -1,3 +1,12 @@
+## 2026-12-03 — Direct Telegram question reporting (local implementation; not deployed)
+
+- Added "Send to community" for saved question reports: report detail and list screens (single and bulk), per-report delivery status, one-time privacy consent, offline/failed/uncertain/edited handling in Bangla and English. The manual JSON Share is unchanged and its `exportedAt` stays independent of Telegram state.
+- SQLite migration v18 adds `telegram_report_deliveries` and `telegram_report_meta`; `question_issue_reports` is untouched.
+- Relay source lives in `backend/telegram-reports/` (Neon Function + Postgres + Bot API `sendDocument`), excluded from root TypeScript/ESLint. Added `tests/telegram-labels.test.ts` and `tests/telegram-delivery.test.ts`.
+- Neon is not provisioned, no bot credentials exist and nothing was delivered to the real community. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.
+
+---
+
 ## 2026-12-01 — v0.1.15 owner device QA and Library asset-boundary documentation
 
 - Owner confirmed the v0.1.15 Android preview APK was built and installed; all app checks performed are reported working. Recorded an overall owner-reported manual smoke PASS in QA, release, current-state and handoff documents.

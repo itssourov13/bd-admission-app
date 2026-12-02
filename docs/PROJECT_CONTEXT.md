@@ -201,3 +201,7 @@ Verification on Node 22.23.1: 334 tests / 333 pass / 0 fail / 1 skipped; typeche
 The independent re-audit (2026-11-29) concluded NOT IMPORT-READY. Since then: the owner confirmed distribution permission (package `licensed`, `distributable: true`, no named rights holder invented), and the v2 package format/importer retains provenance, flags and gate metadata (real-package round trip tested). Still open: all answer keys are unverified (provisional practice only), visual-dependent questions await reconstruction (the 499 supplied crops are PAUSED), and the source PDF is unavailable. See `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md`.
 
 Owner decision ADR-043: do not import the 499 supplied extracted figure PNGs into the app or downloadable package. Recreate only required visuals independently from the educational concepts and explicit facts, particularly the explanation diagrams. Prefer original vector/app-native diagrams, use explicit stem/option/explanation placement, review all unknown roles, and do not fabricate source-dependent geometry or labels. This does not clear the separate rights status of question text, explanations or the book itself. Policy: `docs/audits/ASPECT_MASTER_QB_2026_FIGURE_RECREATION_POLICY_2026-11-29.md`.
+
+## Telegram report delivery
+
+Students can send saved question reports directly to the BD Admission Telegram community in addition to manual JSON share. Optional online feature via a Neon Function relay; the app stays offline-first. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.

@@ -718,6 +718,39 @@ CREATE TABLE catalogue_entries (
   fetched_at INTEGER NOT NULL
 );
 `
+  },
+  {
+    version: 18,
+    name: "telegram_report_delivery",
+    sql: `
+-- Direct Telegram delivery of question issue reports (docs/backend/TELEGRAM_REPORT_DELIVERY.md). Additive only: question_issue_reports
+-- is untouched, and so is its exported_at (which only means "the share sheet was opened"). Reports stay local; this table only
+-- records what happened when the person chose to send one to the community.
+--   revision: the report's updated_at when the latest attempt was made (the relay's idempotency unit with the install id)
+--   status: sending | sent | failed | uncertain (sent = the relay confirmed Telegram accepted the document)
+--   sent_revision / sent_at / telegram_message_id: the last revision confirmed delivered; kept when a newer revision is attempted
+--   error_code: short machine-readable reason for failed / uncertain, never a message with secrets
+-- One row per report, removed with the report (ON DELETE CASCADE).
+CREATE TABLE telegram_report_deliveries (
+  report_id TEXT PRIMARY KEY NOT NULL REFERENCES question_issue_reports(id) ON DELETE CASCADE,
+  revision INTEGER NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('sending','sent','failed','uncertain')),
+  attempts INTEGER NOT NULL DEFAULT 0,
+  last_attempt_at INTEGER NOT NULL,
+  error_code TEXT,
+  sent_revision INTEGER,
+  sent_at INTEGER,
+  telegram_message_id INTEGER,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX idx_telegram_report_deliveries_status ON telegram_report_deliveries(status);
+-- Small key/value store for this feature: the random installation id sent to the relay (abuse limits, idempotency scope) and the
+-- time the first-send privacy confirmation was accepted. Not a user account and not linked to the profile.
+CREATE TABLE telegram_report_meta (
+  key TEXT PRIMARY KEY NOT NULL,
+  value TEXT NOT NULL
+);
+`
   }
 ];
 

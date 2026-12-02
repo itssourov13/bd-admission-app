@@ -1,0 +1,6 @@
+# Standalone package: deliberately NOT part of the Expo app's pnpm workspace (the app's lockfile and node_modules stay untouched).
+# Mirrors the app's explicit dependency-age policy.
+minimumReleaseAge: 1440
+
+allowBuilds:
+  esbuild: true

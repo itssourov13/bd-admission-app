@@ -439,3 +439,10 @@ Source text uses Unicode digits (H₂SO₄) while learners type ASCII. `unicode6
 
 ## ADR-050 - Test templates are presets over the existing practice pool
 A template never holds its own question list. Cards deep-link to the shared exam setup with book/subject scope, so blocked questions, provisional labelling and verification rules cannot be bypassed. Stored question counts/durations are not yet applied by setup (learner chooses).
+
+## 2026-12-03 — Telegram reports go through a server-side relay on Neon, not from the app
+
+- The bot token must not ship in the APK, and the destination must not be chosen by clients, so a Neon Function relays `sendDocument`. Neon Postgres stores only delivery metadata for idempotency; the full report JSON is forwarded, not stored.
+- Idempotency unit is a report revision (`updatedAt`); editing a delivered report creates a new revision sent as an update. Local Telegram state is separate from `exportedAt` (share-sheet hand-off only).
+- Uncertain delivery: plain retry is safe when the relay deduplicates; only relay-declared ambiguous results (`telegram_ambiguous`, `lease_expired`, `earlier_uncertain`) require the person's explicit "Send anyway", and bulk send never includes them.
+- First send requires a persisted privacy confirmation. This relay is an optional backend, not a core-journey cloud requirement; it does not mix with the future question-pack storage work. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.

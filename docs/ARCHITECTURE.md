@@ -258,3 +258,7 @@ Host checks at this checkpoint: TypeScript, lint, content:check and diff check p
 **Current native verification boundary (2026-11-29):** the SDK 57.0.7 pause/error semantics are handled by `src/services/downloadResume.ts` and covered by host regression tests. Android and iOS physical-device resume/background/process-recreation QA remains pending; see `docs/library/PACKAGE_MANAGEMENT.md` for platform-specific behavior and limitations.
 
 **Data-verification caveat:** The ASPECT Master QB converter hard-coded all answer/content statuses to `unverified`, despite Muse's extraction README documenting triple-checking the answer badges. This is a conversion defect, not a verified Muse verdict. The source JSONL has per-question confidence/flags but no explicit verification field. See the new answer-status reconciliation audit; do not treat `practiceGate=open` as answer verification.
+
+## Telegram report relay (additive, optional)
+
+App → (HTTPS, only on user tap) → Neon Function `backend/telegram-reports` → Telegram Bot API `sendDocument`. Neon Postgres holds delivery metadata and idempotency only (key: installation id + report id + revision); report content is not stored. SQLite keeps report content and local delivery state (`telegram_report_deliveries`, `telegram_report_meta`, migration v18). Pure logic (`state.ts`, `client.ts`, `deliveryService.ts`, `telegramLabels.ts`) has no React Native imports and is tested with node:sqlite and a mocked relay. The core offline journeys never depend on it. Details: `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.

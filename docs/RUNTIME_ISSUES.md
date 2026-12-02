@@ -36,3 +36,7 @@ This is the canonical log for owner-observed runtime behavior that needs follow-
 ---
 
 Last updated: 2026-11-29.
+
+## Pending verification — Telegram direct send (2026-12-03)
+
+No runtime observation yet: the feature has not run against a deployed relay, a real bot or a physical device. When tested, record: whether the community is a group or channel, bot permission result, document arrival, behavior on airplane mode, timeouts, and bulk send of more than 20 reports.

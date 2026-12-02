@@ -68,3 +68,7 @@ Build a polished, fully usable offline-first Bangladesh admission preparation ap
 - Runtime visuals use `data/asset-overlays/aspect-master-qb-2026.json` and bundled WebP files in `data/question-packs/assets/aspect-master-qb-2026/`. Do not merge visual presence with answer/content verification or practice eligibility.
 - Six suspicious placements remain held; do not attach them to option rows. Other dossier mappings are provisional, not scientific/pedagogical approvals.
 - Host checks and Metro export passed, but physical-device Browse/offline QA remains pending. Review current git status and ask for owner/device acceptance before committing; never push without explicit instruction.
+
+## Telegram report delivery
+- Relay code is in `backend/telegram-reports/` (own package/lockfile, excluded from the root tsconfig and ESLint). Never put the bot token in the app; the app only knows `EXPO_PUBLIC_TELEGRAM_REPORT_URL`.
+- Telegram delivery state lives in `telegram_report_deliveries`; never reuse `exportedAt` for it. Keep `src/services/telegramReports/*` and `telegramLabels.ts` free of React Native imports. Guide: `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.

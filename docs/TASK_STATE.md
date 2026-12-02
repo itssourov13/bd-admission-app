@@ -1011,3 +1011,10 @@ The implementation is source-gate complete and READY FOR APP BUILD. Do not treat
 ## 2026-11-29 - Library platform & ASPECT Master QB
 Done: tx hook fix, typecheck/lint/content:check/question-assets:check/tests green (347 tests incl. 10 new), real package install verified (14,564 q).
 Not started: reader, book home, FTS search, exam templates UI, visual pipeline, remote catalogue, APK size measurement, 736 vs 744 reconciliation.
+
+## Direct Telegram question reporting — 2026-12-03
+
+- Done locally: backend relay (earlier sessions, 61 backend tests passed), app services/repository/schema v18, labels + focused tests, detail and list UI integration, consent, translations and dedicated setup guide.
+- App verification: root TypeScript passed; root lint log records `EXIT 0`; focused Telegram tests were reported as 22/22 passing under Node 22.23.1. Full root test suite is **incomplete**: `/tmp/test.log` ends at test 308/359 with `EXIT 143`; no test failure appears in the captured output, but no full-suite PASS can be claimed.
+- Git: implementation and documentation are committed locally; no push. Use `git log -1` for the current commit ID.
+- Pending (needs credentials/owner): create bot and add to BDAdmissionCommunity, run `telegram-check`, provision Neon, apply migration, deploy, set `EXPO_PUBLIC_TELEGRAM_REPORT_URL`, physical-device QA and real delivery check. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.

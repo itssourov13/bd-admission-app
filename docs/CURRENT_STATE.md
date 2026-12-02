@@ -736,3 +736,9 @@ Data-side re-audit confirms 14,564 questions / 58,917 options and highlights fla
 
 ## 2026-11-29 Library platform foundation
 Schema v15 is the latest. The ASPECT Master QB package installs in tests but no reader UI exists yet; do not describe it as a delivered feature.
+
+## Direct Telegram question reporting (2026-12-03)
+
+- **Implemented locally:** app UI on `app/reports/index.tsx` and `app/reports/[id].tsx`, `src/features/reports/` (`telegramLabels.ts`, `DeliveryStatusLine.tsx`, `useTelegramSend.ts`), `src/services/telegramReports/`, `src/repositories/telegramDelivery.ts`, SQLite schema v18, translations, relay in `backend/telegram-reports/`.
+- **Not done:** Neon project/migration/deploy, Telegram bot and community permissions (group vs channel unknown), real delivery, on-device check. Send buttons stay hidden until `EXPO_PUBLIC_TELEGRAM_REPORT_URL` is set at build time.
+- Guide: `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.

@@ -1066,3 +1066,7 @@ Next implementation phase should cover, in a planned sequence: rights/source gat
 
 ## 2026-11-29 checkpoint 1
 Branch feat/ju-final-import-readiness-2026-11-29. Run gates with Node 22.23.1 (nvm). Rebuild seed with `pnpm content:build` after any schema change. Next: reader UI on app/library/book/[id].tsx, then search, exams, visuals. See docs/library/.
+
+## Handoff — Direct Telegram question reporting (2026-12-03)
+
+The app and relay implementation is committed locally on `feat/ju-final-import-readiness-2026-11-29`; nothing has been pushed. Use `git log -1` for the current commit ID. App-side TypeScript passed, the final root lint log records `EXIT 0`, and the focused Telegram tests were reported as 22/22 passing under Node 22.23.1. The full root test run did **not** complete: `/tmp/test.log` ends at test 308 of 359 with `EXIT 143`; no failing test is recorded in the captured output, but this is not a full-suite pass. The relay's 61 backend tests passed earlier and backend files were not changed in the latest app-integration session. Deployment steps are in `docs/backend/TELEGRAM_REPORT_DELIVERY.md` ("Remaining setup"). Neon provisioning, bot configuration, device QA and actual Telegram delivery remain pending.
