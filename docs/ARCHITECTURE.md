@@ -1,3 +1,7 @@
+## Answer summary at reveal time — ADR-053 (2026-12-03)
+
+`QuestionCard` renders one answer summary between the options/attempt detail and the Explanation block. `src/services/answerSummary.ts` (pure, React-free) maps `answerStatus` + `options[].isCorrect` + the surface flags (`reveal`, `provisionalScoring`, `showSourceKey`) to `verified | none_correct | source | null` and to a translation key. University and Library questions share this path because both load the same `QuestionView`. Only answer verification is consulted; explanation text/figures and content status do not change the cue. Flash and the multi-select panel no longer render their own correct-key lines.
+
 ## Shared Library Browse and Contents behavior — resolved (2026-12-03)
 
 - **Browse (BRW-01)**: `app/browse.tsx` `changeSubject` now returns early unless `isFilterChange(subject, value)` (`src/services/filterSelection.ts`). Re-pressing the active subject chip or All is a no-op, so the screen can never enter `loading` without a dependency change that re-runs the first-page effect. The request gate, debounce, pagination and bookmark logic are untouched; book/unit and paper scopes share the fix.

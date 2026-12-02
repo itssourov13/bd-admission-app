@@ -1,7 +1,7 @@
 # Automatic Answer-Key Header — Audit and Implementation Plan
 
 **Date:** 2026-12-03
-**Status:** Audit complete; implementation plan recommended; application changes not started.
+**Status:** Implemented locally 2026-12-03 (host-verified; physical-device QA pending). See "Implementation outcome" at the end.
 **Repository:** `/home/kali/gpt-workspace/bd-admission-app`
 **Baseline:** `feat/ju-final-import-readiness-2026-11-29` at `f8cc5ce`; working tree was clean before this documentation update.
 
@@ -99,3 +99,16 @@ Expected small, UI-focused change:
 ## Next step
 
 Implement this plan as a focused shared-renderer change, then update the final implementation evidence, checks, device-QA status and handoff. This planning pass changed documentation only; no app code, content, schema, dependencies, version or build artifacts were changed.
+
+## Implementation outcome (2026-12-03)
+
+Implemented as planned, with these refinements:
+
+- **Logic extracted** to `src/services/answerSummary.ts` (pure, no React) so it is unit-tested; `QuestionCard` only renders it.
+- **Unknown stays silent:** the source-key cue requires `answerStatus === "unverified"`. `unknown` never shows a key even if option rows carry flags.
+- **Multiple-choice type with one key** uses the plural label, matching the question's "select all" framing.
+- **Duplicate suppression:** removed the multi-select "Correct answers" row (attempt detail remains), the above-options source-key line (now in the summary), Flash's separate line, and the strings `flash.correctAnswer` / `question.correctSet`. New strings: `question.answerSingle`, `question.answerPlural`, `question.answerNoneCorrect`; `question.sourceAnswerCandidate` Bangla reworded to "উৎসে দেওয়া উত্তর (যাচাই হয়নি)".
+- **Callers covered without per-screen changes:** Browse, Bookmarks, Result review, Library Reader and issue-report snapshot all use `QuestionCard reveal`; Flash passes `reveal` after feedback. Only `app/flash/play.tsx` changed (line removed).
+- **Not changed:** data, schema, packages, dependencies, version, scoring, practice gates.
+
+Verification (Node 22.23.1, pnpm 11.10.0): `tests/answer-summary.test.ts` 12/12; focused related group (12 files) 96/96, 0 fail, 0 skipped; `pnpm typecheck` clean; `pnpm lint` clean; `git diff --check` clean. Not run: full suite, `packs:validate`/`content:check` (no content touched), Android export/build, device QA.

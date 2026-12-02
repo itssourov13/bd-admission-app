@@ -1,14 +1,11 @@
-## Handoff — Automatic Answer-Key presentation (audit and plan, 2026-12-03)
+## Task — Automatic Answer-Key presentation (implemented, 2026-12-03)
 
-**Status: AUDIT COMPLETE → IMPLEMENTATION PLAN READY.** No application implementation has started.
+**Status: Implemented — Pending Owner Verification.** Baseline HEAD `4f61385` on `feat/ju-final-import-readiness-2026-11-29`.
 
-- Baseline: `feat/ju-final-import-readiness-2026-11-29`, HEAD `f8cc5ce`; worktree was clean before the documentation update.
-- Confirmed one shared renderer (`src/components/common/QuestionCard.tsx`) serves university questions and Library question views. It already loads canonical option-key flags and explanation text/figures.
-- Proposed behaviour: one prominent, localised answer summary before the explanation; derive it from `options[].isCorrect`, with verified/unverified/missing/no-correct states kept distinct.
-- Show an available answer even when explanation text and figures are absent. Do not add publisher branding or mutate imported explanation text.
-- Consolidate duplicate Flash and multiple-choice answer labels.
-- Detailed plan and acceptance matrix: `docs/implementation/ANSWER_KEY_PRESENTATION_PLAN_2026-12-03.md`; proposed ADR-053: `docs/DECISIONS.md`.
-- Next: implement the focused shared-renderer change, add state/translation tests, run typecheck/lint/relevant tests and Android export, then capture real-device UI evidence. No migration or content rebuild is expected.
+- Shared `QuestionCard` now renders one answer summary before the Explanation heading, derived by `src/services/answerSummary.ts` from `options[].isCorrect` + `answerStatus` (ADR-053). States: verified single / verified multiple / verified none-correct / unverified source key (only where `showSourceKey` or single-key `provisionalScoring` allows) / nothing for unknown, missing or conflicting.
+- Shown even without explanation text/figures; nothing is fabricated. Duplicates removed (multi-select correct row, Flash line, old source-key line).
+- Tests: `tests/answer-summary.test.ts` (12). Focused group 96/96; typecheck and lint clean. Skipped by design: full suite, packs/content checks, Android export/build.
+- Remaining: owner device QA (Browse/Bookmarks/Flash/Result/Library Reader and RU + ASPECT; Bangla/English; light/dark; narrow width; long multi-key list). Details in `docs/implementation/ANSWER_KEY_PRESENTATION_PLAN_2026-12-03.md`.
 
 ---
 

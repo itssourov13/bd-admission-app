@@ -1,3 +1,12 @@
+## 2026-12-03 — Automatic answer-key presentation (local implementation; device QA pending)
+
+- Added a shared, localised answer summary before the explanation on every revealed answer (Browse, Bookmarks, Flash feedback, Exam result review, Library Browse/Reader, issue-report snapshots), derived at display time from canonical correct-option data (ADR-053). Verified single/multiple keys, verified no-correct-option, and amber "unverified source answer" (only where already permitted) are distinct; unknown/missing/conflicting keys show nothing. Shown even when no explanation exists.
+- New pure module `src/services/answerSummary.ts`; `QuestionCard` renders it. Removed the duplicate multi-select correct-key row, the old above-options source-key line and Flash's separate answer line; strings `question.answerSingle/Plural/NoneCorrect` added, `flash.correctAnswer`/`question.correctSet` removed, source-answer Bangla reworded.
+- Tests: `tests/answer-summary.test.ts` (12). Focused group 96/96; `pnpm typecheck` and `pnpm lint` clean (Node 22.23.1). Full suite, content/pack checks and Android export were not run; device QA outstanding.
+- No data, schema, package, dependency, version or scoring change.
+
+---
+
 ## 2026-12-03 — Fix Browse re-select loading bug and redesign Contents UX (BRW-01, TOC-01)
 
 - **BRW-01 fixed:** re-selecting the active subject chip (including All) is now a no-op before Browse enters `loading`. The shared book/unit and paper Browse route therefore cannot become stuck because a same-value `setSubject` fails to retrigger the first-page effect. Request gating, search debounce, pagination and bookmarks remain unchanged.

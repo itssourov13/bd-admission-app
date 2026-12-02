@@ -1,12 +1,10 @@
-## 2026-12-03 — Automatic Answer-Key presentation (plan complete; implementation not started)
+## 2026-12-03 — Automatic Answer-Key presentation (implemented locally; device QA pending)
 
-- Audit confirmed that `QuestionCard` is the shared rendering path for university questions, Library Browse/Reader, Flash feedback and result review. It already receives canonical correct-option flags and explanation content.
-- Recommended design: derive a localised answer summary at reveal time and place it before the explanation. Distinguish verified answers, permitted unverified source keys and explicit verified no-correct-option records; omit the key for unknown/missing/conflicted states.
-- An available answer should still be shown when explanation text/figures are absent. No publisher brand label should be added.
-- Full source trace, scope, edge cases and acceptance matrix: `docs/implementation/ANSWER_KEY_PRESENTATION_PLAN_2026-12-03.md`; proposed ADR-053 is in `docs/DECISIONS.md`.
-- Planning/documentation only: no application code, question data, schema, dependencies, version, build or release artifact changed. Implementation and Android UI QA remain pending.
+- Every revealed answer now shows a prominent, localised answer summary before the explanation: "Correct answer: C" / "Correct answers: A, C" / "No listed option is correct", or an amber "Unverified source answer: B" where the existing source-key flags allow it. Unknown/missing/conflicting keys show nothing.
+- Works for university packs and Library books (RU Question Bank, ASPECT Master QB 2026, future packs) through the shared `QuestionCard`; shown even when no explanation exists. Publisher-neutral.
+- Duplicate answer lines removed (Flash, multi-select panel, old source-key line). No data, schema, dependency, version or scoring change.
+- Host checks: focused tests 96/96, typecheck, lint clean. Not run: full suite, Android export/build, device QA.
 
----
 
 ## 2026-12-03 — Browse re-select fix and Contents UX redesign (implemented; device check pending)
 

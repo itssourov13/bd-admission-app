@@ -1,22 +1,22 @@
 ## ADR-053 — Derive answer-key headers at reveal time
 
-**Status:** Proposed; audit and implementation plan completed 2026-12-03. Implementation not started.
+**Status:** Accepted; implemented locally 2026-12-03 (device QA pending).
 
-**Decision:** Add one generic, localised Answer Summary to the shared question renderer. At reveal time, derive the displayed key from the question's canonical correct-option rows; do not edit or prefix stored explanation text. Place the summary before the explanation heading/body. Apply the same behaviour to university question views and compatible Library books, including RU Question Bank and ASPECT Master QB 2026.
+**Decision:** One generic, localised Answer Summary in the shared question renderer. At reveal time the cue is derived from the question's canonical correct-option rows and `answerStatus`; stored explanation text is never edited or prefixed. The summary sits after the options/attempt detail and immediately before the Explanation heading/body, and applies to university Browse, Bookmarks, Flash feedback, Exam result review, issue-report snapshots, Library Browse and Library Reader (RU Question Bank, ASPECT Master QB 2026 and any compatible future pack).
 
-**Presentation rules:**
-- Verified keyed answers are labelled as correct; multiple-answer keys list all option labels in stored order.
-- Unverified keys are labelled as source candidates only where the existing Library-source or provisional-review visibility flags permit them.
-- A verified explicit no-correct-option record gets a clear no-correct-option label.
-- Missing, unknown or conflicted keys produce no answer-key placeholder and are never inferred.
-- Show an available answer summary even when the explanation is absent; do not fabricate explanation content.
-- Keep the component generic and publisher-neutral.
+**Implementation boundary:** the decision logic is a pure, React-free module, `src/services/answerSummary.ts` (`deriveAnswerSummary`, `formatAnswerKeys`, `answerSummaryLabel`), rendered by `QuestionCard`. Answer verification is the only axis consulted; content status, explanation text and figures never alter the cue.
 
-**Consequences:** Future imported questions gain the behaviour automatically when their normal answer metadata is present. No per-question explanation edits, package rewrites, database migration, dependency or scoring/practice change is required. Consolidate duplicate answer labels in Flash and multiple-choice feedback so a key appears once.
+**Presentation rules (as implemented):**
+- Verified single key: "Correct answer: C" / "সঠিক উত্তর: C" (green, check icon). Verified multiple keys (or a multiple-choice question): "Correct answers: A, C" / "সঠিক উত্তরসমূহ: A, C", in option order.
+- Verified record with no correct option (the validator's explicit no-correct disposition): neutral "No listed option is correct" / "কোনো বিকল্প সঠিক নয়"; no letter.
+- Unverified source key: amber "Unverified source answer: B" / "উৎসে দেওয়া উত্তর (যাচাই হয়নি): B", only where the existing flags allow it (`showSourceKey`, or `provisionalScoring` with exactly one key), and only when `answerStatus` is `unverified`. Never styled or worded as verified.
+- `unknown` status, missing or conflicting keys: no cue and no placeholder, even if option rows carry flags (stricter than the previous source-key line, which also fired for `unknown`).
+- The cue is shown when explanation text/figures are absent; no explanation is fabricated. The Library Reader keeps its "source has no explanation" note.
+- Generic and publisher-neutral.
 
-**Evidence / plan:** `docs/implementation/ANSWER_KEY_PRESENTATION_PLAN_2026-12-03.md`. This ADR is a proposed design direction, not evidence that the UI has been implemented or device-tested.
+**Consolidation:** the multiple-choice panel no longer repeats the correct-key list (it keeps Your/Missing/Incorrect-extras attempt detail); the former above-options source-key line moved into the summary; Flash's separate "Correct answer" line and the `flash.correctAnswer`/`question.correctSet` strings were removed. Per-option green/red feedback is unchanged.
 
----
+**Consequences:** future imports gain the behaviour automatically from normal answer metadata. No explanation edits, package rewrites, SQLite migration, dependency, version, scoring or practice-gate change.
 
 ## ADR-052 — Neon is the preferred future cloud backend; SQLite remains the offline store (2026-12-02)
 

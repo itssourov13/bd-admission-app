@@ -1,15 +1,10 @@
-## Handoff — Automatic Answer-Key presentation (plan only, 2026-12-03)
+## Handoff — Automatic Answer-Key presentation (implemented locally, 2026-12-03)
 
-Read `docs/implementation/ANSWER_KEY_PRESENTATION_PLAN_2026-12-03.md` and proposed ADR-053 in `docs/DECISIONS.md` before implementation.
+- Read ADR-053 in `docs/DECISIONS.md` and the outcome section of `docs/implementation/ANSWER_KEY_PRESENTATION_PLAN_2026-12-03.md`.
+- Logic: `src/services/answerSummary.ts`; rendering: `src/components/common/QuestionCard.tsx` (one block with `testID="answer-summary"` before the Explanation heading). Never write `Ans:` into data; extend the pure module and tests for new states.
+- Flash no longer has its own answer line; the multi-select panel keeps only Your/Missing/Extra detail.
+- Verified on host only (96/96 focused tests, typecheck, lint). Next action: owner device QA, then decide on a build. Nothing pushed.
 
-- Baseline branch: `feat/ju-final-import-readiness-2026-11-29`; baseline HEAD: `f8cc5ce`. The app worktree was clean before this documentation-only plan.
-- Use `src/components/common/QuestionCard.tsx` as the shared implementation point. Derive keys from canonical option flags; do not write `Ans:` prefixes into question or explanation data.
-- Preserve answer provenance: verified key, unverified source key (only where currently permitted), verified no-correct-option, and missing/unknown/conflicted key must remain visually distinct.
-- Show an existing key even if explanation content is absent; do not invent a key or explanation. Keep labels Bangla/English and publisher-neutral.
-- Remove duplicate Flash/multiple-choice answer labels when centralising the summary.
-- No app code, data, schema, dependencies, version, EAS build or device state changed in the planning pass. Implementation and physical-device QA are still outstanding.
-
----
 
 ## Handoff — v0.1.15 Android preview installed and owner-checked (2026-12-01)
 
