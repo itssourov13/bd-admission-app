@@ -1076,3 +1076,7 @@ The app and relay implementation is committed locally; implementation baseline c
 - The earlier `308/359`, `EXIT 143` log was caused by the recorded `pkill -f "node --test"` command while the test process was active, not by an assertion failure. The fresh run completed normally and contains no `not ok` records.
 - Root TypeScript passed, root lint recorded `EXIT 0`, and focused Telegram app tests passed `22/22`. The backend relay's `61/61` tests passed in an earlier backend run; they were not rerun in this docs-only follow-up.
 - Neon provisioning, bot configuration/permissions, physical-device QA and actual Telegram delivery remain pending. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md` ("Remaining setup").
+
+## Handoff — Publication Browse and Contents UX audit (2026-12-03)
+
+Audit-only result: both BRW-01 (same-selected subject leaves Browse loading) and TOC-01 (chevron expands but title selects the unit/opens the reader) are confirmed. These are shared UI behaviors across compatible Library imports, not ASPECT-specific package defects. Browse is also shared with paper question scopes. Four supplied Contents screenshots were reviewed. Focused related tests passed 18/18 on Node 22.23.1. Both findings remain open for a separate implementation task. No app code/data/schema/version/build changed and no Claude implementation recommendation or prompt was prepared. Full evidence: `docs/audits/ASPECT_PUBLICATION_BROWSE_AND_CONTENTS_UX_AUDIT_2026-12-03.md`.

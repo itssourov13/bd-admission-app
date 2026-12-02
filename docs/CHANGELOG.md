@@ -1,3 +1,11 @@
+## 2026-12-03 — Publication Browse and Contents UX audit (audit only)
+
+- Audited the reported same-subject loading behavior and Publication Contents expansion/navigation affordance against source code and four supplied Android screenshots. Both findings are confirmed and shared across compatible Library imports; Browse is also shared with paper question scopes.
+- Added `docs/audits/ASPECT_PUBLICATION_BROWSE_AND_CONTENTS_UX_AUDIT_2026-12-03.md` with source trace, screenshot mapping, future-online context, test coverage and audit limitations. Focused relevant tests: 18/18 pass under Node 22.23.1.
+- No application source, content, schema, assets, dependencies, version, APK, or backend configuration changed. No implementation recommendation/prompt, build, deployment or push.
+
+---
+
 ## 2026-12-03 — Direct Telegram question reporting (local implementation; not deployed)
 
 - Added "Send to community" for saved question reports: report detail and list screens (single and bulk), per-report delivery status, one-time privacy consent, offline/failed/uncertain/edited handling in Bangla and English. The manual JSON Share is unchanged and its `exportedAt` stays independent of Telegram state.

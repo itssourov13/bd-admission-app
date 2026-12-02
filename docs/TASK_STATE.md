@@ -1,3 +1,15 @@
+## Audit handoff — shared Publication Browse and Contents UX (2026-12-03)
+
+**Status: AUDIT COMPLETE; both reported issues confirmed; implementation not started.**
+
+- BRW-01: same-selected subject tap leaves Browse in `loading` because `changeSubject` changes the loading state but the subject value (and `first` effect dependency) remains unchanged. This shared screen serves book/unit and paper scopes.
+- TOC-01: `TocPanel` gives chevron and title separate actions. Chevron expands/collapses; title closes Contents and selects the unit in the reader. The screenshots show Subject → Paper → Chapter → Topic. The expand affordance is only the small chevron and no textual child-count cue is present.
+- Both findings are shared/data-driven, not tied to an ASPECT Master QB ID or label. Current reader/browse data is local SQLite; this audit did not validate future cloud sync.
+- Focused tests: 18 passed / 0 failed / 0 skipped on Node 22.23.1. UI interaction regressions are not covered by the existing focused tests.
+- Full evidence: `docs/audits/ASPECT_PUBLICATION_BROWSE_AND_CONTENTS_UX_AUDIT_2026-12-03.md`. No app code, data, schema, version, build or deployment changed. No fix prompt was created.
+
+---
+
 ## Latest release state — v0.1.15 Android preview installed and owner-checked (2026-12-01)
 
 App/package/brand version `0.1.15`, Android `versionCode 15`; source commits `4d02468` and `8079a3f`. EAS build `367d7ea0-2553-4edf-b4c5-1c8275484294` was accepted and initially verified `IN_PROGRESS` at 11:30:10 Asia/Dhaka. Owner subsequently confirmed the APK was built and installed, and that the app checks performed are working correctly. Record as owner-reported completion/install and overall device smoke PASS; no later EAS status response, artifact URL, handset details or exhaustive test matrix were captured. The 668-image visual integration is present; validation of every individual image and dedicated airplane-mode coverage are not claimed. No billing/credential change, production AAB or push.

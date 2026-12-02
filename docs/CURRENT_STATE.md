@@ -1,3 +1,13 @@
+## 2026-12-03 — Publication Browse and Contents UX audit (audit only)
+
+- Confirmed two owner observations in the shared app UI: re-pressing the selected Browse subject sets the screen to loading without changing the dependency that triggers the first-page loader; in Contents, the chevron expands while the row title selects/navigates into the reader.
+- Both issues are shared across compatible book imports; Browse also shares its route with paper scopes. They are not ASPECT package-specific data defects.
+- Four supplied Contents screenshots were reviewed. The code trace, screenshot mapping, affected routes, offline-first boundary, test coverage and limitations are recorded in `docs/audits/ASPECT_PUBLICATION_BROWSE_AND_CONTENTS_UX_AUDIT_2026-12-03.md`.
+- Focused existing tests: 18/18 PASS on Node 22.23.1. No physical-device Browse reproduction or broad suite/device test is claimed.
+- Audit-only: no application/data/schema/dependency/version/build change. Both findings remain open; no implementation recommendation or Claude prompt was prepared.
+
+---
+
 ## 2026-12-01 — v0.1.15 Android preview built, installed and owner-checked
 
 App/package/brand metadata is `0.1.15`, Android `versionCode 15`; source commits `4d02468` (ASPECT visual integration) and `8079a3f` (version bump). EAS accepted preview build `367d7ea0-2553-4edf-b4c5-1c8275484294`; the initial `build:view` snapshot was `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka. The owner subsequently confirmed the APK was built, installed and the app checks performed are working. This supersedes the earlier device-QA-pending note. No later EAS `build:view` response or APK URL was captured, so build completion/installation is recorded as owner-reported. Overall manual smoke QA is PASS; detailed device/case matrix, all-668 image certification and explicit airplane-mode coverage are not claimed. No production AAB/Play release. See `QA_CHECKLIST.md`, `ANDROID_RELEASE.md` and `audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`.

@@ -1,3 +1,13 @@
+## Shared Library Browse and Contents behavior — audit findings (2026-12-03)
+
+`app/browse.tsx` serves both book/unit browsing (`listBookQuestionIds`) and paper browsing (`listPaperQuestionIds`). Subject chips and the first-page request effect are shared. The audit confirmed that re-pressing the active subject enters loading without changing the subject dependency that would retrigger the loader. The finding is in shared screen state handling, not publication package data.
+
+`src/components/library/TocPanel.tsx` is used by both `app/library/book/[id].tsx` and `app/library/read/[id].tsx`. For a row with children, its chevron press target toggles expansion; its separate title/metadata press target calls the unit-selection callback and closes/navigates away from Contents. The generic TOC derives hierarchy from unit IDs/parent relationships and supports publication-specific labels/depths. The audit confirmed an affordance/action ambiguity in this shared component, not an ASPECT-specific hierarchy defect.
+
+Both paths currently use local SQLite content/repository data. Existing optional package/catalogue acquisition does not make either interaction dependent on a remote service. No online account-sync behavior was changed or validated. Full audit evidence: `docs/audits/ASPECT_PUBLICATION_BROWSE_AND_CONTENTS_UX_AUDIT_2026-12-03.md`.
+
+---
+
 ## Bundled question visual overlays — 2026-11-30
 
 ASPECT Master QB v3 keeps its JSON question package unchanged and stores generated runtime WebP files under `data/question-packs/assets/aspect-master-qb-2026/`. Placement metadata lives in `data/asset-overlays/aspect-master-qb-2026.json`. `scripts/build-question-assets.mjs` validates both normal pack refs and overlay refs, including asset checksums, placement role, option ID, duplicates and held entries, then generates the static Metro asset registry and the question overlay module. `src/services/assetOverlay.ts` applies the overlay to `QuestionView` objects in `src/repositories/content.ts` `loadQuestions`. Option placement is keyed by option ID. This layer modifies only asset path arrays; eligibility/status rules remain in the existing repository/practice services. Held files are still bundled/indexed but are not attached to question locations. The owner later installed v0.1.15 and reported an overall app smoke pass; per-placement visual and dedicated airplane-mode coverage are not exhaustively recorded. Evidence: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
