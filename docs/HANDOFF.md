@@ -1,3 +1,16 @@
+## Handoff — Automatic Answer-Key presentation (plan only, 2026-12-03)
+
+Read `docs/implementation/ANSWER_KEY_PRESENTATION_PLAN_2026-12-03.md` and proposed ADR-053 in `docs/DECISIONS.md` before implementation.
+
+- Baseline branch: `feat/ju-final-import-readiness-2026-11-29`; baseline HEAD: `f8cc5ce`. The app worktree was clean before this documentation-only plan.
+- Use `src/components/common/QuestionCard.tsx` as the shared implementation point. Derive keys from canonical option flags; do not write `Ans:` prefixes into question or explanation data.
+- Preserve answer provenance: verified key, unverified source key (only where currently permitted), verified no-correct-option, and missing/unknown/conflicted key must remain visually distinct.
+- Show an existing key even if explanation content is absent; do not invent a key or explanation. Keep labels Bangla/English and publisher-neutral.
+- Remove duplicate Flash/multiple-choice answer labels when centralising the summary.
+- No app code, data, schema, dependencies, version, EAS build or device state changed in the planning pass. Implementation and physical-device QA are still outstanding.
+
+---
+
 ## Handoff — v0.1.15 Android preview installed and owner-checked (2026-12-01)
 
 The source remains committed locally on `feat/ju-final-import-readiness-2026-11-29`: `4d02468` (ASPECT visual integration) and `8079a3f` (version bump). Package/brand/Expo metadata are `0.1.15`; Android `versionCode 15`; package ID `com.admissionbd.app`. EAS accepted build `367d7ea0-2553-4edf-b4c5-1c8275484294`. Its initial `build:view` snapshot was `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka.

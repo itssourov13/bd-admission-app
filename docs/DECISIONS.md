@@ -1,3 +1,23 @@
+## ADR-053 — Derive answer-key headers at reveal time
+
+**Status:** Proposed; audit and implementation plan completed 2026-12-03. Implementation not started.
+
+**Decision:** Add one generic, localised Answer Summary to the shared question renderer. At reveal time, derive the displayed key from the question's canonical correct-option rows; do not edit or prefix stored explanation text. Place the summary before the explanation heading/body. Apply the same behaviour to university question views and compatible Library books, including RU Question Bank and ASPECT Master QB 2026.
+
+**Presentation rules:**
+- Verified keyed answers are labelled as correct; multiple-answer keys list all option labels in stored order.
+- Unverified keys are labelled as source candidates only where the existing Library-source or provisional-review visibility flags permit them.
+- A verified explicit no-correct-option record gets a clear no-correct-option label.
+- Missing, unknown or conflicted keys produce no answer-key placeholder and are never inferred.
+- Show an available answer summary even when the explanation is absent; do not fabricate explanation content.
+- Keep the component generic and publisher-neutral.
+
+**Consequences:** Future imported questions gain the behaviour automatically when their normal answer metadata is present. No per-question explanation edits, package rewrites, database migration, dependency or scoring/practice change is required. Consolidate duplicate answer labels in Flash and multiple-choice feedback so a key appears once.
+
+**Evidence / plan:** `docs/implementation/ANSWER_KEY_PRESENTATION_PLAN_2026-12-03.md`. This ADR is a proposed design direction, not evidence that the UI has been implemented or device-tested.
+
+---
+
 ## ADR-052 — Neon is the preferred future cloud backend; SQLite remains the offline store (2026-12-02)
 
 **Status:** Proposed architecture direction from the 2026-12-02 provider audit; no Neon project or migration has been provisioned. Full comparison: `docs/audits/NEON_VS_SUPABASE_FUTURE_BACKEND_AUDIT_2026-12-02.md`.
