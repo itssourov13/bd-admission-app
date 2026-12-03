@@ -54,3 +54,15 @@ The RU-V Library pack's 20 old image-bearing records changed only assetPaths: 17
 ## Remaining manual QA
 
 Install the next APK/device build and visually inspect representative examples from each type (logic gates, resistor/capacitor networks, graphs, electrostatics and organic structures) at normal phone width. This is a display QA step; it does not block the completed static integration or existing automated checks.
+
+---
+
+## 2026-12-03 — New University figure remediation boundary
+
+The new issue intake and the two rendering screenshots are reviewed in `docs/audits/UNIVERSITY_QUESTION_QUALITY_AND_ASSET_RENDERING_AUDIT_2026-12-03.md`.
+
+- The two visible symptoms have separate causes to address: constrain the shared image frame to its actual QuestionCard width, and recreate diagrams whose source artboard contains excessive blank space.
+- Future RU/CU/JU/HSTU figures are to be authored independently from the source question (editable SVG/vector master + mobile export) and mapped by stable question ID, explicit placement and option key. Do not reuse earlier screenshot/camera crops.
+- The 668 ASPECT Master QB generated assets and their current overlay are outside this regeneration scope. Do not rerun their reconstruction/export or change their file bytes, hashes, placements, or held status. They receive only future shared-renderer regression coverage.
+- Existing figures from the 2026-11-23 reconstruction campaign are not silently promoted as the new standard; each submitted replacement candidate must be reviewed against its source and the new identity/geometry manifest before placement.
+- This is a documented future work plan, not a claim that any new asset or renderer fix has shipped.

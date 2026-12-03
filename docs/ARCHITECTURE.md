@@ -1,3 +1,17 @@
+## Shared question-image sizing and future asset delivery — audit direction (2026-12-03; not implemented)
+
+- Question stem, option and explanation figures already use the same `QuestionFigures` component. The image uses `resizeMode="contain"`, but the image wrapper and flexible option-row parent do not yet declare a sufficiently strong measured-width/shrink contract. The reported right-edge overflow needs an explicit available-width fit and Android device verification.
+- Keep aspect ratio and compute both dimensions from the measured inner width and role-specific maximum height. The wrapper and option text column must be shrinkable (`minWidth: 0`, bounded max width, shrink enabled); the frame must not let intrinsic image width expand its parent. Do not use `cover` to hide overflow.
+- Keep rendering and source-canvas QA separate. A correctly constrained renderer cannot remove excessive blank margins inside a source image. Newly authored university diagrams need tight viewBoxes, original editable masters, content-bound metadata and subject review.
+- For RU/CU/JU/HSTU use native question-pack placement fields (`assetPaths`, `options[].assetPaths`, `explanationAssetPaths`). Keep the ASPECT Library ID-keyed overlay mechanism; its current merge appends paths, so it must not be used as an unqualified replacement for existing native assets.
+- Before adding multiple overlay JSON manifests, add cross-file global duplicate question/asset identity checks; the current generator merges by question ID and current duplicate validation is scoped to each file.
+- Future online extension: stable `assetId`/question/placement identities, versioned pack manifest, immutable SHA-256-addressed Object Storage binary, verified download before activation, durable app-private local copy and offline resolver. Rendering must never fetch an asset on demand. This is compatible with the proposed Neon direction; it is not provisioned.
+- Existing ASPECT Master QB visuals are immutable in this task: 668 files, 662 placed, 6 held, 543 question IDs. The intended change is renderer/layout only, not asset regeneration.
+
+Detailed evidence and sequence: `docs/audits/UNIVERSITY_QUESTION_QUALITY_AND_ASSET_RENDERING_AUDIT_2026-12-03.md`. External technical references: https://reactnative.dev/docs/image and https://reactnative.dev/docs/layout-props.
+
+---
+
 ## Answer summary at reveal time — ADR-053 (2026-12-03)
 
 `QuestionCard` renders one answer summary between the options/attempt detail and the Explanation block. `src/services/answerSummary.ts` (pure, React-free) maps `answerStatus` + `options[].isCorrect` + the surface flags (`reveal`, `provisionalScoring`, `showSourceKey`) to `verified | none_correct | source | null` and to a translation key. University and Library questions share this path because both load the same `QuestionView`. Only answer verification is consulted; explanation text/figures and content status do not change the cue. Flash and the multi-select panel no longer render their own correct-key lines. **Known deferred limitation RUNTIME-002:** persisted Library answer-exception metadata (for example Master QB `conflicting_key`) is not loaded into `QuestionView`; a mapped key on an unverified record may therefore still appear as an amber source cue on `showSourceKey` surfaces. Exception-aware filtering is deferred by the owner; see `docs/RUNTIME_ISSUES.md`.

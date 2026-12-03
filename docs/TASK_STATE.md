@@ -1,3 +1,18 @@
+## Task — University question quality and shared asset rendering (audit complete; implementation not started, 2026-12-03)
+
+**Status: Read-only audit and staged plan complete.** No runtime/content/asset code has been modified. Intake: `/home/kali/gpt-workspace/bd-admission-app-data/issues/`.
+
+- Submitted reports: 58 unique questions (54 RU Varsity, one each JU, DU, ASPECT Library and RU-V Library). RU subject queue: Chemistry 24, Physics 20, Higher Mathematics 8, ICT 1, Biology 1.
+- Current quality scan: 182 packs / 15,295 questions / 154 candidate findings: JU 56, CU 43, RU 30, HSTU 25. RU-V Library has a separate 27 candidates across 1,828 questions.
+- First implementation: harden the shared `QuestionFigures` width/height fit contract for stem, option and explanation (including Issue Report previews); then remediate source-verified RU batches → JU → CU → HSTU → RU Library.
+- University assets must be independently authored with stable question ID + placement + option key + SHA-256 manifest metadata. Do not re-use legacy screenshot crops. Do not regenerate, compress or re-map existing ASPECT generated visuals (668 assets; 662 placed / 6 held).
+- Keep answer keys, option IDs/order, source provenance, verification status and practice gates untouched during text/figure cleanup. Suspected answer-key defects require a separate evidence-backed review.
+- Future online compatibility should use stable asset IDs, versioned manifests, hash-verified object-storage binaries and an offline local resolver; do not introduce a network dependency into figure rendering.
+- Verification: asset check PASS (735 files / 730 refs / 729 unique; 668 ASPECT records hash-verified), pack validation PASS (182 packs / 15,295 questions / 0 errors / 709 warnings). `content:check` reports local ignored seed v17 vs source schema v18; rebuild with `pnpm content:build` before the next release (not done in this audit). No full tests/typecheck/lint/device QA because source code was untouched.
+- Detailed findings and per-stage acceptance criteria: `docs/audits/UNIVERSITY_QUESTION_QUALITY_AND_ASSET_RENDERING_AUDIT_2026-12-03.md`. The current scanner report was refreshed at `docs/QUESTION_QUALITY_AUDIT.md`.
+
+---
+
 ## Task — Automatic Answer-Key presentation (implemented; RUNTIME-002 deferred; device QA pending, 2026-12-03)
 
 **Status: Implemented; RUNTIME-002 deferred; physical-device QA pending.** Current HEAD `cd46cd1` on `feat/ju-final-import-readiness-2026-11-29`.

@@ -1,3 +1,14 @@
+## 2026-12-03 — University question quality and shared asset rendering audit (read-only; implementation pending)
+
+- New issue intake location: `/home/kali/gpt-workspace/bd-admission-app-data/issues/`. The 2026-12-03 export contains 58 unique report IDs: 54 RU Varsity, 1 JU, 1 DU, 1 ASPECT Master QB Library and 1 RU-V Question Bank Library.
+- The 54 RU reports concentrate in Chemistry (24), Physics (20), Higher Mathematics (8), ICT (1) and Biology (1). The two screenshots expose both a wide-image/container overflow symptom and a separate excess-white-canvas asset-quality issue.
+- Current read-only scan: 182 university packs / 15,295 questions / 154 candidates; JU 56, CU 43, RU 30, HSTU 25. Separate RU-V Library scan: 1,828 questions / 27 candidates. These are review candidates, not confirmed transcription defects.
+- All question/option/explanation figures already share `QuestionFigures`; it uses `contain`, but the parent width/shrink contract needs hardening. Exact Android layout root cause still needs device validation.
+- Planned order: shared fit guard → RU Chemistry/Physics and remaining RU subjects → JU → CU → HSTU → separate RU Question Bank Library. Do not regenerate/recompress/re-map the 668 existing ASPECT assets (662 placed / 6 held).
+- Asset check PASS (735 files / 730 refs / 729 unique; all 668 ASPECT asset records checksum-verified); pack validation PASS (182 / 15,295 / 0 errors / 709 warnings). `content:check` is currently blocked by the ignored local SQLite seed at schema v17 while source migrations expect v18. No seed rebuild was done because this audit changed no question content; rebuild before the next APK/release. No question text, image, runtime component, schema, package or release artifact changed. Full evidence, guardrails and online-asset compatibility plan: `docs/audits/UNIVERSITY_QUESTION_QUALITY_AND_ASSET_RENDERING_AUDIT_2026-12-03.md`. The stale quality report has been regenerated from the current 182-pack source set.
+
+---
+
 ## 2026-12-03 — Automatic Answer-Key presentation (implemented locally; device QA pending)
 
 - Every revealed answer uses a prominent, localised summary before the explanation: verified single/multiple/no-correct-option labels, or an amber unverified source cue where the existing surface allows it. Unknown/missing keys with no mapping remain silent.

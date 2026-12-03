@@ -1,3 +1,14 @@
+## 2026-12-03 — University question-quality and shared-figure audit (documentation only)
+
+- Inspected the new issue intake ZIP and two renderer screenshots. Recorded 58 unique report IDs (54 RU Varsity, 1 JU, 1 DU, 1 ASPECT Library and 1 RU-V Library) and the RU subject split.
+- Refreshed `docs/QUESTION_QUALITY_AUDIT.md` from current source: 182 packs / 15,295 questions / 154 candidate findings. Added the separate RU-V Library read-only scan (1,828 questions / 27 candidates) to the audit evidence.
+- Documented the shared `QuestionFigures` sizing gap, independent source-canvas defect, original-asset authoring rules, university-by-university remediation sequence and future offline/online asset delivery contract.
+- Preserved the existing 668 ASPECT generated assets and mappings; all 668 hashes were checked. Asset check PASS (735 files / 730 refs / 729 unique), pack validation PASS (182 packs / 15,295 / 0 errors / 709 warnings). `content:check` exposed the pre-existing ignored local seed mismatch (schema v17 vs source v18); rebuild is deferred until the next content/build task.
+- No question content, asset file, runtime code, schema, package, dependency, seed, app version or release artifact was changed. No full test suite, APK/device QA or backend provisioning was performed.
+- Full record: `docs/audits/UNIVERSITY_QUESTION_QUALITY_AND_ASSET_RENDERING_AUDIT_2026-12-03.md`.
+
+---
+
 ## 2026-12-03 — Automatic answer-key presentation (local implementation; device QA pending)
 
 - Added a shared, localised answer summary before the explanation on revealed answers (Browse, Bookmarks, Flash feedback, Exam result review, Library Browse/Reader, issue-report snapshots), derived at display time from canonical correct-option data (ADR-053). Verified single/multiple keys and explicit no-correct-option dispositions are distinct; unknown/missing keys without a mapping remain silent. Unverified mapped source keys can receive an amber cue where allowed. **Deferred limitation RUNTIME-002:** some mapped Master QB keys with answer-critical exceptions (including 23 conflicting-key records) can also appear amber because their persisted exception metadata is not yet passed to the renderer. Shown even when no explanation exists; see `docs/RUNTIME_ISSUES.md`.
