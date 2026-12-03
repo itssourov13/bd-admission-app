@@ -1,19 +1,28 @@
 <!-- STORE:BEGIN -->
 ## Store (Online/Offline) — handoff / how to resume (updated 2026-12-03)
 
-**Read in this order:** `docs/STORE_IMPLEMENTATION_PLAN.md` → `docs/TASK_STATE.md` (Store block at top) → ADR-053+ in `docs/DECISIONS.md` → `docs/audits/STORE_ONLINE_OFFLINE_ARCHITECTURE_AUDIT_2026-12-03.md` → AGENTS.md.
+**Current position:** S0–S4 COMPLETED. Next is **S5 — device runtime and dynamic asset resolution**. S6 (Store UI/navigation) and S7 (final integration/documentation/full verification) remain pending.
 
-**Resume protocol:** (1) `git status` + `git log --oneline -15`; (2) compare the phase table in the plan with the actual files/commits (do not trust notes blindly); (3) `export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH`; (4) run the focused tests of the last completed phase; (5) continue with the first phase not `COMPLETED`.
+**Read in this order:** `docs/STORE_IMPLEMENTATION_PLAN.md` → Store block at top of `docs/TASK_STATE.md` → ADR-053–064 in `docs/DECISIONS.md` → `docs/store/ADOPTION_AND_BUNDLE_POLICY.md` → `docs/store/PUBLISHING.md` → `docs/audits/STORE_ONLINE_OFFLINE_ARCHITECTURE_AUDIT_2026-12-03.md` → `AGENTS.md`.
 
-**Current position:** S0–S3 COMPLETED. S4 (existing-user adoption + bundle policy) is next.
+**Resume protocol:** inspect `git status --short`, `git log --oneline -12`, the phase table and actual source state; set Node 22.23.1 with `export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH`; do not rerun successful S4 tests unless relevant files changed. Continue with S5. Do not trust this handoff blindly—verify the working tree and code.
 
-**Key design in one paragraph:** Offers (university collections = QuestionPack JSON objects; publisher books = Format-2 ZIP) are published as a signed, content-addressed static tree (catalogue → manifests → objects incl. figures). The app caches the catalogue in SQLite (v19 `store_*` tables), installs on demand with hash verification, imports packs with the existing importer plus a hide-then-reveal hook for atomic visibility, stores figures as content-addressed files resolved by a dynamic asset map, and hides (never deletes referenced) rows on removal. New APKs bundle no packs/figures; an adoption step records already-present content for existing users.
+**Completed commits:** S0 `dce9e45`; S1 `b768064`; S2 `d656b8a`; S3 `f2fdd7c`. S4 implementation and documentation are committed locally. No remote push has been made.
 
-**Where things live (planned):** `src/services/store/*` (pure logic + DI), `src/repositories/store.ts`, `src/services/store/runtime.ts` (device adapters), `scripts/store/*` (publisher CLI), `src/features/store/*` + `app/(tabs)/store.tsx` + `app/store/*` (UI), `docs/store/*` (operator docs).
+**S4 implementation now present:**
+- Production content seed uses `bundle: "none"`: all source packs are still validated, but no university QuestionPacks or publisher books are bundled into a fresh install. `--bundle all` is for historical/dev/test fixtures.
+- The static Metro asset registry keeps the ASPECT overlay-owned visuals; Store-owned figures are downloaded and will resolve dynamically in S5. The excluded 499 source crops remain excluded.
+- `src/content/legacyBundleMap.ts` maps prior-release batches/book metadata to Store offers and content fingerprints. `runStoreMaintenance()` runs interrupted Store recovery and legacy adoption after seed sync and before catalogue sync.
+- Adoption writes only Store bookkeeping; existing question rows and learner data are not rewritten. Existing Store rows are respected, partial/changed content does not claim the exact fingerprint, and missing old bundle figures remain `assets_incomplete` until downloaded.
+- JU manifest references a content-addressed remap object covered by the signed catalogue → manifest → object hash chain. It is fetched only when the old JU collection exists and is applied inside the same finalisation transaction that reveals the replacement and records the installation. Seed and Store paths share the remap-set idempotency ledger. See ADR-062–064.
 
-**Never:** push to a remote; delete learner-referenced question rows; coerce missing exam-rule values; rewrite question content during transport; run the app suite under Node 24.
+**S4 host verification:** 94 focused tests pass (26 adoption + 35 installer + 8 bundled-seed/RU migration + 25 JU cutover/ASPECT/build-content); typecheck pass; scoped ESLint 0 errors/0 warnings; `content:check`, `question-assets:check`, and `git diff --check` pass. The full repository suite is intentionally reserved for S7 after all implementation phases. No Expo export/device QA/deployment occurred in S4.
 
-**S2 COMPLETED (2026-12-03).** Publisher pipeline done and verified (tests/store-publisher.test.ts 4/4, typecheck + eslint clean). NEXT: S3 installer lifecycle in `src/services/store/installer.ts` (dependency-injected; `libraryPack`→`installLibraryPack`, `archive`→`installArchive`; hide-then-reveal via importer `afterImport` hook and repositories/store.ts). Dev tree for integration tests: `pnpm store:build --out /tmp/store --unsigned`. Tool note: Desktop Commander tools sometimes need `tool_search` re-run between calls.
+**S5 suggested starting points (not a fixed architecture):** inspect the current installer DI contracts, Expo SDK 57 APIs, existing Library download/file adapters, `src/components/common/QuestionFigures.tsx`, `src/content/questionAssets.ts`, and asset overlay application. Design and implement the runtime adapter and dynamic resolver based on the real code. Ensure SHA-256 verification, app-private persistence, restart recovery, cancellation/progress, and offline file URI resolution. Keep pure installer logic independently testable.
+
+**S6 target:** Home / Store / Profile tabs; Varsity and Medical remain reachable as non-tab routes; Store browse/detail/install/update/remove/reinstall states integrate with Library and Home; Bengali/English translation parity.
+
+**S7 target:** synchronize README/AGENTS/project docs and operator runbooks; run the complete full test suite once after S0–S6 implementation is complete; run typecheck, lint, content/publisher/asset validation and Expo Android production export/build checks. Record physical-device verification separately from host checks. Create verified local commits only; never push.
 <!-- STORE:END -->
 
 ## Latest baseline — University question formatting remediation (2026-12-03)

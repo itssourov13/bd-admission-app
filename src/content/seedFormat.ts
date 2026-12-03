@@ -58,6 +58,12 @@ export interface ContentManifest {
   seedFormat: number;
   /** Fingerprint of the format + ordered pack signatures. Stored inside the seed so a mismatched asset is detected. */
   seedId: string;
+  /**
+   * Bundle policy this build was generated with. "none" (shipped): the APK carries no university collection or book, a fresh install
+   * starts empty and content arrives through the Store (docs/store/ARCHITECTURE.md). "all": everything is bundled (development, tests,
+   * benchmarks). Absent = "all" (manifests generated before the Store existed).
+   */
+  bundle?: "none" | "all";
   packs: readonly BundledPackEntry[];
   /** Legacy question-id replacement maps carried by the seed: set id, row count and a content fingerprint. Verified at sync time. */
   legacyRemaps?: readonly LegacyRemapEntry[];

@@ -1,15 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { openDbAt } from "./helpers.ts";
 import { DU_PAPER, duPack, JU_PAPER, juPack, RU_PAPER, RUV_PAPER, ruPack, ruvPack } from "./fixtures/packFactory.ts";
 import { LATEST_VERSION, MIGRATIONS, migrate } from "../src/db/schema.ts";
 import { importQuestionPack } from "../src/services/importer.ts";
 import { buildSeedDatabase } from "../src/services/seedBuilder.ts";
 import { syncFromSeed, type SeedHandle } from "../src/services/seedSync.ts";
-import { BUNDLED_MANIFEST } from "../src/content/bundledManifest.ts";
+import { fullSeed } from "./fullSeed.ts";
 import {
   categoriesWithContent, contentTotals, countPoolBySubject, countReviewCandidates, eligibleQuestionIds, getInstitution, listBatches, listExamPatterns,
   listInstitutions, listPaperQuestionIds, listPapers, listPapersByInstitutions, loadQuestions, practiceQuestionIds
@@ -22,6 +22,10 @@ import { bookmarkedIds, toggleBookmark } from "../src/repositories/userData.ts";
 import { loadExam, startStandardExam } from "../src/services/practiceService.ts";
 import type { QuestionPack } from "../src/types/question-pack.ts";
 import type { SqlDb } from "../src/db/types.ts";
+
+// Historical bundled-content behaviour: an explicit `--bundle all` seed built in a temp dir (production builds bundle nothing).
+const FULL = await fullSeed();
+const BUNDLED_MANIFEST = FULL.manifest;
 
 type FileDb = SqlDb & { raw: ReturnType<typeof openDbAt>["raw"] };
 
@@ -286,10 +290,10 @@ test("fresh install on the v11 schema with a non-RU seed contains no RU content 
   db.raw.close();
 }));
 
-test("fresh install with the REAL bundled seed: active curated RU Science plus the separate RU-V ASPECT Library", { skip: !existsSync(resolve("assets/content/content_seed.db")) && "bundled seed not built" }, withTemp(async (dir) => {
+test("fresh install with the REAL bundled seed: active curated RU Science plus the separate RU-V ASPECT Library", withTemp(async (dir) => {
   const db = openDbAt(join(dir, "real.db"));
   await migrate(db);
-  const out = await syncFromSeed(db, { manifest: BUNDLED_MANIFEST, openSeed: seedOpener(resolve("assets/content/content_seed.db")), now: 1 });
+  const out = await syncFromSeed(db, { manifest: BUNDLED_MANIFEST, openSeed: seedOpener(FULL.seedPath), now: 1 });
   assert.equal(out.length, 183);
   assert.ok(out.every((o) => o.status === "imported"), out.filter((o) => o.status !== "imported").map((o) => o.batchId).join(","));
   const n = (sql: string) => (db.raw.prepare(sql).get() as { n: number }).n;
@@ -312,10 +316,10 @@ test("fresh install with the REAL bundled seed: active curated RU Science plus t
   db.raw.close();
 }));
 
-test("v10 upgrade + REAL bundled seed: RU stays retired and historical, bundled content becomes active", { skip: !existsSync(resolve("assets/content/content_seed.db")) && "bundled seed not built" }, withTemp(async (dir) => {
+test("v10 upgrade + REAL bundled seed: RU stays retired and historical, bundled content becomes active", withTemp(async (dir) => {
   const f = await buildV10(dir);
   await migrate(f.db);
-  const out = await syncFromSeed(f.db, { manifest: BUNDLED_MANIFEST, openSeed: seedOpener(resolve("assets/content/content_seed.db")), now: 20_000 });
+  const out = await syncFromSeed(f.db, { manifest: BUNDLED_MANIFEST, openSeed: seedOpener(FULL.seedPath), now: 20_000 });
   assert.ok(out.every((o) => o.status === "imported"));
   await assertActiveCatalogueExcludesRu(f.db, "real seed upgrade", true);
   assert.equal((f.db.raw.prepare("SELECT COUNT(*) AS n FROM questions WHERE batch_id LIKE 'ru-c-%' OR batch_id LIKE 'ru-vq-%'").get() as { n: number }).n, 8);

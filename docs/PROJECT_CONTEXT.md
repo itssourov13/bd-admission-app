@@ -1,3 +1,16 @@
+## 2026-12-03 — Online/Offline Store S4 completed; device runtime next
+
+S0–S4 are implemented. S4 adds metadata-only adoption for content already present in existing users' SQLite databases, an empty production content seed (`--bundle none`), an overlay-aware static asset registry, and a Store-delivered JU legacy remap applied atomically with offer activation.
+
+- Production content check: 183 source packs validated, zero bundled packs/questions, 0.50 MiB seed.
+- Static asset check: 737 source assets checked; 668 ASPECT overlay-owned asset records remain bundled and checksum-verified; Store-owned figures are left for dynamic delivery.
+- Adoption and installer checks: 26/26 + 35/35. Historical Library/RU seed compatibility: 8/8. JU cutover/ASPECT/build-content compatibility: 25/25. Total focused S4 coverage: 94/94.
+- `pnpm typecheck` passed; scoped ESLint passed with 0 errors/0 warnings; `content:check`, `question-assets:check`, and `git diff --check` passed.
+- S4 did not run the full repository suite, Expo Android export/build, physical-device QA, or cloud deployment. The full suite/export/build remain for S7 after S5 runtime and S6 UI integration.
+- Next implementation phase: S5 device runtime and dynamic asset resolver. Current handoff: `docs/HANDOFF.md`; plan: `docs/STORE_IMPLEMENTATION_PLAN.md`; S4 runbook: `docs/store/ADOPTION_AND_BUNDLE_POLICY.md`.
+
+---
+
 ## 2026-12-03 — University remediation checkpoint (pipeline implemented; content held)
 
 BD Admission is still offline-first. Current work is university question quality and visual formatting remediation. Renderer hardening and safe figure-pipeline tooling are in place, but many question-level candidates remain uncorrected pending evidence. The 58 reported issues have been inventoried; the full read-only source-evidence ledger and test results are in docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md.

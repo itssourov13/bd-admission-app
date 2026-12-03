@@ -24,6 +24,11 @@ export interface StartupHooks {
    * migrations and the content sync; a failure is counted but never blocks startup, because the catalogue is re-applied on every launch.
    */
   syncCatalogue?(db: SqlDb, now: number): Promise<unknown>;
+  /**
+   * Store bookkeeping for content an older build already imported (services/store/adoption.ts) plus recovery of interrupted Store operations.
+   * Runs after the content sync; a failure is counted and never blocks startup (it is idempotent and retried on the next launch).
+   */
+  storeMaintenance?(db: SqlDb, now: number): Promise<unknown>;
   /** Legacy path (per-row importer), kept for tests, the benchmark and tooling. Ignored when `syncContent` is set. */
   loadPacks?(): Promise<readonly unknown[]>;
   /** Startup timings and counters. Defaults to a no-op sink. */
@@ -109,6 +114,15 @@ export async function runStartup(db: SqlDb, hooks: StartupHooks): Promise<Startu
     importIssues.push(error instanceof Error ? error.message : String(error));
   }
 
+  if (hooks.storeMaintenance) {
+    try {
+      const outcome = await metrics.span("store.maintenance", () => hooks.storeMaintenance!(db, now));
+      // The maintenance reports recoverable problems in `errors` instead of throwing, so they are counted here (and retried next launch).
+      const errors = (outcome as { errors?: unknown } | null | undefined)?.errors;
+      if (Array.isArray(errors) && errors.length > 0) metrics.count("store.maintenance.failed", errors.length);
+    }
+    catch { metrics.count("store.maintenance.failed"); }
+  }
   if (hooks.syncCatalogue) {
     try { await metrics.span("catalogue.sync", () => hooks.syncCatalogue!(db, now)); }
     catch { metrics.count("catalogue.sync.failed"); }

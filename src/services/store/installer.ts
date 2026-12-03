@@ -16,6 +16,8 @@ import * as store from "../../repositories/store.ts";
 import { importQuestionPack, packSignature } from "../importer.ts";
 import { installLibraryPack } from "../libraryImporter.ts";
 import { purgeBookContent } from "../bookPackage.ts";
+import { JU_CUTOVER, legacyCutoverPending, runLegacyCutoverInTransaction, type LegacyCutoverSpec } from "../legacyCutover.ts";
+import { legacyRemapSignature } from "../../content/seedFormat.ts";
 import { verifyEnvelope } from "./signature.ts";
 import { compareVersions, manifestPath, objectPath, CATALOGUE_PATH } from "./paths.ts";
 import { validateManifest } from "./validators.ts";
@@ -47,6 +49,8 @@ export interface StoreDeps {
   /** Installs a Format-2 book archive (wired to packageManager.installArchive by the app). */
   installArchive?: (bytes: Uint8Array) => Promise<{ ok: boolean; message?: string }>;
   decodeUtf8?: (bytes: Uint8Array) => string;
+  /** Legacy collection replacements this build can apply (default: JU). A manifest naming another set is refused. */
+  legacyCutovers?: readonly LegacyCutoverSpec[];
 }
 
 export type StorePhase = "manifest" | "downloading" | "verifying" | "importing" | "finishing";
@@ -106,6 +110,8 @@ export type OfferStatusView = "coming_soon" | "unavailable" | "not_installed" | 
 /** True when the catalogue offers different content than the installed copy (newer version, or the same version republished). */
 export function hasUpdate(offer: CatalogueOffer, install: store.StoreInstall | null): boolean {
   if (!install || install.state !== "installed" || offer.status !== "available" || offer.version === undefined) return false;
+  // Content identity decides when both sides know it (adopted pre-Store content and republished manifests alike).
+  if (offer.fingerprint && install.fingerprint) return offer.fingerprint !== install.fingerprint;
   if (install.version === null) return !!offer.manifest && install.manifestSha256 !== offer.manifest.sha256; // adopted content: unknown version
   if (offer.version > install.version) return true;
   return offer.version === install.version && !!offer.manifest && install.manifestSha256 !== null && install.manifestSha256 !== offer.manifest.sha256;
@@ -277,6 +283,13 @@ async function runInstall(db: SqlDb, offerId: string, deps: StoreDeps): Promise<
     const needed: Needed[] = todo.map((p) => p.object);
     if (manifest.libraryPack) needed.push(manifest.libraryPack.object);
     if (manifest.archive) needed.push(manifest.archive.object);
+    let remapSpec: LegacyCutoverSpec | null = null;
+    if (manifest.legacyRemap) {
+      remapSpec = (deps.legacyCutovers ?? [JU_CUTOVER]).find((s) => s.id === manifest.legacyRemap!.id) ?? null;
+      if (!remapSpec) throw new Fail("unsupported", "This app version cannot apply the collection replacement; update the app.");
+      // The mapping is only fetched when an obsolete collection is actually present on this device.
+      if (await legacyCutoverPending(db, remapSpec)) needed.push(manifest.legacyRemap.object); else remapSpec = null;
+    }
     for (const a of manifest.assets) needed.push({ ...a.object, asset: true });
 
     started = true;
@@ -296,6 +309,13 @@ async function runInstall(db: SqlDb, offerId: string, deps: StoreDeps): Promise<
       deps.onProgress?.({ phase: "verifying", done: packs.length, total: todo.length, offerId });
     }
     const libraryJson = manifest.libraryPack ? await readJson(deps, manifest.libraryPack.object) : null;
+    let remapRows: [string, string][] | null = null;
+    if (remapSpec && manifest.legacyRemap) {
+      const doc = await readJson(deps, manifest.legacyRemap.object);
+      const rows = doc?.rows as [string, string][] | undefined;
+      if (doc?.id !== manifest.legacyRemap.id || !Array.isArray(rows) || rows.length !== manifest.legacyRemap.rows || legacyRemapSignature(rows) !== manifest.legacyRemap.signature) throw new Fail("pack_invalid", "The collection replacement mapping does not match the manifest.");
+      remapRows = rows;
+    }
     const archiveBytes = manifest.archive ? await readVerified(deps, manifest.archive.object) : null;
     if (archiveBytes && !deps.installArchive) throw new Fail("unsupported", "This build cannot install book archives.");
 
@@ -341,7 +361,16 @@ async function runInstall(db: SqlDb, offerId: string, deps: StoreDeps): Promise<
     const dropped = (await store.listInstallBatches(db, offerId)).filter((b) => !keep.has(b.batchId));
     const others = dropped.length > 0 ? await papersOwnedByOthers(db, offerId) : new Set<string>();
     const t = nowOf(deps);
+    let replacement: string | null = null;
     await db.withTransactionAsync(async (tx) => {
+      // Collection replacement runs INSIDE the finalising transaction: every pack is imported and counted at this point, and the student's references
+      // move from the obsolete ids to the new ones in the same commit that reveals the new papers and marks the offer installed. A failure (or a
+      // process kill) rolls all of it back: the old collection stays active and the install stays resumable; there is no state in which the old
+      // collection is gone but the new one is still hidden.
+      if (remapSpec && remapRows) {
+        try { const sum = await runLegacyCutoverInTransaction(tx, remapSpec, { kind: "rows", rows: remapRows }, t); replacement = `replaced ${sum.deleted.questions} obsolete question(s)`; }
+        catch (e) { throw new Fail("import_failed", `Collection replacement failed: ${e instanceof Error ? e.message : String(e)}`); }
+      }
       const gone = dropped.flatMap((b) => b.paperIds).filter((id) => !keepPapers.has(id) && !others.has(id));
       if (gone.length > 0) await store.hidePapers(tx, offerId, gone, t);
       if (dropped.length > 0) await store.deleteInstallBatches(tx, offerId, dropped.map((b) => b.batchId));
@@ -354,7 +383,7 @@ async function runInstall(db: SqlDb, offerId: string, deps: StoreDeps): Promise<
         assetsState: manifest.assets.length > 0 ? "complete" : "none", questionCount: manifest.libraryPack ? manifest.libraryPack.questionCount : manifest.counts.questions,
         bytes: manifest.counts.totalBytes, stage: null, errorCode: null, errorDetail: null, installedAt: prev?.installedAt ?? t
       }, t);
-      await store.addEvent(tx, { offerId, action, ok: true, fromVersion: prev?.version ?? null, toVersion: manifest.version }, t);
+      await store.addEvent(tx, { offerId, action, ok: true, fromVersion: prev?.version ?? null, toVersion: manifest.version, ...(replacement ? { detail: replacement } : {}) }, t);
     });
     // Housekeeping never turns a finished install into a failure.
     await dropStaged(db, deps, offerId).catch(() => undefined);
@@ -444,7 +473,10 @@ export async function checkAssets(db: SqlDb, deps: Pick<StoreDeps, "storage" | "
   for (const i of await store.listInstalls(db)) {
     if (i.state !== "installed" || i.assetsState === "none") continue;
     let missing = false;
-    for (const l of await store.listOfferAssets(db, i.offerId)) {
+    const links = await store.listOfferAssets(db, i.offerId);
+    // An adopted offer (pre-Store content) has no linked figures yet: it stays "incomplete" until the Store downloads them, it is never promoted.
+    if (links.length === 0) continue;
+    for (const l of links) {
       const a = sizes.get(l.sha256);
       if (!a || !(await deps.storage.has(a))) { missing = true; break; }
     }

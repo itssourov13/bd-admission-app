@@ -168,6 +168,15 @@ export async function runLegacyCutover(db: SqlDb, spec: LegacyCutoverSpec, sourc
   return summary!;
 }
 
+/**
+ * Same cutover, for a caller that already owns a transaction (the Store installer applies it in the transaction that also reveals the new
+ * collection and marks the offer installed, so the two can never be observed separately). Throws on any failed precondition or check; the
+ * caller's transaction must then roll back.
+ */
+export async function runLegacyCutoverInTransaction(tx: SqlDb, spec: LegacyCutoverSpec, source: RemapSource, now: number = Date.now()): Promise<LegacyCutoverSummary> {
+  return cutover(tx, spec, source, now);
+}
+
 /** Loads the mapping into legacy_question_remap. An existing row that disagrees with the incoming mapping is an error, never ignored. */
 async function loadMapping(tx: SqlDb, set: string, source: RemapSource): Promise<void> {
   if (source.kind === "seed") {

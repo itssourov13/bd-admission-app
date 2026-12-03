@@ -49,6 +49,8 @@ export interface CatalogueOffer {
   version?: number;
   /** Hash of the manifest file. Absent for coming_soon / unavailable offers. */
   manifest?: ManifestRef;
+  /** Content identity of the manifest (equal fingerprints = identical installed content). Lets the app tell an adopted pre-Store copy from an update. */
+  fingerprint?: string;
   questionCount: number;
   packCount: number;
   totalBytes: number;
@@ -112,6 +114,17 @@ export interface LibraryPackPart {
   object: ObjectRef;
 }
 
+/** Question-id replacement pairs ([old, new][]) that the installer applies after the offer's packs are in (JU legacy collection cutover). */
+export interface LegacyRemapPart {
+  /** Remap set id; must match a LegacyCutoverSpec known to the app. */
+  id: string;
+  rows: number;
+  /** legacyRemapSignature() of the ordered pairs. */
+  signature: string;
+  /** JSON `{ "id": string, "rows": [old, new][] }`. */
+  object: ObjectRef;
+}
+
 export interface ManifestCounts {
   packs: number;
   questions: number;
@@ -134,6 +147,7 @@ export interface StoreManifest {
   packs: PackPart[];
   archive?: BookArchivePart;
   libraryPack?: LibraryPackPart;
+  legacyRemap?: LegacyRemapPart;
   assets: AssetPart[];
   counts: ManifestCounts;
 }

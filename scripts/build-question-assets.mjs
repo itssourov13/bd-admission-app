@@ -8,17 +8,24 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkRefs, renderIndex, renderOverlayModule, scanAssets } from "./lib/asset-index.mjs";
+import { bundledKeys, checkRefs, renderIndex, renderOverlayModule, scanAssets } from "./lib/asset-index.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
 const outFile = resolve(root, "src/content/questionAssets.ts");
 const overlayFile = resolve(root, "src/content/questionAssetOverlays.ts");
-const check = process.argv.includes("--check");
+const argv = process.argv.slice(2);
+const check = argv.includes("--check");
+// Same bundle policy as scripts/build-content.mjs: "none" (default, shipped) registers only overlay-owned visuals; "all" registers every file.
+const flag = argv.find((a) => a.startsWith("--bundle="));
+const at = argv.indexOf("--bundle");
+const bundle = flag ? flag.slice("--bundle=".length) : at >= 0 ? argv[at + 1] : (process.env.CONTENT_BUNDLE || "none");
+if (bundle !== "none" && bundle !== "all") { console.error("--bundle must be none or all"); process.exit(1); }
 
 const { keys, problems } = scanAssets(root);
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
-const body = renderIndex(keys);
+const registered = bundledKeys(root, keys, bundle);
+const body = renderIndex(registered, bundle);
 // A cross-overlay collision makes the merged module ambiguous: report it as a normal validation error instead of a stack trace.
 let overlayBody = "";
 let overlayRenderError = null;

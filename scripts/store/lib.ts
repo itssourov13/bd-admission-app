@@ -1,5 +1,6 @@
 // Publisher library for the Store: builds and verifies the static, signed, content-addressed tree. Node-only (fs, crypto).
 // Used by scripts/store/{build,verify,serve,keygen}.ts and by tests. See docs/store/PUBLISHING.md.
+import { legacyRemapSignature } from "../../src/content/seedFormat.ts";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -24,7 +25,7 @@ export interface OfferConfig {
   subtitle?: { en: string; bn: string };
   description?: { en: string; bn: string };
   institutionIds: string[];
-  source?: { filePrefix?: string; excludePrefixes?: string[]; libraryPack?: string };
+  source?: { filePrefix?: string; excludePrefixes?: string[]; libraryPack?: string; /** Repo-relative path of a legacy question-id remap set ({ id, rows }) applied after the packs are installed. */ legacyRemap?: string };
   minAppVersion?: string;
 }
 export interface StoreConfig {
@@ -79,7 +80,7 @@ export interface BuildOptions {
 }
 
 export interface BuiltOffer { offerId: string; version: number; changed: boolean; questions: number; packs: number; assets: number; totalBytes: number }
-export interface BuildResult { ok: boolean; problems: string[]; catalogueVersion: number; offers: BuiltOffer[]; signed: boolean; legacy: { offerId: string; batches: { batchId: string; signature: string }[]; bookId?: string }[] }
+export interface BuildResult { ok: boolean; problems: string[]; catalogueVersion: number; offers: BuiltOffer[]; signed: boolean; legacy: { offerId: string; fingerprint: string; batches: { batchId: string; signature: string }[]; bookId?: string; bookVersion?: number; bookQuestions?: number }[] }
 
 function readPrev(outDir: string): { catalogue: StoreCatalogue | null } {
   const file = join(outDir, CATALOGUE_PATH);
@@ -116,6 +117,7 @@ export function buildStore(opts: BuildOptions): BuildResult {
     const packs: PackPart[] = [];
     const keys: string[] = [];
     let archive: StoreManifest["libraryPack"];
+    let legacyRemap: StoreManifest["legacyRemap"];
     if (cfg.offerKind === "university_collection") {
       for (const f of files.filter((x) => claimed.get(x) === cfg.offerId)) {
         const bytes = readFileSync(join(packDir, f));
@@ -128,6 +130,18 @@ export function buildStore(opts: BuildOptions): BuildResult {
         keys.push(...refsOf(json.questions));
       }
       packs.sort((a, b) => a.batchId.localeCompare(b.batchId));
+      if (cfg.source?.legacyRemap) {
+        const rel = cfg.source.legacyRemap;
+        const bytes = readFileSync(resolve(opts.root, rel));
+        const doc = JSON.parse(bytes.toString("utf8")) as { id?: unknown; rows?: unknown };
+        const rows = doc.rows as [string, string][];
+        if (typeof doc.id !== "string" || !Array.isArray(rows) || rows.length === 0 || rows.some((r) => !Array.isArray(r) || r.length !== 2 || typeof r[0] !== "string" || typeof r[1] !== "string")) problems.push(`${rel}: expected { id, rows: [[old, new], ...] }`);
+        else {
+          const object: ObjectRef = { sha256: sha256(bytes), bytes: bytes.length, ext: "json" };
+          writeObject(opts.outDir, object, bytes);
+          legacyRemap = { id: doc.id, rows: rows.length, signature: legacyRemapSignature(rows), object };
+        }
+      }
     } else {
       const rel = cfg.source?.libraryPack;
       if (!rel) { problems.push(`${cfg.offerId}: a publisher book needs source.libraryPack`); continue; }
@@ -145,10 +159,10 @@ export function buildStore(opts: BuildOptions): BuildResult {
     const prevOffer = prev?.offers.find((o) => o.offerId === cfg.offerId);
     const draft = {
       format: STORE_FORMAT, type: "store-manifest" as const, offerId: cfg.offerId, offerKind: cfg.offerKind, version: 1, fingerprint: "", generatedAt: opts.now,
-      ...(cfg.minAppVersion ? { minAppVersion: cfg.minAppVersion } : {}), packs, ...(archive ? { libraryPack: archive } : {}), assets,
+      ...(cfg.minAppVersion ? { minAppVersion: cfg.minAppVersion } : {}), packs, ...(archive ? { libraryPack: archive } : {}), ...(legacyRemap ? { legacyRemap } : {}), assets,
       counts: {
         packs: packs.length, questions: archive ? archive.questionCount : packs.reduce((a, p) => a + p.questionCount, 0), papers: new Set(packs.flatMap((p) => p.paperIds)).size,
-        assets: assets.length, assetBytes, totalBytes: assetBytes + packs.reduce((a, p) => a + p.object.bytes, 0) + (archive?.object.bytes ?? 0)
+        assets: assets.length, assetBytes, totalBytes: assetBytes + packs.reduce((a, p) => a + p.object.bytes, 0) + (archive?.object.bytes ?? 0) + (legacyRemap?.object.bytes ?? 0)
       }
     } as StoreManifest;
     draft.fingerprint = computeFingerprint(draft);
@@ -163,7 +177,7 @@ export function buildStore(opts: BuildOptions): BuildResult {
     }
     draft.version = reused ? reused.version : (prevOffer?.version ?? 0) + 1;
     built.push({ cfg, manifest: reused ?? draft });
-    legacy.push({ offerId: cfg.offerId, batches: packs.map((p) => ({ batchId: p.batchId, signature: p.signature })), ...(archive ? { bookId: archive.bookId } : {}) });
+    legacy.push({ offerId: cfg.offerId, fingerprint: draft.fingerprint, batches: packs.map((p) => ({ batchId: p.batchId, signature: p.signature })), ...(archive ? { bookId: archive.bookId, bookVersion: archive.contentVersion, bookQuestions: archive.questionCount } : {}) });
   }
   if (problems.length > 0) return { ok: false, problems, catalogueVersion: prev?.catalogueVersion ?? 0, offers: [], signed: false, legacy };
 
@@ -181,7 +195,7 @@ export function buildStore(opts: BuildOptions): BuildResult {
     const changed = !(existsSync(target) && sha256(readFileSync(target)) === sha256(bytes));
     if (changed) { mkdirSync(dirname(target), { recursive: true }); writeFileSync(target, bytes); }
     offers.push({
-      ...base, status: "available", version: manifest.version, manifest: { sha256: sha256(bytes), bytes: bytes.length }, questionCount: manifest.counts.questions,
+      ...base, status: "available", version: manifest.version, manifest: { sha256: sha256(bytes), bytes: bytes.length }, fingerprint: manifest.fingerprint, questionCount: manifest.counts.questions,
       packCount: manifest.counts.packs, totalBytes: manifest.counts.totalBytes, assetCount: manifest.counts.assets
     });
     summary.push({ offerId: manifest.offerId, version: manifest.version, changed, questions: manifest.counts.questions, packs: manifest.counts.packs, assets: manifest.counts.assets, totalBytes: manifest.counts.totalBytes });
@@ -237,6 +251,7 @@ export function verifyStore(opts: VerifyOptions): VerifyResult {
     const mv = validateManifest(JSON.parse(mb.toString("utf8")), { offerId: offer.offerId, version: offer.version });
     if (!mv.ok || !mv.value) { errors.push(`${offer.offerId}: manifest invalid: ${mv.errors.slice(0, 3).join("; ")}`); continue; }
     const m = mv.value;
+    if (offer.fingerprint !== undefined && offer.fingerprint !== m.fingerprint) errors.push(`${offer.offerId}: catalogue fingerprint differs from the manifest`);
     if (offer.questionCount !== m.counts.questions || offer.packCount !== m.counts.packs || offer.totalBytes !== m.counts.totalBytes || offer.assetCount !== m.counts.assets) errors.push(`${offer.offerId}: catalogue counts differ from the manifest`);
     const have = new Set(m.assets.map((a) => a.key));
     const need = new Set<string>();
@@ -264,6 +279,13 @@ export function verifyStore(opts: VerifyOptions): VerifyResult {
       }
     }
     if (m.archive) readObject(m.archive.object, `${offer.offerId}/archive`);
+    if (m.legacyRemap) {
+      const b = readObject(m.legacyRemap.object, `${offer.offerId}/legacy-remap`);
+      if (b) {
+        const doc = JSON.parse(b.toString("utf8")) as { id?: string; rows?: [string, string][] };
+        if (doc.id !== m.legacyRemap.id || !Array.isArray(doc.rows) || doc.rows.length !== m.legacyRemap.rows || legacyRemapSignature(doc.rows) !== m.legacyRemap.signature) errors.push(`${offer.offerId}: legacy remap differs from the manifest`);
+      }
+    }
     for (const a of m.assets) readObject(a.object, `${offer.offerId}/${a.key}`);
     for (const k of need) if (!have.has(k)) errors.push(`${offer.offerId}: question references ${k} but the manifest has no such asset`);
     for (const k of have) if (!need.has(k) && !m.archive) warnings.push(`${offer.offerId}: asset ${k} is not referenced by any question`);

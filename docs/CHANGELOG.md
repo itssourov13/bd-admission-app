@@ -1020,3 +1020,14 @@
 - Added a source-backed audit of the requested Store and hybrid online/offline content platform.
 - Recorded the existing bundled-seed conflict, university-vs-book package model gap, package asset/Metro limitation, ZIP 200-entry cap, installed-device migration risks, Neon backend constraints, navigation effects and acceptance checks.
 - No application code, data, schema, package format, dependency, backend, credential, build, deployment or device state changed. Implementation architecture remains open for the Claude agent.
+
+## 2026-12-03 — Online/Offline Store S4: existing-user adoption and empty bundle policy
+
+- Added generated legacy offer mapping and metadata-only adoption for content already installed by previous app builds. Adoption preserves questions and learner records, respects existing Store removal rows, records exact content fingerprints only on a full match, and leaves unavailable legacy figures as `assets_incomplete`.
+- Wired startup maintenance after seed sync and before catalogue sync. Interrupted-install recovery and adoption are isolated; per-offer/step failures are observable and retry on a later launch without blocking usable existing content.
+- Production content builds now default to `--bundle none`: 183 source packs are validated but no university collection or publisher-book questions are placed in the fresh-install seed. The test/development `--bundle all` path remains explicit and historical compatibility tests build it in a temporary directory.
+- The static Metro registry retains the 668 ASPECT overlay-owned visuals while excluding Store-delivered figures. The 499 excluded original source crops remain excluded.
+- JU's Store manifest references a content-addressed legacy remap object covered by the signed catalogue/manifest hash chain. The installer validates the app-supported ID, row count and signature, fetches it only when the old collection exists, and applies it in the same finalisation transaction that reveals replacement papers and marks the offer installed.
+- S4 tests: adoption 26/26; installer 35/35; Library/RU compatibility 8/8; JU/ASPECT/build-content compatibility 25/25 (94 focused tests total). Typecheck passed; scoped ESLint passed with 0 errors/0 warnings; content check, question-assets check and diff check passed.
+- S4 did not run the full repository test suite, Expo export/build, physical-device QA, object-storage deployment, or production signing-key provisioning. These remain explicitly unverified; full suite and app build checks are scheduled for S7 after S5/S6.
+- Architecture decisions: ADR-062 atomic JU Store cutover, ADR-063 adoption semantics, ADR-064 overlay-aware empty bundle. ADR-062 supersedes the initial S2 rejection of manifest-carried JU remap metadata in ADR-060.

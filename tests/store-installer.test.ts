@@ -4,11 +4,14 @@ import { freshDb } from "./helpers.ts";
 import { makeCatalogue, makeManifest, makeOffer } from "./storeFixtures.ts";
 import { generateKeyPair, signPayload } from "../src/services/store/signature.ts";
 import { sha256Bytes } from "../src/services/sha256.ts";
-import { packSignature } from "../src/services/importer.ts";
+import { importQuestionPack, packSignature } from "../src/services/importer.ts";
+import { legacyRemapSignature } from "../src/content/seedFormat.ts";
+import type { LegacyCutoverSpec } from "../src/services/legacyCutover.ts";
 import { manifestPath, objectPath, CATALOGUE_PATH } from "../src/services/store/paths.ts";
 import { checkAssets, hasUpdate, installOffer, isBusy, offerStatusView, recoverInterrupted, removeOffer, storageUsage, syncCatalogue, type ObjectStorage, type StoreDeps } from "../src/services/store/installer.ts";
 import * as store from "../src/repositories/store.ts";
 import type { ObjectRef, StoreManifest } from "../src/services/store/types.ts";
+import { adoptLegacyBundle } from "../src/services/store/adoption.ts";
 
 // ---- in-memory publisher / network / disk (SYNTHETIC data only) ------------------------------------------------------------
 const enc = (v: unknown) => new TextEncoder().encode(typeof v === "string" ? v : JSON.stringify(v));
@@ -41,7 +44,7 @@ class Publisher {
   catalogueVersion = 0;
   offers: ReturnType<typeof makeOffer>[] = [];
   put(path: string, bytes: Uint8Array) { this.files.set(path, bytes); }
-  offer(opts: { id: string; version: number; packs?: PackSpec[]; assets?: { key: string; seed: string }[]; kind?: StoreManifest["offerKind"]; library?: any; minAppVersion?: string }) {
+  offer(opts: { id: string; version: number; packs?: PackSpec[]; assets?: { key: string; seed: string }[]; kind?: StoreManifest["offerKind"]; library?: any; minAppVersion?: string; remap?: { id: string; rows: [string, string][] } }) {
     const packs = (opts.packs ?? []).map((p) => {
       const json = p.json ?? mkPack(p.batch, p.paper, p.n, p.tag ?? "v1");
       const bytes = enc(json); const object = ref(bytes); this.put(objectPath(object), bytes);
@@ -52,6 +55,10 @@ class Publisher {
     if (opts.library) {
       const bytes = enc(opts.library); const object = ref(bytes); this.put(objectPath(object), bytes);
       over.libraryPack = { bookId: opts.library.book.id, contentVersion: opts.library.book.contentVersion, questionCount: opts.library.questions.length, object };
+    }
+    if (opts.remap) {
+      const bytes = enc({ id: opts.remap.id, rows: opts.remap.rows }); const object = ref(bytes); this.put(objectPath(object), bytes);
+      over.legacyRemap = { id: opts.remap.id, rows: opts.remap.rows.length, signature: legacyRemapSignature(opts.remap.rows), object };
     }
     const manifest = makeManifest(over);
     const mbytes = enc(manifest); this.put(manifestPath(opts.id, opts.version), mbytes);
@@ -565,4 +572,159 @@ test("storage usage reflects installed offers and figure files", async () => {
   const u = await storageUsage(db);
   assert.deepEqual([u.offers.length, u.assetFiles, u.offers[0].questionCount], [1, 1, 5]);
   assert.ok(u.assetBytes > 0);
+});
+
+// ---- legacy collection replacement driven by the Store ----------------------------------------------------------------------
+const CUT: LegacyCutoverSpec = { id: "t-remap", retiredInstitutionId: "old-bank", legacyBatchIds: [], legacyBatchLike: ["batch-old-bank-%"], filter: { institutionFrom: "old-bank", institutionTo: "inst-syn", paperIdPrefix: "old-bank-" } };
+function oldBank() {
+  const p = mkPack("batch-old-bank-1", "old-bank-p1", 3);
+  p.institutions = [{ id: "old-bank", code: "OLDB", name: "UNVERIFIED Old Bank" }];
+  p.papers[0].institutionId = "old-bank";
+  p.questions.forEach((q, i) => { q.id = `ob-${i + 1}`; });
+  return p;
+}
+const REMAP: [string, string][] = [["ob-1", "q-b-new-1"], ["ob-2", "q-b-new-2"], ["ob-3", "q-b-new-3"]];
+
+test("Store install applies the legacy collection replacement: student references move to the new ids, obsolete collection is removed", async () => {
+  const pub = new Publisher();
+  const { manifest } = pub.offer({ id: "uni", version: 1, packs: [{ batch: "b-new", paper: "p-new", n: 3 }], remap: { id: "t-remap", rows: REMAP } }); pub.publish();
+  const { db, deps } = await ready(pub, { legacyCutovers: [CUT] });
+  assert.equal((await importQuestionPack(db, oldBank())).ok, true);
+  await db.runAsync("INSERT INTO bookmarks (question_id, created_at) VALUES (?, ?)", ["ob-1", 1]);
+  const r = await installOffer(db, "uni", deps);
+  assert.equal(r.ok, true, r.message);
+  assert.ok(pub.fetched.includes(objectPath(manifest.legacyRemap!.object)));
+  assert.deepEqual((await db.getAllAsync<{ question_id: string }>("SELECT question_id FROM bookmarks")).map((x) => x.question_id), ["q-b-new-1"]);
+  assert.equal(await db.getFirstAsync("SELECT id FROM institutions WHERE id = 'old-bank'"), null);
+  assert.equal(await visible(db, "p-new"), true);
+});
+
+test("without an obsolete collection on the device the remap object is never downloaded", async () => {
+  const pub = new Publisher();
+  const { manifest } = pub.offer({ id: "uni", version: 1, packs: [{ batch: "b-new", paper: "p-new", n: 3 }], remap: { id: "t-remap", rows: REMAP } }); pub.publish();
+  const { db, deps } = await ready(pub, { legacyCutovers: [CUT] });
+  assert.equal((await installOffer(db, "uni", deps)).ok, true);
+  assert.ok(!pub.fetched.includes(objectPath(manifest.legacyRemap!.object)));
+});
+
+test("a remap set this app does not know is refused before anything is downloaded", async () => {
+  const pub = new Publisher();
+  pub.offer({ id: "uni", version: 1, packs: [{ batch: "b-new", paper: "p-new", n: 3 }], remap: { id: "other-set", rows: REMAP } }); pub.publish();
+  const { db, deps } = await ready(pub, { legacyCutovers: [CUT] });
+  pub.fetched.length = 0;
+  const r = await installOffer(db, "uni", deps);
+  assert.deepEqual([r.ok, r.code], [false, "unsupported"]);
+  assert.equal(objFetches(pub), 0);
+});
+
+// ---- S4: adopted content meets the Store; collection replacement is atomic ---------------------------------------------------
+
+test("adopted content with missing figures: the Store download fetches only the figures, never the packs, and keeps learner data", async () => {
+  const pub = new Publisher();
+  const json = mkPack("b-fig", "p-fig", 3);
+  json.questions[0]!.assetPaths = ["assets/demo/fig-1.webp"];
+  const { manifest } = pub.offer({ id: "uni", version: 4, packs: [{ batch: "b-fig", paper: "p-fig", n: 3, json }], assets: [{ key: "assets/demo/fig-1.webp", seed: "fig-1" }] }); pub.publish();
+  const { db, deps } = await ready(pub);
+  assert.equal((await importQuestionPack(db, json)).ok, true);
+  await db.runAsync("INSERT INTO bookmarks (question_id, created_at) VALUES ('q-b-fig-1', 9)");
+  const adopted = await adoptLegacyBundle(db, [{ offerId: "uni", fingerprint: manifest.fingerprint, batches: [{ batchId: "b-fig", signature: packSignature(json) }] }], { figuresBundled: false });
+  assert.deepEqual(adopted.adopted, ["uni"]);
+  const before = (await store.getInstall(db, "uni"))!;
+  assert.deepEqual([before.assetsState, before.version, offerStatusView(pub.offers[0]!, before)], ["incomplete", null, "assets_incomplete"]);
+  pub.fetched.length = 0;
+  const r = await installOffer(db, "uni", deps);
+  assert.equal(r.ok, true, r.message);
+  assert.equal(objFetches(pub), 1, "only the figure object is downloaded");
+  const after = (await store.getInstall(db, "uni"))!;
+  assert.deepEqual([after.state, after.assetsState, after.version, after.fingerprint], ["installed", "complete", 4, manifest.fingerprint]);
+  assert.equal(await qCount(db, "b-fig"), 3);
+  assert.deepEqual((await db.getAllAsync<{ question_id: string }>("SELECT question_id FROM bookmarks")).map((b) => b.question_id), ["q-b-fig-1"]);
+  assert.equal(await visible(db, "p-fig"), true);
+  assert.equal(offerStatusView(pub.offers[0]!, after), "installed");
+});
+
+test("adopted partial content: only the missing pack is downloaded and the existing pack is not re-imported", async () => {
+  const pub = new Publisher();
+  const { manifest } = pub.offer({ id: "uni", version: 2, packs: two() }); pub.publish();
+  const { db, deps } = await ready(pub);
+  assert.equal((await importQuestionPack(db, mkPack("b-one", "p-one", 3))).ok, true);
+  await adoptLegacyBundle(db, [{ offerId: "uni", fingerprint: manifest.fingerprint, batches: manifest.packs.map((p) => ({ batchId: p.batchId, signature: p.signature })) }], {});
+  assert.equal((await store.getInstall(db, "uni"))!.fingerprint, null);
+  pub.fetched.length = 0;
+  assert.equal((await installOffer(db, "uni", deps)).ok, true);
+  assert.ok(pub.fetched.some((p) => p.includes(manifest.packs[1]!.object.sha256)));
+  assert.ok(!pub.fetched.some((p) => p.includes(manifest.packs[0]!.object.sha256)), "the pack already on the device is not downloaded again");
+  assert.equal(await qCount(db, "b-two"), 2);
+  assert.equal((await store.getInstall(db, "uni"))!.fingerprint, manifest.fingerprint);
+});
+
+test("JU-style replacement with an incomplete new collection fails and leaves the old collection and every student reference untouched", async () => {
+  const pub = new Publisher();
+  // The mapping targets q-b-new-9, which the published pack does not contain: the replacement content is incomplete.
+  pub.offer({ id: "uni", version: 1, packs: [{ batch: "b-new", paper: "p-new", n: 3 }], remap: { id: "t-remap", rows: [["ob-1", "q-b-new-1"], ["ob-2", "q-b-new-2"], ["ob-3", "q-b-new-9"]] } }); pub.publish();
+  const { db, deps } = await ready(pub, { legacyCutovers: [CUT] });
+  assert.equal((await importQuestionPack(db, oldBank())).ok, true);
+  await db.runAsync("INSERT INTO bookmarks (question_id, created_at) VALUES ('ob-1', 1)");
+  const r = await installOffer(db, "uni", deps);
+  assert.deepEqual([r.ok, r.code], [false, "import_failed"]);
+  assert.deepEqual((await db.getAllAsync<{ question_id: string }>("SELECT question_id FROM bookmarks")).map((b) => b.question_id), ["ob-1"]);
+  assert.notEqual(await db.getFirstAsync("SELECT id FROM institutions WHERE id = 'old-bank'"), null);
+  assert.equal(await qCount(db, "batch-old-bank-1"), 3);
+  assert.equal(await db.getFirstAsync("SELECT 1 AS x FROM question_batches WHERE id = 'batch-old-bank-1' AND retired_at IS NOT NULL"), null, "the old collection is not retired");
+  assert.equal((await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM legacy_question_remap"))!.n, 0, "no mapping rows survive the rollback");
+  assert.equal(await visible(db, "p-new"), false, "the new collection is not revealed");
+  assert.equal((await store.getInstall(db, "uni"))!.state, "failed");
+});
+
+test("a process kill inside the finalising transaction rolls the whole replacement back; the retry completes it", async () => {
+  const pub = new Publisher();
+  pub.offer({ id: "uni", version: 1, packs: [{ batch: "b-new", paper: "p-new", n: 3 }], remap: { id: "t-remap", rows: REMAP } }); pub.publish();
+  const { db, deps } = await ready(pub, { legacyCutovers: [CUT] });
+  assert.equal((await importQuestionPack(db, oldBank())).ok, true);
+  await db.runAsync("INSERT INTO bookmarks (question_id, created_at) VALUES ('ob-1', 1)");
+  let killed = 0;
+  const killer = new Proxy(db as object, {
+    get(target, prop, recv) {
+      const v = Reflect.get(target, prop, recv);
+      if (prop === "withTransactionAsync") {
+        return async (fn: (tx: any) => Promise<unknown>) => (v as Function).call(target, async (tx: any) => {
+          const out = await fn(tx);
+          const n = (await tx.getFirstAsync("SELECT COUNT(*) AS n FROM legacy_question_remap"))?.n ?? 0;
+          if (n > 0) { killed++; throw new Error("process killed"); }
+          return out;
+        });
+      }
+      return typeof v === "function" ? (v as Function).bind(target) : v;
+    }
+  }) as typeof db;
+  const r = await installOffer(killer, "uni", deps);
+  assert.equal(r.ok, false);
+  assert.equal(killed, 1);
+  // State after the "crash": nothing of the replacement is visible, the old collection is whole.
+  assert.deepEqual((await db.getAllAsync<{ question_id: string }>("SELECT question_id FROM bookmarks")).map((b) => b.question_id), ["ob-1"]);
+  assert.notEqual(await db.getFirstAsync("SELECT id FROM institutions WHERE id = 'old-bank'"), null);
+  assert.equal(await visible(db, "p-new"), false);
+  assert.notEqual((await store.getInstall(db, "uni"))!.state, "installed");
+  assert.equal(await recoverInterrupted(db, 5).then((x) => Array.isArray(x)), true);
+  // App restarts and the student retries: only the finalising step remains, and it completes the replacement.
+  pub.fetched.length = 0;
+  const again = await installOffer(db, "uni", deps);
+  assert.equal(again.ok, true, again.message);
+  assert.ok(!pub.fetched.some((p) => p.includes("b-new")), "no pack is imported twice");
+  assert.deepEqual((await db.getAllAsync<{ question_id: string }>("SELECT question_id FROM bookmarks")).map((b) => b.question_id), ["q-b-new-1"]);
+  assert.equal(await db.getFirstAsync("SELECT id FROM institutions WHERE id = 'old-bank'"), null);
+  assert.equal(await visible(db, "p-new"), true);
+  assert.equal((await store.getInstall(db, "uni"))!.state, "installed");
+});
+
+test("after a completed Store replacement, later launches never re-adopt or disturb the installed offer", async () => {
+  const pub = new Publisher();
+  const { manifest } = pub.offer({ id: "uni", version: 1, packs: [{ batch: "b-new", paper: "p-new", n: 3 }], remap: { id: "t-remap", rows: REMAP } }); pub.publish();
+  const { db, deps } = await ready(pub, { legacyCutovers: [CUT] });
+  assert.equal((await importQuestionPack(db, oldBank())).ok, true);
+  assert.equal((await installOffer(db, "uni", deps)).ok, true);
+  const snap = JSON.stringify(await store.getInstall(db, "uni"));
+  const r = await adoptLegacyBundle(db, [{ offerId: "uni", fingerprint: manifest.fingerprint, batches: [{ batchId: "b-new", signature: manifest.packs[0]!.signature }] }], { cutoverByOffer: { uni: CUT } });
+  assert.deepEqual([r.adopted, r.skipped, r.failed], [[], [], []]);
+  assert.equal(JSON.stringify(await store.getInstall(db, "uni")), snap);
 });

@@ -17,7 +17,7 @@ export function makeManifest(over: Partial<StoreManifest> = {}): StoreManifest {
   const assetBytes = assets.reduce((a, x) => a + x.object.bytes, 0);
   const counts = over.counts ?? {
     packs: packs.length, questions: packs.reduce((a, p) => a + p.questionCount, 0), papers: new Set(packs.flatMap((p) => p.paperIds)).size,
-    assets: assets.length, assetBytes, totalBytes: assetBytes + packs.reduce((a, p) => a + p.object.bytes, 0) + (over.archive?.object.bytes ?? 0) + (over.libraryPack?.object.bytes ?? 0)
+    assets: assets.length, assetBytes, totalBytes: assetBytes + packs.reduce((a, p) => a + p.object.bytes, 0) + (over.archive?.object.bytes ?? 0) + (over.libraryPack?.object.bytes ?? 0) + (over.legacyRemap?.object.bytes ?? 0)
   };
   const m = { ...base, counts, fingerprint: "" } as StoreManifest;
   m.fingerprint = over.fingerprint ?? computeFingerprint(m);

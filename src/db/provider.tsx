@@ -16,6 +16,8 @@ import {
 import { BUNDLED_MANIFEST } from "../content/bundledManifest";
 import { openBundledSeed } from "../content/bundledSeed";
 import { BUNDLED_CATALOGUE } from "../content/bundledCatalogue";
+import { LEGACY_BUNDLE_MAP } from "../content/legacyBundleMap";
+import { runStoreMaintenance } from "../services/store/maintenance";
 import { syncCatalogue } from "../services/bookCatalogue";
 import { attachPackageDb } from "../services/packageJobsRuntime";
 
@@ -157,6 +159,7 @@ export function DbProvider({ children }: { children: ReactNode }) {
             waitForSetupScreen: () => setupScreenGate.promise,
             syncContent: (target, onProgress, now) =>
               syncFromSeed(target, { manifest: BUNDLED_MANIFEST, openSeed: openBundledSeed, now, onProgress, metrics: startupMetrics }),
+            storeMaintenance: (target, now) => runStoreMaintenance(target, { map: LEGACY_BUNDLE_MAP, figuresBundled: BUNDLED_MANIFEST.bundle === "all", now }),
             syncCatalogue: (target, now) => syncCatalogue(target, BUNDLED_CATALOGUE, "bundled", now)
           });
           attachPackageDb(db);

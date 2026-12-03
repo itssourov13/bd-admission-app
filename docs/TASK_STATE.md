@@ -5,25 +5,29 @@ Plan: `docs/STORE_IMPLEMENTATION_PLAN.md` · Decisions: ADR-053+ in `docs/DECISI
 
 | Phase | Status | Notes |
 |---|---|---|
-| S0 Investigation, audit verification, plan | COMPLETED | Plan written. Baseline verified: full suite 570 total / 569 pass / 0 fail / 1 skip (Node 22.23.1). |
-| S1 Contracts + schema v19 + repositories | COMPLETED | Commit b768064. tests/store-contracts.test.ts 9/9; importer/schema/telegram/repositories/ju-cutover 60/60; pnpm typecheck clean (Node 22.23.1). Code: src/services/store/*, src/repositories/store.ts, importer afterImport hook. |
-| S2 Publisher pipeline (`store:*` scripts) | COMPLETED | scripts/store/{lib,cli,keygen,build,verify,serve}.ts, data/store/collections.json, package.json `store:*`, docs/store/PUBLISHING.md, tests/store-publisher.test.ts 4/4. Real tree: 136 packs / 11,046 q + RU-V LibraryPack 1,828 q / 17 figures, 159 objects; signed, verified, rebuild byte-identical. |
-| S3 Installer lifecycle | COMPLETED | Installer lifecycle implemented and reviewed; tests/store-installer.test.ts 27/27 (see ADR-061). |
-| S4 Existing-user adoption + bundle policy | PENDING | |
-| S5 Device runtime + asset resolver | PENDING | |
-| S6 UI/UX (Store tab etc.) | PENDING | |
-| S7 Docs sync + full verification | PENDING | |
+| S0 Investigation, audit verification, plan | COMPLETED | Commit `dce9e45`. Audit verified and resumable implementation plan created; original baseline full suite: 570 total / 569 pass / 0 fail / 1 skip (Node 22.23.1). |
+| S1 Contracts + schema v19 + repositories | COMPLETED | Commit `b768064`. Store contracts 9/9; related importer/schema/Telegram/repository/JU checks 60/60; typecheck clean. Additive schema v19, validators, signatures and transactional importer hook. |
+| S2 Publisher pipeline (`store:*` scripts) | COMPLETED | Commit `d656b8a`. Publisher/keygen/build/verify/serve, collection configuration and runbook. Real publish scope: 136 non-retired packs / 11,046 questions + RU-V LibraryPack / 1,828 questions / 17 figures; 159 content objects; signed verification and deterministic rebuild recorded. |
+| S3 Installer lifecycle | COMPLETED | Commit `f2fdd7c`. Catalogue sync, verified staging, QuestionPack/LibraryPack/archive installation, update/remove/reinstall/recovery and asset bookkeeping. Original S3 closeout: 27 installer tests; later S4-expanded installer file: 35/35. See ADR-061. |
+| S4 Existing-user adoption + bundle policy | **COMPLETED — local closeout** | Empty production seed (`--bundle none`), generated legacy map/fingerprints, startup recovery/adoption hook, atomic JU Store remap, overlay-aware static asset registry and historical `--bundle all` test helper. Focused checks: 94/94; typecheck, scoped ESLint (0 errors/0 warnings), content check, asset check and diff check pass. No full suite or device export in S4. See ADR-062–064 and `docs/store/ADOPTION_AND_BUNDLE_POLICY.md`. |
+| S5 Device runtime + dynamic asset resolver | PENDING | Next: Expo/React Native network and private-file adapters, SHA-256, download progress/cancel/recovery, dynamic figure resolution and runtime integration. |
+| S6 Store UI/UX | PENDING | Store tab, offer browse/detail, install/manage states, Home/Library integration, hidden Varsity/Medical routes and bn/en parity. |
+| S7 Final integration, docs and verification | PENDING | Complete remaining docs, full suite once after S0–S6 are integrated, typecheck/lint/content/publisher/asset checks and Android Expo export/build checks. |
 
-**Environment gotcha:** default `node` here is v24.19 (cannot run `.ts` tests). Always `export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH` first.
+**Runtime/tooling:** Use Node 22.23.1 (`export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH`). The default Node 24.19.0 on the host is not the repository's test runtime.
 
-**Commands executed / results**
-- `node --test tests/*.test.ts scripts/tests/*.test.mjs` (Node 22.23.1) at baseline `788926b`: 570 tests, 569 pass, 0 fail, 1 skipped.
+**S4 verification evidence (Node 22.23.1):**
+- `node --test tests/store-adoption.test.ts` — 26/26.
+- `node --test tests/store-installer.test.ts` — 35/35.
+- `node --test tests/library-bundled-seed.test.ts tests/ru-retirement-migration.test.ts` — 8/8 using the explicit temporary `--bundle all` fixture.
+- `node --test tests/ju-collection-cutover.test.ts tests/aspect-visual-integration.test.ts scripts/tests/build-content.test.mjs` — 25/25.
+- `pnpm typecheck` — exit 0.
+- Scoped `pnpm exec eslint` over S4-touched TS/MJS files — exit 0, 0 errors, 0 warnings.
+- `node scripts/build-content.mjs --check` — up to date; 183 source packs validated, 0 bundled packs/questions, seed ≈0.50 MiB.
+- `node scripts/build-question-assets.mjs --check` — pass; 737 source assets, 730 refs / 729 unique, 6 held; 668 overlay asset records checksum-verified.
+- `git diff --check` — pass.
 
-- S2 (Node 22.23.1): `node --test tests/store-publisher.test.ts` 4/4 pass; `pnpm typecheck` exit 0; manual: `store:keygen`→`store:build`→`store:verify` VERIFIED (159 objects), second build byte-identical, tampered object and wrong key rejected.
-
-- S3 (Node 22.23.1): `node --test tests/store-installer.test.ts tests/store-contracts.test.ts tests/importer.test.ts tests/book-package.test.ts` 52/52 pass (installer 27/27); `npx tsc --noEmit` exit 0.
-
-**Unresolved / assumptions:** none yet. Unverified by design: physical-device behaviour (see plan §5).
+**Not performed in S4:** full repository test suite (intentionally deferred to S7), production Expo export/build, physical-device QA, real object-storage deployment, or production signing-key provisioning. No push.
 <!-- STORE:END -->
 
 ## Latest baseline — University question formatting remediation (2026-12-03)

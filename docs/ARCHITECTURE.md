@@ -1,3 +1,15 @@
+## Online/Offline Store — S0–S4 architecture (2026-12-03)
+
+The signed, content-addressed publisher and pure installer foundations (S0–S3) are joined to the empty production bundle/adoption policy in S4. Schema v19 stores catalogue/install state separately from learner content. New production builds validate all source packs but package no university QuestionPacks or publisher-book question data; `--bundle all` remains available for historical/dev/test builds. Existing local content is adopted through generated `legacyBundleMap` metadata without rewriting question or learner rows. Removed Store offers are not re-adopted.
+
+The static Metro registry keeps the 668 ASPECT overlay-owned visuals while excluding Store-owned university/book figures. Downloaded figures are designed to resolve dynamically from app-private content-addressed storage; the Expo device adapter and resolver integration are the next S5 phase, so the full dynamic runtime is not yet complete.
+
+For JU, the Store manifest references the approved content-addressed legacy remap object through the signed catalogue/manifest hash chain. The installer downloads it only when the old JU collection exists and applies the cutover in the same transaction that reveals replacement papers and records the offer as installed. This prevents a committed legacy deletion from being observed separately from replacement activation. The older seed-driven cutover remains for compatibility; both use the shared remap-set ledger. See ADR-056 and ADR-062–064, plus `docs/store/ADOPTION_AND_BUNDLE_POLICY.md`.
+
+S4 host verification: 94 focused tests pass; typecheck, scoped ESLint (0 errors/0 warnings), content check, asset check and diff check pass. Full-suite and Expo/device verification are reserved for S7. No cloud bucket or production signing-key deployment is claimed.
+
+---
+
 ## Learner-visible question formatting pipeline — remediation baseline (2026-12-03)
 
 - QuestionCard splits source-capture figure markers from text using splitFigureText for the stem, each option and the explanation. File markers are omitted from learner text; written descriptions without an app asset are rendered by FigureDescriptions as an accessible labelled fallback. This is a description, not a reconstructed figure.
