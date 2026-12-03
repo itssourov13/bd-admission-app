@@ -5,8 +5,8 @@ import { MathText, useSpokenMath } from "@/components/common/MathText";
 import { useT, useNum } from "@/i18n";
 import { useHaptics, useTheme } from "@/settings";
 import type { OptionView, QuestionView } from "../../types/domain";
-import { QuestionFigures } from "@/components/common/QuestionFigures";
-import { stripFigurePlaceholders } from "../../features/questions/figurePlaceholders";
+import { FigureDescriptions, QuestionFigures } from "@/components/common/QuestionFigures";
+import { splitFigureText } from "../../features/questions/figurePlaceholders";
 import { reviewSelection, selectionModeOf } from "../../services/answerSelection";
 import { answerSummaryLabel, deriveAnswerSummary, formatAnswerKeys } from "../../services/answerSummary";
 
@@ -43,8 +43,11 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
   const t = useT();
   const num = useNum();
   const spoken = useSpokenMath();
-  // `[IMAGE:..]` capture markers are provenance, not text: the figure is drawn from assetPaths below.
-  const stemText = stripFigurePlaceholders(question.text);
+  // `[IMAGE:..]` capture markers are provenance, not text: the figure is drawn from assetPaths below. A written
+  // `[image: ...]` description (no bundled file) is lifted out and shown as a labelled figure-description card instead.
+  const stem = splitFigureText(question.text);
+  const stemText = stem.text;
+  const explanationParts = splitFigureText(question.explanation ?? "");
   // The answer-key status and transcription/content status are separate; preserve a verified key's
   // existing behavior even when the question text or figure still needs review.
   const verified = question.answerStatus === "verified";
@@ -60,7 +63,9 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
   // One shared answer cue (ADR-053): derived from canonical option keys + answer status, shown before the explanation.
   const summary = deriveAnswerSummary(question, { reveal, provisionalScoring, showSourceKey });
   const summaryLabel = summary ? answerSummaryLabel(summary, "keys" in summary ? formatAnswerKeys(summary.keys) : "") : null;
-  const hasExplanation = Boolean(question.explanation?.trim()) || question.explanationAssetPaths.length > 0;
+  const hasExplanation = Boolean(explanationParts.text.trim()) || explanationParts.descriptions.length > 0 || question.explanationAssetPaths.length > 0;
+  const describedFigure = (desc: string, role: "question" | "option" | "explanation", label?: string) =>
+    `${role === "option" ? t("question.optionFigure", { option: label ?? "", n: num(1) }) : role === "explanation" ? t("question.explanationFigure", { n: num(1) }) : t("question.figure", { n: num(1) })}. ${t("question.figureDescribed")}: ${spoken(desc)}`;
   const summaryTone = summary?.kind === "verified"
     ? { bg: colors.brand100, border: colors.brand500, text: colors.brand700, icon: "checkmark-circle" as const }
     : summary?.kind === "source"
@@ -104,6 +109,7 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
       </View>
 
       <QuestionFigures paths={question.assetPaths} role="question" idPrefix={`${question.id}-q`} />
+      <FigureDescriptions items={stem.descriptions} role="question" hasAssets={question.assetPaths.length > 0} />
 
       {!verified ? (
         <View className="flex-row mt-2"><Chip label={provisionalScoring ? t("question.answerProvisional") : t("question.answerUnverified")} tone="gold" /></View>
@@ -115,6 +121,8 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
 
       <View className="mt-4 gap-2.5" accessibilityRole={multiple ? undefined : "radiogroup"}>
         {question.options.map((o) => {
+          const optionParts = splitFigureText(o.text);
+          const optionDescribed = optionParts.descriptions.length > 0 && o.assetPaths.length === 0;
           const isSelected = selected.includes(o.key);
           const isCorrect = showKey && o.isCorrect;
           const isWrong = showKey && isSelected && !o.isCorrect;
@@ -125,7 +133,7 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
             <Pressable
               key={o.key}
               accessibilityRole={multiple ? "checkbox" : "radio"}
-              accessibilityLabel={`${optionLabel(o)}. ${spoken(o.text)}${annotate ? ". " + (annotate.matched.includes(o.key) ? t("question.optionMatched") : annotate.missing.includes(o.key) ? t("question.optionMissed") : annotate.extra.includes(o.key) ? t("question.optionExtra") : "") : ""}`}
+              accessibilityLabel={`${optionLabel(o)}. ${spoken(optionParts.text)}${optionDescribed ? ". " + optionParts.descriptions.map((d) => describedFigure(d, "option", optionLabel(o))).join(". ") : ""}${annotate ? ". " + (annotate.matched.includes(o.key) ? t("question.optionMatched") : annotate.missing.includes(o.key) ? t("question.optionMissed") : annotate.extra.includes(o.key) ? t("question.optionExtra") : "") : ""}`}
               accessibilityState={multiple ? { checked: isSelected, disabled } : { selected: isSelected, disabled }}
               disabled={disabled || !onSelect}
               onPress={() => { haptics.select(); onSelect?.(o.key); }}
@@ -143,8 +151,9 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
               </View>
               {/* minWidth 0 + flexShrink: the option column must shrink to the row so a wide figure cannot size the card. */}
               <View className="flex-1" style={{ minWidth: 0, flexShrink: 1 }}>
-                {o.text.trim() !== "" ? <MathText size={16} lineHeight={24} className="text-ink-900">{o.text}</MathText> : null}
+                {optionParts.text.trim() !== "" ? <MathText size={16} lineHeight={24} className="text-ink-900">{optionParts.text}</MathText> : null}
                 <QuestionFigures paths={o.assetPaths} role="option" optionLabel={optionLabel(o)} idPrefix={`${question.id}-o-${o.key}`} />
+                <FigureDescriptions items={optionParts.descriptions} role="option" optionLabel={optionLabel(o)} hasAssets={o.assetPaths.length > 0} />
                 {annotate && multiple && (annotate.missing.includes(o.key) || annotate.extra.includes(o.key) || annotate.matched.includes(o.key)) ? (
                   <Txt className="text-ink-500 text-xs mt-1">{annotate.matched.includes(o.key) ? t("question.optionMatched") : annotate.missing.includes(o.key) ? t("question.optionMissed") : t("question.optionExtra")}</Txt>
                 ) : null}
@@ -180,8 +189,9 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
       {reveal && hasExplanation ? (
         <View className={`${summary ? "mt-3" : "mt-4"} rounded-2xl bg-sand-100 p-3.5`} style={{ minWidth: 0, maxWidth: "100%", overflow: "hidden" }}>
           <Txt weight="semibold" className="text-ink-900 text-sm">{t("question.explanation")}</Txt>
-          {question.explanation ? <MathText size={14} lineHeight={24} className="text-ink-700 mt-1">{question.explanation}</MathText> : null}
+          {explanationParts.text ? <MathText size={14} lineHeight={24} className="text-ink-700 mt-1">{explanationParts.text}</MathText> : null}
           <QuestionFigures paths={question.explanationAssetPaths} role="explanation" idPrefix={question.id + "-e"} />
+          <FigureDescriptions items={explanationParts.descriptions} role="explanation" hasAssets={question.explanationAssetPaths.length > 0} />
         </View>
       ) : null}
 

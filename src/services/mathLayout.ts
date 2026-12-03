@@ -32,7 +32,7 @@ const MAX_DEPTH = 8;
 const MAX_CELLS = 400;
 
 export function hasStructuredMath(input: string): boolean {
-  return /\\(?:d|t)?frac\s*\{|\\sqrt\s*[\[{]|\\begin\s*\{/.test(input) || findLinearMatrices(input).length > 0;
+  return /\\(?:c|d|t)?frac\s*\{|\\sqrt\s*[\[{]|\\begin\s*\{/.test(input) || findLinearMatrices(input).length > 0;
 }
 
 /** Index of the brace closing the one at `open`; -1 when unbalanced. */
@@ -176,7 +176,7 @@ export function parseSeq(s: string, depth = 0): MathNode[] {
   while (i < s.length) {
     if (s[i] === "\\") {
       const rest = s.slice(i);
-      const frac = /^\\(?:d|t)?frac\s*\{/.exec(rest);
+      const frac = /^\\(?:c|d|t)?frac\s*\{/.exec(rest);
       if (frac) {
         const aOpen = i + frac[0].length - 1;
         const aEnd = closeBrace(s, aOpen);
@@ -253,10 +253,65 @@ function parseWithLinear(input: string): MathNode[] {
   return out;
 }
 
+const SIMPLE_ATOM = /^[-−]?[A-Za-z0-9.πθ]+(?:\^(?:\{[^{}\s]*\}|[-−+]?[A-Za-z0-9]+))?$/;
+const wrapLinear = (x: string): string => (SIMPLE_ATOM.test(x.trim()) ? x.trim() : `(${x.trim()})`);
+
+/** One-line form of `\frac` / `\sqrt` for use *inside* a script group, where a stacked box cannot sit (`1/4`, `√(x+1)`). */
+function linearize(s: string): string {
+  let out = s;
+  for (let guard = 0; guard < 24; guard++) {
+    const fm = /\\(?:c|d|t)?frac\s*\{/.exec(out);
+    const sm = /\\sqrt\s*(?:\[([^\[\]]*)\])?\s*\{/.exec(out);
+    const m = fm && sm ? (fm.index <= sm.index ? fm : sm) : fm ?? sm;
+    if (!m) break;
+    const open = m.index + m[0].length - 1;
+    const end = closeBrace(out, open);
+    if (end < 0) break;
+    const first = linearize(out.slice(open + 1, end));
+    if (m === fm) {
+      if (out[end + 1] !== "{") break;
+      const end2 = closeBrace(out, end + 1);
+      if (end2 < 0) break;
+      out = out.slice(0, m.index) + `${wrapLinear(first)}/${wrapLinear(linearize(out.slice(end + 2, end2)))}` + out.slice(end2 + 1);
+    } else {
+      const root = sm![1] !== undefined ? `${sm![1]}√` : "√";
+      out = out.slice(0, m.index) + root + wrapLinear(first) + out.slice(end + 1);
+    }
+  }
+  return out;
+}
+
+/**
+ * Fractions and roots inside an exponent, subscript or limit bound (`e^{\frac{1}{4}}`, `\int_{\sqrt{e}}^{1}`,
+ * `\lim_{x \to \frac{\pi}{2}}`) cannot be drawn as stacked boxes in the middle of a script, and splitting the text there
+ * left literal `^{` and `}` around the box. They are written on one line instead; the rest of the expression is untouched.
+ */
+function linearizeScriptGroups(input: string): string {
+  if (!/[\^_]\s*\{/.test(input) || !/\\(?:c|d|t)?frac|\\sqrt/.test(input)) return input;
+  let out = "";
+  let i = 0;
+  while (i < input.length) {
+    const ch = input[i]!;
+    if (ch === "\\") { out += ch + (input[i + 1] ?? ""); i += 2; continue; }
+    if ((ch === "^" || ch === "_") && input[i + 1] === "{") {
+      const end = closeBrace(input, i + 1);
+      if (end > 0) {
+        const group = input.slice(i + 2, end);
+        out += ch + "{" + (/\\(?:c|d|t)?frac|\\sqrt/.test(group) && !group.includes("\\begin") ? linearize(group) : group) + "}";
+        i = end + 1;
+        continue;
+      }
+    }
+    out += ch;
+    i++;
+  }
+  return out;
+}
+
 /** Null when there is nothing structural to lay out (caller falls back to plain MathText). */
 export function parseMathLayout(input: string): MathNode[] | null {
   if (!hasStructuredMath(input)) return null;
-  const nodes = parseWithLinear(input);
+  const nodes = parseWithLinear(linearizeScriptGroups(input));
   return nodes.some((n) => n.kind !== "text") ? nodes : null;
 }
 

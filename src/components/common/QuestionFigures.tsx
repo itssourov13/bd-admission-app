@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Image, View, type ImageSourcePropType, type LayoutChangeEvent } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { Txt } from "@/components/ui";
+import { MathText, useSpokenMath } from "@/components/common/MathText";
+import { useTheme } from "@/settings";
 import { useNum, useT } from "@/i18n";
 import { resolveQuestionAssets } from "../../content/questionAssets";
 import { FIGURE_MAX_HEIGHT, fitFigure, figureAspectRatio } from "../../features/questions/figureLayout";
@@ -67,6 +70,47 @@ function FigureFrame({ source, label, role, width, height }: { source: ImageSour
           style={style}
         />
       </View>
+    </View>
+  );
+}
+
+/**
+ * Accessible fallback for a figure that exists only as a written description in the source (`[image: ...]`, no bundled
+ * file). The description is shown as a clearly labelled figure card, never as bracketed marker text that reads like an
+ * ordinary answer. Nothing is drawn from the description: it is the extractor's caption, not a reconstructed figure.
+ * Shown only when the part has no real figure; real assets win and make the caption redundant.
+ */
+export function FigureDescriptions({ items, role, optionLabel, hasAssets = false }: { items: readonly string[]; role: FigureRole; optionLabel?: string; hasAssets?: boolean }) {
+  const t = useT();
+  const num = useNum();
+  const spoken = useSpokenMath();
+  const { colors } = useTheme();
+  if (items.length === 0 || hasAssets) return null;
+  const compact = role === "option";
+  return (
+    <View className={compact ? "mt-1 gap-2" : "mt-3 gap-3"} style={{ alignSelf: "stretch", minWidth: 0, maxWidth: "100%" }}>
+      {items.map((description, index) => {
+        const n = num(index + 1);
+        const label = role === "option" ? t("question.optionFigure", { option: optionLabel ?? "", n })
+          : role === "explanation" ? t("question.explanationFigure", { n }) : t("question.figure", { n });
+        return (
+          <View
+            key={`${role}-${index}`}
+            accessible
+            accessibilityLabel={`${label}. ${t("question.figureDescribed")}: ${spoken(description)}. ${t("question.figureDescribedNote")}`}
+            testID="figure-description"
+            className="rounded-xl border border-sand-200 bg-sand-100 px-3 py-2.5"
+            style={{ minWidth: 0, maxWidth: "100%" }}
+          >
+            <View className="flex-row items-center gap-1.5">
+              <Ionicons name="image-outline" size={14} color={colors.ink500} />
+              <Txt weight="semibold" className="text-ink-500 text-xs">{t("question.figureDescribed")}</Txt>
+            </View>
+            <MathText size={compact ? 15 : 16} lineHeight={compact ? 22 : 24} className="text-ink-900 mt-1">{description}</MathText>
+            <Txt className="text-ink-500 text-xs mt-1">{t("question.figureDescribedNote")}</Txt>
+          </View>
+        );
+      })}
     </View>
   );
 }

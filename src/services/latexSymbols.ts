@@ -17,5 +17,7 @@ export const SYMBOLS: Record<string, string> = {
 /** Extra single-symbol words (chemistry / logic) used by plain-text display only. */
 export const EXTRA_SYMBOLS: Record<string, string> = {
   rightleftharpoons: "⇌", leftrightarrow: "↔", longrightarrow: "⟶", longleftrightarrow: "⟷", oplus: "⊕", propto: "∝", parallel: "∥",
-  prime: "′", degree: "°", angle: "∠", perp: "⊥", cup: "∪", cap: "∩", hbar: "ħ", ell: "ℓ", angstrom: "Å"
+  prime: "′", degree: "°", angle: "∠", perp: "⊥", cup: "∪", cap: "∩", hbar: "ħ", ell: "ℓ", angstrom: "Å",
+  emptyset: "∅", varnothing: "∅", mid: "|", vert: "|", lg: "lg", diagup: "/", bullet: "∙", AA: "Å", land: "∧", lor: "∨", neg: "¬",
+  setminus: "∖", subseteq: "⊆", supset: "⊃", supseteq: "⊇", notin: "∉", ni: "∋"
 };

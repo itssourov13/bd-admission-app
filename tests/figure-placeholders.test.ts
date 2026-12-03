@@ -20,3 +20,24 @@ test("ordinary text and malformed marker-like text remain unchanged", () => {
     assert.equal(stripFigurePlaceholders(source), source);
   }
 });
+
+test("splitFigureText removes capture markers and separates non-file figure descriptions", async () => {
+  const { splitFigureText } = await import("../src/features/questions/figurePlaceholders.ts");
+  const result = splitFigureText("স্টেম [IMAGE:abc.png] এবং [image: benzene ring] শেষে");
+  assert.equal(result.text, "স্টেম এবং শেষে");
+  assert.deepEqual(result.descriptions, ["benzene ring"]);
+});
+
+test("splitFigureText does not invent descriptions for image filenames", async () => {
+  const { splitFigureText } = await import("../src/features/questions/figurePlaceholders.ts");
+  for (const source of ["[image: diagram.svg]", "[IMAGE:figure.webp]", ""]) {
+    assert.deepEqual(splitFigureText(source), { text: "", descriptions: [] });
+  }
+});
+
+test("splitFigureText preserves ordinary and malformed marker-like text", async () => {
+  const { splitFigureText } = await import("../src/features/questions/figurePlaceholders.ts");
+  for (const source of ["সাধারণ প্রশ্ন", "[image:", "[IMAGE]"]) {
+    assert.deepEqual(splitFigureText(source), { text: source, descriptions: [] });
+  }
+});
