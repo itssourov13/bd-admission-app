@@ -1,7 +1,7 @@
 <!-- STORE:BEGIN -->
 ## Store (Online/Offline) — handoff / how to resume (updated 2026-12-03)
 
-**Current position:** S0–S5 COMPLETED in source and locally committed. S5 is host-verified; physical-device QA/live hosting are not verified. Next is **S6 — Store UI/navigation**. S7 is final integration, documentation sync and full verification.
+**Current position:** S0–S5 COMPLETED and locally committed; S6 (Store UI/navigation) is completed and locally committed on top of them (host verified; no device QA). Next is **S7 — final integration, documentation sync and full verification**.
 
 **Read in this order:** `AGENTS.md` → `docs/STORE_IMPLEMENTATION_PLAN.md` → Store block at top of `docs/TASK_STATE.md` → ADR-053–067 in `docs/DECISIONS.md` → `docs/store/ADOPTION_AND_BUNDLE_POLICY.md` → `docs/store/RUNTIME.md` → `docs/store/BACKEND.md` → `docs/store/PUBLISHING.md` → `docs/audits/STORE_ONLINE_OFFLINE_ARCHITECTURE_AUDIT_2026-12-03.md`.
 
@@ -21,7 +21,7 @@
 
 **S5 host verification (Node 22.23.1 / pnpm 11.10.0):** `tests/store-runtime.test.ts` 12/12; ASPECT/adoption/contracts/installer compatibility group 74/74; `pnpm typecheck` pass; `pnpm lint` pass. The complete repository suite, Expo Android export/native build, physical Android/iOS QA, production bucket/key setup and deployment were not run. Fetch buffers each object; progress advances after object completion rather than streaming bytes.
 
-**S6 target and acceptance:**
+**S6 target and acceptance (implemented — Store tab `app/(tabs)/store.tsx`, detail `app/store/[offerId].tsx`, components in `src/components/store/`, pure model in `src/features/store/`, hooks `useStoreOffers`/`useStoreJobs`/`useOfferActions`; Home has a Store shortcut and an empty-state "Open Store" action, Library has a Store link beside its existing "Manage packages" entry):**
 1. Bottom tabs Home · Store · Profile. Varsity/Medical remain valid hidden stack routes (`href: null`) so existing deep links and Home actions still work.
 2. Add Store browse and offer-detail routes, with a pure view-model covering available, installed, update, queued, active/progress, paused, failed, assets-incomplete, removed, unavailable and coming-soon states.
 3. Trigger `storeJobs.refreshCatalogue()` on Store open with a reasonable minimum-age throttle; cached catalogue and installed content must still render offline.

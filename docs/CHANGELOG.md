@@ -1,3 +1,12 @@
+## 2026-12-03 — Online/Offline Store S6 UI and navigation completed (host verification)
+
+- Tabs changed to Home · Store · Profile; Varsity/Medical are hidden routes (`href: null`) with Home shortcuts and deep links preserved.
+- Added Store browse (`app/(tabs)/store.tsx`) and offer detail (`app/store/[offerId].tsx`) with offer cards, progress, per-state actions, search/category filters, measured storage and safe cleanup, and unconfigured/offline/rejected/unsigned catalogue notices.
+- Store open triggers a throttled catalogue refresh; startup still never fetches. Jobs are module-level, so navigation does not stop them.
+- Added Store entry points in Home (shortcut + empty-state action) and Library; added 5 navigation/route-audit tests (`tests/store-navigation.test.ts`); fixed the StorageCard lint warning.
+
+**Verification (Node 22.23.1):** offer model 14/14, i18n 5/5, navigation 5/5, Home hero structure 5/5 (29/29 combined); typecheck, lint (0 warnings), diff check pass. **Not performed:** full suite, Android export, device QA.
+
 ## 2026-12-03 — Online/Offline Store S5 device runtime completed (host verification)
 
 S5 connects the S0–S4 Store contracts and installer to Expo SDK 57 device APIs without changing the app's offline-first startup path.

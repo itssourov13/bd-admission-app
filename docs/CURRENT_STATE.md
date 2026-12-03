@@ -1,4 +1,11 @@
-## 2026-12-03 — Online/Offline Store S5 device runtime completed; S6 UI next
+## 2026-12-03 — Online/Offline Store S6 UI/navigation completed (host verified)
+
+- Bottom tabs are now Home · Store · Profile. Varsity and Medical remain routable (`href: null`) so Home shortcuts, Store "Open" and deep links still work.
+- The Store tab lists the cached catalogue plus installed/adopted offers (works offline), refreshes the catalogue when focused through the tested `autoRefreshDecision` throttle, and shows an explicit unconfigured notice instead of failing. Install/update/resume/retry/reinstall/cancel/remove go through the shared module-level job controller, so a transfer continues when the student leaves and returns.
+- Storage card shows measured installed/unfinished/reclaimable bytes and a safe cleanup that never touches installed content or resumable downloads. Its focus/revision re-measure no longer triggers the `react-hooks/exhaustive-deps` warning.
+- Focused tests 29/29, typecheck, lint (0 warnings) and diff check pass. No full suite, Android export or device QA yet (S7).
+
+## 2026-12-03 — Online/Offline Store S5 device runtime completed; S6 UI next (previous entry)
 
 S0–S5 are implemented in source. S5 connects the signed catalogue/installer to Expo SDK 57 device storage and networking, keeps install jobs alive across navigation, and resolves Store-delivered figures from app-private storage after restart. The existing offline-first startup does not fetch the catalogue.
 

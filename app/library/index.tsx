@@ -49,6 +49,16 @@ export default function LibraryScreen() {
   const header = (
     <View className="mb-4 gap-3">
       <Txt className="text-ink-500 text-sm leading-6">{t("library.subtitle")}</Txt>
+      <Pressable accessibilityRole="button" accessibilityLabel={t("store.home.title")} onPress={() => router.push(href("/(tabs)/store"))} className="active:opacity-90">
+        <Card className="p-3 flex-row items-center gap-3">
+          <Ionicons name="storefront-outline" size={22} color={colors.gold700} />
+          <View className="flex-1">
+            <Txt weight="bold" className="text-ink-900 text-sm">{t("store.home.title")}</Txt>
+            <Txt className="text-ink-500 text-xs leading-5">{t("store.home.subtitle")}</Txt>
+          </View>
+          <Ionicons name="chevron-forward" size={19} color={colors.ink400} />
+        </Card>
+      </Pressable>
       {!filtering && shelf.length > 0 ? (
         <View className="gap-2.5">
           <Txt weight="bold" className="text-ink-900 text-base">{t("pkg.shelfTitle")}</Txt>

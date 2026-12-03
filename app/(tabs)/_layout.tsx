@@ -7,8 +7,7 @@ type IconName = keyof typeof Ionicons.glyphMap;
 
 const tabIcons: Record<string, IconName> = {
   index: "home-outline",
-  varsity: "school-outline",
-  medical: "medkit-outline",
+  store: "storefront-outline",
   profile: "person-outline"
 };
 
@@ -37,7 +36,7 @@ export default function TabsLayout() {
         },
         tabBarIcon: ({ color, size, focused }) => (
           <Ionicons
-            name={focused ? tabIcons[route.name].replace("-outline", "") as IconName : tabIcons[route.name]}
+            name={focused ? (tabIcons[route.name] ?? "ellipse-outline").replace("-outline", "") as IconName : tabIcons[route.name] ?? "ellipse-outline"}
             color={color}
             size={size}
           />
@@ -45,8 +44,10 @@ export default function TabsLayout() {
       })}
     >
       <Tabs.Screen name="index" options={{ title: t("tab.home") }} />
-      <Tabs.Screen name="varsity" options={{ title: t("tab.varsity") }} />
-      <Tabs.Screen name="medical" options={{ title: t("tab.medical") }} />
+      <Tabs.Screen name="store" options={{ title: t("tab.store") }} />
+      {/* Varsity and Medical stay routable (deep links, Home shortcuts, Store "Open") but are not tabs. */}
+      <Tabs.Screen name="varsity" options={{ title: t("tab.varsity"), href: null }} />
+      <Tabs.Screen name="medical" options={{ title: t("tab.medical"), href: null }} />
       <Tabs.Screen name="profile" options={{ title: t("tab.profile") }} />
     </Tabs>
   );

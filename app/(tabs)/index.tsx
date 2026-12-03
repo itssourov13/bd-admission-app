@@ -108,11 +108,12 @@ export default function HomeScreen() {
           </View>
 
           {empty ? (
-            <Card className="mb-3"><EmptyView title={t("home.emptyTitle")} body={t("home.emptySubtitle")} icon="library-outline" /></Card>
+            <Card className="mb-3"><EmptyView title={t("store.home.emptyTitle")} body={t("store.home.emptyBody")} icon="storefront-outline" actionLabel={t("store.home.openStore")} onAction={() => router.push(href("/(tabs)/store"))} /></Card>
           ) : (
             <Txt className="text-ink-500 text-xs mb-3">{t("home.stats", { eligible: totals.eligible, total: totals.questions })}</Txt>
           )}
 
+          {shortcut("storefront-outline", colors.gold700, "bg-gold-100", t("store.home.title"), t("store.home.subtitle"), "/(tabs)/store")}
           {shortcut("school-outline", colors.brand700, "bg-brand-100", t("home.varsityTitle"), t("home.varsitySubtitle"), "/(tabs)/varsity")}
           {shortcut("medkit-outline", colors.gold700, "bg-gold-100", t("home.medicalTitle"), t("home.medicalSubtitle"), "/(tabs)/medical")}
           {shortcut("library-outline", colors.brand700, "bg-brand-100", t("home.libraryTitle"), t("home.librarySubtitle"), "/library")}
