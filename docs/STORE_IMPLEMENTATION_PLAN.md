@@ -1,0 +1,98 @@
+# Store (Online/Offline) — Implementation Plan
+
+> Persistent, resumable plan. Source of truth for *what is planned and its status*. Always read together with `docs/TASK_STATE.md`
+> (what is done/ongoing), `docs/HANDOFF.md` (how to continue), `docs/DECISIONS.md` (ADR-053+), and verify against `git status` / `git log`.
+> Starting audit: `docs/audits/STORE_ONLINE_OFFLINE_ARCHITECTURE_AUDIT_2026-12-03.md` (treated as a starting point, verified below).
+
+Status legend: `COMPLETED` · `IN PROGRESS` · `PENDING` · `BLOCKED`
+
+## 0. Environment facts (verified 2026-12-03)
+
+- Repo `/home/kali/gpt-workspace/bd-admission-app`, branch `feat/ju-final-import-readiness-2026-11-29`, baseline HEAD `788926b`.
+- **Use Node 22.23.1** (`export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH`). The default `node` on this machine is v24.19 which does not strip `.ts` types, so `node --test tests/*.test.ts` fails with `ERR_UNKNOWN_FILE_EXTENSION` there. This is an environment issue, not a code regression.
+- Tests: `node --test tests/*.test.ts scripts/tests/*.test.mjs` (≈ a few minutes). Typecheck `pnpm typecheck`, lint `pnpm lint`. Do not run Chromium/large browser E2E (AGENTS.md).
+- Network is available from the owner's terminal (npm registry reachable). No Neon/cloud credentials exist in the repo; nothing is deployed by this work.
+
+## 1. Audit verification (what the repository confirmed)
+
+| Audit finding | Verified against code | Notes |
+|---|---|---|
+| STORE-001 bundled seed auto-installs content | **Confirmed** (`scripts/build-content.mjs`, `src/content/bundledManifest.ts`, `startup.ts`, `seedSync.ts`) | Seed has 183 packs. Existing installs already hold the rows; they must be *adopted*, never wiped. |
+| STORE-002 no university-pack catalogue/lifecycle | **Confirmed** | `book_packages/catalogue_entries` (v17) are book-only. |
+| STORE-003 Format 2 cannot carry university semantics | **Confirmed** | Keep `QuestionPack` + `importQuestionPack` as the university installer. |
+| STORE-004 no installable assets | **Confirmed** (`questionAssets.ts` static `require` registry, 737 files / 13 MiB, resolver cannot read device files) | Needs a dynamic, content-addressed asset layer + resolver fallback. |
+| STORE-005 ZIP 200-entry cap | **Confirmed in docs/code; designed around** | Assets are separate content-addressed objects, not ZIP entries. |
+| Schema latest = v18 | **Confirmed** (docs saying v17 are drifted; fixed in Phase 7) | New migration will be **v19**. |
+| No auth / learner sync / Neon content backend | **Confirmed** | Out of scope for this phase; see ADR-054. |
+| University active/hidden mechanism | **New finding**: `exam_papers.retired_at` / `question_batches.retired_at` (v11/v14) already hide papers from every browse/practice query while keeping rows for history. | Reused (with Store-owned bookkeeping) as the university "removed/hidden" mechanism instead of touching ~12 queries. |
+| `db.withTransactionAsync` cannot nest | **New finding** (`src/db/adapter.ts`) | Atomic visibility of a multi-pack install is done with a hide-then-reveal protocol, not one outer transaction. |
+
+## 2. Product model
+
+- **Offer** = what a student sees in the Store. Two kinds:
+  1. `university_collection` — one university's question collection (RU, CU, JU, DU, HSTU verified bank, HSTU unverified bank, future). Content = many `QuestionPack` JSON files + figures. Preserves institutions, papers, exam rules, source documents, appearances, provenance exactly (the existing importer).
+  2. `publisher_book` — a publisher book/question bank (ASPECT Master QB, RU-V ASPECT). Content = existing Book Package Format 2 ZIP (existing, tested installer) + figures.
+  Medical/Engineering offers can be listed as `coming_soon` (no content exists today).
+- **Install unit** = the whole offer (v1). Manifest format reserves `groups` for finer selection later.
+- **Install states** (per offer, local): `not_installed`, `installing`, `installed`, `update_available`, `assets_incomplete` ("figures not downloaded"), `failed` (resumable), `removed`, plus catalogue-only `coming_soon`/`unavailable`.
+- Learner data (bookmarks, sessions, answers, reports, progress) is never deleted by any Store operation; question rows referenced by learner data are retained (hidden) even after removal.
+
+## 3. Architecture
+
+```
+publisher machine                         CDN / any static HTTPS host                       phone
+data/question-packs ─┐                    <base>/v1/catalogue.json (+ .sig)               Store tab ──► catalogue sync
+data/library-packs   ├─ store:build ─►    <base>/v1/manifests/<offer>@<ver>.json  ─►        │          (cached in SQLite; works offline)
+data/question-packs/ │  (sign, hash)      <base>/v1/objects/<aa>/<sha256>[.ext]            installer ──► verify hash/sig ► stage ► import
+   assets/**  ───────┘                                                                        └──► app-private store/objects + SQLite
+                  store:verify / store:serve (local reference server)
+```
+
+### 3.1 Content-addressed delivery (no giant ZIP)
+- Every deliverable is an **object** named by its SHA-256: gzipped QuestionPack JSON, a Format-2 book ZIP, or an asset file (webp/png/jpg/svg). Objects are immutable, cacheable, resumable at object granularity and shared across versions (dedup, GC by reference).
+- **Manifest** (one per offer version) lists: offer identity/version, content fingerprint, `parts` (packs: batchId, signature, question count, object ref; or archive object for books), `assets` (path key → object ref, bytes, mediaType), optional `legacyRemap` object, counts for end-of-install verification.
+- **Catalogue** lists offers (display metadata bn/en, size, counts, category, status) and each offer's manifest ref (`manifestSha256`). The catalogue envelope is **Ed25519-signed** (`tweetnacl`, pure JS, RN-safe); the public key is build config. Manifest integrity follows from `manifestSha256` inside the signed catalogue; object integrity from hashes inside the manifest. Unsigned catalogues are accepted only when no public key is configured (dev) and are flagged.
+- Public content in v1 (`access: "public"`). Manifest/catalogue carry an `access` field and the client has an optional auth-header hook; entitlement/auth backends are a later phase (ADR-054).
+
+### 3.2 Local storage
+- Files: `<documentDirectory>/store/objects/<aa>/<sha256>.<ext>` (packs and assets), written via temp file + verified size + move.
+- SQLite (migration **v19**, additive, no FKs to content/learner tables): `store_offers` (cached catalogue), `store_installs`, `store_install_batches`, `store_hidden` (rows the Store hid, so it only ever reveals what it hid), `store_assets`, `store_install_assets`, `store_events`, `store_meta`.
+- Asset rendering: new dynamic resolver map (asset path key → file URI) loaded from SQLite, consulted by `resolveQuestionAssets()` after the static registry. Missing required assets stay visibly flagged (existing placeholder) and the offer shows `assets_incomplete`.
+
+### 3.3 Installer (pure, dependency-injected; mirrors `packageManager.ts`)
+`installOffer`: fetch manifest → verify (hash, schema, compat) → disk-space check → stage **all** objects with hash verification (skip already-staged: resume) → parse+validate every pack **before** touching the DB → `store_installs.state='installing'` → import packs one transaction each with a new in-transaction hook that *hides* newly created papers (fresh install only) → materialize assets → finalize in one transaction (verify counts vs manifest, reveal hidden papers, state=`installed`, version/fingerprint, asset refs, event). Failure/interrupt: install never reports installed, hidden content stays hidden, state `failed` is resumable; startup recovery turns stale `installing` rows into `failed` and re-hides. **Update** = diff by pack signature/asset hash (old version stays usable until finalize). **Remove** = hide papers/batches no other offer uses, drop Store asset refs, GC unreferenced files, purge unreferenced question rows, keep learner-referenced rows. **Reinstall/restore** = reinstall through the same path (idempotent importer).
+Publisher books reuse `installArchive`/`removeBook` (Format 2) and add figure objects through the same asset layer.
+
+### 3.4 Existing-user adoption & bundle policy
+- New APKs ship **no** question packs and no bundled figures (`build-content --bundle none` default; `--bundle all` kept for dev/tests/benchmarks). Fresh install = empty library until the student installs from the Store.
+- A small generated map (`src/content/legacyBundleMap.ts`: offer → batch ids + signatures) lets a one-time startup **adoption** step recognise content already in the user's SQLite and record it as `origin='legacy_bundle'` installs. Fingerprint comparison with the published manifest decides `installed` vs `update_available`. Adopted installs whose figures are no longer in the APK become `assets_incomplete` ("download figures") — an honest, explicit consequence of removing bundled images; no learner data or question rows are touched.
+- The JU legacy-id cutover keeps working: the JU manifest carries the remap rows; the importer already adopts approved legacy owners.
+
+### 3.5 Backend / publishing
+- No bespoke server is required for correctness: a **static, signed, content-addressed tree** can be hosted on Neon Object Storage (S3-compatible), Cloudflare R2, S3 or any CDN. Private/entitled content later = presigned URLs from a thin API (ADR-054).
+- Reference tooling in this repo: `store:build` (collections config → tree + signature + legacy map), `store:verify` (independent re-verification), `store:serve` (local dev server with Range/ETag), `store:keygen`. Docs: `docs/store/PUBLISHING.md`, `docs/store/BACKEND.md`.
+
+### 3.6 UX
+- Bottom tabs: **Home · Store · Profile**. Varsity/Medical become non-tab routes (`href: null`) reached from Home, Store "Installed", and offer detail "Open". Library remains the publisher-book reader; its acquire shelf and "Manage packages" link into the Store.
+- Store screen: search + category chips; sections *Updates*, *Installed*, *Available*, *Coming soon*; each card shows kind, question count, size, state badge (`Available` / `Installed · works offline` / `Update` / `Figures needed` / `Failed — retry` / `Removed`), progress, offline notices. Offer detail: contents, version, size, install/update/remove/reinstall, storage use. Home empty state routes to the Store; Home shortcuts reflect installed state. All strings bn + en.
+
+## 4. Phases
+
+| # | Phase | Status | Exit criteria (verification) |
+|---|---|---|---|
+| S0 | Investigation, audit verification, plan + doc scaffolding | **IN PROGRESS** | Plan/TASK_STATE/HANDOFF/DECISIONS updated; baseline test result recorded |
+| S1 | Contracts + schema v19 + repositories (types, catalogue/manifest validators, signature verify, hash utils, importer hook) | PENDING | Unit tests: validators reject malformed/unsafe input, signature verify pass/fail, v18→v19 migration keeps data, importer hook is transactional |
+| S2 | Publisher pipeline (`store:build/verify/serve/keygen`, collections config, legacy map generator) | PENDING | Real publish tree built from repo data; `store:verify` passes; counts equal 182 packs / 15,295 q (+ books); deterministic output |
+| S3 | Installer lifecycle (catalogue sync, install/update/remove/reinstall/recover, assets, books) | PENDING | Tests: fresh install, resume after interruption, hash mismatch, bad signature, low space, update diff, remove keeps learner refs, reinstall, atomic visibility, offline restart |
+| S4 | Existing-user adoption + bundle policy (seed/manifest/asset-registry `--bundle none`) | PENDING | Tests: v0.1.15-shaped DB adopted without data loss/duplicates; fresh DB empty; `content:check` consistent |
+| S5 | Device runtime (fetch/file adapters, asset resolver, startup wiring, hooks) | PENDING | Typecheck/lint; resolver unit tests; Metro export succeeds |
+| S6 | UI/UX (Store tab, offer detail, manage, Home/Library/Varsity/Medical coherence, i18n) | PENDING | Typecheck/lint; UI-model tests; route/link audit; bn+en parity test |
+| S7 | Docs sync, full verification, final commits | PENDING | Full suite, typecheck, lint, packs:validate, content:check, question-assets:check, `expo export`; docs consistent |
+
+Each phase ends with: tests run (commands + results recorded in TASK_STATE), docs updated, a Git commit (no push).
+
+## 5. Out of scope / explicitly deferred (recorded, not hidden)
+- Account auth, entitlement/paid content, cross-device learner sync (ADR-054).
+- Physical-device QA (Android file storage, process kill during download, low-storage). Host tests cannot certify it; it is listed as unverified in TASK_STATE.
+- Provisioning a real Neon/S3 bucket or signing key (needs owner credentials). The tooling and runbook are delivered; nothing is deployed.
+- Finer-than-offer install granularity (year/unit). Manifest `groups` is reserved.

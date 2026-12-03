@@ -1,3 +1,27 @@
+<!-- STORE:BEGIN -->
+## Store (Online/Offline) — task state (updated 2026-12-03)
+
+Plan: `docs/STORE_IMPLEMENTATION_PLAN.md` · Decisions: ADR-053+ in `docs/DECISIONS.md` · Handoff: `docs/HANDOFF.md`.
+
+| Phase | Status | Notes |
+|---|---|---|
+| S0 Investigation, audit verification, plan | IN PROGRESS | Plan written. Baseline verified: full suite 570 total / 569 pass / 0 fail / 1 skip (Node 22.23.1). |
+| S1 Contracts + schema v19 + repositories | PENDING | |
+| S2 Publisher pipeline (`store:*` scripts) | PENDING | |
+| S3 Installer lifecycle | PENDING | |
+| S4 Existing-user adoption + bundle policy | PENDING | |
+| S5 Device runtime + asset resolver | PENDING | |
+| S6 UI/UX (Store tab etc.) | PENDING | |
+| S7 Docs sync + full verification | PENDING | |
+
+**Environment gotcha:** default `node` here is v24.19 (cannot run `.ts` tests). Always `export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH` first.
+
+**Commands executed / results**
+- `node --test tests/*.test.ts scripts/tests/*.test.mjs` (Node 22.23.1) at baseline `788926b`: 570 tests, 569 pass, 0 fail, 1 skipped.
+
+**Unresolved / assumptions:** none yet. Unverified by design: physical-device behaviour (see plan §5).
+<!-- STORE:END -->
+
 ## Latest baseline — University question formatting remediation (2026-12-03)
 
 **Status: Host baseline verified; evidence-gated findings remain recorded; Android visual QA not performed.**

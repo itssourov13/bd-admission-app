@@ -1,3 +1,19 @@
+<!-- STORE:BEGIN -->
+## Store (Online/Offline) — handoff / how to resume (updated 2026-12-03)
+
+**Read in this order:** `docs/STORE_IMPLEMENTATION_PLAN.md` → `docs/TASK_STATE.md` (Store block at top) → ADR-053+ in `docs/DECISIONS.md` → `docs/audits/STORE_ONLINE_OFFLINE_ARCHITECTURE_AUDIT_2026-12-03.md` → AGENTS.md.
+
+**Resume protocol:** (1) `git status` + `git log --oneline -15`; (2) compare the phase table in the plan with the actual files/commits (do not trust notes blindly); (3) `export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH`; (4) run the focused tests of the last completed phase; (5) continue with the first phase not `COMPLETED`.
+
+**Current position:** S0 in progress — plan written, no application code changed yet.
+
+**Key design in one paragraph:** Offers (university collections = QuestionPack JSON objects; publisher books = Format-2 ZIP) are published as a signed, content-addressed static tree (catalogue → manifests → objects incl. figures). The app caches the catalogue in SQLite (v19 `store_*` tables), installs on demand with hash verification, imports packs with the existing importer plus a hide-then-reveal hook for atomic visibility, stores figures as content-addressed files resolved by a dynamic asset map, and hides (never deletes referenced) rows on removal. New APKs bundle no packs/figures; an adoption step records already-present content for existing users.
+
+**Where things live (planned):** `src/services/store/*` (pure logic + DI), `src/repositories/store.ts`, `src/services/store/runtime.ts` (device adapters), `scripts/store/*` (publisher CLI), `src/features/store/*` + `app/(tabs)/store.tsx` + `app/store/*` (UI), `docs/store/*` (operator docs).
+
+**Never:** push to a remote; delete learner-referenced question rows; coerce missing exam-rule values; rewrite question content during transport; run the app suite under Node 24.
+<!-- STORE:END -->
+
 ## Latest baseline — University question formatting remediation (2026-12-03)
 
 **Status: Host baseline verified; evidence-gated findings remain recorded; Android visual QA not performed.**
