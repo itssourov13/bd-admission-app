@@ -804,3 +804,15 @@ Schema v15 is the latest. The ASPECT Master QB package installs in tests but no 
 - The earlier `308/359`, `EXIT 143` record was an interrupted run, not an assertion failure: execution history shows `pkill -f "node --test"` was issued while the test worker was running. The fresh run completed normally with no `not ok` records.
 - **Not done:** Neon project/migration/deploy, Telegram bot and community permissions (group vs channel unknown), real delivery, on-device check. Send buttons stay hidden until `EXPO_PUBLIC_TELEGRAM_REPORT_URL` is set at build time.
 - Guide: `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.
+
+
+## Store / online-offline content platform audit — 2026-12-03
+
+**Disposition: NOT READY as a complete university-pack Store. Audit only; no app/schema/content/backend changes.** Full evidence: `docs/audits/STORE_ONLINE_OFFLINE_ARCHITECTURE_AUDIT_2026-12-03.md`.
+
+- Current build/startup still embeds and syncs all 182 university QuestionPacks (15,295 questions) into SQLite. This conflicts with install-on-demand and requires an explicit fresh-install and existing-device transition.
+- Current Library packages are publisher/book-oriented. They do not represent grouped university QuestionPacks with institution/paper/appearance/exam-rule data and do not provide a managed university-pack lifecycle.
+- Book Package Format 2 excludes package-contained assets; runtime figures resolve through a static Metro require registry. 737 local images currently exist, while ZIP reader maxEntries is 200; simply allowing assets/** is insufficient.
+- Existing Neon provider audit is a proposed direction only. No general content API/catalogue/CMS, Neon content migration, object-storage package store or app auth/sync is implemented. Telegram's isolated Neon relay is not the content backend.
+- Latest SQLite migration is v18 (package-management tables arrived in v17; Telegram delivery is v18). Several older docs still call v17 the latest schema; see audit report.
+- No test/build/device QA run as part of this read-only audit. No files outside documentation were changed.

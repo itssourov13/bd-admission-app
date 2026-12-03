@@ -1096,3 +1096,14 @@ Not started: reader, book home, FTS search, exam templates UI, visual pipeline, 
 - The earlier `308/359` / `EXIT 143` attempt was terminated by the recorded `pkill -f "node --test"` command while the test worker was active; it was not a test assertion failure. The subsequent fresh full run completed with exit `0`.
 - Implementation baseline: `685ded5`; this follow-up changes documentation only. Local commits only; no push.
 - Pending (needs credentials/owner): create bot and add to BDAdmissionCommunity, run `telegram-check`, provision Neon, apply migration, deploy, set `EXPO_PUBLIC_TELEGRAM_REPORT_URL`, physical-device QA and real delivery check. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.
+
+
+## Store / online-offline platform audit — 2026-12-03 (completed, findings only)
+
+- [x] Rechecked repository state, migrations, build/startup seed pipeline, university QuestionPack and LibraryPack contracts, package/catalogue/download services, asset registry/renderer, bottom navigation and prior limitations.
+- [x] Reconciled active inventory: 182 university packs / 15,295 questions; RU 46/4,249, CU 26/2,558, JU 86/7,253, HSTU verified 7/293 + HSTU unverified 15/762, DU 2/180; 737 current local image assets.
+- [x] Confirmed P0 seed auto-install conflict, missing university-package lifecycle, Format 2's book-only data model, absent ZIP asset payload path/dynamic file renderer, 200-entry archive limit and existing-device migration risk.
+- [x] Researched current official Neon Object Storage, Functions, regions, Auth/Data API, logical replication, PowerSync, Expo Metro and SQLite documentation.
+- [x] Wrote `docs/audits/STORE_ONLINE_OFFLINE_ARCHITECTURE_AUDIT_2026-12-03.md` with severity, evidence, migration considerations, open decisions and acceptance gates.
+- Scope deliberately limited to audit and documentation. No application code, data, schema, seed, dependency, backend, credentials, deployment, EAS build or device QA changed. No implementation architecture was prescribed.
+- Next implementation agent should read the audit before choosing a package/data model. Do not interpret this audit as an architecture approval or implementation authorization.

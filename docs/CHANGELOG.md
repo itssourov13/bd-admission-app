@@ -997,3 +997,9 @@
 - Schema v15, LibraryPack v2, book package installer with SHA-256 verification, transactional installation record, purge.
 - Tests: book-package (7), schema-v15 (3); JU cutover helper scoped to v14.
 - Seed rebuilt at v15. No version bump.
+
+
+## 2026-12-03 — Store / online-offline architecture audit (documentation only)
+- Added a source-backed audit of the requested Store and hybrid online/offline content platform.
+- Recorded the existing bundled-seed conflict, university-vs-book package model gap, package asset/Metro limitation, ZIP 200-entry cap, installed-device migration risks, Neon backend constraints, navigation effects and acceptance checks.
+- No application code, data, schema, package format, dependency, backend, credential, build, deployment or device state changed. Implementation architecture remains open for the Claude agent.

@@ -220,3 +220,8 @@ Owner decision ADR-043: do not import the 499 supplied extracted figure PNGs int
 ## Telegram report delivery
 
 Students can send saved question reports directly to the BD Admission Telegram community in addition to manual JSON share. Optional online feature via a Neon Function relay; the app stays offline-first. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.
+
+
+## 2026-12-03 — Store / online-offline architecture audit (read-only)
+
+The audit confirms that the current app still auto-installs bundled university QuestionPacks from the generated SQLite seed, while the existing ZIP package manager is book-only. University QuestionPacks carry institution/paper/appearance/exam-rule semantics not represented by the existing LibraryPack format. Package-contained assets are unsupported by Book Package Format 2 and the renderer uses a static Metro asset registry; 737 current image files also exceed the ZIP reader's 200-entry limit when laid out one entry per asset. No general Neon content backend or learner account sync exists. Full severity matrix, data inventory, official provider research and implementation-agent acceptance gates: `docs/audits/STORE_ONLINE_OFFLINE_ARCHITECTURE_AUDIT_2026-12-03.md`. Audit-only: no app code, schema, data, seed, Neon project or build changed.

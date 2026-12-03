@@ -1145,3 +1145,12 @@ The app and relay implementation is committed locally; implementation baseline c
 ## Handoff — Publication Browse and Contents UX audit (2026-12-03)
 
 Audit-only result: both BRW-01 (same-selected subject leaves Browse loading) and TOC-01 (chevron expands but title selects the unit/opens the reader) are confirmed. These are shared UI behaviors across compatible Library imports, not ASPECT-specific package defects. Browse is also shared with paper question scopes. Four supplied Contents screenshots were reviewed. Focused related tests passed 18/18 on Node 22.23.1. Both findings remain open for a separate implementation task. No app code/data/schema/version/build changed and no Claude implementation recommendation or prompt was prepared. Full evidence: `docs/audits/ASPECT_PUBLICATION_BROWSE_AND_CONTENTS_UX_AUDIT_2026-12-03.md`.
+
+
+## Handoff — Store / online-offline content platform audit (2026-12-03)
+
+Read first: `docs/audits/STORE_ONLINE_OFFLINE_ARCHITECTURE_AUDIT_2026-12-03.md`.
+
+**Status: audit complete; implementation not started.** Existing app bundles all 182 university packs into the generated SQLite seed and imports them at startup. Library ZIP packages support books only; university packs retain paper/rule/appearance semantics that the book package importer does not model. Package media is not supported by Format 2, image rendering depends on a static Metro registry, and the current 200-entry ZIP limit is below the present 737 image-file inventory. Existing installed-device migration, grouped-package atomicity, asset lifecycle, publisher authentication/signing and the Store route/navigation model are unresolved. Neon general content backend and learner sync are not implemented; the prior Neon provider decision was only proposed. This audit intentionally leaves architecture choice to the Claude implementation agent.
+
+No app source/schema/content/backend/credential/deployment/build/device QA changed during this audit. No push.
