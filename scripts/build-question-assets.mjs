@@ -19,19 +19,25 @@ const check = process.argv.includes("--check");
 const { keys, problems } = scanAssets(root);
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 const body = renderIndex(keys);
-const overlayBody = renderOverlayModule(root);
+// A cross-overlay collision makes the merged module ambiguous: report it as a normal validation error instead of a stack trace.
+let overlayBody = "";
+let overlayRenderError = null;
+try { overlayBody = renderOverlayModule(root); } catch (e) { overlayRenderError = e instanceof Error ? e.message : String(e); }
 
 if (check) {
   const refs = checkRefs(root);
   const errors = [...refs.errors];
+  if (overlayRenderError) errors.push(overlayRenderError);
   if (!existsSync(outFile) || readFileSync(outFile, "utf8") !== body) errors.push("src/content/questionAssets.ts is stale; run `pnpm question-assets:index`.");
-  if (!existsSync(overlayFile) || readFileSync(overlayFile, "utf8") !== overlayBody) errors.push("src/content/questionAssetOverlays.ts is stale; run `pnpm question-assets:index`.");
+  if (!overlayRenderError && (!existsSync(overlayFile) || readFileSync(overlayFile, "utf8") !== overlayBody)) errors.push("src/content/questionAssetOverlays.ts is stale; run `pnpm question-assets:index`.");
   for (const w of refs.warnings) console.warn("warning: " + w);
   if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
   const o = refs.overlay;
   console.log(`Asset check ok: ${refs.assetCount} asset(s), ${refs.refCount} reference(s) (${refs.uniqueRefs} unique), ${refs.heldCount} held, index up to date.`);
   if (o.assets) console.log(`Overlays: ${o.questions} question(s), ${o.stem} stem / ${o.option} option / ${o.explanation} explanation placement(s), ${o.held} held, ${o.assets} asset record(s) checksum-verified.`);
+  if (refs.figures.assets) console.log(`University figures: ${refs.figures.assets} manifest record(s) (${refs.figures.placed} placed, ${refs.figures.superseded} superseded source asset(s) kept), hashes/dimensions/placements verified; ${refs.sharedCount} explicit shared-use record(s).`);
 } else {
+  if (overlayRenderError) { console.error(overlayRenderError); process.exit(1); }
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, body, "utf8");
   writeFileSync(overlayFile, overlayBody, "utf8");

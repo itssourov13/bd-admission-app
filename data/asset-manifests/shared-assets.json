@@ -1,0 +1,15 @@
+{
+ "schema": "shared-asset-allowlist/1",
+ "note": "An asset may be referenced by more than one placement ONLY when listed here with the evidence that the same figure is correct for every target. `targets` must equal the actual references exactly (question|placement|optionKey). The checker also fails on a stale record.",
+ "shared": [
+  {
+   "path": "assets/lokkho/008c3a8b364389451e4135af.png",
+   "targets": [
+    "ru-sci-c-2013-2014-ruc-mcq-q045-108434-ch|stem|",
+    "ru-sci-c-2014-2015-ruc-mcq-q051-108755-ch|stem|"
+   ],
+   "reason": "The same RU Mathematics question was set in the 2013-14 and 2014-15 papers; reuse of one figure is intentional.",
+   "evidence": "2026-12-03 read-only comparison: the two question records have identical text, option texts, correct key and asset reference (packs ru-sci-c-2013-2014-ruc-mcq-chorcha and ru-sci-c-2014-2015-ruc-mcq-chorcha). Subject review of the figure itself is outside this record."
+  }
+ ]
+}

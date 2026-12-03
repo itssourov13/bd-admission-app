@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { assetPathProblem, collectQuestionAssetRefs, validateAssetList } from "../../src/services/assetRefs.mjs";
+import { checkFigureManifest, checkGlobalPlacements, loadQuestionIndex } from "./figure-manifest.mjs";
 
 export const DATA_ROOT = (root) => resolve(root, "data/question-packs");
 export const ASSET_ROOT = (root) => join(DATA_ROOT(root), "assets");
@@ -123,8 +124,12 @@ function sha256File(file) {
 /** Renders src/content/questionAssetOverlays.ts: question id -> placed references only (held assets are never emitted). */
 export function renderOverlayModule(root) {
   const merged = {};
-  for (const { doc } of loadOverlays(root)) {
+  const owner = {};
+  for (const { name, doc } of loadOverlays(root)) {
     for (const id of Object.keys(doc.questions ?? {}).sort()) {
+      // Merging is keyed by question id: a second document must never silently replace an earlier entry.
+      if (owner[id]) throw new Error(`Overlay collision: question ${id} is defined by both ${owner[id]} and ${name}.`);
+      owner[id] = name;
       const e = doc.questions[id];
       const out = {};
       if (e.assetPaths?.length) out.assetPaths = e.assetPaths;
@@ -162,12 +167,18 @@ export function checkRefs(root) {
   }
   const overlays = checkOverlays(root);
   errors.push(...overlays.errors);
+  // Manifest identity + GLOBAL placement checks (cross-overlay collisions, overlay-over-native layering, undeclared shared use).
+  const index = loadQuestionIndex(root);
+  const figures = checkFigureManifest(root, { index });
+  const placements = checkGlobalPlacements(root, refs, loadOverlays(root), index);
+  errors.push(...figures.errors, ...placements.errors);
   const used = new Set(refs.map((r) => r.path));
-  // Held overlay assets are intentionally bundled but unplaced; they are accounted for, not reported as orphans.
-  const orphans = keys.filter((k) => !used.has(k) && !overlays.held.has(k));
+  // Held overlay assets are intentionally bundled but unplaced; superseded source assets are kept on purpose and recorded in the
+  // figure manifest. Both are accounted for, not reported as orphans.
+  const orphans = keys.filter((k) => !used.has(k) && !overlays.held.has(k) && !figures.accounted.has(k));
   return {
-    errors, warnings: orphans.map((k) => `Asset "${k}" is not referenced by any pack.`), refCount: refs.length, uniqueRefs: used.size, assetCount: keys.length,
-    heldCount: overlays.held.size, overlay: overlays.counts
+    errors, warnings: [...orphans.map((k) => `Asset "${k}" is not referenced by any pack.`), ...figures.warnings], refCount: refs.length, uniqueRefs: used.size, assetCount: keys.length,
+    heldCount: overlays.held.size, overlay: overlays.counts, figures: figures.counts, sharedCount: placements.sharedCount
   };
 }
 

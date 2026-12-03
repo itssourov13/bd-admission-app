@@ -738,6 +738,8 @@ const QUESTION_ASSETS: Readonly<Record<string, ImageSourcePropType>> = {
   "assets/reconstructed/ruv-p089-q09-nand-to-joined-or.png": require("../../data/question-packs/assets/reconstructed/ruv-p089-q09-nand-to-joined-or.png"),
   "assets/reconstructed/ruv-p090-q17-speed-time-graph.png": require("../../data/question-packs/assets/reconstructed/ruv-p090-q17-speed-time-graph.png"),
   "assets/reconstructed/ruv-p107-q08-parallel-30ohm.png": require("../../data/question-packs/assets/reconstructed/ruv-p107-q08-parallel-30ohm.png"),
+  "assets/univ-figures/RU-CHEM-ru-sci-c-2025-2026-ruc-group2-mcq-q052-111670-ch--stem--v1.webp": require("../../data/question-packs/assets/univ-figures/RU-CHEM-ru-sci-c-2025-2026-ruc-group2-mcq-q052-111670-ch--stem--v1.webp"),
+  "assets/univ-figures/RU-PHY-ru-sci-c-2025-2026-ruc-group1-mcq-q024-111414-ch--stem--v1.webp": require("../../data/question-packs/assets/univ-figures/RU-PHY-ru-sci-c-2025-2026-ruc-group1-mcq-q024-111414-ch--stem--v1.webp"),
 };
 
 export function hasQuestionAsset(path: string): boolean {
@@ -763,4 +765,4 @@ export function resolveQuestionAssets(paths: readonly string[]): { path: string;
   return paths.map((path) => ({ path, source: getQuestionAssetSource(path) }));
 }
 
-export const QUESTION_ASSET_COUNT = 735;
+export const QUESTION_ASSET_COUNT = 737;

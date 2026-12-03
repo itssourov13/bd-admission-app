@@ -1,3 +1,23 @@
+## 2026-12-03 — University renderer, figure pipeline and source-evidence verification
+
+- Confirmed the shared image/math renderer fixes from baseline a717e93.
+- Added an independently verified figure manifest/edit-ledger pipeline, deterministic figure tooling and Python unit tests; q024/q052 remain held.
+- Added source-evidence ledger and read-only triage/cross-check tooling; no question-pack content or answer metadata was altered.
+- Full suite: 555 total / 554 passed / 0 failed / 1 expected skip. Typecheck, lint, pack validation, asset index/check and diff hygiene passed.
+- Content build/check: 183 packs / 17,123 questions / 42.14 MiB seed; up-to-date check passed.
+- Android build/device QA not performed. Detailed evidence: docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md.
+
+- The 2026-12-03 issue intake contains 58 unique reports: RU Varsity 54, JU 1, DU 1, ASPECT Master QB Library 1, RU-V Library 1. The university source scan covers 182 packs / 15,295 questions / 154 candidate findings (130 at review severity or higher); these are review candidates, not confirmed defects.
+- Shared renderer hardening is implemented and committed in the existing baseline a717e93: measured image fit/shrink constraints for stem, option and explanation figures; display-only capture-marker removal; display-only LaTeX/math symbol fixes. These improve rendering but do not correct all source question formatting/content.
+- The currently uncommitted university figure pipeline includes manifest validation, deterministic SVG/master-to-WebP build, guarded edit ledgers, collision checks, and read-only quality triage. RU Physics q024 and RU Chemistry q052 redraws remain held with technical + subject review pending; their pending ledger is dry-run only and neither WebP is referenced by a question pack.
+- Source evidence: no original RU/JU/CU/HSTU paper PDFs/page images were found locally. ASPECT Master QB is a secondary transcription only. Cross-check of 125 candidates: 11 duplicate-option candidates corroborated as identical in ASPECT; 8 differed under same-university/subject matching (low-confidence candidates); 99 had no qualifying match. No source pack question, option, answer key, explanation, ID, provenance, verification status or practice gate was changed. See docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md.
+- Pipeline tests: 52 JS tests passed; Python figure-manifest tests: 8 passed. Figure build output is byte-deterministic; manifest sync is byte-idempotent; pending q024/q052 ledger dry-run passes its two identity-guarded edits without writing.
+- Full verification on Node 22.23.1 / pnpm 11.10.0: pnpm test = 555 total / 554 passed / 0 failed / 1 skipped (expected: optional RU-V staging pack not present); typecheck, lint, packs:validate, question-assets:index, question-assets:check, and git diff --check pass. Pack validator: 182 packs / 15,295 questions / 0 errors / 709 warnings. Asset check: 737 assets / 730 refs (729 unique) / 6 held; 668 ASPECT records checksum-verified; 2 university figure manifest records, 0 placed, both held.
+- pnpm content:build and pnpm content:check pass: 183 packs / 17,123 questions / 42.14 MiB local SQLite seed; check reports up to date. Non-fatal Node warnings: experimental SQLite API and module-type reparse for src/services/libraryPackValidator.ts.
+- Not performed: Android export/build or physical-device visual QA. No remote push/deploy. Current uncommitted work must be reviewed before commit.
+
+---
+
 ## 2026-12-03 — University question-quality and shared-figure audit (documentation only)
 
 - Inspected the new issue intake ZIP and two renderer screenshots. Recorded 58 unique report IDs (54 RU Varsity, 1 JU, 1 DU, 1 ASPECT Library and 1 RU-V Library) and the RU subject split.

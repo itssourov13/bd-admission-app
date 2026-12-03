@@ -1,15 +1,24 @@
-## Task — University question quality and shared asset rendering (audit complete; implementation not started, 2026-12-03)
+## Task — University question quality, formatting and figure remediation (pipeline verified; pack corrections pending, 2026-12-03)
 
-**Status: Read-only audit and staged plan complete.** No runtime/content/asset code has been modified. Intake: `/home/kali/gpt-workspace/bd-admission-app-data/issues/`.
+Status: Shared renderer fixes are committed in a717e93. The new manifest/edit-ledger/triage pipeline is implemented locally and verified. The 58 owner reports have been audited, but source-pack formatting/transcription issues have not all been corrected. No question-pack content was changed.
 
-- Submitted reports: 58 unique questions (54 RU Varsity, one each JU, DU, ASPECT Library and RU-V Library). RU subject queue: Chemistry 24, Physics 20, Higher Mathematics 8, ICT 1, Biology 1.
-- Current quality scan: 182 packs / 15,295 questions / 154 candidate findings: JU 56, CU 43, RU 30, HSTU 25. RU-V Library has a separate 27 candidates across 1,828 questions.
-- First implementation: harden the shared `QuestionFigures` width/height fit contract for stem, option and explanation (including Issue Report previews); then remediate source-verified RU batches → JU → CU → HSTU → RU Library.
-- University assets must be independently authored with stable question ID + placement + option key + SHA-256 manifest metadata. Do not re-use legacy screenshot crops. Do not regenerate, compress or re-map existing ASPECT generated visuals (668 assets; 662 placed / 6 held).
-- Keep answer keys, option IDs/order, source provenance, verification status and practice gates untouched during text/figure cleanup. Suspected answer-key defects require a separate evidence-backed review.
-- Future online compatibility should use stable asset IDs, versioned manifests, hash-verified object-storage binaries and an offline local resolver; do not introduce a network dependency into figure rendering.
-- Verification: asset check PASS (735 files / 730 refs / 729 unique; 668 ASPECT records hash-verified), pack validation PASS (182 packs / 15,295 questions / 0 errors / 709 warnings). `content:check` reports local ignored seed v17 vs source schema v18; rebuild with `pnpm content:build` before the next release (not done in this audit). No full tests/typecheck/lint/device QA because source code was untouched.
-- Detailed findings and per-stage acceptance criteria: `docs/audits/UNIVERSITY_QUESTION_QUALITY_AND_ASSET_RENDERING_AUDIT_2026-12-03.md`. The current scanner report was refreshed at `docs/QUESTION_QUALITY_AUDIT.md`.
+- The 2026-12-03 issue intake contains 58 unique reports: RU Varsity 54, JU 1, DU 1, ASPECT Master QB Library 1, RU-V Library 1. The university source scan covers 182 packs / 15,295 questions / 154 candidate findings (130 at review severity or higher); these are review candidates, not confirmed defects.
+- Shared renderer hardening is implemented and committed in the existing baseline a717e93: measured image fit/shrink constraints for stem, option and explanation figures; display-only capture-marker removal; display-only LaTeX/math symbol fixes. These improve rendering but do not correct all source question formatting/content.
+- The currently uncommitted university figure pipeline includes manifest validation, deterministic SVG/master-to-WebP build, guarded edit ledgers, collision checks, and read-only quality triage. RU Physics q024 and RU Chemistry q052 redraws remain held with technical + subject review pending; their pending ledger is dry-run only and neither WebP is referenced by a question pack.
+- Source evidence: no original RU/JU/CU/HSTU paper PDFs/page images were found locally. ASPECT Master QB is a secondary transcription only. Cross-check of 125 candidates: 11 duplicate-option candidates corroborated as identical in ASPECT; 8 differed under same-university/subject matching (low-confidence candidates); 99 had no qualifying match. No source pack question, option, answer key, explanation, ID, provenance, verification status or practice gate was changed. See docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md.
+- Pipeline tests: 52 JS tests passed; Python figure-manifest tests: 8 passed. Figure build output is byte-deterministic; manifest sync is byte-idempotent; pending q024/q052 ledger dry-run passes its two identity-guarded edits without writing.
+- Full verification on Node 22.23.1 / pnpm 11.10.0: pnpm test = 555 total / 554 passed / 0 failed / 1 skipped (expected: optional RU-V staging pack not present); typecheck, lint, packs:validate, question-assets:index, question-assets:check, and git diff --check pass. Pack validator: 182 packs / 15,295 questions / 0 errors / 709 warnings. Asset check: 737 assets / 730 refs (729 unique) / 6 held; 668 ASPECT records checksum-verified; 2 university figure manifest records, 0 placed, both held.
+- pnpm content:build and pnpm content:check pass: 183 packs / 17,123 questions / 42.14 MiB local SQLite seed; check reports up to date. Non-fatal Node warnings: experimental SQLite API and module-type reparse for src/services/libraryPackValidator.ts.
+- Not performed: Android export/build or physical-device visual QA. No remote push/deploy. Current uncommitted work must be reviewed before commit.
+
+
+### Remaining work
+1. Perform a field-by-field formatting audit and classify display-only notation vs likely OCR/transcription corruption.
+2. Review candidates against original paper pages. ASPECT can corroborate only; it is not original-paper proof.
+3. Apply only approved, source-supported question edits through the guarded ledger. Preserve IDs, option order, keys, provenance, verification state and practice gates.
+4. Obtain technical + subject review for RU q024/q052 before moving their pending ledger or placing the images.
+5. Complete university queue RU → JU → CU → HSTU, then separate RU-V Library review; DU remains outside the current repair queue unless separately requested.
+6. Android export/physical-device visual QA, then final commit after reviewing the diff. No push.
 
 ---
 

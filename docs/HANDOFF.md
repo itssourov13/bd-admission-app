@@ -1,14 +1,28 @@
-## Handoff — University question quality and shared asset rendering (audit complete, implementation pending, 2026-12-03)
+## Handoff — 2026-12-03 — University remediation checkpoint (pipeline implemented; content held)
 
-- Start with `docs/audits/UNIVERSITY_QUESTION_QUALITY_AND_ASSET_RENDERING_AUDIT_2026-12-03.md` and the refreshed `docs/QUESTION_QUALITY_AUDIT.md`.
-- New intake folder: `/home/kali/gpt-workspace/bd-admission-app-data/issues/`. Current ZIP: `reports/bd-admission-question-issues-20261203-044500.zip`; screenshots are under `screenshort/`.
-- Implement in this order: (0) shared measured-width/height guard in `src/components/common/QuestionFigures.tsx`, `src/features/questions/figureLayout.ts` and the option-row shrink constraints; test stem/option/explanation + report preview. (1) RU Chemistry/Physics first, then Higher Mathematics/ICT/Biology in source-paper-sized batches. (2) JU. (3) CU. (4) HSTU. (5) RU-V Library as a separate later queue.
-- Review candidates against original papers before edits; preserve question/option IDs, option order, source/appearance provenance, answer verification, content verification and practice eligibility. Treat answer-key disputes as separate work.
-- New University visuals must be original, tightly framed, source-reviewed artwork with stable question ID, placement, option key, asset ID and SHA-256. No old screenshot crops.
-- Do not regenerate or modify existing ASPECT assets (668 total; 662 placed, 6 held). Fix the shared renderer and test ASPECT in regression coverage instead.
-- Current online direction remains Neon + Object Storage as a future proposal only. Design asset manifests/resolution to work offline first; no live asset backend is provisioned.
-- Verification: `pnpm question-assets:check` PASS (735 files / 730 refs / 729 unique; all 668 ASPECT records hash-verified); `pnpm packs:validate` PASS (182 packs / 15,295 questions / 0 errors / 709 warnings). `pnpm content:check` currently reports ignored local seed schema v17 vs source schema v18. Before the next build/release, run `pnpm content:build` then `pnpm content:check`; that rebuild was intentionally not part of this read-only audit.
-- No code/data/image/schema/build was changed. No full tests, typecheck/lint or device QA were run. Node 22.23.1 is required for repo commands.
+Read first:
+- docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md
+- docs/audits/UNIVERSITY_QUESTION_QUALITY_AND_ASSET_RENDERING_AUDIT_2026-12-03.md
+- docs/QUESTION_QUALITY_AUDIT.md
+- AGENTS.md
+
+- The 2026-12-03 issue intake contains 58 unique reports: RU Varsity 54, JU 1, DU 1, ASPECT Master QB Library 1, RU-V Library 1. The university source scan covers 182 packs / 15,295 questions / 154 candidate findings (130 at review severity or higher); these are review candidates, not confirmed defects.
+- Shared renderer hardening is implemented and committed in the existing baseline a717e93: measured image fit/shrink constraints for stem, option and explanation figures; display-only capture-marker removal; display-only LaTeX/math symbol fixes. These improve rendering but do not correct all source question formatting/content.
+- The currently uncommitted university figure pipeline includes manifest validation, deterministic SVG/master-to-WebP build, guarded edit ledgers, collision checks, and read-only quality triage. RU Physics q024 and RU Chemistry q052 redraws remain held with technical + subject review pending; their pending ledger is dry-run only and neither WebP is referenced by a question pack.
+- Source evidence: no original RU/JU/CU/HSTU paper PDFs/page images were found locally. ASPECT Master QB is a secondary transcription only. Cross-check of 125 candidates: 11 duplicate-option candidates corroborated as identical in ASPECT; 8 differed under same-university/subject matching (low-confidence candidates); 99 had no qualifying match. No source pack question, option, answer key, explanation, ID, provenance, verification status or practice gate was changed. See docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md.
+- Pipeline tests: 52 JS tests passed; Python figure-manifest tests: 8 passed. Figure build output is byte-deterministic; manifest sync is byte-idempotent; pending q024/q052 ledger dry-run passes its two identity-guarded edits without writing.
+- Full verification on Node 22.23.1 / pnpm 11.10.0: pnpm test = 555 total / 554 passed / 0 failed / 1 skipped (expected: optional RU-V staging pack not present); typecheck, lint, packs:validate, question-assets:index, question-assets:check, and git diff --check pass. Pack validator: 182 packs / 15,295 questions / 0 errors / 709 warnings. Asset check: 737 assets / 730 refs (729 unique) / 6 held; 668 ASPECT records checksum-verified; 2 university figure manifest records, 0 placed, both held.
+- pnpm content:build and pnpm content:check pass: 183 packs / 17,123 questions / 42.14 MiB local SQLite seed; check reports up to date. Non-fatal Node warnings: experimental SQLite API and module-type reparse for src/services/libraryPackValidator.ts.
+- Not performed: Android export/build or physical-device visual QA. No remote push/deploy. Current uncommitted work must be reviewed before commit.
+
+
+### Strict continuation rules
+- Never edit stored text to make math/scientific notation look prettier. Formatting belongs in the display renderer.
+- Do not treat scanner flags or ASPECT differences as confirmed defects. Original source-page evidence is required before semantic pack edits.
+- Keep unknown answer keys unknown. No answer/key promotion from formatting review.
+- Do not use --approve for q024/q052, do not move their pending ledger, and do not reference their WebPs until actual technical and subject reviews approve them.
+- Run commands with export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH.
+- Current branch: feat/ju-final-import-readiness-2026-11-29; baseline HEAD before this local uncommitted stage: a717e93. Review git status and full diff before the next commit. Never push.
 
 ---
 

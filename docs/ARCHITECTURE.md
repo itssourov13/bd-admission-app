@@ -1,3 +1,24 @@
+## University figure and question-edit pipeline — 2026-12-03
+
+- Authoring: data/asset-masters/university/ stores editable masters/specs; tools/figure-masters/build_figure.py produces deterministic SVG/WebP outputs; sync_manifest.py derives manifest metrics/hashes and resets review when the source master changes.
+- Manifest: data/asset-manifests/university-figures.json holds stable asset identity, SHA-256, dimensions, placement metadata and independent technical/subject review status. shared-assets.json contains one exact shared-use exception.
+- Validation: scripts/lib/figure-manifest.mjs checks source/export/master integrity, stale hashes and dimensions, collisions, orphan records, invalid held/placed states and shared-use allow-list consistency. question-assets:check invokes the integrity checks.
+- Pack mutation: scripts/lib/question-edits.mjs + scripts/apply-question-edits.mjs apply explicit before/after edit ledgers with dry-run, idempotency and identity guards. Pending ledgers are not part of the default active set.
+- RU Physics q024 and RU Chemistry q052 are held, technically and academically unapproved; the pending ledger dry-run changes nothing.
+- All runtime rendering remains offline. Math/scientific notation formatting is display-only; never rewrite pack/SQLite strings merely to normalize presentation.
+- Full evidence and current candidate queues: docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md.
+
+- The 2026-12-03 issue intake contains 58 unique reports: RU Varsity 54, JU 1, DU 1, ASPECT Master QB Library 1, RU-V Library 1. The university source scan covers 182 packs / 15,295 questions / 154 candidate findings (130 at review severity or higher); these are review candidates, not confirmed defects.
+- Shared renderer hardening is implemented and committed in the existing baseline a717e93: measured image fit/shrink constraints for stem, option and explanation figures; display-only capture-marker removal; display-only LaTeX/math symbol fixes. These improve rendering but do not correct all source question formatting/content.
+- The currently uncommitted university figure pipeline includes manifest validation, deterministic SVG/master-to-WebP build, guarded edit ledgers, collision checks, and read-only quality triage. RU Physics q024 and RU Chemistry q052 redraws remain held with technical + subject review pending; their pending ledger is dry-run only and neither WebP is referenced by a question pack.
+- Source evidence: no original RU/JU/CU/HSTU paper PDFs/page images were found locally. ASPECT Master QB is a secondary transcription only. Cross-check of 125 candidates: 11 duplicate-option candidates corroborated as identical in ASPECT; 8 differed under same-university/subject matching (low-confidence candidates); 99 had no qualifying match. No source pack question, option, answer key, explanation, ID, provenance, verification status or practice gate was changed. See docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md.
+- Pipeline tests: 52 JS tests passed; Python figure-manifest tests: 8 passed. Figure build output is byte-deterministic; manifest sync is byte-idempotent; pending q024/q052 ledger dry-run passes its two identity-guarded edits without writing.
+- Full verification on Node 22.23.1 / pnpm 11.10.0: pnpm test = 555 total / 554 passed / 0 failed / 1 skipped (expected: optional RU-V staging pack not present); typecheck, lint, packs:validate, question-assets:index, question-assets:check, and git diff --check pass. Pack validator: 182 packs / 15,295 questions / 0 errors / 709 warnings. Asset check: 737 assets / 730 refs (729 unique) / 6 held; 668 ASPECT records checksum-verified; 2 university figure manifest records, 0 placed, both held.
+- pnpm content:build and pnpm content:check pass: 183 packs / 17,123 questions / 42.14 MiB local SQLite seed; check reports up to date. Non-fatal Node warnings: experimental SQLite API and module-type reparse for src/services/libraryPackValidator.ts.
+- Not performed: Android export/build or physical-device visual QA. No remote push/deploy. Current uncommitted work must be reviewed before commit.
+
+---
+
 ## Shared question-image sizing and future asset delivery — audit direction (2026-12-03; not implemented)
 
 - Question stem, option and explanation figures already use the same `QuestionFigures` component. The image uses `resizeMode="contain"`, but the image wrapper and flexible option-row parent do not yet declare a sufficiently strong measured-width/shrink contract. The reported right-edge overflow needs an explicit available-width fit and Android device verification.

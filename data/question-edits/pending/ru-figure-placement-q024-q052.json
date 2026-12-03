@@ -1,0 +1,27 @@
+{
+  "schema": "question-edit-ledger/1",
+  "status": "draft-held-for-review",
+  "note": "DRAFT. Do not move into data/question-edits/ until BOTH reviews of each figure are approved in data/asset-manifests/university-figures.json (the manifest validator refuses a placed figure with a pending review, and refuses a held figure referenced by its question). Kept in pending/ so apply-question-edits and --check ignore it. Dry-run: node scripts/apply-question-edits.mjs --dry-run data/question-edits/pending/ru-figure-placement-q024-q052.json",
+  "edits": [
+    {
+      "id": "ru-phy-q024-stem-figure-v1",
+      "packFile": "ru-sci-c-2025-2026-ruc-group1-mcq-chorcha.json",
+      "questionId": "ru-sci-c-2025-2026-ruc-group1-mcq-q024-111414-ch",
+      "field": "assetPaths",
+      "before": ["assets/lokkho/1d2ed6ddaaa2ffe3093762c7.png"],
+      "after": ["assets/univ-figures/RU-PHY-ru-sci-c-2025-2026-ruc-group1-mcq-q024-111414-ch--stem--v1.webp"],
+      "category": "figure-replacement",
+      "evidence": "Replaces the low-resolution captured circuit with an original vector redraw. Labels r1, E1, E2, r2, R, I and topology compared with the captured figure on 2026-12-03; long plates of E1/E2 face each other, matching the existing explanation (E2-E1)/(r1+r2+R). Source PNG kept on disk (manifest supersedes)."
+    },
+    {
+      "id": "ru-chem-q052-stem-figure-v1",
+      "packFile": "ru-sci-c-2025-2026-ruc-group2-mcq-chorcha.json",
+      "questionId": "ru-sci-c-2025-2026-ruc-group2-mcq-q052-111670-ch",
+      "field": "assetPaths",
+      "before": ["assets/reconstructed/ru-lokkho-2025-26-pent-1-yn-3-one.png"],
+      "after": ["assets/univ-figures/RU-CHEM-ru-sci-c-2025-2026-ruc-group2-mcq-q052-111670-ch--stem--v1.webp"],
+      "category": "figure-replacement",
+      "evidence": "Replaces the linear reconstructed drawing (wrong carbonyl geometry, ~31% canvas occupancy) with an original skeletal redraw of CH3-CH2-C(=O)-C#CH named in the question stem: 120-degree carbonyl, linear alkyne. Source PNG kept on disk (manifest supersedes)."
+    }
+  ]
+}
