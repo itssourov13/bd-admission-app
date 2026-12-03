@@ -1,42 +1,40 @@
 <!-- STORE:BEGIN -->
 ## Store (Online/Offline) — task state (updated 2026-12-03)
 
-Plan: `docs/STORE_IMPLEMENTATION_PLAN.md` · Decisions: ADR-053+ in `docs/DECISIONS.md` · Handoff: `docs/HANDOFF.md`.
+Plan: docs/STORE_IMPLEMENTATION_PLAN.md · Decisions: ADR-053–069 in docs/DECISIONS.md · Handoff: docs/HANDOFF.md.
 
 | Phase | Status | Notes |
 |---|---|---|
-| S0 Investigation, audit verification, plan | COMPLETED | Commit `dce9e45`. Audit verified and resumable implementation plan created; original baseline full suite: 570 total / 569 pass / 0 fail / 1 skip (Node 22.23.1). |
-| S1 Contracts + schema v19 + repositories | COMPLETED | Commit `b768064`. Store contracts 9/9; related importer/schema/Telegram/repository/JU checks 60/60; typecheck clean. Additive schema v19, validators, signatures and transactional importer hook. |
-| S2 Publisher pipeline (`store:*` scripts) | COMPLETED | Commit `d656b8a`. Publisher/keygen/build/verify/serve, collection configuration and runbook. Real publish scope: 136 non-retired packs / 11,046 questions + RU-V LibraryPack / 1,828 questions / 17 figures; 159 content objects; signed verification and deterministic rebuild recorded. |
-| S3 Installer lifecycle | COMPLETED | Commit `f2fdd7c`. Catalogue sync, verified staging, QuestionPack/LibraryPack/archive installation, update/remove/reinstall/recovery and asset bookkeeping. Original S3 closeout: 27 installer tests; later S4-expanded installer file: 35/35. See ADR-061. |
-| S4 Existing-user adoption + bundle policy | **COMPLETED — committed** | Commit `ac243b0`. Empty production seed (`--bundle none`), generated legacy map/fingerprints, startup recovery/adoption hook, atomic JU Store remap, overlay-aware static asset registry and historical `--bundle all` test helper. Focused checks: 94/94; typecheck, scoped ESLint (0 errors/0 warnings), content check, asset check and diff check pass. No full suite or device export in S4. See ADR-062–064 and `docs/store/ADOPTION_AND_BUNDLE_POLICY.md`. |
-| S5 Device runtime + dynamic asset resolver | **COMPLETED — committed; host verified; device QA pending** | Commit `0a97e31`. Expo SDK 57 file/fetch adapters, SHA-256 object storage, FIFO jobs, retry/cancel/resume, startup resolver and offline figure rendering. Runtime 12/12; compatibility regression 74/74; typecheck/lint/diff check pass. See ADR-065–067 and `docs/store/RUNTIME.md`. |
-| S6 Store UI/UX | **COMPLETED — committed locally; host verified; device QA pending** | Store tab + offer detail, pure offer view-model, Store-open throttled catalogue refresh, measured storage/cleanup card, Home/Library entry points, hidden Varsity/Medical routes (`href: null`), bn/en parity. Focused tests 29/29 (offer model 14, i18n 5, navigation 5, Home hero structure 5); typecheck, full lint (0 errors / 0 warnings) and diff check pass. See ADR-068. |
-| S7 Final integration, docs and verification | PENDING | Complete remaining docs, full suite once after S0–S6 are integrated, typecheck/lint/content/publisher/asset checks and Android Expo export/build checks. |
+| S0 Investigation, audit verification, plan | COMPLETED | Commit dce9e45. Audit verified and resumable implementation plan created; original baseline full suite: 570 total / 569 pass / 0 fail / 1 skip (Node 22.23.1). |
+| S1 Contracts + schema v19 + repositories | COMPLETED | Commit b768064. Store contracts 9/9; related importer/schema/Telegram/repository/JU checks 60/60; additive schema v19, validators, signatures and transactional importer hook. |
+| S2 Publisher pipeline | COMPLETED | Commit d656b8a. Publisher/keygen/build/verify/serve, collections config and runbook. Published scope: 136 non-retired packs / 11,046 questions plus RU-V LibraryPack / 1,828 questions / 17 figures. |
+| S3 Installer lifecycle | COMPLETED | Commit f2fdd7c. Catalogue sync, verified staging, QuestionPack/LibraryPack/archive install, update/remove/reinstall/recovery and asset bookkeeping. |
+| S4 Existing-user adoption + bundle policy | COMPLETED | Commit ac243b0. Empty production seed, legacy fingerprints/adoption, atomic JU Store remap and overlay-aware static asset registry. Focused coverage 94/94. |
+| S5 Device runtime + dynamic asset resolver | COMPLETED — committed; host verified; device QA pending | Commit 0a97e31. Expo SDK 57 file/fetch adapters, SHA-256 object storage, FIFO jobs, retry/cancel/resume, startup resolver and offline figure rendering. Runtime 12/12; compatibility regression 74/74. |
+| S6 Store UI/UX | COMPLETED — committed; host verified; device QA pending | Commit e33bfc4. Home · Store · Profile tabs, hidden Varsity/Medical routes, browse/detail, pure offer model, actions/progress, storage cleanup, Home/Library links and bn/en parity. Focused tests 29/29. |
+| S7 Final integration, docs and verification | COMPLETED — locally verified; device/backend deployment pending | Commit `e457699`. Full suite 683 total / 682 passed / 0 failed / 1 skipped; typecheck/lint/content/pack/assets checks pass; publisher independent verification covers 160/160 objects; Android Expo export succeeds. |
 
-**Runtime/tooling:** Use Node 22.23.1 (`export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH`). The default Node 24.19.0 on the host is not the repository's test runtime.
+**Runtime/tooling:** Node 22.23.1 (export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH); pnpm 11.10.0.
 
-**S5 verification evidence (Node 22.23.1 / pnpm 11.10.0):**
-- `node --test tests/store-runtime.test.ts` — 12/12; covers config, atomic app-private object writes, resolver precedence/broken files, restart + offline resolution, shared-figure retention, file-loss recovery, orphan sweep/disk accounting, HTTP retry/cancel/path/size guards, FIFO jobs/progress/cancel/resume/catalogue state and parallel object downloads.
-- `node --test tests/aspect-visual-integration.test.ts tests/store-adoption.test.ts tests/store-contracts.test.ts tests/store-installer.test.ts` — 74/74 compatibility regression tests; 0 failures, 0 skipped.
-- `pnpm typecheck` — exit 0.
-- `pnpm lint` (`expo lint`) — exit 0.
-- `git diff --check` and staged `git diff --cached --check` — final whitespace verification before the S5 commit.
+**S5 focused verification:** runtime tests 12/12; ASPECT visual integration + adoption + contracts + installer regression group 74/74; typecheck and lint pass. See ADR-065–067 and docs/store/RUNTIME.md.
 
-**S5 not performed:** full repository suite (reserved for S7), Android Expo export/native build, physical Android/iOS device QA, production hosting/catalogue upload, production signing-key provisioning or deployment. The Expo SDK 57 device adapters have type and injected-host-test coverage only; actual device filesystem/network lifecycle remains unverified. Catalogue refresh can be called through the jobs API but the Store-open UI trigger belongs to S6. **S7 integrity follow-up:** installed-file availability currently checks expected byte size, while SHA-256 is checked during install/staging; a same-size post-install corruption can evade the current startup completeness check. Evaluate a bounded integrity recheck/repair strategy and add a regression test before claiming a complete on-disk hash audit. No push.
+**S6 focused verification:** offer-model 14/14; i18n parity 5/5; navigation 5/5; Home hero structure 5/5 (29/29 total); typecheck and lint pass with 0 errors / 0 warnings. See ADR-068.
 
-**S4 verification evidence (Node 22.23.1):**
-- `node --test tests/store-adoption.test.ts` — 26/26.
-- `node --test tests/store-installer.test.ts` — 35/35.
-- `node --test tests/library-bundled-seed.test.ts tests/ru-retirement-migration.test.ts` — 8/8 using the explicit temporary `--bundle all` fixture.
-- `node --test tests/ju-collection-cutover.test.ts tests/aspect-visual-integration.test.ts scripts/tests/build-content.test.mjs` — 25/25.
-- `pnpm typecheck` — exit 0.
-- Scoped `pnpm exec eslint` over S4-touched TS/MJS files — exit 0, 0 errors, 0 warnings.
-- `node scripts/build-content.mjs --check` — up to date; 183 source packs validated, 0 bundled packs/questions, seed ≈0.50 MiB.
-- `node scripts/build-question-assets.mjs --check` — pass; 737 source assets, 730 refs / 729 unique, 6 held; 668 overlay asset records checksum-verified.
-- `git diff --check` — pass.
+**S7 full verification (Node 22.23.1 / pnpm 11.10.0):**
+- pnpm test — 683 total / 682 passed / 0 failed / 1 skipped / 0 cancelled; exit 0. The single skip is the optional external RU-V ASPECT staging-pack test because that staging package is not present.
+- pnpm typecheck — exit 0.
+- pnpm lint — exit 0, 0 errors / 0 warnings.
+- pnpm packs:validate — 182 packs / 15,295 questions / 0 errors / 709 warnings.
+- pnpm content:check — 183 source packs validated; production bundle=none, 0 bundled packs / 0 bundled questions; generated seed ≈0.50 MiB.
+- pnpm question-assets:check — 737 assets, 730 references / 729 unique, 6 held; 668 ASPECT overlay asset records checksum-verified.
+- Temporary development publisher tree /tmp/store-dev/out: 8 catalogue offers, 6 manifests, 160 objects. Built and independently verified; deterministic rebuild; deliberately wrong public key was rejected. A separate Node crypto verifier checked the Ed25519 envelope, rejected a tampered payload, verified all 6 manifest hashes and all 160 object references/files (including JU legacyRemap and LibraryPack object), with 0 orphan objects and 0 hash failures. No production secret was used.
+- Android JS export: pnpm exec expo export --platform android --no-bytecode — exit 0; output /tmp/expo-export, 750 assets, one Android JS bundle (4.9 MiB) and metadata.json. Output directory ≈27 MiB / 751 files. This is a Metro/Expo export, not a native APK/AAB build.
+- S7 integrity audit tests in tests/store-runtime.test.ts cover same-size corruption detection and re-download, shared-object ownership, audit budget/rotation/recheck interval, stop-on-active-job and unreadable-file retention. See ADR-069.
 
-**Not performed in S4:** full repository test suite (intentionally deferred to S7), production Expo export/build, physical-device QA, real object-storage deployment, or production signing-key provisioning. No push.
+**S7 integrity design (ADR-069):** installer hash-verifies objects when staged/consumed. To avoid hashing every figure on every render/startup, delayed housekeeping now audits at most 8 MiB / 40 objects per run, least-recently-verified first, with a 30-day recheck interval and a stop check between objects when a Store job is active. A mismatching file alone is deleted; SQLite ownership rows remain so all owners become assets_incomplete and the ordinary installer repair path re-downloads it. Unreadable files are skipped. Detection is eventual, not immediate.
+
+**Still not performed:** physical Android/iOS Store interaction and visual QA; real-device app-private filesystem persistence, airplane-mode figure rendering, app background/process-kill transfer recovery and low-storage testing; production object-storage/CDN provisioning, production signing-key provisioning, live catalogue publication or deployment. No device or live-host verification is claimed. No push.
+
 <!-- STORE:END -->
 
 ## Latest baseline — University question formatting remediation (2026-12-03)

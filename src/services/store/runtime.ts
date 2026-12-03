@@ -8,7 +8,7 @@ import { sha256BytesNative } from "../deviceSha256";
 import { deviceObjectStorage, freeStorageBytes } from "./deviceStorage";
 import { createFetchBytes } from "./httpClient";
 import { storeAssetResolver } from "./dynamicAssets";
-import { loadAssetIndex, measureDiskUsage, sweepOrphans, type DiskUsage, type SweepResult } from "./housekeeping";
+import { auditObjects, loadAssetIndex, measureDiskUsage, sweepOrphans, type DiskUsage, type SweepResult } from "./housekeeping";
 import { checkAssets, type StoreDeps } from "./installer";
 import { createStoreJobs, type StoreJobs } from "./jobs";
 
@@ -62,7 +62,7 @@ export const storeJobs: StoreJobs = createStoreJobs({
 
 /**
  * Called once startup finished. The figure map is built first so installed figures render immediately (including offline); the
- * integrity check and orphan sweep run afterwards, off the critical path.
+ * orphan sweep, bounded integrity audit and completeness check run afterwards, off the critical path.
  */
 export function attachStoreRuntime(db: SqlDb | null): void {
   currentDb = db;
@@ -72,7 +72,10 @@ export function attachStoreRuntime(db: SqlDb | null): void {
     void (async () => {
       try {
         await sweepOrphans(db, deviceObjectStorage);
-        if ((await checkAssets(db, { storage: deviceObjectStorage })).length > 0) await refreshAssetIndex(db);
+        // Bounded SHA-256 slice (see auditObjects): catches same-size corruption that size checks cannot; skipped while a job runs.
+        const audit = await auditObjects(db, deviceObjectStorage, { sha256Bytes: sha256BytesNative, shouldStop: () => storeJobs.getState().active !== null }).catch(() => null);
+        const changed = await checkAssets(db, { storage: deviceObjectStorage });
+        if (changed.length > 0 || (audit?.corrupt ?? 0) > 0) await refreshAssetIndex(db);
       } catch { /* housekeeping is retried on the next launch */ }
     })();
   }, 4000);

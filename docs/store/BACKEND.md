@@ -42,3 +42,10 @@ V1 catalogue entries are public. The client has an optional request-header injec
 ## Current boundary
 
 The repo contains the publisher, verifier, local reference server and mobile client. It does not contain a production host URL, bucket credentials, signed production tree, production key material, deployment workflow or operational monitoring. A local `store:serve` run is development-only and does not prove remote deployment. Configure and publish only after the owner supplies/approves hosting and signing credentials.
+
+
+## S7 development publisher verification
+
+A temporary local development tree was built under /tmp/store-dev/out using an ephemeral development signing key (not a production secret). It contained 8 catalogue offers, 6 manifests and 160 immutable objects. The project verifier accepted the signed tree; a rebuild was byte-deterministic; a deliberately incorrect public key was rejected. A separate Node crypto verifier validated the Ed25519 catalogue envelope, rejected a tampered payload, checked all 6 manifest hashes and all 160 object references/files (including the JU legacyRemap and LibraryPack payload), and found zero orphan objects or hash failures.
+
+This rehearsal validates the local publisher format and client trust chain only. The temporary key/tree are not production artifacts; no bucket, CDN, production key, URL or live catalogue was provisioned or deployed.

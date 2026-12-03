@@ -1,20 +1,14 @@
-## 2026-12-03 — Online/Offline Store S6 UI/navigation completed (host verified)
+## 2026-12-03 — Online/Offline Store S0–S7 implementation completed (host verified)
 
-- Bottom tabs are now Home · Store · Profile. Varsity and Medical remain routable (`href: null`) so Home shortcuts, Store "Open" and deep links still work.
-- The Store tab lists the cached catalogue plus installed/adopted offers (works offline), refreshes the catalogue when focused through the tested `autoRefreshDecision` throttle, and shows an explicit unconfigured notice instead of failing. Install/update/resume/retry/reinstall/cancel/remove go through the shared module-level job controller, so a transfer continues when the student leaves and returns.
-- Storage card shows measured installed/unfinished/reclaimable bytes and a safe cleanup that never touches installed content or resumable downloads. Its focus/revision re-measure no longer triggers the `react-hooks/exhaustive-deps` warning.
-- Focused tests 29/29, typecheck, lint (0 warnings) and diff check pass. No full suite, Android export or device QA yet (S7).
+The Store implementation is complete through S7 and committed locally. The app remains offline-first: the Store does not require a network connection for startup, already-installed content or offline practice. A signed static catalogue can be configured at build time, but no production endpoint, bucket, signing key or catalogue is provisioned in this repository.
 
-## 2026-12-03 — Online/Offline Store S5 device runtime completed; S6 UI next (previous entry)
-
-S0–S5 are implemented in source. S5 connects the signed catalogue/installer to Expo SDK 57 device storage and networking, keeps install jobs alive across navigation, and resolves Store-delivered figures from app-private storage after restart. The existing offline-first startup does not fetch the catalogue.
-
-- Runtime coverage: `tests/store-runtime.test.ts` 12/12; focused compatibility regression across ASPECT visual integration, adoption, contracts and installer: 74/74.
-- `pnpm typecheck`, full `pnpm lint` (`expo lint`) and `git diff --check` passed on Node 22.23.1. S5 implementation and runbooks: `docs/store/RUNTIME.md` and `docs/store/BACKEND.md`; trust/storage/job decisions: ADR-065–067.
-- Configuration uses `EXPO_PUBLIC_STORE_BASE_URL` and `EXPO_PUBLIC_STORE_PUBLIC_KEYS`; no endpoint is configured in this source checkpoint and no production signing key or remote object tree has been provisioned.
-- The 668 independent ASPECT overlay visuals stay bundled. Store assets use the dynamic resolver; React Native Image rendering currently covers WebP/PNG/JPG, while SVG remains unsupported by this path.
-- Not performed: full repository suite, Expo Android export/native build, physical-device QA, real hosting/upload or production deployment. Device file persistence, background/process-kill transfer recovery and offline image rendering remain unverified.
-- Next: S6 Store UI/navigation, Store-open catalogue refresh, offer browse/detail and install/manage states, Home/Library integration, hidden Varsity/Medical routes and bn/en parity. S7 will run full integration verification and synchronize top-level docs. See `docs/HANDOFF.md` and `docs/STORE_IMPLEMENTATION_PLAN.md`.
+- S0–S7 commits: dce9e45, b768064, d656b8a, f2fdd7c, ac243b0, 0a97e31, e33bfc4 and e457699.
+- Full suite: 683 total / 682 passed / 0 failed / 1 skipped. The only skip is the optional external RU-V ASPECT staging-pack test.
+- Typecheck, lint (0 errors / 0 warnings), pack validation (182 packs / 15,295 questions / 0 errors / 709 warnings), content check (183 source packs validated / 0 bundled), and asset checks (737 assets / 730 refs / 729 unique / 6 held / 668 overlay records verified) pass.
+- Temporary development publisher validation: signed tree with 8 offers, 6 manifests and 160 objects; deterministic rebuild, normal verifier pass, wrong-key rejection, independent Ed25519/tamper verification and 160/160 object hash matches with zero orphans.
+- Android Expo export: successful no-bytecode export to /tmp/expo-export (750 assets, 4.9 MiB Android JS bundle, ≈27 MiB output). This is not an APK/AAB build.
+- S7 adds bounded same-size corruption detection (ADR-069). Physical-device QA, live hosting, production key provisioning and deployment remain outstanding.
+- Guides: docs/store/RUNTIME.md, docs/store/BACKEND.md and docs/store/PUBLISHING.md.
 
 ---
 

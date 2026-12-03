@@ -1,3 +1,17 @@
+## 2026-12-03 — Online/Offline Store S7 final integration verified
+
+S0–S7 are implemented and locally committed. The app remains offline-first; a signed static catalogue is optional and no production endpoint or hosting service is configured.
+
+- Full suite: 683 / 682 passed / 0 failed / 1 skipped (optional RU-V staging pack absent). Typecheck and lint pass (0 errors / 0 warnings).
+- Pack validation: 182 packs / 15,295 questions / 0 errors / 709 warnings. Content check: 183 validated / 0 bundled / 0 bundled questions / 0.50 MiB seed. Asset check: 737 files / 730 references / 729 unique / 6 held; 668 overlay records verified.
+- Publisher rehearsal: 8 offers / 6 manifests / 160 objects; signed verification, deterministic rebuild and wrong-key rejection pass. Independent Node crypto verification covers all 160 references/files including JU legacyRemap, with no orphans or hash failures.
+- Android Expo no-bytecode export succeeds: 750 assets, 4.9 MiB JS bundle, ≈27 MiB output under /tmp/expo-export. This is not a native APK/AAB build.
+- ADR-069 adds a bounded, rotating SHA-256 audit for installed figures and same-size corruption repair. Physical-device QA, production signing key/host and live catalogue remain outstanding.
+
+See docs/TASK_STATE.md, docs/HANDOFF.md, docs/store/RUNTIME.md and docs/store/BACKEND.md.
+
+---
+
 ## 2026-12-03 — Online/Offline Store S6 UI and navigation completed (host verification)
 
 - Tabs changed to Home · Store · Profile; Varsity/Medical are hidden routes (`href: null`) with Home shortcuts and deep links preserved.

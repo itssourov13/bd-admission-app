@@ -9,7 +9,7 @@ import { Publisher, setup, enc } from "./storePublisher.ts";
 import { parseStoreConfig } from "../src/services/store/config.ts";
 import { createObjectStorage, type FileEntry, type FileOps } from "../src/services/store/objectStorage.ts";
 import { createAssetResolver } from "../src/services/store/assetResolver.ts";
-import { loadAssetIndex, measureDiskUsage, sweepOrphans } from "../src/services/store/housekeeping.ts";
+import { auditObjects, loadAssetIndex, measureDiskUsage, sweepOrphans } from "../src/services/store/housekeeping.ts";
 import { createFetchBytes } from "../src/services/store/httpClient.ts";
 import { createStoreJobs } from "../src/services/store/jobs.ts";
 import { checkAssets, installOffer, removeOffer, syncCatalogue, type StoreDeps } from "../src/services/store/installer.ts";
@@ -181,6 +181,74 @@ test("sweepOrphans removes temp/orphan files but keeps installed figures and obj
   assert.equal(res.removedFiles, 2);
   assert.equal(await storage.has(orphan.ref), false); assert.equal(await storage.has(staged.ref), true);
   assert.equal((await loadAssetIndex(db, storage)).length, 1);
+});
+
+// ---- integrity audit (S7) ---------------------------------------------------------------------------------------------------
+const audited = (fs: MemFs) => ({ sha256Bytes });
+const figureFile = (fs: MemFs) => [...fs.files.keys()].filter((k) => k.endsWith(".webp"));
+
+test("same-size corruption evades size checks but the bounded audit finds it, removes only that file, and a re-download repairs it", async () => {
+  const fs = new MemFs(); const pub = new Publisher();
+  pub.offer({ id: "uni", version: 1, packs: [{ batch: "b", paper: "p", n: 1 }], assets: [{ key: "assets/u/f.webp", seed: "f" }] }); pub.publish();
+  const db = await freshDb(); const storage = createObjectStorage(fs); const { deps } = setup(pub, { storage });
+  await syncCatalogue(db, deps); await installOffer(db, "uni", deps);
+  const [rel] = figureFile(fs); assert.ok(rel);
+  const good = fs.files.get(rel!)!.slice();
+  const bad = good.slice(); bad[0] = bad[0]! ^ 0xff; fs.files.set(rel!, bad);
+  // The documented limitation: a size-only check still believes the file.
+  assert.deepEqual(await checkAssets(db, { storage }), []);
+  assert.equal((await loadAssetIndex(db, storage)).length, 1);
+  const res = await auditObjects(db, storage, audited(fs));
+  assert.deepEqual(res, { checked: 1, bytesRead: good.length, corrupt: 1, skipped: 0 });
+  assert.equal(fs.files.has(rel!), false);
+  assert.equal(await store.hasAsset(db, (await store.listAllAssets(db))[0]!.sha256), true, "asset row and links are kept");
+  assert.deepEqual(await checkAssets(db, { storage }), ["uni"]);
+  assert.equal((await store.getInstall(db, "uni"))?.assetsState, "incomplete");
+  assert.deepEqual(await loadAssetIndex(db, storage), []);
+  assert.equal((await installOffer(db, "uni", deps)).ok, true);
+  assert.deepEqual([...fs.files.get(rel!)!], [...good]);
+  assert.equal((await store.getInstall(db, "uni"))?.assetsState, "complete");
+  assert.equal((await loadAssetIndex(db, storage)).length, 1);
+});
+
+test("audit keeps shared figure ownership: one corrupt shared file marks every owner incomplete, and one repair restores both", async () => {
+  const fs = new MemFs(); const pub = new Publisher();
+  pub.offer({ id: "uni-a", version: 1, packs: [{ batch: "b", paper: "p", n: 1 }], assets: [{ key: "assets/a/f.webp", seed: "shared" }] });
+  pub.offer({ id: "uni-b", version: 1, packs: [{ batch: "b2", paper: "p2", n: 1 }], assets: [{ key: "assets/b/f.webp", seed: "shared" }] }); pub.publish();
+  const db = await freshDb(); const storage = createObjectStorage(fs); const { deps } = setup(pub, { storage });
+  await syncCatalogue(db, deps); const ra = await installOffer(db, "uni-a", deps); const rb = await installOffer(db, "uni-b", deps);
+  assert.deepEqual([ra.ok, rb.ok], [true, true]);
+  const files = figureFile(fs); assert.equal(files.length, 1, "one shared object on disk");
+  const bad = fs.files.get(files[0]!)!.slice(); bad[bad.length - 1] = bad[bad.length - 1]! ^ 0x01; fs.files.set(files[0]!, bad);
+  assert.equal((await auditObjects(db, storage, audited(fs))).corrupt, 1);
+  assert.deepEqual((await checkAssets(db, { storage })).sort(), ["uni-a", "uni-b"]);
+  assert.equal((await store.listAllAssets(db)).length, 1);
+  assert.equal((await installOffer(db, "uni-a", deps)).ok, true);
+  assert.deepEqual((await checkAssets(db, { storage })).sort(), ["uni-b"], "the repaired file is shared, so uni-b is restored by the next check");
+  assert.equal((await store.getInstall(db, "uni-a"))?.assetsState, "complete");
+  assert.equal((await store.getInstall(db, "uni-b"))?.assetsState, "complete");
+});
+
+test("audit is bounded: byte/object budget, rotation by least-recently-verified, re-check interval, stop signal, unreadable files kept", async () => {
+  const fs = new MemFs(); const pub = new Publisher();
+  pub.offer({ id: "uni", version: 1, packs: [{ batch: "b", paper: "p", n: 1 }], assets: [{ key: "assets/u/1.webp", seed: "s1" }, { key: "assets/u/2.webp", seed: "s2" }, { key: "assets/u/3.webp", seed: "s3" }] }); pub.publish();
+  const db = await freshDb(); const storage = createObjectStorage(fs); const { deps } = setup(pub, { storage });
+  await syncCatalogue(db, deps); await installOffer(db, "uni", deps);
+  const size = fs.files.get(figureFile(fs)[0]!)!.length;
+  let clock = 1_000_000; const base = { sha256Bytes, now: () => clock, recheckMs: 10_000 };
+  // Budget fits two objects: the first run covers two, the second run covers the remaining one (rotation), the third reads nothing.
+  const r1 = await auditObjects(db, storage, { ...base, budgetBytes: size * 2 + 1 }); assert.equal(r1.checked, 2);
+  clock += 1; const r2 = await auditObjects(db, storage, { ...base, budgetBytes: size * 2 + 1 }); assert.equal(r2.checked, 1);
+  clock += 1; const r3 = await auditObjects(db, storage, base); assert.deepEqual([r3.checked, r3.bytesRead], [0, 0]);
+  clock += 10_000; assert.equal((await auditObjects(db, storage, { ...base, maxObjects: 1 })).checked, 1, "due again after the interval, capped by maxObjects");
+  clock += 10_000; assert.equal((await auditObjects(db, storage, { ...base, shouldStop: () => true })).checked, 0, "stops before reading when a job is running");
+  // An object larger than the budget is still audited (first object always allowed).
+  clock += 10_000; assert.equal((await auditObjects(db, storage, { ...base, budgetBytes: 1 })).checked, 1);
+  // A read failure must not delete a good file.
+  clock += 10_000;
+  const flaky = { ...storage, read: async () => { throw new Error("EIO"); } };
+  const r6 = await auditObjects(db, flaky as typeof storage, base); assert.equal(r6.corrupt, 0); assert.equal(r6.skipped, 3);
+  assert.equal(figureFile(fs).length, 3);
 });
 
 // ---- http client ------------------------------------------------------------------------------------------------------------

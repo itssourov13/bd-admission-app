@@ -1,4 +1,4 @@
-# Store runtime — S5
+# Store runtime — S5–S7
 
 **Status:** Implemented and host-verified on 2026-12-03. Physical Android/iOS verification and a live Store host are still pending. The source repository remains offline-first: no Store request is required to open the app, browse already-installed content, or use downloaded figures.
 
@@ -19,7 +19,7 @@
 
 Production builds accept HTTPS only. A configured production URL without a valid trusted public key is refused by the signature-verification path. Development builds may use HTTP; an unsigned catalogue is accepted only in development when no trusted key is configured, and remains marked unverified. Never embed the private signing key in the app or commit it to Git.
 
-With no base URL the runtime reports `unconfigured`. It does not make a network request during startup. The Store screen (S6) must explicitly call `storeJobs.refreshCatalogue()` when opened; the jobs API supports a minimum-age throttle to avoid unnecessary refreshes.
+With no base URL the runtime reports `unconfigured`. It does not make a network request during startup. The Store screen calls `storeJobs.refreshCatalogue()` when opened; the jobs API supports a minimum-age throttle to avoid unnecessary refreshes.
 
 ## Object downloads and persistence
 
@@ -52,7 +52,7 @@ The current fetch adapter buffers one complete object with `arrayBuffer()`; it i
 - A completed operation re-checks assets and rebuilds the dynamic asset index before notifying subscribers.
 - Catalogue refresh is single-flight and records `unconfigured`, `syncing`, `ok`, `offline` or `rejected` state while retaining a previously cached catalogue on network failure.
 
-No catalogue refresh is currently started automatically: the Store-open trigger is a required S6 integration.
+The Store screen triggers catalogue refresh on focus through a five-minute minimum-age policy and a 30-second retry gap. Startup still does not fetch the catalogue.
 
 ## Figure resolution
 
@@ -64,18 +64,27 @@ Resolution order is deliberate:
 
 Dynamic file dimensions are read with `Image.getSize()`. Components subscribe to the resolver revision so figures appear after installation, disappear after removal, and re-resolve after repair. The current React Native `Image` path renders WebP, PNG and JPG; SVG objects are deliberately not treated as renderable figures by this resolver.
 
-Shared figure files are retained while another installed offer still references them. The startup housekeeping pass rebuilds the asset index and sweeps partial/orphan files while retaining objects staged by resumable installs. It runs after the initial resolver index is attached, outside the critical database-ready path. Disk accounting separates installed figures, staged files and reclaimable orphans; the management UI is still a later integration.
+Shared figure files are retained while another installed offer still references them. The startup housekeeping pass rebuilds the asset index, sweeps partial/orphan files while retaining objects staged by resumable installs, and performs the bounded integrity audit below. It runs after the initial resolver index is attached, outside the critical database-ready path. Disk accounting separates installed figures, staged files and reclaimable orphans; S6 exposes measured usage and safe cleanup through the Store StorageCard.
 
-**Integrity boundary to revisit in S7:** the installer verifies SHA-256 before consuming downloaded or staged cached objects. However, the current installed-file availability checks (`uriOf()` and `checkAssets()`) compare the stored file size with the expected size; they do not recompute SHA-256 on every startup or image render. A same-size post-install file alteration may therefore remain marked complete until decoding fails or the object is revalidated by a later install/update. Do not describe the current startup sweep as a full hash audit.
+**Integrity boundary (resolved in S7, ADR-069):** the installer verifies SHA-256 before consuming downloaded or staged objects, but the hot-path availability checks (`uriOf()`, `has()`, `checkAssets()`) only compare file size, so a same-size post-install alteration is invisible to them. This is intentional: hashing on every render or launch would cost startup time, battery and memory. Instead `auditObjects()` (`housekeeping.ts`) re-hashes installed figure files in a bounded, rotating slice during the delayed (4 s) housekeeping pass:
 
-## Verification and remaining device work
+- Budget per run: 8 MiB read, at most 40 objects; least-recently-verified first; a verified object is not re-read for 30 days (`audit:<sha256>` rows in store meta hold the timestamp), so once covered later launches read nothing. The first object is always allowed so an oversized figure is still audited. The audit stops between objects if a Store job becomes active.
+- On mismatch only the corrupt file is deleted. `store_assets` rows and offer links are kept (shared figures keep every owner); the following `checkAssets` marks all owning offers `assets_incomplete`, the figure index is rebuilt (placeholder shown), and "Download figures" re-fetches the object through the normal installer path.
+- An unreadable file is skipped, never deleted. Stale `audit:` rows for removed assets are pruned.
+- Limits: corruption is detected on the next audit pass (up to one 30-day cycle plus the per-launch budget), not instantly; a corrupt file can render or fail to decode until then. Real device file-system behaviour is not verified.
+
+## S7 verification and remaining device work
 
 Verified on Node 22.23.1 / pnpm 11.10.0:
 
-- `node --test tests/store-runtime.test.ts` — 12/12.
-- `node --test tests/aspect-visual-integration.test.ts tests/store-adoption.test.ts tests/store-contracts.test.ts tests/store-installer.test.ts` — 74/74.
-- `pnpm typecheck` — pass.
-- `pnpm lint` — pass.
-- `git diff --check` and staged `git diff --cached --check` — final whitespace verification before the S5 commit.
+- S5 focused coverage: runtime 12/12; Store/ASPECT compatibility group 74/74.
+- S6 focused coverage: offer model 14/14; i18n parity 5/5; navigation 5/5; Home hero structure 5/5 (29/29 combined).
+- Full repository suite: `pnpm test` — 683 total / 682 passed / 0 failed / 1 skipped / 0 cancelled. The one skip is the optional external RU-V ASPECT staging-pack test, unavailable in this workspace.
+- `pnpm typecheck` and `pnpm lint` — pass; lint 0 errors / 0 warnings.
+- `pnpm packs:validate` — 182 packs / 15,295 questions / 0 errors / 709 warnings.
+- `pnpm content:check` — 183 source packs validated, production `bundle=none`, 0 bundled packs / 0 bundled questions, seed ≈0.50 MiB.
+- `pnpm question-assets:check` — 737 assets / 730 references / 729 unique / 6 held; 668 ASPECT overlay records checksum-verified.
+- Temporary publisher rehearsal — 8 offers / 6 manifests / 160 objects; project verifier, deterministic rebuild and wrong-key rejection pass. Independent Node crypto verification validated the Ed25519 signature, rejected a tampered payload and matched all 160 manifest object references/files (including JU legacyRemap) with zero orphan objects.
+- Android export: `pnpm exec expo export --platform android --no-bytecode` — exit 0; 750 assets, one 4.9 MiB Android JS bundle and `metadata.json`; output ≈27 MiB in `/tmp/expo-export`. This is an Expo JS/assets export, not a native APK/AAB build.
 
-Not certified by these host checks: Expo's actual SDK 57 filesystem behaviour on a handset, offline file URI rendering on Android/iOS, app process death during transfer, app background/resume, low-storage behaviour, or a real CDN/object-storage deployment. These remain S7/owner-device verification items. The full repository suite and Android Expo export are intentionally reserved for S7 after S6 is integrated.
+Still not certified by host checks: physical Android/iOS Store interactions, app-private file persistence, offline file-URI figure rendering, background/process-kill transfer recovery and low-storage behaviour. No production signing key, object-storage bucket/CDN, live catalogue or deployment was provisioned. No device or live-service verification is claimed.

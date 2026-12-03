@@ -72,3 +72,13 @@ Build a polished, fully usable offline-first Bangladesh admission preparation ap
 ## Telegram report delivery
 - Relay code is in `backend/telegram-reports/` (own package/lockfile, excluded from the root tsconfig and ESLint). Never put the bot token in the app; the app only knows `EXPO_PUBLIC_TELEGRAM_REPORT_URL`.
 - Telegram delivery state lives in `telegram_report_deliveries`; never reuse `exportedAt` for it. Keep `src/services/telegramReports/*` and `telegramLabels.ts` free of React Native imports. Guide: `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.
+
+
+## Online/Offline Store
+- Keep SQLite as the offline source of truth. App startup, Home, Browse, practice, exam, Library reading and learner data must not require a Store endpoint.
+- The Store is optional. Build-time client config is EXPO_PUBLIC_STORE_BASE_URL plus EXPO_PUBLIC_STORE_PUBLIC_KEYS; production requires HTTPS and trusted Ed25519 public keys. Never put private signing keys or service credentials in the app or Git.
+- Reuse the shared Store runtime (storeJobs), pure offer model, repositories and existing QuestionPack/LibraryPack installers. Do not duplicate install-state logic in route components or introduce a second job controller.
+- Preserve installed content and learner references during install/update/remove/adoption. Existing-user adoption is metadata-only. Shared figure objects remain while any installed offer owns them.
+- Store-open catalogue refresh is user-screen driven; never add mandatory startup network fetches. Keep cached catalogue and installed content visible offline.
+- Object staging/consumption is SHA-256 verified. Installed-figure background auditing is bounded/rotating per ADR-069; do not hash files on every render or bypass the audit resource budget/ownership semantics.
+- Update docs/store/RUNTIME.md, BACKEND.md, PUBLISHING.md and Store phase/task/handoff docs when changing the format, runtime, hosting contract or navigation. Run relevant Store tests and the full suite only at planned integration checkpoints. Physical-device behaviour and live hosting must be reported separately from host checks.

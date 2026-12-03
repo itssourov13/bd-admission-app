@@ -49,6 +49,7 @@ Practice university and medical admission questions in Bangla or English — wit
 | | |
 |---|---|
 | **📴 Offline-first** | Question banks, practice sessions, bookmarks, profile and history live in a local SQLite database. No account or connection required. |
+| **🛍️ Online/Offline Store** | Browse signed content offers and install/update/remove university collections and publications. Once installed, content and supported figures work offline. Downloads require a build configured with a Store HTTPS endpoint and trusted public key; no production host is included by default. |
 | **🏛️ University + Medical** | Institution-based catalogues with papers, sessions, units and subject filters. |
 | **⚡ Flash Questions** | Timed, one-question-at-a-time practice with instant feedback and persistent history. |
 | **📝 Standard Exam** | Paper-specific exam patterns where a complete, sourced configuration exists; configurable marking profiles; review flags and result summaries. |
@@ -60,7 +61,7 @@ Practice university and medical admission questions in Bangla or English — wit
 
 ## Content coverage
 
-Question content ships as versioned JSON packs under `data/question-packs/` and is compiled into a bundled SQLite seed at build time.
+Question source data lives as versioned JSON packs under data/question-packs/. Production builds validate the source packs but default to an empty question-content seed (bundle=none); collections are acquired on demand through the optional signed Online/Offline Store when its HTTPS base URL and trusted public key are configured. Existing installations adopt previously bundled content without rewriting question or learner-owned records. Local SQLite remains the operational source for practice and installed content.
 
 | Collection | Scope |
 |---|---|
@@ -113,16 +114,18 @@ EAS artifacts expire. The v0.1.14 APK link is valid until about 2026-12-13 04:56
 
 ```mermaid
 flowchart LR
-    A["data/question-packs/*.json<br/>versioned source packs"] --> B["scripts/build-content.mjs<br/>validate + compile"]
-    B --> C["Bundled SQLite seed<br/>+ compact manifest"]
-    C --> D["Startup seed sync<br/>transactional · idempotent"]
-    D --> E[("On-device SQLite")]
-    E --> F["Repositories &amp; services"]
-    F --> G["Expo Router screens<br/>Varsity · Medical · Flash · Exam · Library · Profile"]
-    U["User data<br/>bookmarks · history · reports"] --- E
+    A["data/question-packs/*.json<br/>validated source packs"] --> B["scripts/build-content.mjs<br/>production bundle=none"]
+    A --> P["store:build<br/>signed catalogue + manifests + objects"]
+    P -. "optional HTTPS" .-> C["Store catalogue / object downloads"]
+    C --> D["App-private content-addressed files"]
+    B --> E[("On-device SQLite")]
+    D --> E
+    E --> F["Repositories & services"]
+    F --> G["Home · Store · Varsity · Medical · Flash · Exam · Library · Profile"]
+    U["Learner data<br/>bookmarks · history · reports"] --- E
 ```
 
-Content sync is recoverable and never touches user-owned tables. Details are in [ARCHITECTURE.md](docs/ARCHITECTURE.md), [DECISIONS.md](docs/DECISIONS.md) and [STARTUP_PERFORMANCE.md](docs/STARTUP_PERFORMANCE.md).
+Content sync and Store installation are recoverable and preserve user-owned tables. The signed publisher tree is static and optional; app startup never requires a Store network request. Details are in [ARCHITECTURE.md](docs/ARCHITECTURE.md), [DECISIONS.md](docs/DECISIONS.md), [Store runtime](docs/store/RUNTIME.md), [Store backend/hosting](docs/store/BACKEND.md), [Store publishing](docs/store/PUBLISHING.md) and [STARTUP_PERFORMANCE.md](docs/STARTUP_PERFORMANCE.md).
 
 <details>
 <summary><strong>Project structure</strong></summary>
@@ -189,7 +192,7 @@ Manual device checks are recorded in [QA_CHECKLIST.md](docs/QA_CHECKLIST.md). Fe
 | Area | Documents |
 |---|---|
 | Product | [App overview](docs/APP_OVERVIEW.md) · [Project context](docs/PROJECT_CONTEXT.md) · [Current state](docs/CURRENT_STATE.md) · [Branding](docs/BRANDING.md) |
-| Engineering | [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md) · [Startup performance](docs/STARTUP_PERFORMANCE.md) · [Implementation log](docs/implementation/IMPLEMENTATION_LOG.md) · [Package management](docs/library/PACKAGE_MANAGEMENT.md) |
+| Engineering | [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md) · [Startup performance](docs/STARTUP_PERFORMANCE.md) · [Implementation log](docs/implementation/IMPLEMENTATION_LOG.md) · [Package management](docs/library/PACKAGE_MANAGEMENT.md) · [Store runtime](docs/store/RUNTIME.md) · [Store backend](docs/store/BACKEND.md) · [Store publishing](docs/store/PUBLISHING.md) |
 | Content | [Data schema](docs/QUESTION_DATA_SCHEMA.md) · [Import workflow](docs/QUESTION_IMPORT_WORKFLOW.md) · [Visual assets](docs/QUESTION_VISUAL_ASSETS.md) · [Quality audit](docs/QUESTION_QUALITY_AUDIT.md) · [Exam-rule research](docs/EXAM_RULE_RESEARCH.md) · [JU migration](docs/JU_COLLECTION_MIGRATION.md) · [ASPECT import](docs/RUV_ASPECT_IMPORT.md) · [Master QB answer-status reconciliation](docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md) |
 | Release & QA | [Android releases](docs/ANDROID_RELEASE.md) · [Build guide](docs/ANDROID_BUILD_GUIDE.md) · [QA checklist](docs/QA_CHECKLIST.md) · [Runtime issues](docs/RUNTIME_ISSUES.md) · [Changelog](docs/CHANGELOG.md) |
 | Handoff | [Task state](docs/TASK_STATE.md) · [Handoff](docs/HANDOFF.md) |

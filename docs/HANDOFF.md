@@ -1,40 +1,34 @@
 <!-- STORE:BEGIN -->
-## Store (Online/Offline) — handoff / how to resume (updated 2026-12-03)
+## Store (Online/Offline) — final handoff (S0–S7 completed, 2026-12-03)
 
-**Current position:** S0–S5 COMPLETED and locally committed; S6 (Store UI/navigation) is completed and locally committed on top of them (host verified; no device QA). Next is **S7 — final integration, documentation sync and full verification**.
+**Current position:** S0–S7 implementation and host verification are complete and locally committed. Physical-device QA and production hosting remain unverified.
 
-**Read in this order:** `AGENTS.md` → `docs/STORE_IMPLEMENTATION_PLAN.md` → Store block at top of `docs/TASK_STATE.md` → ADR-053–067 in `docs/DECISIONS.md` → `docs/store/ADOPTION_AND_BUNDLE_POLICY.md` → `docs/store/RUNTIME.md` → `docs/store/BACKEND.md` → `docs/store/PUBLISHING.md` → `docs/audits/STORE_ONLINE_OFFLINE_ARCHITECTURE_AUDIT_2026-12-03.md`.
+**Read in this order:** AGENTS.md → docs/STORE_IMPLEMENTATION_PLAN.md → Store block at top of docs/TASK_STATE.md → ADR-053–069 in docs/DECISIONS.md → docs/store/ADOPTION_AND_BUNDLE_POLICY.md → docs/store/RUNTIME.md → docs/store/BACKEND.md → docs/store/PUBLISHING.md.
 
-**Resume protocol:** inspect `git status --short`, `git log --oneline -12`, phase status, and the actual route/runtime source; use Node 22.23.1 with `export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH`. Do not rerun successful S5 tests unless relevant source changes. Do not trust this handoff blindly—verify the repository.
+**Completed commits:** S0 dce9e45; S1 b768064; S2 d656b8a; S3 f2fdd7c; S4 ac243b0; S5 0a97e31; S6 e33bfc4; S7 e457699 (`feat(store): finalize online offline store integration`). No remote push has been made.
 
-**Completed commits:** S0 `dce9e45`; S1 `b768064`; S2 `d656b8a`; S3 `f2fdd7c`; S4 `ac243b0`; S5 `0a97e31` (`feat(store): add device runtime and dynamic assets`). No remote push has been made.
+**S0–S6 result:** the production seed is empty by default (bundle=none); existing installs are adopted without rewriting question or learner data; JU legacy replacement is atomic; publisher manifests and objects are signed/content-addressed; the Expo SDK 57 runtime stores objects in app-private persistent storage; downloaded figures resolve static-first/dynamic-second; tabs are Home · Store · Profile, with Varsity/Medical preserved as hidden routable destinations. Store actions use a pure view-model and shared FIFO job controller, catalogue refresh occurs on Store focus, and Home/Library provide Store entry points.
 
-**S4 baseline:** production content seed uses `bundle: "none"`; the static Metro registry retains the independent 668 ASPECT overlay visuals while Store-owned figures are excluded; existing content is adopted through `legacyBundleMap.ts` without rewriting learner/content rows; JU replacement uses the signed content-addressed remap inside the same activation transaction. Details: ADR-062–064 and `docs/store/ADOPTION_AND_BUNDLE_POLICY.md`.
+**S7 verification:**
+- Full suite: 683 total / 682 passed / 0 failed / 1 skipped. The sole skip is the optional external RU-V ASPECT staging-pack test.
+- Typecheck and lint pass; lint is 0 errors / 0 warnings.
+- Pack validation: 182 packs / 15,295 questions / 0 errors / 709 warnings.
+- Content check: 183 source packs validated, 0 bundled packs/questions, 0.50 MiB seed.
+- Asset check: 737 assets / 730 refs / 729 unique / 6 held; 668 ASPECT overlay records checksum-verified.
+- Temporary development publisher: 8 offers / 6 manifests / 160 objects; signature/project verifier/determinism pass, wrong-key rejection works, independent Node crypto checks all 160 refs and files including JU legacyRemap, zero orphans.
+- Android no-bytecode Expo export: exit 0, 750 assets, 4.9 MiB JS bundle, ≈27 MiB output at /tmp/expo-export. Not a native APK/AAB build.
 
-**S5 runtime now present:**
-- `src/config/store.ts` parses `EXPO_PUBLIC_STORE_BASE_URL` and `EXPO_PUBLIC_STORE_PUBLIC_KEYS`. Production requires HTTPS and a trusted key; dev-only HTTP/unsigned rules are documented in ADR-065. No base URL means the Store is unconfigured.
-- `deviceStorage.ts` uses Expo SDK 57 app-private document storage; object writes are temporary → size checked → final content-addressed path. SHA-256 is verified by the installer. `httpClient.ts` provides safe, bounded, retrying, cancellable GET requests.
-- `runtime.ts` attaches after DB readiness. Startup rebuilds the local figure index and runs delayed local housekeeping; it does **not** fetch the catalogue.
-- `jobs.ts` keeps one FIFO controller across navigation, serializes offer operations, supports progress/cancel/resume and uses four concurrent object downloads inside the device installer. Catalogue refresh is callable/throttled; S6 must invoke it when Store opens.
-- `assetSources.ts` resolves bundled Metro assets first, then installed file-URI assets. `QuestionFigures` re-measures dynamic image size and renders the existing placeholder for missing/unreadable files. Current dynamic rendering supports WebP/PNG/JPG, not SVG.
-- Runtime guide: `docs/store/RUNTIME.md`; static hosting/configuration contract: `docs/store/BACKEND.md`.
+**Integrity audit (ADR-069):** delayed housekeeping audits at most 8 MiB / 40 objects per run, least-recently-verified first, rechecking after 30 days and stopping between objects while a Store job is active. A corrupt file is deleted but ownership rows remain; checkAssets marks all owners incomplete and normal install repairs the shared object. Unreadable files are retained/skipped. Detection is eventual, not instant.
 
-**S5 host verification (Node 22.23.1 / pnpm 11.10.0):** `tests/store-runtime.test.ts` 12/12; ASPECT/adoption/contracts/installer compatibility group 74/74; `pnpm typecheck` pass; `pnpm lint` pass. The complete repository suite, Expo Android export/native build, physical Android/iOS QA, production bucket/key setup and deployment were not run. Fetch buffers each object; progress advances after object completion rather than streaming bytes.
+**Known limits / owner work:**
+- No physical Android/iOS Store QA: touch/gesture flows, offline figures, document-directory durability, app background/process-kill transfer recovery and low-storage still require a real device.
+- No production base URL, bucket/CDN, signing key or live catalogue has been provisioned. Downloads remain unavailable in builds without the endpoint and trusted public key. The temporary development key/tree were outside Git and are not production artifacts.
+- Expo export is JavaScript/assets packaging only; no APK/AAB was built in S7.
+- General auth, paid-content entitlement and cross-device learner sync remain deferred (ADR-054). App remains offline-first.
 
-**S6 target and acceptance (implemented — Store tab `app/(tabs)/store.tsx`, detail `app/store/[offerId].tsx`, components in `src/components/store/`, pure model in `src/features/store/`, hooks `useStoreOffers`/`useStoreJobs`/`useOfferActions`; Home has a Store shortcut and an empty-state "Open Store" action, Library has a Store link beside its existing "Manage packages" entry):**
-1. Bottom tabs Home · Store · Profile. Varsity/Medical remain valid hidden stack routes (`href: null`) so existing deep links and Home actions still work.
-2. Add Store browse and offer-detail routes, with a pure view-model covering available, installed, update, queued, active/progress, paused, failed, assets-incomplete, removed, unavailable and coming-soon states.
-3. Trigger `storeJobs.refreshCatalogue()` on Store open with a reasonable minimum-age throttle; cached catalogue and installed content must still render offline.
-4. Connect install/update/remove/reinstall/cancel/retry to the shared runtime controller; progress/state must survive route changes. Show measured storage and an explicit cleanup path.
-5. Link Home, Library, Varsity and Medical entry points into the Store; provide sensible unconfigured/offline/empty states.
-6. Add Bengali/English `store.*` translation keys and a parity test. Keep all offer names/metadata catalogue-driven; use a small fallback-name map only for adopted offers missing from the current catalogue.
+**Resume protocol:** inspect git status --short, git log -8 --oneline, and the actual implementation before further changes. Use Node 22.23.1 and preserve the project agent rules. Do not rerun the 683-test full suite for docs-only changes. Any physical-device, production-hosting or account-sync work should be a separately scoped, evidence-backed task.
 
-**S7 target:**
-- Run the complete repository suite once after S0–S6 are integrated, then typecheck, full lint, publisher build/verify, pack/content checks, question-asset checks and Android Expo export. Record actual counts and warnings.
-- Review actual navigation and runtime source; complete README/AGENTS/current-state/project-context/architecture/decisions/changelog/task-state/handoff synchronization and update BACKEND/RUNTIME operator guides.
-- Distinguish host verification from physical-device verification. Do not claim Android file persistence, cancellation/background/process-kill recovery, offline image rendering, or live hosting without real device/service evidence.
-- S7 integrity follow-up: the installer SHA-256-verifies objects before use, but the installed-figure index/availability check currently compares expected byte size, not a fresh SHA-256. Add a same-size-corruption regression and decide on a bounded repair/re-hash strategy before calling startup housekeeping a full integrity audit. Details: docs/store/RUNTIME.md and the S5 section in docs/TASK_STATE.md.
-- Commit verified changes locally only. Never push, deploy or provision a service without explicit owner credentials/approval.
+No push, deployment or cloud provisioning was performed.
 <!-- STORE:END -->
 
 ## Latest baseline — University question formatting remediation (2026-12-03)

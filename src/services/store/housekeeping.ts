@@ -57,3 +57,63 @@ export async function measureDiskUsage(db: SqlDb, storage: DiskObjectStorage): P
   }
   return u;
 }
+
+/** Bounds for the integrity audit: small enough to be invisible at launch, large enough to cover a typical figure set in a few launches. */
+export const AUDIT_BUDGET_BYTES = 8 * 1024 * 1024;
+export const AUDIT_MAX_OBJECTS = 40;
+export const AUDIT_RECHECK_MS = 30 * 24 * 60 * 60 * 1000;
+const AUDIT_PREFIX = "audit:";
+
+export interface AuditOptions {
+  sha256Bytes: (bytes: Uint8Array) => string | Promise<string>;
+  now?: () => number;
+  budgetBytes?: number;
+  maxObjects?: number;
+  recheckMs?: number;
+  /** Polled between objects; return true to stop early (e.g. an install started). */
+  shouldStop?: () => boolean;
+}
+export interface AuditResult { checked: number; bytesRead: number; corrupt: number; skipped: number }
+
+/**
+ * Re-hashes installed figure files, a bounded slice per run. Size checks (`has()/uriOf()`) cannot see same-size corruption, so this
+ * proves content against the SHA-256 recorded in `store_assets`. Least-recently-verified objects go first and a verified object is not
+ * re-read for `recheckMs`, so once the set has been covered later launches read nothing.
+ *
+ * A mismatching file is deleted, nothing more: the `store_assets` row and offer links stay (shared figures keep their owners), the
+ * next `checkAssets` marks every owning offer `assets_incomplete`, and "Download figures" re-fetches the object through the normal
+ * installer path. An unreadable file is skipped, not deleted, so a transient read error cannot destroy good data.
+ */
+export async function auditObjects(db: SqlDb, storage: DiskObjectStorage, opts: AuditOptions): Promise<AuditResult> {
+  const now = (opts.now ?? Date.now)();
+  const budget = opts.budgetBytes ?? AUDIT_BUDGET_BYTES;
+  const maxObjects = opts.maxObjects ?? AUDIT_MAX_OBJECTS;
+  const recheck = opts.recheckMs ?? AUDIT_RECHECK_MS;
+  const result: AuditResult = { checked: 0, bytesRead: 0, corrupt: 0, skipped: 0 };
+  const assets = await store.listAllAssets(db);
+  const known = new Set(assets.map((a) => a.sha256));
+  const last = new Map<string, number>();
+  for (const m of await store.listMetaByPrefix(db, AUDIT_PREFIX)) {
+    const sha = m.key.slice(AUDIT_PREFIX.length);
+    if (!known.has(sha)) { await store.deleteMeta(db, m.key); continue; }
+    last.set(sha, Number(m.value) || 0);
+  }
+  const due = assets.filter((a) => now - (last.get(a.sha256) ?? 0) >= recheck).sort((a, b) => (last.get(a.sha256) ?? 0) - (last.get(b.sha256) ?? 0));
+  for (const a of due) {
+    if (result.checked >= maxObjects || opts.shouldStop?.()) break;
+    // The first object is always allowed so an object larger than the budget still gets audited eventually.
+    if (result.checked > 0 && result.bytesRead + a.bytes > budget) break;
+    if (!(await storage.has(a))) { result.skipped++; continue; } // missing/short: checkAssets owns that case
+    let bytes: Uint8Array;
+    try { bytes = await storage.read(a); } catch { result.skipped++; continue; }
+    result.checked++; result.bytesRead += bytes.length;
+    const good = bytes.length === a.bytes && (await opts.sha256Bytes(bytes)) === a.sha256;
+    if (good) await store.setMeta(db, `${AUDIT_PREFIX}${a.sha256}`, String(now));
+    else {
+      await storage.remove(a).catch(() => undefined);
+      await store.deleteMeta(db, `${AUDIT_PREFIX}${a.sha256}`);
+      result.corrupt++;
+    }
+  }
+  return result;
+}
