@@ -5,12 +5,13 @@
 // --create refuses to overwrite and never deletes. Pack files are copied byte-identical; figure crops staged by
 // bd-admission-app-data/ruv-work/crop_figures.py (figures/, FIGURE_INVENTORY.json) are included in the manifest.
 import { createHash } from "node:crypto";
+import { contentDataPath } from "./lib/content-root.mjs";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const packsDir = resolve(here, "../data/question-packs");
+const packsDir = contentDataPath("question-packs");
 const arg = (n) => { const i = process.argv.indexOf(n); return i > -1 ? process.argv[i + 1] : undefined; };
 const dest = resolve(arg("--dest") ?? "/home/kali/gpt-workspace/bd-admission-app-data/ru/verified-pack-archive");
 const ruvWork = "/home/kali/gpt-workspace/bd-admission-app-data/ruv-work";

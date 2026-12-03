@@ -12,6 +12,7 @@
  * Exit code is 0 even when findings exist (findings are review items); it is non-zero only for unreadable input.
  */
 import fs from "node:fs";
+import { contentDataPath } from "./lib/content-root.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -147,7 +148,7 @@ export function renderMarkdownReport(result, minSeverity = "review") {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const arg = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback; };
-  const dir = arg("--dir", "data/question-packs");
+  const dir = arg("--dir", contentDataPath("question-packs"));
   const minSeverity = arg("--min", "review");
   const rank = { info: 0, review: 1, likely: 2 };
   const result = auditDirectory(dir);

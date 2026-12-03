@@ -8,12 +8,13 @@ import { fullSeed } from "./fullSeed.ts";
 import { getBook, listAllBooks, listBookQuestionIds, listUnits } from "../src/repositories/library.ts";
 import { loadQuestions } from "../src/repositories/content.ts";
 import type { LibraryPack } from "../src/types/library-pack.ts";
+import { contentData } from "./contentRoot.ts";
 
 // Real generated `--bundle all` seed + manifest (built into a temp dir; production builds bundle nothing) -> fresh user database.
 const FULL = await fullSeed();
 const SEED = FULL.seedPath;
 const BUNDLED_MANIFEST = FULL.manifest;
-const PACK = new URL("../data/library-packs/ruv-aspect-library-pack.json", import.meta.url).pathname;
+const PACK = contentData("library-packs", "ruv-aspect-library-pack.json");
 const BOOK = "aspect-ru-question-bank-verified-sets";
 const present = existsSync(SEED) && existsSync(PACK);
 
@@ -58,7 +59,7 @@ test("bundled RU-V ASPECT book syncs from the seed into a fresh database, idempo
   let figures = 0;
   for (const q of pack.questions) for (const a of q.assetPaths ?? []) {
     figures++;
-    assert.ok(existsSync(new URL(`../data/question-packs/${a}`, import.meta.url)), `missing file ${a}`);
+    assert.ok(existsSync(contentData("question-packs", a)), `missing file ${a}`);
     assert.ok(index.includes(`"${a}":`), `not indexed ${a}`);
   }
   assert.equal(figures, 17);

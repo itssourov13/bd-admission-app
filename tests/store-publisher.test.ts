@@ -5,9 +5,11 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { buildStore, loadConfig, verifyStore, type StoreConfig } from "../scripts/store/lib.ts";
 import { generateKeyPair } from "../src/services/store/signature.ts";
+import { contentData } from "./contentRoot.ts";
 
-const root = resolve(import.meta.dirname, "..");
-const config = loadConfig(join(root, "data/store/collections.json"));
+const root = contentData("..");
+const contentRoot = contentData("..");
+const config = loadConfig(contentData("store", "collections.json"));
 const NOW = "2026-12-03T00:00:00.000Z";
 const kp = generateKeyPair();
 const signing = { keyId: "test", secretKey: kp.secretKey };
@@ -16,7 +18,7 @@ const tmp = () => mkdtempSync(join(tmpdir(), "store-pub-"));
 const duConfig = (): StoreConfig => ({ format: 1, offers: [config.offers.find((o) => o.offerId === "du")!] });
 function duPacks(): string {
   const dir = tmp();
-  for (const f of readdirSync(join(root, "data/question-packs")).filter((x) => x.startsWith("du-") && x.endsWith(".json"))) copyFileSync(join(root, "data/question-packs", f), join(dir, f));
+  for (const f of readdirSync(contentData("question-packs")).filter((x) => x.startsWith("du-") && x.endsWith(".json"))) copyFileSync(contentData("question-packs", f), join(dir, f));
   return dir;
 }
 
@@ -27,7 +29,7 @@ test("real publish tree: scope, counts, signature and independent verification",
     assert.equal(res.ok, true, res.problems.join("\n"));
     assert.deepEqual(res.offers.map((o) => o.offerId).sort(), ["aspect-ru-verified-sets", "cu", "du", "hstu", "hstu-unverified", "ju"]);
     // Retired "ru-" question packs are not published; every other pack file belongs to exactly one offer.
-    const published = readdirSync(join(root, "data/question-packs")).filter((f) => f.endsWith(".json") && !f.startsWith("ru-"));
+    const published = readdirSync(contentData("question-packs")).filter((f) => f.endsWith(".json") && !f.startsWith("ru-"));
     assert.equal(res.offers.reduce((a, o) => a + o.packs, 0), published.length);
     const book = res.offers.find((o) => o.offerId === "aspect-ru-verified-sets")!;
     assert.ok(book.questions > 0 && book.packs === 0 && book.assets > 0);

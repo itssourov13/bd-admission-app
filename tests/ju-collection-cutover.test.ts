@@ -15,6 +15,7 @@ import {
 import { SEED_FORMAT } from "../src/content/seedFormat.ts";
 import { BUNDLED_MANIFEST } from "../src/content/bundledManifest.ts";
 import type { QuestionPack } from "../src/types/question-pack.ts";
+import { contentData } from "./contentRoot.ts";
 
 /**
  * SYNTHETIC replacement scenario shaped like the JU one: a legacy batch whose records are adopted, an obsolete bank that is
@@ -627,7 +628,7 @@ test("S. seed format: bumped to 2, stale / inconsistent seeds are rejected clear
 // Real JU data consistency (source packs + bundled mapping).
 // ---------------------------------------------------------------------------------------------------------------------
 test("R. the real JU packs and the legacy mapping are consistent", () => {
-  const dir = resolve("data/question-packs");
+  const dir = contentData("question-packs");
   const files = readdirSync(dir).filter((f) => /^ju-.*\.json$/.test(f)).sort();
   const batchIds = new Set<string>();
   const ids = new Set<string>();
@@ -648,7 +649,7 @@ test("R. the real JU packs and the legacy mapping are consistent", () => {
   assert.equal(total, 7253);
   assert.deepEqual(status, { verified: 7150, unverified: 96, unknown: 7 });
   for (const legacy of JU_LEGACY_BATCH_IDS) assert.ok(!batchIds.has(legacy), "legacy batch id reused by the new collection: " + legacy);
-  const map = JSON.parse(readFileSync(resolve("data/legacy-remap/ju-unverified-to-ju.json"), "utf8")) as { id: string; rows: [string, string][] };
+  const map = JSON.parse(readFileSync(contentData("legacy-remap", "ju-unverified-to-ju.json"), "utf8")) as { id: string; rows: [string, string][] };
   assert.equal(map.id, JU_CUTOVER.id);
   assert.equal(map.rows.length, 5011);
   assert.equal(new Set(map.rows.map((r) => r[0])).size, 5011, "one row per old id");

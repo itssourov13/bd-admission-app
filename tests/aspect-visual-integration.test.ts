@@ -14,10 +14,11 @@ import { sha256Hex } from "../src/services/sha256.ts";
 import { countEligible, loadQuestions, practiceQuestionIds } from "../src/repositories/content.ts";
 import { finalizeStandardExam, loadExam, persistSelection, startStandardExam } from "../src/services/practiceService.ts";
 import type { QuestionView } from "../src/types/domain.ts";
+import { contentData } from "./contentRoot.ts";
 
 const ROOT = join(import.meta.dirname, "..");
-const OVERLAY = JSON.parse(readFileSync(join(ROOT, "data/asset-overlays/aspect-master-qb-2026.json"), "utf8"));
-const ASSET_DIR = join(ROOT, "data/question-packs/assets/aspect-master-qb-2026");
+const OVERLAY = JSON.parse(readFileSync(contentData("asset-overlays", "aspect-master-qb-2026.json"), "utf8"));
+const ASSET_DIR = contentData("question-packs", "assets", "aspect-master-qb-2026");
 const PKG = process.env.BD_MASTER_QB_PACKAGE ?? "/home/kali/gpt-workspace/bd-admission-app-data/aspect-master-qb-2026/package-v3/aspect-master-qb-2026";
 const BOOK_ID = "aspect-varsity-solution-master-qb-science-2026";
 const RU09 = "ASP-CHEM2-C02-P379-RU-09";
@@ -63,7 +64,7 @@ test("bundled collection: 668 WebP files match the overlay checksums; 662 placed
   const assets = OVERLAY.assets as Record<string, { sha256: string; status: string; placement: string; questionId: string; optionId: string | null }>;
   assert.equal(Object.keys(assets).length, 668);
   for (const [path, meta] of Object.entries(assets)) {
-    const buf = readFileSync(join(ROOT, "data/question-packs", path));
+    const buf = readFileSync(contentData("question-packs", path));
     assert.equal(createHash("sha256").update(buf).digest("hex"), meta.sha256, path);
     assert.equal(buf.subarray(0, 4).toString("ascii"), "RIFF", path);
     assert.equal(buf.subarray(8, 12).toString("ascii"), "WEBP", path);

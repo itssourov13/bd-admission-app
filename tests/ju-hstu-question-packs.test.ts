@@ -8,8 +8,9 @@ import { validateQuestionPack } from "../src/services/questionPackValidator.mjs"
 import { countEligible, contentTotals, getPaperRule, listInstitutions, listPapers, listPaperQuestionIds } from "../src/repositories/content.ts";
 import type { QuestionPack } from "../src/types/question-pack.ts";
 import { planExam } from "../src/services/exam.ts";
+import { contentData } from "./contentRoot.ts";
 
-const packDirectory = resolve("data/question-packs");
+const packDirectory = contentData("question-packs");
 
 function loadAllPacks(): { filename: string; pack: QuestionPack }[] {
   return readdirSync(packDirectory)

@@ -4,12 +4,13 @@
 //   node scripts/archive-lokkho.mjs --create [--dest DIR]
 //   node scripts/archive-lokkho.mjs --verify [--dest DIR]
 import { createHash } from "node:crypto";
+import { contentDataPath } from "./lib/content-root.mjs";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const packsDir = resolve(here, "../data/question-packs");
+const packsDir = contentDataPath("question-packs");
 const arg = (n) => { const i = process.argv.indexOf(n); return i > -1 ? process.argv[i + 1] : undefined; };
 const dest = resolve(arg("--dest") ?? "/home/kali/gpt-workspace/bd-admission-app-data/ru/lokkho-archive");
 const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");

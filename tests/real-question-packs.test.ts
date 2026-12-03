@@ -7,11 +7,12 @@ import { importQuestionPack } from "../src/services/importer.ts";
 import { validateQuestionPack } from "../src/services/questionPackValidator.mjs";
 import { eligibleQuestionIds } from "../src/repositories/content.ts";
 import { loadExam, startStandardExam } from "../src/services/practiceService.ts";
+import { contentData } from "./contentRoot.ts";
 
 type Pack = { batch: { id: string }; papers: { academicSession?: string | null }[]; questions: { id: string; subject: string; answerVerificationStatus: string; correctOptionIds: string[] | null; source: { questionNumber?: number | null } }[] };
 const packFiles = ["du-a-2024-2025.json", "du-a-2025-2026.json"];
 const loadPacks = (): Pack[] => packFiles.map((name) =>
-  JSON.parse(readFileSync(resolve("data/question-packs", name), "utf8")) as Pack
+  JSON.parse(readFileSync(contentData("question-packs", name), "utf8")) as Pack
 );
 
 const sourceAnswerKeys: Record<string, Record<string, string[]>> = {

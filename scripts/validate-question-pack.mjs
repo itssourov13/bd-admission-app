@@ -1,10 +1,11 @@
 import { readFile, readdir } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { contentDataPath } from "./lib/content-root.mjs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateQuestionPack } from "../src/services/questionPackValidator.mjs";
 
-const DEFAULT_PACK_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../data/question-packs");
+const DEFAULT_PACK_DIR = (() => { try { return contentDataPath("question-packs"); } catch { return null; } })();
 
 export { validateQuestionPack };
 

@@ -6,26 +6,33 @@
 //   node scripts/build-question-assets.mjs --check   write nothing; fail on a stale index/overlay module, invalid path,
 //                                                    missing referenced file, overlay inconsistency or checksum mismatch
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { bundledKeys, checkRefs, renderIndex, renderOverlayModule, scanAssets } from "./lib/asset-index.mjs";
+import { requireContentRoot } from "./lib/content-root.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const root = resolve(here, "..");
-const outFile = resolve(root, "src/content/questionAssets.ts");
-const overlayFile = resolve(root, "src/content/questionAssetOverlays.ts");
+const appRoot = resolve(here, "..");
+// Source assets, overlays and manifests come from the external content workspace (CONTENT_ROOT); generated modules stay in this app.
+let root;
+try { root = requireContentRoot(); } catch (e) { console.error(e.message); process.exit(1); }
+const outFile = resolve(appRoot, "src/content/questionAssets.ts");
+const overlayFile = resolve(appRoot, "src/content/questionAssetOverlays.ts");
 const argv = process.argv.slice(2);
 const check = argv.includes("--check");
-// Same bundle policy as scripts/build-content.mjs: "none" (default, shipped) registers only overlay-owned visuals; "all" registers every file.
+// Bundle policy: "none" (default, shipped) registers no static figure at all (Store-delivered, resolved from app-private storage);
+// "overlay" registers only overlay-owned visuals (transitional); "all" registers every file (development/tests only).
 const flag = argv.find((a) => a.startsWith("--bundle="));
 const at = argv.indexOf("--bundle");
 const bundle = flag ? flag.slice("--bundle=".length) : at >= 0 ? argv[at + 1] : (process.env.CONTENT_BUNDLE || "none");
-if (bundle !== "none" && bundle !== "all") { console.error("--bundle must be none or all"); process.exit(1); }
+if (bundle !== "none" && bundle !== "overlay" && bundle !== "all") { console.error("--bundle must be none, overlay or all"); process.exit(1); }
+// Static require() paths are only meaningful for the policies that bundle files; they point from src/content to the content workspace.
+const requireBase = relative(resolve(appRoot, "src/content"), resolve(root, "data/question-packs")).split("\\").join("/") + "/";
 
 const { keys, problems } = scanAssets(root);
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 const registered = bundledKeys(root, keys, bundle);
-const body = renderIndex(registered, bundle);
+const body = renderIndex(registered, bundle, requireBase);
 // A cross-overlay collision makes the merged module ambiguous: report it as a normal validation error instead of a stack trace.
 let overlayBody = "";
 let overlayRenderError = null;
