@@ -24,7 +24,11 @@
     "content:ensure": "node scripts/build-content.mjs --ensure",
     "content:check": "node scripts/build-content.mjs --check",
     "bench:startup": "node scripts/bench-startup.mjs",
-    "eas-build-pre-install": "node scripts/build-content.mjs --ensure"
+    "eas-build-pre-install": "node scripts/build-content.mjs --ensure",
+    "store:keygen": "node scripts/store/keygen.ts",
+    "store:build": "node scripts/store/build.ts",
+    "store:verify": "node scripts/store/verify.ts",
+    "store:serve": "node scripts/store/serve.ts"
   },
   "dependencies": {
     "@expo-google-fonts/fraunces": "^0.4.1",

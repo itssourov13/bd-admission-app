@@ -104,6 +104,14 @@ export interface BookArchivePart {
   object: ObjectRef;
 }
 
+/** A publisher book delivered as a LibraryPack JSON (installed with installLibraryPack). Used when no Format-2 ZIP exists for the book. */
+export interface LibraryPackPart {
+  bookId: string;
+  contentVersion: number;
+  questionCount: number;
+  object: ObjectRef;
+}
+
 export interface ManifestCounts {
   packs: number;
   questions: number;
@@ -125,6 +133,7 @@ export interface StoreManifest {
   minAppVersion?: string;
   packs: PackPart[];
   archive?: BookArchivePart;
+  libraryPack?: LibraryPackPart;
   assets: AssetPart[];
   counts: ManifestCounts;
 }

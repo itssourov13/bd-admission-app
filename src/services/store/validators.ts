@@ -145,15 +145,27 @@ export function validateManifest(input: unknown, expect: ManifestExpectations = 
       if (object) archive = { bookId: a.bookId as string, packageId: a.packageId as string, contentVersion: a.contentVersion as number, object };
     }
   }
-  if (input.offerKind === "university_collection" && (packs.length === 0 || archive)) errors.push("manifest: a university collection needs at least one pack and no archive");
-  if (input.offerKind === "publisher_book" && (!archive || packs.length > 0)) errors.push("manifest: a publisher book needs exactly one archive and no packs");
+  let libraryPack: StoreManifest["libraryPack"];
+  if (input.libraryPack !== undefined) {
+    const l = input.libraryPack;
+    if (!isRec(l)) errors.push("manifest.libraryPack: expected an object");
+    else {
+      const object = objectRef(l.object, "libraryPack.object", errors, ["json"]);
+      if (typeof l.bookId !== "string" || l.bookId.length === 0 || l.bookId.length > 120) errors.push("libraryPack.bookId: invalid");
+      if (!isInt(l.contentVersion, 1)) errors.push("libraryPack.contentVersion: invalid");
+      if (!isInt(l.questionCount)) errors.push("libraryPack.questionCount: invalid");
+      if (object) libraryPack = { bookId: l.bookId as string, contentVersion: l.contentVersion as number, questionCount: l.questionCount as number, object };
+    }
+  }
+  if (input.offerKind === "university_collection" && (packs.length === 0 || archive || libraryPack)) errors.push("manifest: a university collection needs at least one pack and no book payload");
+  if (input.offerKind === "publisher_book" && (packs.length > 0 || (archive ? 1 : 0) + (libraryPack ? 1 : 0) !== 1)) errors.push("manifest: a publisher book needs exactly one of archive or libraryPack and no packs");
 
   const c = input.counts;
   const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
   if (!isRec(c)) errors.push("manifest.counts: expected an object");
   else {
     const assetBytes = sum(assets.map((a) => a.object.bytes));
-    const totalBytes = assetBytes + sum(packs.map((p) => p.object.bytes)) + (archive?.object.bytes ?? 0);
+    const totalBytes = assetBytes + sum(packs.map((p) => p.object.bytes)) + (archive?.object.bytes ?? 0) + (libraryPack?.object.bytes ?? 0);
     if (c.packs !== packs.length) errors.push("counts.packs does not match packs");
     if (c.questions !== sum(packs.map((p) => p.questionCount)) && input.offerKind === "university_collection") errors.push("counts.questions does not match the packs");
     if (c.papers !== paperIds.size) errors.push("counts.papers does not match the packs");
@@ -166,7 +178,7 @@ export function validateManifest(input: unknown, expect: ManifestExpectations = 
   const manifest: StoreManifest = {
     format: STORE_FORMAT, type: "store-manifest", offerId: input.offerId as string, offerKind: input.offerKind as StoreManifest["offerKind"], version: input.version as number,
     fingerprint: input.fingerprint as string, generatedAt: input.generatedAt as string, ...(typeof input.minAppVersion === "string" ? { minAppVersion: input.minAppVersion } : {}),
-    packs, ...(archive ? { archive } : {}), assets, counts: c as unknown as StoreManifest["counts"]
+    packs, ...(archive ? { archive } : {}), ...(libraryPack ? { libraryPack } : {}), assets, counts: c as unknown as StoreManifest["counts"]
   };
   if (computeFingerprint(manifest) !== manifest.fingerprint) return { ok: false, value: null, errors: ["manifest.fingerprint does not match its content"] };
   return { ok: true, value: manifest, errors };

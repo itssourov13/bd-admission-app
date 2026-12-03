@@ -5,13 +5,15 @@
 
 **Resume protocol:** (1) `git status` + `git log --oneline -15`; (2) compare the phase table in the plan with the actual files/commits (do not trust notes blindly); (3) `export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH`; (4) run the focused tests of the last completed phase; (5) continue with the first phase not `COMPLETED`.
 
-**Current position:** S0 COMPLETED (plan, ADR-053..059, audit committed in dce9e45). S1 is next; tweetnacl@1.0.3 dependency verified (frozen-lockfile OK, additive lockfile diff, pnpm typecheck EXIT 0).
+**Current position:** S0 and S1 COMPLETED (S1 = b768064). S2 is next; tweetnacl@1.0.3 dependency verified (frozen-lockfile OK, additive lockfile diff, pnpm typecheck EXIT 0).
 
 **Key design in one paragraph:** Offers (university collections = QuestionPack JSON objects; publisher books = Format-2 ZIP) are published as a signed, content-addressed static tree (catalogue → manifests → objects incl. figures). The app caches the catalogue in SQLite (v19 `store_*` tables), installs on demand with hash verification, imports packs with the existing importer plus a hide-then-reveal hook for atomic visibility, stores figures as content-addressed files resolved by a dynamic asset map, and hides (never deletes referenced) rows on removal. New APKs bundle no packs/figures; an adoption step records already-present content for existing users.
 
 **Where things live (planned):** `src/services/store/*` (pure logic + DI), `src/repositories/store.ts`, `src/services/store/runtime.ts` (device adapters), `scripts/store/*` (publisher CLI), `src/features/store/*` + `app/(tabs)/store.tsx` + `app/store/*` (UI), `docs/store/*` (operator docs).
 
 **Never:** push to a remote; delete learner-referenced question rows; coerce missing exam-rule values; rewrite question content during transport; run the app suite under Node 24.
+
+**S2 COMPLETED (2026-12-03).** Publisher pipeline done and verified (tests/store-publisher.test.ts 4/4, typecheck + eslint clean). NEXT: S3 installer lifecycle in `src/services/store/installer.ts` (dependency-injected; `libraryPack`→`installLibraryPack`, `archive`→`installArchive`; hide-then-reveal via importer `afterImport` hook and repositories/store.ts). Dev tree for integration tests: `pnpm store:build --out /tmp/store --unsigned`. Tool note: Desktop Commander tools sometimes need `tool_search` re-run between calls.
 <!-- STORE:END -->
 
 ## Latest baseline — University question formatting remediation (2026-12-03)

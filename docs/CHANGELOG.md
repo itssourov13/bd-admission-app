@@ -1,3 +1,11 @@
+## 2026-12-03 — Store S2: publisher pipeline
+
+- Added `pnpm store:keygen|build|verify|serve` (scripts/store/*), `data/store/collections.json` and `docs/store/PUBLISHING.md`: signed, deterministic, content-addressed Store tree with independent verification and a local reference server.
+- Manifests support a `libraryPack` payload for publisher books (RU-V ASPECT); validators and fingerprint updated. Scope excludes retired `ru-` packs (136 packs / 11,046 q + 1,828 book q).
+- Tests: tests/store-publisher.test.ts (4). No app runtime behaviour changed yet.
+
+---
+
 ## 2026-12-03 — University learner-visible formatting remediation baseline
 
 - Added display-only notation normalization for nested/grouped scripts, vector/accent notation, supported math commands, roots/fractions in script groups, and clear scientific/chemical notation.
