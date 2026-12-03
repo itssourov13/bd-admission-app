@@ -1,3 +1,12 @@
+## 2026-12-03 — Store S3: installer lifecycle
+
+- Reworked the draft `src/services/store/installer.ts` into the full lifecycle: catalogue sync (offline cache, rollback/bad-signature refusal), manifest verification, hash-verified staging with resume, install / update / reinstall / remove, `recoverInterrupted`, `checkAssets`, `storageUsage`, per-offer busy lock, status view (`offerStatusView`, `hasUpdate`).
+- Review fixes over the draft: archive/library/pack objects are hash-verified on every read (corrupt cache is discarded and re-downloaded once); finished packs are detected from the importer's own `question_batches.pack_signature`, so resume/update/adoption never re-download or re-import them; dropped batches and removals never hide papers another offer still owns; interrupted *updates* are recovered too; refused requests leave no install row; downgrade is refused; Library pack question count is verified before finalisation; consumed pack objects are released after finalisation (only figures stay on disk); orphan staged files are tracked in `store_meta` (`stage:<offer>`).
+- Added `store.deleteMeta`. Tests: tests/store-installer.test.ts (27, includes failure/resume/cancel/corruption/low-space/shared-paper/library-book/archive cases).
+- Verification: installer + store-contracts + importer + book-package tests 52/52; `tsc --noEmit` exit 0.
+
+---
+
 ## 2026-12-03 — Store S2: publisher pipeline
 
 - Added `pnpm store:keygen|build|verify|serve` (scripts/store/*), `data/store/collections.json` and `docs/store/PUBLISHING.md`: signed, deterministic, content-addressed Store tree with independent verification and a local reference server.

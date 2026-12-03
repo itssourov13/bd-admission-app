@@ -55,6 +55,10 @@ export async function setMeta(db: SqlDb, key: string, value: string): Promise<vo
   await db.runAsync("INSERT INTO store_meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value", [key, value]);
 }
 
+export async function deleteMeta(db: SqlDb, key: string): Promise<void> {
+  await db.runAsync("DELETE FROM store_meta WHERE key = ?", [key]);
+}
+
 // ---- catalogue cache ------------------------------------------------------------------------------------------------------
 /** Replaces the cached catalogue atomically. The cache is a mirror of the last verified catalogue, never a source of truth for installs. */
 export async function replaceCatalogue(db: SqlDb, catalogue: StoreCatalogue, verified: boolean, now: number): Promise<void> {

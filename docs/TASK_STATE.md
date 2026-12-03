@@ -8,7 +8,7 @@ Plan: `docs/STORE_IMPLEMENTATION_PLAN.md` · Decisions: ADR-053+ in `docs/DECISI
 | S0 Investigation, audit verification, plan | COMPLETED | Plan written. Baseline verified: full suite 570 total / 569 pass / 0 fail / 1 skip (Node 22.23.1). |
 | S1 Contracts + schema v19 + repositories | COMPLETED | Commit b768064. tests/store-contracts.test.ts 9/9; importer/schema/telegram/repositories/ju-cutover 60/60; pnpm typecheck clean (Node 22.23.1). Code: src/services/store/*, src/repositories/store.ts, importer afterImport hook. |
 | S2 Publisher pipeline (`store:*` scripts) | COMPLETED | scripts/store/{lib,cli,keygen,build,verify,serve}.ts, data/store/collections.json, package.json `store:*`, docs/store/PUBLISHING.md, tests/store-publisher.test.ts 4/4. Real tree: 136 packs / 11,046 q + RU-V LibraryPack 1,828 q / 17 figures, 159 objects; signed, verified, rebuild byte-identical. |
-| S3 Installer lifecycle | PENDING | |
+| S3 Installer lifecycle | COMPLETED | Installer lifecycle implemented and reviewed; tests/store-installer.test.ts 27/27 (see ADR-061). |
 | S4 Existing-user adoption + bundle policy | PENDING | |
 | S5 Device runtime + asset resolver | PENDING | |
 | S6 UI/UX (Store tab etc.) | PENDING | |
@@ -20,6 +20,8 @@ Plan: `docs/STORE_IMPLEMENTATION_PLAN.md` · Decisions: ADR-053+ in `docs/DECISI
 - `node --test tests/*.test.ts scripts/tests/*.test.mjs` (Node 22.23.1) at baseline `788926b`: 570 tests, 569 pass, 0 fail, 1 skipped.
 
 - S2 (Node 22.23.1): `node --test tests/store-publisher.test.ts` 4/4 pass; `pnpm typecheck` exit 0; manual: `store:keygen`→`store:build`→`store:verify` VERIFIED (159 objects), second build byte-identical, tampered object and wrong key rejected.
+
+- S3 (Node 22.23.1): `node --test tests/store-installer.test.ts tests/store-contracts.test.ts tests/importer.test.ts tests/book-package.test.ts` 52/52 pass (installer 27/27); `npx tsc --noEmit` exit 0.
 
 **Unresolved / assumptions:** none yet. Unverified by design: physical-device behaviour (see plan §5).
 <!-- STORE:END -->
