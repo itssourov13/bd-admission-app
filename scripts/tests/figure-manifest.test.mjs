@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { checkFigureManifest, checkGlobalPlacements, imageSize, loadQuestionIndex, loadSharedAssets } from "../lib/figure-manifest.mjs";
-import { checkRefs, collectPackRefs, loadOverlays, renderOverlayModule } from "../lib/asset-index.mjs";
+import { checkOverlayCollisions, checkRefs, collectPackRefs, loadOverlays } from "../lib/asset-index.mjs";
 
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");
 const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -335,7 +335,7 @@ test("overlay collision: the same question in two overlay documents is reported 
   try {
     const r = globalCheck(root);
     assert.ok(hasError(r, /question Q1 appears in both one\.json and two\.json/));
-    assert.throws(() => renderOverlayModule(root), /Overlay collision: question Q1 is defined by both one\.json and two\.json/);
+    assert.deepEqual(checkOverlayCollisions(root), ["Overlay collision: question Q1 is defined by both one.json and two.json."]);
     assert.ok(hasError(checkRefs(root), /overlay collision: question Q1/));
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
@@ -345,13 +345,11 @@ test("overlay collision: the same asset path described by two overlay documents 
   try { assert.ok(hasError(globalCheck(root), /asset "assets\/ns\/a\.png" is described by both one\.json and two\.json/)); } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
-test("distinct overlay documents for distinct questions render together and in sorted question order", () => {
+test("distinct overlay documents for distinct questions validate together without collisions", () => {
   const root = overlayFixture({ "one.json": overlayDoc("Q2", "assets/ns/a.png"), "two.json": overlayDoc("Q1", "assets/ns/b.png") });
   try {
     assert.deepEqual(globalCheck(root).errors, []);
-    const text = renderOverlayModule(root);
-    assert.ok(text.indexOf('"Q1"') < text.indexOf('"Q2"'));
-    assert.match(text, /QUESTION_ASSET_OVERLAY_COUNT = 2/);
+    assert.deepEqual(checkOverlayCollisions(root), []);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 

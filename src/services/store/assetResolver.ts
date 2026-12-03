@@ -1,7 +1,7 @@
 // Dynamic figure resolution for Store-installed content (docs/store/RUNTIME.md). Pure: the device supplies `uriOf`.
-// Question text references figures by asset path ("assets/lokkho/<id>.png"). Bundled overlay figures resolve through the static Metro
-// registry (content/questionAssets.ts); everything the Store installed resolves here, from the SQLite key -> sha256 map to the
-// content-addressed file in app-private storage. Shared figures are one file referenced by several offers: the map is rebuilt from the
+// Question text and installed overlay rows reference figures by asset key. All publication figures resolve through the SQLite
+// key -> sha256 map and content-addressed files in app-private storage; there is no static Metro figure registry. Shared figures are
+// one file referenced by several offers: the map is rebuilt from the
 // remaining installed offers' links, so removing/updating one offer can never drop a file another offer still references.
 import type { ObjectExt } from "./types.ts";
 

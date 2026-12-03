@@ -22,12 +22,14 @@ export function manifestPath(offerId: string, version: number): string {
 export const CATALOGUE_PATH = `${STORE_API_PREFIX}/catalogue.json`;
 
 /** Stable content identity of a manifest's payload: equal fingerprints mean the installed content is identical. */
-export function computeFingerprint(manifest: Pick<StoreManifest, "offerKind" | "packs" | "archive" | "libraryPack" | "assets"> & { legacyRemap?: StoreManifest["legacyRemap"] }): string {
+export function computeFingerprint(manifest: Pick<StoreManifest, "offerKind" | "packs" | "archive" | "libraryPack" | "assets"> & { book?: StoreManifest["book"] } & { legacyRemap?: StoreManifest["legacyRemap"]; overlay?: StoreManifest["overlay"] }): string {
   const lines: string[] = [];
   for (const p of manifest.packs) lines.push(`pack|${p.batchId}|${p.signature}|${p.object.sha256}`);
   if (manifest.archive) lines.push(`book|${manifest.archive.bookId}|${manifest.archive.contentVersion}|${manifest.archive.object.sha256}`);
+  if (manifest.book) lines.push(`bookparts|${manifest.book.bookId}|${manifest.book.contentVersion}|${manifest.book.manifest.sha256}`);
   if (manifest.libraryPack) lines.push(`lib|${manifest.libraryPack.bookId}|${manifest.libraryPack.contentVersion}|${manifest.libraryPack.object.sha256}`);
   if (manifest.legacyRemap) lines.push(`remap|${manifest.legacyRemap.id}|${manifest.legacyRemap.signature}|${manifest.legacyRemap.object.sha256}`);
+  if (manifest.overlay) lines.push(`overlay|${manifest.overlay.overlayId}|${manifest.overlay.bookId}|${manifest.overlay.contentVersion}|${manifest.overlay.object.sha256}`);
   for (const a of manifest.assets) lines.push(`asset|${a.key}|${a.object.sha256}`);
   lines.sort();
   return sha256Hex(`${manifest.offerKind}\n${lines.join("\n")}`);

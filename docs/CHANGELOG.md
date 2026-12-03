@@ -1,3 +1,14 @@
+## 2026-12-04 — Format-2 Store publishing checkpoint (host-verified, not yet published)
+
+- Removed static ASPECT question figure `require()` registry/generated overlay modules from the app runtime; Store-installed overlay placements and assets resolve dynamically.
+- Added app-side publisher support for Format-2 book parts, overlay documents and separate figure objects; configured a separate `aspect-master-qb-2026` offer while preserving the independent RU-V offer.
+- Unified Store payload question counts for validator, catalogue offer and installed row; added regression tests.
+- Deterministic local unsigned build and independent verifier pass: 9 offers / 862 objects; ASPECT Master QB 14,564 questions / 668 figures (662 placed / 6 held).
+- Full host suite: 705 tests / 704 passed / 0 failed / 1 skipped. Typecheck, lint, pack validation, seed check and asset validation pass.
+- No dev upload/registration, no physical-device QA, no data cleanup, no APK/AAB and no push. See `docs/TASK_STATE.md` for blockers.
+
+---
+
 ## 2026-12-03 — Online/Offline Store S7 final integration verified
 
 S0–S7 are implemented and locally committed. The app remains offline-first; a signed static catalogue is optional and no production endpoint or hosting service is configured.

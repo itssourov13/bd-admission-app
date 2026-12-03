@@ -1,4 +1,20 @@
 <!-- STORE:BEGIN -->
+## Store migration continuation — current checkpoint (2026-12-04)
+
+This is the latest verified position. The broader migration is **not complete**; do not publish or remove the app's production data yet.
+
+- App branch `feat/external-content-root-2026-12-04`; Node 22.23.1 / pnpm 11.10.0.
+- App full suite: 705 total / 704 passed / 0 failed / 1 skipped. Typecheck, lint, packs:validate, content:check, question-assets:check and `git diff --check` pass. Android no-bytecode Expo export passed (4.5 MiB JS bundle); this is not an APK/AAB or device test. Exact records are in `docs/TASK_STATE.md`.
+- App publisher builds ASPECT Master QB v3 as Format-2 content parts plus a dynamic overlay and 668 independent figures (662 placed / 6 held). RU-V remains separate. Two local unsigned builds with a fixed timestamp were byte-identical; independent verification checked 9 offers / 862 objects.
+- The installed Store question count is unified with the payload count. Delivery tests cover the main part/range/resume/cancel/integrity boundaries.
+- Neon development rollback-only integration passes; migrations 001–003 are applied. Nothing has been uploaded or registered.
+
+**Next blockers:** finish the content-repo `bdc` publisher CLI and tests; correct `.env.example`; provision a dev signing key outside Git; implement SigV4 upload and idempotent Neon registration/reconcile; verify the development bucket; reduce peak memory in real book import; add ZIP32 overflow/ZIP64 guards; test Expo filesystem behavior on a real Android device; install cleanly and verify offline after restart; only then remove the app's bundled production `data/`.
+
+GitHub currently reports the content repository as public. The environment has no authenticated GitHub CLI/token; owner must make it private before any push. No push is authorized. Production branch/bucket must remain untouched.
+
+---
+
 ## Store (Online/Offline) — final handoff (S0–S7 completed, 2026-12-03)
 
 **Current position:** S0–S7 implementation and host verification are complete and locally committed. Physical-device QA and production hosting remain unverified.

@@ -52,6 +52,8 @@ export async function installBookPackage(db: SqlDb, reader: PackageReader, sha25
 
   const seen = new Set<string>();
   const texts = new Map<string, string>();
+  // Question parts are parsed as soon as their checksum is proven and the text is released: peak memory is one part plus the parsed records.
+  const questionParts = new Map<string, LibraryPackQuestion[]>();
   for (const f of manifest.files) {
     if (!SAFE_PATH.test(f.path) || seen.has(f.path)) return fail(report, `Manifest lists an invalid or duplicate path: ${String(f.path)}`);
     if (!HEX64.test(f.sha256)) return fail(report, `Manifest has an invalid checksum for ${f.path}.`);
@@ -59,7 +61,11 @@ export async function installBookPackage(db: SqlDb, reader: PackageReader, sha25
     let text: string;
     try { text = await reader.readText(f.path); } catch (e) { return fail(report, `Cannot read ${f.path}: ${e instanceof Error ? e.message : String(e)}`); }
     if ((await sha256(text)) !== f.sha256) return fail(report, `Checksum mismatch for ${f.path}; package refused.`);
-    texts.set(f.path, text); report.filesVerified++;
+    if (f.kind === "questions") {
+      try { questionParts.set(f.path, (JSON.parse(text) as { questions: LibraryPackQuestion[] }).questions); }
+      catch (e) { return fail(report, `Package content is not valid JSON: ${f.path}: ${e instanceof Error ? e.message : String(e)}`); }
+    } else texts.set(f.path, text);
+    report.filesVerified++;
   }
   if (!seen.has("book.json") || !seen.has("units.json")) return fail(report, "Package must contain book.json and units.json.");
 
@@ -69,7 +75,10 @@ export async function installBookPackage(db: SqlDb, reader: PackageReader, sha25
     const units = (JSON.parse(texts.get("units.json")!) as { units: LibraryPackUnit[] }).units;
     const questions: LibraryPackQuestion[] = [];
     for (const f of manifest.files.filter((x) => x.kind === "questions").sort((a, b) => a.path.localeCompare(b.path))) {
-      questions.push(...(JSON.parse(texts.get(f.path)!) as { questions: LibraryPackQuestion[] }).questions);
+      const part = questionParts.get(f.path);
+      if (!Array.isArray(part)) throw new Error(`${f.path}: questions must be an array`);
+      for (const q of part) questions.push(q);
+      questionParts.delete(f.path);
     }
     pack = { ...book, units, questions } as LibraryPack;
   } catch (e) { return fail(report, `Package content is not valid JSON: ${e instanceof Error ? e.message : String(e)}`); }

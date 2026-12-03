@@ -13,6 +13,16 @@ export const deviceFileOps: FileOps = {
   write(rel, bytes) { const f = fileAt(rel); if (!f.exists) f.create(); f.write(bytes); },
   move(from, to) { fileAt(from).moveSync(fileAt(to), { overwrite: true }); },
   read(rel) { return fileAt(rel).bytes(); },
+  writeAt(rel, offset, bytes) {
+    const f = fileAt(rel);
+    if (!f.exists) f.create();
+    const handle = f.open();
+    try { handle.offset = offset; handle.writeBytes(bytes); } finally { handle.close(); }
+  },
+  readRange(rel, offset, length) {
+    const handle = fileAt(rel).open();
+    try { handle.offset = offset; return handle.readBytes(length); } finally { handle.close(); }
+  },
   remove(rel) { const f = fileAt(rel); if (f.exists) f.delete(); },
   list(rel) {
     const d = dirAt(rel);

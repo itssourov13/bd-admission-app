@@ -11,8 +11,10 @@ import { packSignature } from "../../src/services/importer.ts";
 import { signPayload, unsignedEnvelope, verifyEnvelope } from "../../src/services/store/signature.ts";
 import { CATALOGUE_PATH, computeFingerprint, manifestPath, objectPath } from "../../src/services/store/paths.ts";
 import { validateManifest } from "../../src/services/store/validators.ts";
+import { countPlacements, OVERLAY_FORMAT, validateOverlay, type OverlayAssetRecord, type OverlayDocument, type OverlayQuestionEntry } from "../../src/services/store/overlay.ts";
 import {
-  STORE_FORMAT, type AssetPart, type CatalogueOffer, type ObjectExt, type ObjectRef, type PackPart, type StoreCatalogue, type StoreManifest, type TrustedKey
+  MAX_BOOK_FILES, MAX_BOOK_STRUCTURED_BYTES, MAX_STRUCTURED_OBJECT_BYTES,
+  STORE_FORMAT, type AssetPart, type BookPart, type CatalogueOffer, type OverlayPart, type ObjectExt, type ObjectRef, type PackPart, type StoreCatalogue, type StoreManifest, type TrustedKey
 } from "../../src/services/store/types.ts";
 
 export interface OfferConfig {
@@ -25,7 +27,7 @@ export interface OfferConfig {
   subtitle?: { en: string; bn: string };
   description?: { en: string; bn: string };
   institutionIds: string[];
-  source?: { filePrefix?: string; excludePrefixes?: string[]; libraryPack?: string; /** Repo-relative path of a legacy question-id remap set ({ id, rows }) applied after the packs are installed. */ legacyRemap?: string };
+  source?: { filePrefix?: string; excludePrefixes?: string[]; libraryPack?: string; /** Repo-relative Format-2 book package directory (manifest.json, book.json, units.json, questions/part-NNNN.json). */ bookPackage?: string; /** Repo-relative source overlay JSON (figure placements for the book package). */ overlay?: string; /** Repo-relative directory that overlay/asset keys are relative to (default data/question-packs). */ assetRoot?: string; /** Repo-relative path of a legacy question-id remap set ({ id, rows }) applied after the packs are installed. */ legacyRemap?: string };
   minAppVersion?: string;
 }
 export interface StoreConfig {
@@ -67,6 +69,93 @@ function assetParts(packDir: string, keys: Iterable<string>, outDir: string, pro
 
 function refsOf(questions: unknown[]): string[] {
   return questions.flatMap((q) => collectQuestionAssetRefs(q).map((r) => r.path));
+}
+
+const BOOK_FILE_RE = /^(book|units)\.json$|^questions\/part-\d{4}\.json$/;
+
+/** Reads, verifies and describes a Format-2 book package directory as independently hashed content parts. Pure aside from reads/object writes. */
+function bookParts(dir: string, outDir: string, problems: string[]): { part: BookPart; questionIds: Set<string>; licence: Record<string, unknown> | null } | null {
+  const label = dir;
+  const mfile = join(dir, "manifest.json");
+  if (!existsSync(mfile)) { problems.push(`${label}: manifest.json is missing`); return null; }
+  const mbytes = readFileSync(mfile);
+  const m = JSON.parse(mbytes.toString("utf8")) as { packageFormat?: number; packageId?: string; bookId?: string; contentVersion?: number; counts?: { questions?: number; units?: number; parts?: number }; rights?: Record<string, unknown>; files?: { path: string; kind: "book" | "units" | "questions"; bytes: number; sha256: string }[] };
+  if (m.packageFormat !== 2 || typeof m.packageId !== "string" || typeof m.bookId !== "string" || !Number.isInteger(m.contentVersion) || !Array.isArray(m.files) || !m.counts) { problems.push(`${label}: not a Format-2 package manifest`); return null; }
+  if (mbytes.length > MAX_STRUCTURED_OBJECT_BYTES) { problems.push(`${label}: manifest.json exceeds the structured-object limit`); return null; }
+  if (m.files.length > MAX_BOOK_FILES) { problems.push(`${label}: ${m.files.length} files exceeds the limit of ${MAX_BOOK_FILES}`); return null; }
+  const seen = new Set<string>();
+  const files: BookPart["files"] = [];
+  const questionIds = new Set<string>();
+  let total = mbytes.length;
+  let qSum = 0, unitSum = 0, parts = 0;
+  let bookJson: { book?: { id?: string; contentVersion?: number; licenseStatus?: string } } | null = null;
+  for (const f of [...m.files].sort((a, b) => a.path.localeCompare(b.path))) {
+    if (!BOOK_FILE_RE.test(f.path) || seen.has(f.path)) { problems.push(`${label}: invalid or duplicate file path ${String(f.path)}`); continue; }
+    seen.add(f.path);
+    const file = join(dir, f.path);
+    if (!existsSync(file)) { problems.push(`${label}/${f.path}: file is missing`); continue; }
+    const bytes = readFileSync(file);
+    if (bytes.length !== f.bytes || sha256(bytes) !== f.sha256) { problems.push(`${label}/${f.path}: size/checksum differs from the package manifest`); continue; }
+    if (bytes.length > MAX_STRUCTURED_OBJECT_BYTES) { problems.push(`${label}/${f.path}: ${bytes.length} bytes exceeds the structured-object limit of ${MAX_STRUCTURED_OBJECT_BYTES}`); continue; }
+    total += bytes.length;
+    const json = JSON.parse(bytes.toString("utf8"));
+    if (f.kind === "questions") { parts++; for (const q of json.questions as { id: string }[]) { if (questionIds.has(q.id)) problems.push(`${label}: duplicate question id ${q.id}`); questionIds.add(q.id); } qSum += json.questions.length; }
+    if (f.kind === "units") unitSum = json.units.length;
+    if (f.kind === "book") bookJson = json;
+    const object: ObjectRef = { sha256: f.sha256, bytes: bytes.length, ext: "json" };
+    writeObject(outDir, object, bytes);
+    files.push({ path: f.path, kind: f.kind, object });
+  }
+  if (total > MAX_BOOK_STRUCTURED_BYTES) problems.push(`${label}: structured parts total ${total} bytes, above the limit of ${MAX_BOOK_STRUCTURED_BYTES}`);
+  if (!seen.has("book.json") || !seen.has("units.json")) problems.push(`${label}: book.json and units.json are required`);
+  if (bookJson?.book?.id !== m.bookId || bookJson?.book?.contentVersion !== m.contentVersion) problems.push(`${label}: book.json disagrees with the manifest on book id / contentVersion`);
+  if (qSum !== m.counts.questions) problems.push(`${label}: manifest counts.questions=${m.counts.questions} but the parts hold ${qSum}`);
+  if (unitSum !== m.counts.units) problems.push(`${label}: manifest counts.units=${m.counts.units} but units.json holds ${unitSum}`);
+  if (parts !== m.counts.parts) problems.push(`${label}: manifest counts.parts=${m.counts.parts} but ${parts} question parts exist`);
+  const manifestRef: ObjectRef = { sha256: sha256(mbytes), bytes: mbytes.length, ext: "json" };
+  writeObject(outDir, manifestRef, mbytes);
+  return { part: { bookId: m.bookId!, packageId: m.packageId!, contentVersion: m.contentVersion!, questionCount: qSum, unitCount: unitSum, manifest: manifestRef, files }, questionIds, licence: m.rights ?? null };
+}
+
+/** Converts the source overlay (data/asset-overlays/*.json) to the Store overlay document; verifies every figure file and every question id. */
+function overlayFromSource(srcFile: string, book: BookPart, questionIds: Set<string>, assetRoot: string, problems: string[]): { doc: OverlayDocument; keys: string[] } | null {
+  const label = srcFile;
+  const src = JSON.parse(readFileSync(srcFile, "utf8")) as { collection?: string; bookId?: string; placementStatus?: string; statusPolicy?: string; sourcePackage?: unknown; sidecar?: unknown; assets?: Record<string, Record<string, unknown>>; questions?: Record<string, Record<string, unknown>> };
+  if (!src.assets || !src.questions || typeof src.collection !== "string") { problems.push(`${label}: not a source overlay`); return null; }
+  if (src.bookId !== book.bookId) { problems.push(`${label}: overlay is for ${String(src.bookId)} but the book is ${book.bookId}`); return null; }
+  const META = ["placement", "mapping", "placementConfidence", "sidecarDisposition", "scientificReview", "reviewFinding", "holdReason", "optionId", "questionId", "width", "height"];
+  const assets: OverlayAssetRecord[] = [];
+  for (const key of Object.keys(src.assets).sort()) {
+    const a = src.assets[key];
+    const file = join(assetRoot, key);
+    const ext = EXT_MAP[key.split(".").pop()!.toLowerCase()];
+    if (!existsSync(file) || !ext) { problems.push(`${label}: figure ${key} is missing or unsupported`); continue; }
+    const bytes = readFileSync(file);
+    if (sha256(bytes) !== a.sha256 || bytes.length !== a.bytes) { problems.push(`${label}: figure ${key} differs from its recorded hash/size`); continue; }
+    if (a.status !== "placed" && a.status !== "held") { problems.push(`${label}: figure ${key} has status ${String(a.status)}`); continue; }
+    const meta: Record<string, unknown> = {};
+    for (const k of META) if (a[k] !== undefined && a[k] !== null) meta[k] = a[k];
+    assets.push({ key, assetId: String(a.assetId), sha256: sha256(bytes), bytes: bytes.length, ext, status: a.status, meta });
+  }
+  const questions: Record<string, OverlayQuestionEntry & { sourceRecordSha256?: string }> = {};
+  for (const qid of Object.keys(src.questions).sort()) {
+    if (!questionIds.has(qid)) { problems.push(`${label}: overlay question ${qid} does not exist in the book`); continue; }
+    const e = src.questions[qid];
+    const out: OverlayQuestionEntry & { sourceRecordSha256?: string } = {};
+    if (e.assetPaths) out.assetPaths = e.assetPaths as string[];
+    if (e.explanationAssetPaths) out.explanationAssetPaths = e.explanationAssetPaths as string[];
+    if (e.optionAssetPaths) { const o: Record<string, string[]> = {}; for (const k of Object.keys(e.optionAssetPaths as object).sort()) o[k] = (e.optionAssetPaths as Record<string, string[]>)[k]; out.optionAssetPaths = o; }
+    if (typeof e.sourceRecordSha256 === "string") out.sourceRecordSha256 = e.sourceRecordSha256;
+    questions[qid] = out;
+  }
+  const placed = assets.filter((a) => a.status === "placed").length;
+  const doc: OverlayDocument = {
+    format: OVERLAY_FORMAT, type: "asset-overlay", overlayId: src.collection, bookId: book.bookId, contentVersion: book.contentVersion, packageId: book.packageId,
+    provenance: { placementStatus: src.placementStatus, statusPolicy: src.statusPolicy, sourcePackage: src.sourcePackage, sidecar: src.sidecar },
+    assets, questions,
+    counts: { assets: assets.length, placed, held: assets.length - placed, questions: Object.keys(questions).length, ...countPlacements(questions) }
+  };
+  return { doc, keys: assets.map((a) => a.key) };
 }
 
 export interface BuildOptions {
@@ -117,6 +206,8 @@ export function buildStore(opts: BuildOptions): BuildResult {
     const packs: PackPart[] = [];
     const keys: string[] = [];
     let archive: StoreManifest["libraryPack"];
+    let book: BookPart | undefined;
+    let overlay: OverlayPart | undefined;
     let legacyRemap: StoreManifest["legacyRemap"];
     if (cfg.offerKind === "university_collection") {
       for (const f of files.filter((x) => claimed.get(x) === cfg.offerId)) {
@@ -142,9 +233,23 @@ export function buildStore(opts: BuildOptions): BuildResult {
           legacyRemap = { id: doc.id, rows: rows.length, signature: legacyRemapSignature(rows), object };
         }
       }
+    } else if (cfg.source?.bookPackage) {
+      const found = bookParts(resolve(opts.root, cfg.source.bookPackage), opts.outDir, problems);
+      if (!found) continue;
+      book = found.part;
+      if (cfg.source.overlay) {
+        const o = overlayFromSource(resolve(opts.root, cfg.source.overlay), book, found.questionIds, resolve(opts.root, cfg.source.assetRoot ?? "data/question-packs"), problems);
+        if (!o) continue;
+        const text = Buffer.from(JSON.stringify(o.doc), "utf8");
+        const object: ObjectRef = { sha256: sha256(text), bytes: text.length, ext: "json" };
+        if (text.length > MAX_STRUCTURED_OBJECT_BYTES) { problems.push(`${cfg.offerId}: overlay exceeds the structured-object limit`); continue; }
+        writeObject(opts.outDir, object, text);
+        overlay = { overlayId: o.doc.overlayId, bookId: book.bookId, contentVersion: book.contentVersion, assetCount: o.doc.counts.assets, placedAssetCount: o.doc.counts.placed, heldAssetCount: o.doc.counts.held, questionCount: o.doc.counts.questions, object };
+        keys.push(...o.keys);
+      }
     } else {
       const rel = cfg.source?.libraryPack;
-      if (!rel) { problems.push(`${cfg.offerId}: a publisher book needs source.libraryPack`); continue; }
+      if (!rel) { problems.push(`${cfg.offerId}: a publisher book needs source.bookPackage or source.libraryPack`); continue; }
       const bytes = readFileSync(resolve(opts.root, rel));
       const json = JSON.parse(bytes.toString("utf8"));
       const v = validateLibraryPack(json);
@@ -154,15 +259,15 @@ export function buildStore(opts: BuildOptions): BuildResult {
       archive = { bookId: json.book.id, contentVersion: json.book.contentVersion, questionCount: json.questions.length, object };
       keys.push(...refsOf(json.questions));
     }
-    const assets = assetParts(packDir, keys, opts.outDir, problems);
+    const assets = assetParts(cfg.source?.assetRoot ? resolve(opts.root, cfg.source.assetRoot) : packDir, keys, opts.outDir, problems);
     const assetBytes = assets.reduce((a, x) => a + x.object.bytes, 0);
     const prevOffer = prev?.offers.find((o) => o.offerId === cfg.offerId);
     const draft = {
       format: STORE_FORMAT, type: "store-manifest" as const, offerId: cfg.offerId, offerKind: cfg.offerKind, version: 1, fingerprint: "", generatedAt: opts.now,
-      ...(cfg.minAppVersion ? { minAppVersion: cfg.minAppVersion } : {}), packs, ...(archive ? { libraryPack: archive } : {}), ...(legacyRemap ? { legacyRemap } : {}), assets,
+      ...(cfg.minAppVersion ? { minAppVersion: cfg.minAppVersion } : {}), packs, ...(archive ? { libraryPack: archive } : {}), ...(book ? { book } : {}), ...(overlay ? { overlay } : {}), ...(legacyRemap ? { legacyRemap } : {}), assets,
       counts: {
-        packs: packs.length, questions: archive ? archive.questionCount : packs.reduce((a, p) => a + p.questionCount, 0), papers: new Set(packs.flatMap((p) => p.paperIds)).size,
-        assets: assets.length, assetBytes, totalBytes: assetBytes + packs.reduce((a, p) => a + p.object.bytes, 0) + (archive?.object.bytes ?? 0) + (legacyRemap?.object.bytes ?? 0)
+        packs: packs.length, questions: book ? book.questionCount : archive ? archive.questionCount : packs.reduce((a, p) => a + p.questionCount, 0), papers: new Set(packs.flatMap((p) => p.paperIds)).size,
+        assets: assets.length, assetBytes, totalBytes: assetBytes + packs.reduce((a, p) => a + p.object.bytes, 0) + (archive?.object.bytes ?? 0) + (book ? book.manifest.bytes + book.files.reduce((a, f) => a + f.object.bytes, 0) : 0) + (overlay?.object.bytes ?? 0) + (legacyRemap?.object.bytes ?? 0)
       }
     } as StoreManifest;
     draft.fingerprint = computeFingerprint(draft);
@@ -177,7 +282,7 @@ export function buildStore(opts: BuildOptions): BuildResult {
     }
     draft.version = reused ? reused.version : (prevOffer?.version ?? 0) + 1;
     built.push({ cfg, manifest: reused ?? draft });
-    legacy.push({ offerId: cfg.offerId, fingerprint: draft.fingerprint, batches: packs.map((p) => ({ batchId: p.batchId, signature: p.signature })), ...(archive ? { bookId: archive.bookId, bookVersion: archive.contentVersion, bookQuestions: archive.questionCount } : {}) });
+    legacy.push({ offerId: cfg.offerId, fingerprint: draft.fingerprint, batches: packs.map((p) => ({ batchId: p.batchId, signature: p.signature })), ...(archive ? { bookId: archive.bookId, bookVersion: archive.contentVersion, bookQuestions: archive.questionCount } : {}), ...(book ? { bookId: book.bookId, bookVersion: book.contentVersion, bookQuestions: book.questionCount } : {}) });
   }
   if (problems.length > 0) return { ok: false, problems, catalogueVersion: prev?.catalogueVersion ?? 0, offers: [], signed: false, legacy };
 
@@ -279,6 +384,34 @@ export function verifyStore(opts: VerifyOptions): VerifyResult {
       }
     }
     if (m.archive) readObject(m.archive.object, `${offer.offerId}/archive`);
+    if (m.book) {
+      const pm = readObject(m.book.manifest, `${offer.offerId}/book-manifest`);
+      let listed: { path: string; kind: string; bytes: number; sha256: string }[] = [];
+      let pkg: { bookId?: string; packageId?: string; contentVersion?: number; counts?: { questions?: number; units?: number; parts?: number } } = {};
+      if (pm) { pkg = JSON.parse(pm.toString("utf8")); listed = (pkg as { files?: typeof listed }).files ?? []; }
+      if (pm && (pkg.bookId !== m.book.bookId || pkg.packageId !== m.book.packageId || pkg.contentVersion !== m.book.contentVersion)) errors.push(`${offer.offerId}: package manifest identity differs from the Store manifest`);
+      let q = 0, u = 0;
+      for (const f of m.book.files) {
+        const b = readObject(f.object, `${offer.offerId}/${f.path}`);
+        const entry = listed.find((x) => x.path === f.path);
+        if (pm && (!entry || entry.sha256 !== f.object.sha256 || entry.bytes !== f.object.bytes || entry.kind !== f.kind)) errors.push(`${offer.offerId}/${f.path}: differs from the package manifest entry`);
+        if (!b) continue;
+        const json = JSON.parse(b.toString("utf8"));
+        if (f.kind === "questions") q += json.questions.length;
+        if (f.kind === "units") u = json.units.length;
+      }
+      if (pm && listed.length !== m.book.files.length) errors.push(`${offer.offerId}: package manifest lists ${listed.length} files, the Store manifest ${m.book.files.length}`);
+      if (q !== m.book.questionCount || u !== m.book.unitCount) errors.push(`${offer.offerId}: book parts hold ${q} questions / ${u} units, the Store manifest says ${m.book.questionCount} / ${m.book.unitCount}`);
+      if (pm && (pkg.counts?.questions !== q || pkg.counts?.units !== u)) errors.push(`${offer.offerId}: package manifest counts differ from the parts`);
+    }
+    if (m.overlay) {
+      const ob = readObject(m.overlay.object, `${offer.offerId}/overlay`);
+      if (ob) {
+        const checked = validateOverlay(JSON.parse(ob.toString("utf8")), m.overlay, m.assets);
+        if (!checked.ok) errors.push(`${offer.offerId}: overlay invalid: ${checked.errors.slice(0, 3).join("; ")}`);
+        else for (const rec of checked.value!.assets) need.add(rec.key); // held assets are delivered on purpose; they are never placed
+      }
+    }
     if (m.legacyRemap) {
       const b = readObject(m.legacyRemap.object, `${offer.offerId}/legacy-remap`);
       if (b) {

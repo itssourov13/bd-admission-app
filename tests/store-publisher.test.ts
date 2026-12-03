@@ -27,7 +27,11 @@ test("real publish tree: scope, counts, signature and independent verification",
   try {
     const res = buildStore({ root, outDir: out, config, now: NOW, signing });
     assert.equal(res.ok, true, res.problems.join("\n"));
-    assert.deepEqual(res.offers.map((o) => o.offerId).sort(), ["aspect-ru-verified-sets", "cu", "du", "hstu", "hstu-unverified", "ju"]);
+    assert.deepEqual(res.offers.map((o) => o.offerId).sort(), ["aspect-master-qb-2026", "aspect-ru-verified-sets", "cu", "du", "hstu", "hstu-unverified", "ju"]);
+    const master = res.offers.find((o) => o.offerId === "aspect-master-qb-2026")!;
+    assert.deepEqual([master.questions, master.packs, master.assets], [14564, 0, 668]);
+    const masterManifest = JSON.parse(readFileSync(join(out, "v1/manifests/aspect-master-qb-2026@1.json"), "utf8"));
+    assert.deepEqual([masterManifest.book.questionCount, masterManifest.overlay.assetCount, masterManifest.overlay.placedAssetCount, masterManifest.overlay.heldAssetCount], [14564, 668, 662, 6]);
     // Retired "ru-" question packs are not published; every other pack file belongs to exactly one offer.
     const published = readdirSync(contentData("question-packs")).filter((f) => f.endsWith(".json") && !f.startsWith("ru-"));
     assert.equal(res.offers.reduce((a, o) => a + o.packs, 0), published.length);
@@ -36,7 +40,7 @@ test("real publish tree: scope, counts, signature and independent verification",
     const v = verifyStore({ dir: out, trustedKeys: trusted, requireSignature: true });
     assert.equal(v.ok, true, v.errors.join("\n"));
     assert.equal(v.signed, true);
-    assert.equal(v.offers, 8);
+    assert.equal(v.offers, 9);
   } finally { rmSync(out, { recursive: true, force: true }); }
 });
 

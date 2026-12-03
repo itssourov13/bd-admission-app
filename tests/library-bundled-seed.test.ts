@@ -50,21 +50,14 @@ test("bundled RU-V ASPECT book syncs from the seed into a fresh database, idempo
   assert.equal((await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM questions WHERE id LIKE 'ru-vq-%' OR id LIKE 'ru-c-%'"))?.n, 0);
 
   // every figure is a real file and is registered in the Metro asset index (the index uses require(), so it is read as text here)
-  // Historical `--bundle all` registry, rendered in memory by the real generator (the committed registry follows the shipped `none` policy).
-  const gen: any = await import(new URL("../scripts/lib/asset-index.mjs", import.meta.url).href);
-  const root = new URL("..", import.meta.url).pathname;
-  const scanned = gen.scanAssets(root);
-  const index: string = gen.renderIndex(gen.bundledKeys(root, scanned.keys, "all"), "all");
-  const shipped = readFileSync(new URL("../src/content/questionAssets.ts", import.meta.url), "utf8");
   let figures = 0;
   for (const q of pack.questions) for (const a of q.assetPaths ?? []) {
     figures++;
     assert.ok(existsSync(contentData("question-packs", a)), `missing file ${a}`);
-    assert.ok(index.includes(`"${a}":`), `not indexed ${a}`);
   }
   assert.equal(figures, 17);
-  // Shipped policy: these Store-delivered figures are NOT in the APK registry (they resolve through the dynamic Store resolver).
-  for (const q of pack.questions) for (const a of q.assetPaths ?? []) assert.ok(!shipped.includes(`"${a}":`), `${a} must not be bundled in the shipped registry`);
+  // Figures are Store-delivered only: there is no static registry in the APK (they resolve through the dynamic Store resolver).
+  assert.equal(existsSync(new URL("../src/content/questionAssets.ts", import.meta.url)), false);
   const noFigureIds = [
     "aspect-ru-vq-2022-2023-c-all-p044-q003-p055-n0127",
     "aspect-ru-vq-2020-2021-c-all-p089-q013-p089-n0012",

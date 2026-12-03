@@ -1,3 +1,13 @@
+# Current checkpoint — 2026-12-04
+
+The Store migration is in progress. The static ASPECT question `require()` registry has been removed from the app; installed book figure placements now load from Store overlay rows in SQLite and figure objects in app-private storage. The app-side publisher now builds the new ASPECT Master QB Format-2 offer while retaining RU-V as a separate offer.
+
+A deterministic local **unsigned** publisher rehearsal passed independent verification (9 catalogue offers / 862 objects). Full app host verification is 705 tests / 704 passed / 0 failed / 1 skipped; typecheck, lint, pack validation, generated seed check and asset validation passed. Android no-bytecode Expo export passed with a 4.5 MiB JS bundle (not a native APK/AAB). No development upload/registration or physical-device install/offline QA has occurred. See the 2026-12-04 Store checkpoint in `docs/TASK_STATE.md` for exact results and blockers.
+
+The earlier S0–S7 summary below is the 2026-12-03 baseline and is historical; its 8-offer/160-object rehearsal numbers are not the current publisher result.
+
+---
+
 ## 2026-12-03 — Online/Offline Store S0–S7 implementation completed (host verified)
 
 The Store implementation is complete through S7 and committed locally. The app remains offline-first: the Store does not require a network connection for startup, already-installed content or offline practice. A signed static catalogue can be configured at build time, but no production endpoint, bucket, signing key or catalogue is provisioned in this repository.

@@ -260,3 +260,44 @@ export async function listEvents(db: SqlDb, limit = 50, offerId?: string): Promi
 export async function listMetaByPrefix(db: SqlDb, prefix: string): Promise<{ key: string; value: string }[]> {
   return db.getAllAsync<{ key: string; value: string }>("SELECT key, value FROM store_meta WHERE key LIKE ? ESCAPE '\\' ORDER BY key", [`${prefix.replace(/[\\%_]/g, "\\$&")}%`]);
 }
+
+// ---- Asset overlays (dynamic figure placements; services/store/overlay.ts) -----------------------------------------------------------------
+
+export interface StoredOverlay { offerId: string; overlayId: string; bookId: string; contentVersion: number; sha256: string; assetCount: number; placedCount: number; heldCount: number; questionCount: number }
+
+/** Replaces the offer's overlay (metadata row + one row per question). Call inside the finalising transaction. */
+export async function replaceOverlay(db: SqlDb, o: StoredOverlay, rows: readonly { questionId: string; json: string }[]): Promise<void> {
+  await db.runAsync("DELETE FROM store_asset_overlays WHERE offer_id = ?", [o.offerId]);
+  for (const r of rows) await db.runAsync("INSERT INTO store_asset_overlays (offer_id, question_id, placements_json) VALUES (?, ?, ?)", [o.offerId, r.questionId, r.json]);
+  await db.runAsync(
+    `INSERT INTO store_overlays (offer_id, overlay_id, book_id, content_version, sha256, asset_count, placed_count, held_count, question_count) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(offer_id) DO UPDATE SET overlay_id = excluded.overlay_id, book_id = excluded.book_id, content_version = excluded.content_version, sha256 = excluded.sha256,
+       asset_count = excluded.asset_count, placed_count = excluded.placed_count, held_count = excluded.held_count, question_count = excluded.question_count`,
+    [o.offerId, o.overlayId, o.bookId, o.contentVersion, o.sha256, o.assetCount, o.placedCount, o.heldCount, o.questionCount]);
+}
+
+export async function deleteOverlay(db: SqlDb, offerId: string): Promise<void> {
+  await db.runAsync("DELETE FROM store_asset_overlays WHERE offer_id = ?", [offerId]);
+  await db.runAsync("DELETE FROM store_overlays WHERE offer_id = ?", [offerId]);
+}
+
+export async function getOverlay(db: SqlDb, offerId: string): Promise<StoredOverlay | null> {
+  const r = await db.getFirstAsync<{ overlay_id: string; book_id: string; content_version: number; sha256: string; asset_count: number; placed_count: number; held_count: number; question_count: number }>(
+    "SELECT overlay_id, book_id, content_version, sha256, asset_count, placed_count, held_count, question_count FROM store_overlays WHERE offer_id = ?", [offerId]);
+  return r ? { offerId, overlayId: r.overlay_id, bookId: r.book_id, contentVersion: r.content_version, sha256: r.sha256, assetCount: r.asset_count, placedCount: r.placed_count, heldCount: r.held_count, questionCount: r.question_count } : null;
+}
+
+export async function countOverlayRows(db: SqlDb, offerId: string): Promise<number> {
+  return (await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM store_asset_overlays WHERE offer_id = ?", [offerId]))?.n ?? 0;
+}
+
+/** Placement lists for the given question ids, from every installed overlay (a question id that appears in two overlays gets the union at the caller). */
+export async function listOverlayPlacements(db: SqlDb, questionIds: readonly string[]): Promise<{ questionId: string; json: string }[]> {
+  const out: { questionId: string; json: string }[] = [];
+  for (const part of chunks(questionIds)) {
+    const rows = await db.getAllAsync<{ question_id: string; placements_json: string }>(
+      `SELECT question_id, placements_json FROM store_asset_overlays WHERE question_id IN (${ph(part.length)}) ORDER BY offer_id`, [...part]);
+    for (const r of rows) out.push({ questionId: r.question_id, json: r.placements_json });
+  }
+  return out;
+}

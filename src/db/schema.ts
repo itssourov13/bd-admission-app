@@ -845,6 +845,34 @@ CREATE TABLE store_meta (
   value TEXT NOT NULL
 );
 `
+  },
+  {
+    version: 20,
+    name: "store_asset_overlays",
+    sql: `
+-- Dynamic figure placements delivered by the Store (services/store/overlay.ts). ADDITIVE: two new tables, nothing else changes.
+-- store_overlays: one row per installed offer that carries an overlay (what was installed, for repair and diagnostics).
+-- store_asset_overlays: one row per question with its stem/option/explanation placement lists (asset keys resolve through store_install_assets).
+-- Both are deleted with the offer, so removing a book removes its placements and nothing else.
+CREATE TABLE store_overlays (
+  offer_id TEXT PRIMARY KEY NOT NULL,
+  overlay_id TEXT NOT NULL,
+  book_id TEXT NOT NULL,
+  content_version INTEGER NOT NULL,
+  sha256 TEXT NOT NULL,
+  asset_count INTEGER NOT NULL,
+  placed_count INTEGER NOT NULL,
+  held_count INTEGER NOT NULL,
+  question_count INTEGER NOT NULL
+) WITHOUT ROWID;
+CREATE TABLE store_asset_overlays (
+  offer_id TEXT NOT NULL,
+  question_id TEXT NOT NULL,
+  placements_json TEXT NOT NULL,
+  PRIMARY KEY (offer_id, question_id)
+) WITHOUT ROWID;
+CREATE INDEX idx_store_asset_overlays_question ON store_asset_overlays(question_id);
+`
   }
 ];
 

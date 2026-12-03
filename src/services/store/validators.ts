@@ -1,5 +1,5 @@
 import {
-  MAX_ASSETS_PER_OFFER, MAX_OBJECT_BYTES, MAX_OFFERS, MAX_PACKS_PER_OFFER, OBJECT_EXTS, OFFER_CATEGORIES, OFFER_KINDS, OFFER_STATUSES, STORE_FORMAT,
+  MAX_ARCHIVE_OBJECT_BYTES, MAX_ASSETS_PER_OFFER, MAX_BOOK_FILES, MAX_BOOK_STRUCTURED_BYTES, MAX_OBJECT_BYTES, MAX_STRUCTURED_OBJECT_BYTES, MAX_OFFERS, MAX_PACKS_PER_OFFER, OBJECT_EXTS, OFFER_CATEGORIES, OFFER_KINDS, OFFER_STATUSES, STORE_FORMAT,
   type CatalogueOffer, type LocalizedText, type ObjectExt, type ObjectRef, type StoreCatalogue, type StoreManifest, type Validation
 } from "./types.ts";
 import { ASSET_KEY_RE, OFFER_ID_RE, SHA256_RE, computeFingerprint, isSafeAssetKey } from "./paths.ts";
@@ -7,6 +7,7 @@ import { ASSET_KEY_RE, OFFER_ID_RE, SHA256_RE, computeFingerprint, isSafeAssetKe
 type Rec = Record<string, unknown>;
 const isRec = (v: unknown): v is Rec => v !== null && typeof v === "object" && !Array.isArray(v);
 const isInt = (v: unknown, min = 0, max = Number.MAX_SAFE_INTEGER): v is number => typeof v === "number" && Number.isInteger(v) && v >= min && v <= max;
+const BOOK_FILE_PATH_RE = /^(book|units)\.json$|^questions\/part-\d{4}\.json$/;
 const IMAGE_EXTS: readonly ObjectExt[] = ["webp", "png", "jpg", "svg"];
 
 function localized(v: unknown, path: string, errors: string[], required: boolean): LocalizedText | undefined {
@@ -26,6 +27,9 @@ function objectRef(v: unknown, path: string, errors: string[], allowed: readonly
   if (typeof v.ext !== "string" || !(OBJECT_EXTS as readonly string[]).includes(v.ext) || !(allowed as readonly string[]).includes(v.ext)) {
     errors.push(`${path}.ext: expected one of ${allowed.join(", ")}`); ok = false;
   }
+  // Memory-resident kinds are bounded harder than streamed figures/media (docs/store/PACKAGE_DELIVERY.md).
+  if (ok && v.ext === "json" && (v.bytes as number) > MAX_STRUCTURED_OBJECT_BYTES) { errors.push(`${path}.bytes: a structured JSON object is limited to ${MAX_STRUCTURED_OBJECT_BYTES} bytes`); ok = false; }
+  if (ok && v.ext === "zip" && (v.bytes as number) > MAX_ARCHIVE_OBJECT_BYTES) { errors.push(`${path}.bytes: a ZIP archive object is limited to ${MAX_ARCHIVE_OBJECT_BYTES} bytes (large books use content parts)`); ok = false; }
   return ok ? { sha256: v.sha256 as string, bytes: v.bytes as number, ext: v.ext as ObjectExt } : null;
 }
 
@@ -143,7 +147,48 @@ export function validateManifest(input: unknown, expect: ManifestExpectations = 
       if (typeof a.bookId !== "string" || a.bookId.length === 0 || a.bookId.length > 120) errors.push("archive.bookId: invalid");
       if (typeof a.packageId !== "string" || a.packageId.length === 0 || a.packageId.length > 160) errors.push("archive.packageId: invalid");
       if (!isInt(a.contentVersion, 1)) errors.push("archive.contentVersion: invalid");
-      if (object) archive = { bookId: a.bookId as string, packageId: a.packageId as string, contentVersion: a.contentVersion as number, object };
+      if (a.questionCount !== undefined && !isInt(a.questionCount, 1)) errors.push("archive.questionCount: invalid");
+      if (object) archive = { bookId: a.bookId as string, packageId: a.packageId as string, contentVersion: a.contentVersion as number, ...(isInt(a.questionCount, 1) ? { questionCount: a.questionCount as number } : {}), object };
+    }
+  }
+  let book: StoreManifest["book"];
+  if (input.book !== undefined) {
+    const b = input.book;
+    if (!isRec(b)) errors.push("manifest.book: expected an object");
+    else {
+      const before = errors.length;
+      if (typeof b.bookId !== "string" || b.bookId.length === 0 || b.bookId.length > 120) errors.push("book.bookId: invalid");
+      if (typeof b.packageId !== "string" || b.packageId.length === 0 || b.packageId.length > 160) errors.push("book.packageId: invalid");
+      if (!isInt(b.contentVersion, 1)) errors.push("book.contentVersion: invalid");
+      if (!isInt(b.questionCount, 1)) errors.push("book.questionCount: invalid");
+      if (!isInt(b.unitCount, 1)) errors.push("book.unitCount: invalid");
+      const manifestRef = objectRef(b.manifest, "book.manifest", errors, ["json"]);
+      const files: NonNullable<StoreManifest["book"]>["files"] = [];
+      if (!Array.isArray(b.files) || b.files.length === 0) errors.push("book.files: expected a non-empty array");
+      else if (b.files.length > MAX_BOOK_FILES) errors.push(`book.files: more than ${MAX_BOOK_FILES}`);
+      else {
+        const seen = new Set<string>();
+        let structured = manifestRef?.bytes ?? 0;
+        let hasBook = false, hasUnits = false;
+        b.files.forEach((raw, i) => {
+          const p = `book.files[${i}]`;
+          if (!isRec(raw)) { errors.push(`${p}: expected an object`); return; }
+          const o = objectRef(raw.object, `${p}.object`, errors, ["json"]);
+          const path = raw.path;
+          if (typeof path !== "string" || !BOOK_FILE_PATH_RE.test(path)) { errors.push(`${p}.path: unsafe or malformed`); return; }
+          if (seen.has(path)) { errors.push(`${p}.path: duplicate ${path}`); return; }
+          seen.add(path);
+          const kind = path === "book.json" ? "book" : path === "units.json" ? "units" : "questions";
+          if (raw.kind !== kind) errors.push(`${p}.kind: expected ${kind}`);
+          if (kind === "book") hasBook = true;
+          if (kind === "units") hasUnits = true;
+          if (o) { structured += o.bytes; files.push({ path, kind, object: o }); }
+        });
+        if (!hasBook || !hasUnits) errors.push("book.files: book.json and units.json are required");
+        if (structured > MAX_BOOK_STRUCTURED_BYTES) errors.push(`book: structured parts total ${structured} bytes, limit ${MAX_BOOK_STRUCTURED_BYTES}`);
+      }
+      if (input.offerKind !== "publisher_book") errors.push("manifest.book: only a publisher book may carry one");
+      if (errors.length === before && manifestRef) book = { bookId: b.bookId as string, packageId: b.packageId as string, contentVersion: b.contentVersion as number, questionCount: b.questionCount as number, unitCount: b.unitCount as number, manifest: manifestRef, files };
     }
   }
   let libraryPack: StoreManifest["libraryPack"];
@@ -156,6 +201,25 @@ export function validateManifest(input: unknown, expect: ManifestExpectations = 
       if (!isInt(l.contentVersion, 1)) errors.push("libraryPack.contentVersion: invalid");
       if (!isInt(l.questionCount)) errors.push("libraryPack.questionCount: invalid");
       if (object) libraryPack = { bookId: l.bookId as string, contentVersion: l.contentVersion as number, questionCount: l.questionCount as number, object };
+    }
+  }
+  let overlay: StoreManifest["overlay"];
+  if (input.overlay !== undefined) {
+    const o = input.overlay;
+    if (!isRec(o)) errors.push("manifest.overlay: expected an object");
+    else {
+      const object = objectRef(o.object, "overlay.object", errors, ["json"]);
+      if (typeof o.overlayId !== "string" || !OFFER_ID_RE.test(o.overlayId)) errors.push("overlay.overlayId: invalid");
+      if (typeof o.bookId !== "string" || o.bookId.length === 0 || o.bookId.length > 120) errors.push("overlay.bookId: invalid");
+      if (!isInt(o.contentVersion, 1)) errors.push("overlay.contentVersion: invalid");
+      for (const k of ["assetCount", "placedAssetCount", "heldAssetCount", "questionCount"] as const) if (!isInt(o[k])) errors.push(`overlay.${k}: invalid`);
+      if (isInt(o.assetCount) && isInt(o.placedAssetCount) && isInt(o.heldAssetCount) && (o.placedAssetCount as number) + (o.heldAssetCount as number) !== o.assetCount) errors.push("overlay: placed + held assets must equal assetCount");
+      if (isInt(o.assetCount) && (o.assetCount as number) > assets.length) errors.push("overlay.assetCount exceeds the manifest assets");
+      if (input.offerKind !== "publisher_book") errors.push("manifest.overlay: only a publisher book may carry one");
+      if (object) overlay = { overlayId: o.overlayId as string, bookId: o.bookId as string, contentVersion: o.contentVersion as number, assetCount: o.assetCount as number, placedAssetCount: o.placedAssetCount as number, heldAssetCount: o.heldAssetCount as number, questionCount: o.questionCount as number, object };
+      if (overlay && archive && overlay.bookId !== archive.bookId) errors.push("overlay.bookId differs from archive.bookId");
+      if (overlay && libraryPack && overlay.bookId !== libraryPack.bookId) errors.push("overlay.bookId differs from libraryPack.bookId");
+      if (overlay && book && overlay.bookId !== book.bookId) errors.push("overlay.bookId differs from book.bookId");
     }
   }
   let legacyRemap: StoreManifest["legacyRemap"];
@@ -171,17 +235,19 @@ export function validateManifest(input: unknown, expect: ManifestExpectations = 
     }
     if (input.offerKind !== "university_collection") errors.push("manifest.legacyRemap: only a university collection may carry one");
   }
-  if (input.offerKind === "university_collection" && (packs.length === 0 || archive || libraryPack)) errors.push("manifest: a university collection needs at least one pack and no book payload");
-  if (input.offerKind === "publisher_book" && (packs.length > 0 || (archive ? 1 : 0) + (libraryPack ? 1 : 0) !== 1)) errors.push("manifest: a publisher book needs exactly one of archive or libraryPack and no packs");
+  if (input.offerKind === "university_collection" && (packs.length === 0 || archive || book || libraryPack)) errors.push("manifest: a university collection needs at least one pack and no book payload");
+  if (input.offerKind === "publisher_book" && (packs.length > 0 || (archive ? 1 : 0) + (book ? 1 : 0) + (libraryPack ? 1 : 0) !== 1)) errors.push("manifest: a publisher book needs exactly one of book, archive or libraryPack and no packs");
 
   const c = input.counts;
   const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
   if (!isRec(c)) errors.push("manifest.counts: expected an object");
   else {
     const assetBytes = sum(assets.map((a) => a.object.bytes));
-    const totalBytes = assetBytes + sum(packs.map((p) => p.object.bytes)) + (archive?.object.bytes ?? 0) + (libraryPack?.object.bytes ?? 0) + (legacyRemap?.object.bytes ?? 0);
+    const totalBytes = assetBytes + sum(packs.map((p) => p.object.bytes)) + (archive?.object.bytes ?? 0) + (book ? book.manifest.bytes + sum(book.files.map((f) => f.object.bytes)) : 0) + (libraryPack?.object.bytes ?? 0) + (legacyRemap?.object.bytes ?? 0) + (overlay?.object.bytes ?? 0);
     if (c.packs !== packs.length) errors.push("counts.packs does not match packs");
-    if (c.questions !== sum(packs.map((p) => p.questionCount)) && input.offerKind === "university_collection") errors.push("counts.questions does not match the packs");
+    // ONE meaning for counts.questions: the learner-visible questions the offer provides. It must equal the payload's own count.
+    const expected = payloadQuestionTotal({ packs, archive, book, libraryPack });
+    if (expected !== null && c.questions !== expected) errors.push(`counts.questions (${String(c.questions)}) does not match the payload question count (${expected})`);
     if (c.papers !== paperIds.size) errors.push("counts.papers does not match the packs");
     if (c.assets !== assets.length) errors.push("counts.assets does not match assets");
     if (c.assetBytes !== assetBytes) errors.push("counts.assetBytes does not match assets");
@@ -192,10 +258,18 @@ export function validateManifest(input: unknown, expect: ManifestExpectations = 
   const manifest: StoreManifest = {
     format: STORE_FORMAT, type: "store-manifest", offerId: input.offerId as string, offerKind: input.offerKind as StoreManifest["offerKind"], version: input.version as number,
     fingerprint: input.fingerprint as string, generatedAt: input.generatedAt as string, ...(typeof input.minAppVersion === "string" ? { minAppVersion: input.minAppVersion } : {}),
-    packs, ...(archive ? { archive } : {}), ...(libraryPack ? { libraryPack } : {}), ...(legacyRemap ? { legacyRemap } : {}), assets, counts: c as unknown as StoreManifest["counts"]
+    packs, ...(archive ? { archive } : {}), ...(book ? { book } : {}), ...(overlay ? { overlay } : {}), ...(libraryPack ? { libraryPack } : {}), ...(legacyRemap ? { legacyRemap } : {}), assets, counts: c as unknown as StoreManifest["counts"]
   };
   if (computeFingerprint(manifest) !== manifest.fingerprint) return { ok: false, value: null, errors: ["manifest.fingerprint does not match its content"] };
   return { ok: true, value: manifest, errors };
+}
+
+/** Question total promised by the payload itself (null only for a legacy-style archive that declares no count). */
+export function payloadQuestionTotal(m: Pick<StoreManifest, "packs" | "archive" | "book" | "libraryPack">): number | null {
+  if (m.book) return m.book.questionCount;
+  if (m.libraryPack) return m.libraryPack.questionCount;
+  if (m.archive) return m.archive.questionCount ?? null;
+  return m.packs.reduce((a, p) => a + p.questionCount, 0);
 }
 
 export { ASSET_KEY_RE };

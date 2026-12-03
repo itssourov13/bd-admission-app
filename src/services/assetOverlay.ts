@@ -1,9 +1,8 @@
 import type { QuestionView } from "../types/domain.ts";
 
 /**
- * Asset placement overlay for one question: bundled offline images attached to a question that was installed from a Library
- * package whose records carry no asset references (the ASPECT Master QB ZIP is JSON-only). Generated from
- * data/asset-overlays/*.json into src/content/questionAssetOverlays.ts by `pnpm question-assets:index`.
+ * Asset placement overlay for one question. Source placements are published as a Store overlay document, installed into SQLite,
+ * and loaded dynamically alongside the figure-object index. No static Metro `require()` registry is used for publication figures.
  *
  * Option placements are keyed by option id, never by array position.
  */

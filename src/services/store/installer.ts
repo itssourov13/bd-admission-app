@@ -15,13 +15,15 @@ import type { SqlDb } from "../../db/types.ts";
 import * as store from "../../repositories/store.ts";
 import { importQuestionPack, packSignature } from "../importer.ts";
 import { installLibraryPack } from "../libraryImporter.ts";
-import { purgeBookContent } from "../bookPackage.ts";
+import { installBookPackage, purgeBookContent } from "../bookPackage.ts";
+import { sha256Hex } from "../sha256.ts";
 import { JU_CUTOVER, legacyCutoverPending, runLegacyCutoverInTransaction, type LegacyCutoverSpec } from "../legacyCutover.ts";
 import { legacyRemapSignature } from "../../content/seedFormat.ts";
 import { verifyEnvelope } from "./signature.ts";
 import { compareVersions, manifestPath, objectPath, CATALOGUE_PATH } from "./paths.ts";
-import { validateManifest } from "./validators.ts";
-import type { CatalogueOffer, ObjectRef, StoreManifest, TrustedKey } from "./types.ts";
+import { payloadQuestionTotal, validateManifest } from "./validators.ts";
+import { overlayRows, validateOverlay, type OverlayDocument } from "./overlay.ts";
+import { MAX_ARCHIVE_OBJECT_BYTES, MAX_STRUCTURED_OBJECT_BYTES, STREAM_THRESHOLD_BYTES, type CatalogueOffer, type ObjectRef, type StoreManifest, type TrustedKey } from "./types.ts";
 
 export interface ObjectStorage {
   /** True only when the object is fully present with the expected size (partial files must report false). */
@@ -30,7 +32,17 @@ export interface ObjectStorage {
   write(ref: ObjectRef, bytes: Uint8Array): Promise<void>;
   read(ref: ObjectRef): Promise<Uint8Array>;
   remove(ref: ObjectRef): Promise<void>;
+  // Large-object staging (file-backed, resumable, constant memory). Provided by the device storage; a build without it refuses large objects.
+  hashStored?(ref: ObjectRef): Promise<string | null>;
+  partBytes?(ref: ObjectRef): number;
+  appendPart?(ref: ObjectRef, offset: number, bytes: Uint8Array): void;
+  hashPart?(ref: ObjectRef): Promise<string | null>;
+  commitPart?(ref: ObjectRef): Promise<void>;
+  discardPart?(ref: ObjectRef): Promise<void>;
 }
+
+/** Context of one file-backed transfer. The transport appends to the object's part file starting at `offset` (HTTP Range) and reports bytes as they land. */
+export interface PartTransfer { offset: number; signal?: AbortSignal; onBytes?: (bytesInPart: number) => void }
 
 export interface StoreDeps {
   /** GET a path relative to the Store base URL; throws on network/HTTP failure. */
@@ -46,6 +58,13 @@ export interface StoreDeps {
   freeBytes?: () => Promise<number | null>;
   signal?: AbortSignal;
   onProgress?: (p: StoreProgress) => void;
+  /**
+   * File-backed download of ONE large object into its part file (`storage.partRel`), resuming at `ctx.offset` when the server honours Range
+   * (otherwise it rewrites from zero). Never buffers the object. Absent in builds that cannot stream: large objects are then refused.
+   */
+  downloadToPart?: (ref: ObjectRef, ctx: PartTransfer) => Promise<void>;
+  /** SHA-256 of a UTF-8 string (package file checksums); defaults to the dependency-free JS implementation. */
+  sha256Text?: (text: string) => string | Promise<string>;
   /** Installs a Format-2 book archive (wired to packageManager.installArchive by the app). */
   installArchive?: (bytes: Uint8Array) => Promise<{ ok: boolean; message?: string }>;
   decodeUtf8?: (bytes: Uint8Array) => string;
@@ -143,7 +162,27 @@ async function matches(deps: StoreDeps, bytes: Uint8Array, ref: ObjectRef): Prom
   return bytes.length === ref.bytes && (await deps.sha256Bytes(bytes)) === ref.sha256;
 }
 
-async function download(deps: StoreDeps, ref: ObjectRef): Promise<Uint8Array> {
+const isLarge = (ref: ObjectRef): boolean => ref.bytes > STREAM_THRESHOLD_BYTES;
+
+/**
+ * Large objects (figures/media above STREAM_THRESHOLD_BYTES) never touch memory: the transport appends to a part file (resuming from what
+ * survived an earlier attempt), the part's size and streaming SHA-256 are proven, and only then is it moved into place. A part that is
+ * longer than expected or fails its hash is discarded (the next attempt restarts from zero), so corrupt bytes are never kept or consumed.
+ */
+async function downloadLarge(deps: StoreDeps, ref: ObjectRef, onBytes?: (n: number) => void): Promise<void> {
+  const st = deps.storage;
+  if (!deps.downloadToPart || !st.partBytes || !st.hashPart || !st.commitPart || !st.discardPart) throw new Fail("unsupported", "This app build cannot download files this large.");
+  let offset = st.partBytes(ref);
+  if (offset > ref.bytes) { await st.discardPart(ref); offset = 0; }
+  try { await deps.downloadToPart(ref, { offset, ...(deps.signal ? { signal: deps.signal } : {}), ...(onBytes ? { onBytes } : {}) }); }
+  catch (e) { if (deps.signal?.aborted) throw new Fail("cancelled", "Cancelled."); throw new Fail("network", e instanceof Error ? e.message : "network error"); }
+  const got = await st.hashPart(ref);
+  if (got !== ref.sha256) { await st.discardPart(ref); throw new Fail(got === null ? "network" : "hash_mismatch", got === null ? `Download of ${ref.sha256.slice(0, 12)} is incomplete.` : `Downloaded file ${ref.sha256.slice(0, 12)} is corrupt.`); }
+  await st.commitPart(ref);
+}
+
+async function download(deps: StoreDeps, ref: ObjectRef, onBytes?: (n: number) => void): Promise<Uint8Array> {
+  if (isLarge(ref)) { await downloadLarge(deps, ref, onBytes); return new Uint8Array(0); }
   let bytes: Uint8Array;
   try { bytes = await deps.fetchBytes(objectPath(ref), deps.signal); }
   catch (e) { if (deps.signal?.aborted) throw new Fail("cancelled", "Cancelled."); throw new Fail("network", e instanceof Error ? e.message : "network error"); }
@@ -154,6 +193,8 @@ async function download(deps: StoreDeps, ref: ObjectRef): Promise<Uint8Array> {
 
 /** Reads a staged object and proves its hash. A missing or corrupted cache entry is discarded and downloaded again once. */
 async function readVerified(deps: StoreDeps, ref: ObjectRef): Promise<Uint8Array> {
+  // Only small objects are ever consumed from memory; a structured object above the bound would defeat the memory guarantee.
+  if ((ref.ext === "json" && ref.bytes > MAX_STRUCTURED_OBJECT_BYTES) || (ref.ext === "zip" && ref.bytes > MAX_ARCHIVE_OBJECT_BYTES) || (ref.ext !== "json" && ref.ext !== "zip")) throw new Fail("pack_invalid", "A structured file is larger than this app reads into memory.");
   try {
     const bytes = await deps.storage.read(ref);
     if (await matches(deps, bytes, ref)) return bytes;
@@ -221,11 +262,15 @@ async function stageObjects(db: SqlDb, deps: StoreDeps, offerId: string, objects
     if (!(await store.hasAsset(db, o.sha256))) {
       check(deps);
       let ok = false;
-      try { ok = await matches(deps, await deps.storage.read(o), o); } catch { ok = false; }
+      try {
+        if (isLarge(o)) ok = (await deps.storage.hashStored?.(o)) === o.sha256;
+        else ok = await matches(deps, await deps.storage.read(o), o);
+      } catch { ok = false; }
       if (!ok) { await deps.storage.remove(o).catch(() => undefined); missing.push(o); }
     }
   }
-  const need = missing.reduce((a, o) => a + o.bytes, 0) + unique.filter((o) => !o.asset).reduce((a, o) => a + o.bytes, 0) * DB_GROWTH_FACTOR;
+  // Space preflight BEFORE any large transfer: bytes still to download (a surviving part file already holds part of its object) plus database growth.
+  const need = missing.reduce((a, o) => a + o.bytes - (isLarge(o) ? Math.min(o.bytes, deps.storage.partBytes?.(o) ?? 0) : 0), 0) + unique.filter((o) => !o.asset).reduce((a, o) => a + o.bytes, 0) * DB_GROWTH_FACTOR;
   const free = deps.freeBytes ? await deps.freeBytes() : null;
   if (free !== null && free < need + MIN_FREE_MARGIN) throw new Fail("no_space", `Not enough free storage (${Math.ceil(need / 1048576)} MB needed).`);
   const total = missing.length;
@@ -240,7 +285,7 @@ async function stageObjects(db: SqlDb, deps: StoreDeps, offerId: string, objects
       if (i >= missing.length) return;
       try {
         check(deps);
-        await download(deps, missing[i]!);
+        await download(deps, missing[i]!, (n) => deps.onProgress?.({ phase: "downloading", done, total, offerId, bytesDone: bytesDone + n, bytesTotal }));
         done++; bytesDone += missing[i]!.bytes;
         deps.onProgress?.({ phase: "downloading", done, total, offerId, bytesDone, bytesTotal });
       } catch (e) { if (failure === null) failure = e; return; }
@@ -248,6 +293,28 @@ async function stageObjects(db: SqlDb, deps: StoreDeps, offerId: string, objects
   };
   await Promise.all(Array.from({ length: workers }, run));
   if (failure !== null) throw failure;
+}
+
+/**
+ * Installs a book delivered as independently hashed parts. A PackageReader over the staged objects feeds the existing verify-then-install
+ * (installBookPackage): each part is read (and its object hash proven) only when it is needed and released straight after parsing, so peak
+ * memory is one part plus the parsed questions, never an archive. The package manifest's own per-file SHA-256 is verified once more there.
+ */
+async function installBookParts(db: SqlDb, deps: StoreDeps, book: NonNullable<StoreManifest["book"]>): Promise<void> {
+  const byPath = new Map<string, ObjectRef>([["manifest.json", book.manifest], ...book.files.map((f) => [f.path, f.object] as [string, ObjectRef])]);
+  const reader = {
+    async readText(path: string): Promise<string> {
+      check(deps);
+      const ref = byPath.get(path);
+      if (!ref) throw new Error(`missing ${path}`);
+      return decode(deps, await readVerified(deps, ref));
+    }
+  };
+  let report;
+  try { report = await installBookPackage(db, reader, deps.sha256Text ?? sha256Hex, { installState: "installed", now: nowOf(deps) }); }
+  catch (e) { if (e instanceof Fail) throw e; throw new Fail("import_failed", e instanceof Error ? e.message : String(e)); }
+  if (!report.ok) throw new Fail(/Checksum mismatch/.test(report.errors[0] ?? "") ? "hash_mismatch" : "import_failed", report.errors.slice(0, 2).join("; ") || "book package rejected");
+  if (report.bookId !== book.bookId || report.packageId !== book.packageId) throw new Fail("pack_invalid", "The book package does not match the manifest.");
 }
 
 export async function installOffer(db: SqlDb, offerId: string, deps: StoreDeps): Promise<StoreResult> {
@@ -296,6 +363,8 @@ async function runInstall(db: SqlDb, offerId: string, deps: StoreDeps): Promise<
     const needed: Needed[] = todo.map((p) => p.object);
     if (manifest.libraryPack) needed.push(manifest.libraryPack.object);
     if (manifest.archive) needed.push(manifest.archive.object);
+    if (manifest.book) needed.push(manifest.book.manifest, ...manifest.book.files.map((f) => f.object));
+    if (manifest.overlay) needed.push(manifest.overlay.object);
     let remapSpec: LegacyCutoverSpec | null = null;
     if (manifest.legacyRemap) {
       remapSpec = (deps.legacyCutovers ?? [JU_CUTOVER]).find((s) => s.id === manifest.legacyRemap!.id) ?? null;
@@ -329,6 +398,13 @@ async function runInstall(db: SqlDb, offerId: string, deps: StoreDeps): Promise<
       if (doc?.id !== manifest.legacyRemap.id || !Array.isArray(rows) || rows.length !== manifest.legacyRemap.rows || legacyRemapSignature(rows) !== manifest.legacyRemap.signature) throw new Fail("pack_invalid", "The collection replacement mapping does not match the manifest.");
       remapRows = rows;
     }
+    let overlayDoc: OverlayDocument | null = null;
+    if (manifest.overlay) {
+      // The overlay is checked against the manifest's own asset list (hash, size, type, placements, counts) before anything is imported.
+      const checked = validateOverlay(await readJson(deps, manifest.overlay.object), manifest.overlay, manifest.assets);
+      if (!checked.ok || !checked.value) throw new Fail("pack_invalid", `Figure overlay ${manifest.overlay.overlayId} does not match the manifest: ${checked.errors.slice(0, 2).join("; ")}`);
+      overlayDoc = checked.value;
+    }
     const archiveBytes = manifest.archive ? await readVerified(deps, manifest.archive.object) : null;
     if (archiveBytes && !deps.installArchive) throw new Fail("unsupported", "This build cannot install book archives.");
 
@@ -352,6 +428,7 @@ async function runInstall(db: SqlDb, offerId: string, deps: StoreDeps): Promise<
       const r = await installLibraryPack(db, libraryJson, { installState: "installed", now: nowOf(deps) });
       if (!r.ok) throw new Fail("import_failed", r.errors.slice(0, 2).join("; ") || "library pack rejected");
     }
+    if (manifest.book) await installBookParts(db, deps, manifest.book);
     if (archiveBytes) {
       const r = await deps.installArchive!(archiveBytes);
       if (!r.ok) throw new Fail("import_failed", r.message ?? "archive rejected");
@@ -368,6 +445,16 @@ async function runInstall(db: SqlDb, offerId: string, deps: StoreDeps): Promise<
       const row = await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM content_unit_questions WHERE book_id = ?", [bookId]);
       const distinct = await db.getFirstAsync<{ n: number }>("SELECT COUNT(DISTINCT question_id) AS n FROM content_unit_questions WHERE book_id = ?", [bookId]);
       if ((distinct?.n ?? row?.n ?? 0) < manifest.libraryPack.questionCount) throw new Fail("count_mismatch", `Book ${bookId} has ${distinct?.n ?? 0} of ${manifest.libraryPack.questionCount} questions.`);
+    }
+    if (manifest.book) {
+      const bookId = manifest.book.bookId;
+      const distinct = await db.getFirstAsync<{ n: number }>("SELECT COUNT(DISTINCT question_id) AS n FROM content_unit_questions WHERE book_id = ?", [bookId]);
+      if ((distinct?.n ?? 0) < manifest.book.questionCount) throw new Fail("count_mismatch", `Book ${bookId} has ${distinct?.n ?? 0} of ${manifest.book.questionCount} questions.`);
+    }
+    if (manifest.archive?.questionCount !== undefined) {
+      const bookId = manifest.archive.bookId;
+      const distinct = await db.getFirstAsync<{ n: number }>("SELECT COUNT(DISTINCT question_id) AS n FROM content_unit_questions WHERE book_id = ?", [bookId]);
+      if ((distinct?.n ?? 0) < manifest.archive.questionCount) throw new Fail("count_mismatch", `Book ${bookId} has ${distinct?.n ?? 0} of ${manifest.archive.questionCount} questions.`);
     }
     const keep = new Set(manifest.packs.map((p) => p.batchId));
     const keepPapers = new Set(manifest.packs.flatMap((p) => p.paperIds));
@@ -390,10 +477,14 @@ async function runInstall(db: SqlDb, offerId: string, deps: StoreDeps): Promise<
       await store.unlinkOfferAssets(tx, offerId);
       for (const a of manifest.assets) await store.recordAsset(tx, { sha256: a.object.sha256, ext: a.object.ext, bytes: a.object.bytes }, t);
       await store.linkOfferAssets(tx, offerId, manifest.assets.map((a) => ({ key: a.key, sha256: a.object.sha256 })));
+      if (manifest.overlay && overlayDoc) {
+        const o = manifest.overlay;
+        await store.replaceOverlay(tx, { offerId, overlayId: o.overlayId, bookId: o.bookId, contentVersion: o.contentVersion, sha256: o.object.sha256, assetCount: o.assetCount, placedCount: o.placedAssetCount, heldCount: o.heldAssetCount, questionCount: o.questionCount }, overlayRows(overlayDoc));
+      } else await store.deleteOverlay(tx, offerId);
       await store.revealPapers(tx, offerId, [...keepPapers]);
       await store.upsertInstall(tx, offerId, {
         state: "installed", version: manifest.version, fingerprint: manifest.fingerprint, manifestSha256: offer.manifest!.sha256, manifestJson: JSON.stringify(manifest), targetVersion: null,
-        assetsState: manifest.assets.length > 0 ? "complete" : "none", questionCount: manifest.libraryPack ? manifest.libraryPack.questionCount : manifest.counts.questions,
+        assetsState: manifest.assets.length > 0 ? "complete" : "none", questionCount: payloadQuestionTotal(manifest) ?? manifest.counts.questions,
         bytes: manifest.counts.totalBytes, stage: null, errorCode: null, errorDetail: null, installedAt: prev?.installedAt ?? t
       }, t);
       await store.addEvent(tx, { offerId, action, ok: true, fromVersion: prev?.version ?? null, toVersion: manifest.version, ...(replacement ? { detail: replacement } : {}) }, t);
@@ -438,10 +529,11 @@ async function runRemove(db: SqlDb, offerId: string, deps: StoreDeps): Promise<S
       });
     } else {
       let bookId: string | null = null;
-      try { const m = JSON.parse(install.manifestJson ?? "{}") as StoreManifest; bookId = m.libraryPack?.bookId ?? m.archive?.bookId ?? null; } catch { bookId = null; }
+      try { const m = JSON.parse(install.manifestJson ?? "{}") as StoreManifest; bookId = m.libraryPack?.bookId ?? m.archive?.bookId ?? m.book?.bookId ?? null; } catch { bookId = null; }
       if (bookId) await purgeBookContent(db, bookId, t);
       await db.withTransactionAsync(async (tx) => {
         await store.unlinkOfferAssets(tx, offerId);
+        await store.deleteOverlay(tx, offerId);
         await store.upsertInstall(tx, offerId, { state: "removed", assetsState: "none", stage: null, targetVersion: null, errorCode: null, errorDetail: null }, t);
         await store.addEvent(tx, { offerId, action: "remove", ok: true, fromVersion: install.version, toVersion: null }, t);
       });
@@ -492,6 +584,13 @@ export async function checkAssets(db: SqlDb, deps: Pick<StoreDeps, "storage" | "
     for (const l of links) {
       const a = sizes.get(l.sha256);
       if (!a || !(await deps.storage.has(a))) { missing = true; break; }
+    }
+    if (!missing) {
+      // The overlay rows live in SQLite, but a partially restored/edited database must never leave a book without its placements.
+      try {
+        const m = JSON.parse(i.manifestJson ?? "{}") as StoreManifest;
+        if (m.overlay) { const o = await store.getOverlay(db, i.offerId); if (!o || o.sha256 !== m.overlay.object.sha256 || (await store.countOverlayRows(db, i.offerId)) !== m.overlay.questionCount) missing = true; }
+      } catch { /* a manifest that cannot be read is handled by the normal install path */ }
     }
     const next = missing ? "incomplete" : "complete";
     if (next !== i.assetsState) { await store.upsertInstall(db, i.offerId, { assetsState: next }, t); changed.push(i.offerId); }

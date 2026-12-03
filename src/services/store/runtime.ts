@@ -4,9 +4,11 @@ import { LATEST_VERSION } from "../../db/schema";
 import { STORE_CONFIG } from "../../config/store";
 import { devicePackageDeps } from "../packageRuntime";
 import { installArchive } from "../packageManager";
-import { sha256BytesNative } from "../deviceSha256";
+import { sha256BytesNative, sha256TextNative } from "../deviceSha256";
 import { deviceObjectStorage, freeStorageBytes } from "./deviceStorage";
-import { createFetchBytes } from "./httpClient";
+import { createFetchBytes, createFetchRange } from "./httpClient";
+import { createRangedPartTransfer } from "./partTransfer";
+import { objectPath } from "./paths";
 import { storeAssetResolver } from "./dynamicAssets";
 import { auditObjects, loadAssetIndex, measureDiskUsage, sweepOrphans, type DiskUsage, type SweepResult } from "./housekeeping";
 import { checkAssets, type StoreDeps } from "./installer";
@@ -25,11 +27,26 @@ const fetchBytes = STORE_CONFIG.baseUrl
   ? createFetchBytes({ baseUrl: STORE_CONFIG.baseUrl, fetchImpl: (url, init) => fetch(url, init as RequestInit) as never })
   : async (): Promise<Uint8Array> => { throw new Error("The Store is not configured in this build."); };
 
+const fetchRange = STORE_CONFIG.baseUrl
+  ? createFetchRange({ baseUrl: STORE_CONFIG.baseUrl, fetchImpl: (url, init) => fetch(url, init as RequestInit) as never })
+  : async (): Promise<{ status: number; bytes: Uint8Array }> => { throw new Error("The Store is not configured in this build."); };
+
+/** Large objects: bounded Range slices appended to a part file (resume = the part file's real length). No archive or figure above the stream threshold is ever buffered. */
+const downloadToPart = createRangedPartTransfer({
+  fetchRange,
+  partBytes: (ref) => deviceObjectStorage.partBytes(ref),
+  appendPart: (ref, offset, bytes) => deviceObjectStorage.appendPart(ref, offset, bytes),
+  discardPart: (ref) => deviceObjectStorage.discardPart(ref),
+  objectPath
+});
+
 function deviceDeps(): StoreDeps {
   return {
     fetchBytes,
     storage: deviceObjectStorage,
     sha256Bytes: sha256BytesNative,
+    sha256Text: sha256TextNative,
+    downloadToPart,
     trustedKeys: STORE_CONFIG.trustedKeys,
     allowUnsigned: STORE_CONFIG.allowUnsigned,
     appVersion: Constants.expoConfig?.version,

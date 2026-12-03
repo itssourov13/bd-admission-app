@@ -1146,3 +1146,64 @@ Not started: reader, book home, FTS search, exam templates UI, visual pipeline, 
 - [x] Wrote `docs/audits/STORE_ONLINE_OFFLINE_ARCHITECTURE_AUDIT_2026-12-03.md` with severity, evidence, migration considerations, open decisions and acceptance gates.
 - Scope deliberately limited to audit and documentation. No application code, data, schema, seed, dependency, backend, credentials, deployment, EAS build or device QA changed. No implementation architecture was prescribed.
 - Next implementation agent should read the audit before choosing a package/data model. Do not interpret this audit as an architecture approval or implementation authorization.
+
+## Store migration completion — checkpoint 2026-12-04 (session 1)
+
+### Verified facts (this session)
+- Node 22.23.1 is installed under nvm; the shell default is Node 24.19.0, so run `nvm use 22.23.1` first.
+- Neon dev branch (`development`, ap-southeast-1, db `bd_admission`): migrations 001–003 applied; every `content.*` table has 0 rows (nothing published yet). Reached via SQL-over-HTTP only.
+- Dev signing key file `/home/kali/.secrets/bd-admission-store-dev.key` does NOT exist (directory missing). A dev-only key must be generated outside Git (chmod 600) before `bdc sign`.
+- GitHub: `itssourov13/bd-admission-content` is still PUBLIC (unauthenticated API: private=false). No `gh` CLI, no token, no credential helper on this machine. **Owner action:** Settings → General → Danger Zone → Change visibility → Private (or provide a token/`gh auth login`), then re-verify.
+- `.env.example` in the content repo is stale (us-east-2, missing NEON_*, AWS_S3_FORCE_PATH_STYLE, CONTENT_ROOT); the real dev environment is ap-southeast-1, path-style.
+
+### Implemented
+- **Question-count bug confirmed and fixed.** `counts.questions` was 0 for `manifest.book` offers (the publisher fixture and the installer both derived it from packs), so catalogue offer, installed row and storage usage advertised 0. One semantic now: `counts.questions` = learner-visible questions in the payload. `payloadQuestionTotal()` (validators.ts) is used by the manifest validator (rejects mismatches for every offer kind) and by the installer when writing the install row.
+- Regression tests: install row, catalogue offer, storage usage, manifest count all equal 30 for the 30-question book-parts fixture; a manifest with `counts.questions: 0` is rejected.
+- Verification: `pnpm exec tsc --noEmit` passed; focused run `node --test tests/store*.test.ts tests/sha256-stream.test.ts` passed (all tests, 0 failures) after fixing `tests/storeFixtures.ts` to use `payloadQuestionTotal`.
+
+### Remaining (not started — do not claim done)
+1. Review streaming path vs real Expo FS (append/move/handle/hash/cancel) and `installBookPackage` peak memory for 14,564 questions; ZIP32/ZIP64 guard + boundary tests.
+2. Content-repo publisher: university packs, ASPECT format-2 book parts + overlay + figure objects (held assets preserved), RU-V as a separate offer; the existing app `scripts/store/lib.ts` only supports packs and libraryPack.
+3. `bdc` CLI: validate/build/sign/upload (SigV4 path-style)/register/reconcile/inspect, checkpoints, dry-run.
+4. Dev publish + reconcile; clean-install checks; then remove app `data/` production content and the static registries.
+5. Resolve stale `permission_pending` docs against the ASPECT v3 package rights block (owner attestation 2026-11-29; no written permission document exists).
+6. Full verification (full `pnpm test`, lint, packs:validate, content:check, question-assets:check, Android export) and docs in both repos; local commits only; never push.
+
+## Store migration checkpoint — 2026-12-04 (session 2)
+
+**This is a verified implementation checkpoint, not completion of the overall Store migration.**
+
+### Implemented and verified
+- The app no longer contains the static ASPECT question `require()` registry or generated static question-asset overlay module. Question figures from publications resolve through installed Store asset metadata and app-private object storage; overlay placements are stored in SQLite.
+- The app-side publisher supports Format-2 book parts, separate figure objects and dynamic overlay generation. The content config adds `aspect-master-qb-2026` as a distinct offer; `aspect-ru-verified-sets` remains separate.
+- A deterministic unsigned local build was made twice with the same fixed timestamp. The two output trees were byte-identical. Independent verification passed: **9 catalogue offers / 862 content-addressed objects**. The ASPECT Master QB entry contains **14,564 questions / 668 figure objects / 662 placed / 6 held**; RU-V is a separate **1,828-question** offer.
+- Store `counts.questions` now has one semantic: the learner-visible question count in the payload. The manifest validator rejects disagreement, and the installed Store row uses the same helper. The real publisher-tree test also asserts the new offer and overlay counts.
+- New delivery tests exercise book parts, tamper/checksum/count rejection, 4,000-question parts import, ranged large-object downloads, resume across a fresh dependency graph, corrupt-part discard, cancellation, no-Range refusal, low-space preflight and size boundaries.
+- Content root inventory remains 182 university packs / 15,295 questions. `pnpm content:build` regenerated the app's seed artifacts for schema v20; `pnpm content:check` now passes with bundle=none, 183 source packs validated, 0 bundled questions and an approximately 0.51 MiB empty-content seed.
+- Neon development SQL integration passed over neon-http: registration, idempotency, transition, immutability, audit and publish-gate checks all passed; the transaction rolled back. Migrations 001–003 were already applied. No release was registered or published by this checkpoint.
+
+### Final host verification
+- Full app suite: **705 tests / 704 passed / 0 failed / 1 skipped**. The skipped test is the existing optional test whose external RU-V staging fixture is absent.
+- `node --test tests/store-publisher.test.ts`: **4/4 passed**.
+- `pnpm exec tsc --noEmit`: passed.
+- `pnpm lint`: passed.
+- `pnpm packs:validate`: passed, 182 packs / 15,295 questions / 0 errors / 709 warnings.
+- `pnpm content:check`: passed after `pnpm content:build`.
+- `pnpm question-assets:check`: passed; 737 assets, 668 overlay records, 6 held assets.
+- `git diff --check`: passed before the documentation-only closeout.
+- Android no-bytecode Expo export: passed; Android JS bundle 4.5 MiB under `/tmp/bd-admission-store-export`. This is Metro/asset export only, not an APK/AAB or physical-device test.
+
+### Outstanding — do not claim complete
+1. The content repository's `bdc` CLI still only implements `inventory`; validation/build/sign/SigV4 upload/register/publish/reconcile/inspect are not implemented there.
+2. No real object was uploaded and no development release/catalogue was registered. Only the local unsigned `/tmp` rehearsal was verified.
+3. The dev signing-key file configured in `.env.local` does not exist. `.env.example` remains stale and needs correction.
+4. `installBookPackage` still accumulates the parsed question records and assembles a complete question array before import. Peak memory for the real 14,564-question package has not been brought down to a proven streaming/part-bounded import.
+5. `scripts/zip-package.mjs` still writes classic 32-bit ZIP sizes/offsets without complete overflow guards. The app ZIP reader explicitly rejects ZIP64; publisher boundary protection remains outstanding.
+6. Expo filesystem range append/move/hash/cancel semantics have only host-level abstraction tests; no real device QA for large-object transfer, restart/offline use, figures or storage recovery has been performed.
+7. The app repository still contains its production `data/` tree (~52 MiB at the last inventory). Do not remove it until development publish and a fresh clean install/offline restart are verified.
+8. GitHub still reports `itssourov13/bd-admission-content` as public. No GitHub CLI/token/credential helper is available in this environment; owner must set it Private before any push.
+9. The content repository currently has no `*.test.mjs` unit tests: `pnpm test` discovered 0 tests. Its dedicated rollback-only Neon integration suite passed, but that is not a general content unit-test suite.
+
+No production branch/bucket changes, no APK/AAB build and no remote push were performed. Continue from `docs/HANDOFF.md` and the content repository's `docs/TASK_STATE.md`.
+
+---

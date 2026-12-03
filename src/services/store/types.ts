@@ -99,10 +99,54 @@ export interface AssetPart {
   object: ObjectRef;
 }
 
+/**
+ * One file of a Format-2 book package, delivered as its own content-addressed JSON object (the Store's primary book transport).
+ * `path` is the package-relative name (book.json, units.json, questions/part-NNNN.json) that the package manifest checksums.
+ */
+export interface BookFilePart {
+  path: string;
+  kind: "book" | "units" | "questions";
+  object: ObjectRef;
+}
+
+/**
+ * A publisher book delivered as independently hashed content parts (docs/store/PACKAGE_DELIVERY.md): the package's own manifest.json plus
+ * each of its files as a separate object. No archive is downloaded or held in memory; parts are fetched, verified and consumed one at a
+ * time and the package manifest's per-file SHA-256 is verified again by installBookPackage. Figures stay independent `assets`.
+ */
+export interface BookPart {
+  bookId: string;
+  packageId: string;
+  contentVersion: number;
+  questionCount: number;
+  unitCount: number;
+  /** The Format-2 package manifest.json (lists every file with its own SHA-256 and size). */
+  manifest: ObjectRef;
+  files: BookFilePart[];
+}
+
 export interface BookArchivePart {
   bookId: string;
   packageId: string;
   contentVersion: number;
+  /** Number of questions in the package (verified after install). Absent in manifests written before Format-2 publishing. */
+  questionCount?: number;
+  object: ObjectRef;
+}
+
+/**
+ * Dynamic figure placements for a delivered book (e.g. the ASPECT Master QB visuals). The overlay document is a content-addressed JSON object
+ * (see services/store/overlay.ts); the figures it places are ordinary `assets` of the same manifest, so they are verified, shared between offers
+ * and resolved from app-private storage like every other Store figure. Held assets are listed (and delivered) but never placed.
+ */
+export interface OverlayPart {
+  overlayId: string;
+  bookId: string;
+  contentVersion: number;
+  assetCount: number;
+  placedAssetCount: number;
+  heldAssetCount: number;
+  questionCount: number;
   object: ObjectRef;
 }
 
@@ -146,6 +190,8 @@ export interface StoreManifest {
   minAppVersion?: string;
   packs: PackPart[];
   archive?: BookArchivePart;
+  book?: BookPart;
+  overlay?: OverlayPart;
   libraryPack?: LibraryPackPart;
   legacyRemap?: LegacyRemapPart;
   assets: AssetPart[];
@@ -165,7 +211,19 @@ export interface Validation<T> {
   errors: string[];
 }
 
-export const MAX_OBJECT_BYTES = 256 * 1024 * 1024;
+// ---- Limits: ONE set of numbers shared by the publisher (scripts/store/lib.ts) and the app (validators, installer). See docs/store/PACKAGE_DELIVERY.md.
+const MiB = 1024 * 1024;
+/** Largest single object. Well below the provider's 5 GiB single-request upload limit, so the publisher never needs multipart uploads. */
+export const MAX_OBJECT_BYTES = 1024 * MiB;
+/** Objects larger than this are never buffered: they are downloaded to a file (resumable) and verified with a streaming hash. */
+export const STREAM_THRESHOLD_BYTES = 4 * MiB;
+/** Structured (JSON) objects are parsed in memory, so each is bounded: a book/pack part, an overlay or a remap document. */
+export const MAX_STRUCTURED_OBJECT_BYTES = 8 * MiB;
+/** All structured parts of one book together (they are consumed one at a time; this bounds the assembled import and the database growth). */
+export const MAX_BOOK_STRUCTURED_BYTES = 128 * MiB;
+export const MAX_BOOK_FILES = 2000;
+/** A ZIP archive offer part is held whole in memory by the archive reader: kept small on purpose. Large books use `book` parts instead. */
+export const MAX_ARCHIVE_OBJECT_BYTES = 32 * MiB;
 export const MAX_ASSETS_PER_OFFER = 20000;
 export const MAX_PACKS_PER_OFFER = 2000;
 export const MAX_OFFERS = 500;

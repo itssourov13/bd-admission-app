@@ -1,5 +1,6 @@
 // Test builders for Store contracts. SYNTHETIC data only.
 import { computeFingerprint } from "../src/services/store/paths.ts";
+import { payloadQuestionTotal } from "../src/services/store/validators.ts";
 import { signPayload, generateKeyPair } from "../src/services/store/signature.ts";
 import type { CatalogueOffer, ObjectRef, StoreCatalogue, StoreManifest } from "../src/services/store/types.ts";
 import { sha256Hex } from "../src/services/sha256.ts";
@@ -16,8 +17,8 @@ export function makeManifest(over: Partial<StoreManifest> = {}): StoreManifest {
   };
   const assetBytes = assets.reduce((a, x) => a + x.object.bytes, 0);
   const counts = over.counts ?? {
-    packs: packs.length, questions: packs.reduce((a, p) => a + p.questionCount, 0), papers: new Set(packs.flatMap((p) => p.paperIds)).size,
-    assets: assets.length, assetBytes, totalBytes: assetBytes + packs.reduce((a, p) => a + p.object.bytes, 0) + (over.archive?.object.bytes ?? 0) + (over.libraryPack?.object.bytes ?? 0) + (over.legacyRemap?.object.bytes ?? 0)
+    packs: packs.length, questions: payloadQuestionTotal({ packs, archive: over.archive, book: over.book, libraryPack: over.libraryPack }) ?? 0, papers: new Set(packs.flatMap((p) => p.paperIds)).size,
+    assets: assets.length, assetBytes, totalBytes: assetBytes + packs.reduce((a, p) => a + p.object.bytes, 0) + (over.archive?.object.bytes ?? 0) + (over.book ? over.book.manifest.bytes + over.book.files.reduce((a, f) => a + f.object.bytes, 0) : 0) + (over.libraryPack?.object.bytes ?? 0) + (over.legacyRemap?.object.bytes ?? 0) + (over.overlay?.object.bytes ?? 0)
   };
   const m = { ...base, counts, fingerprint: "" } as StoreManifest;
   m.fingerprint = over.fingerprint ?? computeFingerprint(m);
