@@ -1,11 +1,12 @@
-## Task — Automatic Answer-Key presentation (implemented, 2026-12-03)
+## Task — Automatic Answer-Key presentation (implemented; RUNTIME-002 deferred; device QA pending, 2026-12-03)
 
-**Status: Implemented — Pending Owner Verification.** Baseline HEAD `4f61385` on `feat/ju-final-import-readiness-2026-11-29`.
+**Status: Implemented; RUNTIME-002 deferred; physical-device QA pending.** Current HEAD `cd46cd1` on `feat/ju-final-import-readiness-2026-11-29`.
 
-- Shared `QuestionCard` now renders one answer summary before the Explanation heading, derived by `src/services/answerSummary.ts` from `options[].isCorrect` + `answerStatus` (ADR-053). States: verified single / verified multiple / verified none-correct / unverified source key (only where `showSourceKey` or single-key `provisionalScoring` allows) / nothing for unknown, missing or conflicting.
-- Shown even without explanation text/figures; nothing is fabricated. Duplicates removed (multi-select correct row, Flash line, old source-key line).
-- Tests: `tests/answer-summary.test.ts` (12). Focused group 96/96; typecheck and lint clean. Skipped by design: full suite, packs/content checks, Android export/build.
-- Remaining: owner device QA (Browse/Bookmarks/Flash/Result/Library Reader and RU + ASPECT; Bangla/English; light/dark; narrow width; long multi-key list). Details in `docs/implementation/ANSWER_KEY_PRESENTATION_PLAN_2026-12-03.md`.
+- Shared `QuestionCard` renders one answer summary before the Explanation heading, derived by `src/services/answerSummary.ts` from `options[].isCorrect` + `answerStatus` (ADR-053). Verified single/multiple/no-correct-option states and permitted amber source-key display are implemented.
+- **Deferred RUNTIME-002:** Library `showSourceKey` can also surface mapped Master QB keys whose `answerStatus` is unverified because of answer-critical provenance such as `conflicting_key`. 23 mapped Master QB conflict records were reproduced. The renderer does not yet receive the persisted exception metadata. Owner deferred the correction for a later task; details and proposed follow-up are in `docs/RUNTIME_ISSUES.md`.
+- Shown even without explanation text/figures; nothing is fabricated. Duplicate lines removed (multi-select correct row, Flash line, old source-key line).
+- Tests: `tests/answer-summary.test.ts` (12); wider focused group 96/96 (Claude-reported); typecheck and lint independently rerun and passed on Node 22.23.1. Not run: full suite, pack/content checks, Android export/build.
+- Remaining: owner device QA for Browse/Bookmarks/Flash/Result/Library Reader (RU + ASPECT), Bangla/English, light/dark, narrow width and long multi-key lists. Keep the RUNTIME-002 source-key exception issue separate from visual QA.
 
 ---
 

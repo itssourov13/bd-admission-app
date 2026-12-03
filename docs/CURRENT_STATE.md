@@ -1,9 +1,10 @@
 ## 2026-12-03 — Automatic Answer-Key presentation (implemented locally; device QA pending)
 
-- Every revealed answer now shows a prominent, localised answer summary before the explanation: "Correct answer: C" / "Correct answers: A, C" / "No listed option is correct", or an amber "Unverified source answer: B" where the existing source-key flags allow it. Unknown/missing/conflicting keys show nothing.
-- Works for university packs and Library books (RU Question Bank, ASPECT Master QB 2026, future packs) through the shared `QuestionCard`; shown even when no explanation exists. Publisher-neutral.
+- Every revealed answer uses a prominent, localised summary before the explanation: verified single/multiple/no-correct-option labels, or an amber unverified source cue where the existing surface allows it. Unknown/missing keys with no mapping remain silent.
+- **Known deferred limitation — RUNTIME-002:** Library `showSourceKey` currently can show an amber cue for an unverified Master QB record even when its persisted answer exceptions include `conflicting_key` (23 mapped conflict records confirmed). The shared renderer does not yet receive the persisted answer-exception metadata. Owner deferred this correction to a later task; do not interpret the amber cue as a verified/correct answer in those cases. See `docs/RUNTIME_ISSUES.md`.
+- Works through shared `QuestionCard` for university packs and Library books (RU Question Bank, ASPECT Master QB 2026 and future compatible packs); an available key is shown even when no explanation exists. Publisher-neutral.
 - Duplicate answer lines removed (Flash, multi-select panel, old source-key line). No data, schema, dependency, version or scoring change.
-- Host checks: focused tests 96/96, typecheck, lint clean. Not run: full suite, Android export/build, device QA.
+- Host checks: focused answer-summary tests 12/12; wider focused group 96/96 (Claude-reported); typecheck and lint independently rerun and clean on Node 22.23.1. Not run: full suite, Android export/build or device QA.
 
 
 ## 2026-12-03 — Browse re-select fix and Contents UX redesign (implemented; device check pending)

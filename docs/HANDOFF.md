@@ -3,7 +3,9 @@
 - Read ADR-053 in `docs/DECISIONS.md` and the outcome section of `docs/implementation/ANSWER_KEY_PRESENTATION_PLAN_2026-12-03.md`.
 - Logic: `src/services/answerSummary.ts`; rendering: `src/components/common/QuestionCard.tsx` (one block with `testID="answer-summary"` before the Explanation heading). Never write `Ans:` into data; extend the pure module and tests for new states.
 - Flash no longer has its own answer line; the multi-select panel keeps only Your/Missing/Extra detail.
-- Verified on host only (96/96 focused tests, typecheck, lint). Next action: owner device QA, then decide on a build. Nothing pushed.
+- Host verification: 12/12 answer-summary tests independently rerun; wider focused group 96/96 is Claude-reported; typecheck and lint independently rerun and passed on Node 22.23.1. Full suite, Android export/build and physical-device QA were not run.
+- **Known deferred issue RUNTIME-002:** 23 mapped ASPECT Master QB conflict records can currently appear as amber unverified source keys on Library surfaces. Answer-exception provenance is persisted but not loaded into `QuestionView`/`answerSummary`. The owner chose to defer this correction. Read `docs/RUNTIME_ISSUES.md` before revisiting it.
+- Remaining separate actions: physical Android QA of the new answer-summary/Browse/Contents UI; later RUNTIME-002 correction; Telegram deployment/real-send validation. Nothing pushed.
 
 
 ## Handoff — v0.1.15 Android preview installed and owner-checked (2026-12-01)

@@ -10,7 +10,8 @@
 - Verified single key: "Correct answer: C" / "সঠিক উত্তর: C" (green, check icon). Verified multiple keys (or a multiple-choice question): "Correct answers: A, C" / "সঠিক উত্তরসমূহ: A, C", in option order.
 - Verified record with no correct option (the validator's explicit no-correct disposition): neutral "No listed option is correct" / "কোনো বিকল্প সঠিক নয়"; no letter.
 - Unverified source key: amber "Unverified source answer: B" / "উৎসে দেওয়া উত্তর (যাচাই হয়নি): B", only where the existing flags allow it (`showSourceKey`, or `provisionalScoring` with exactly one key), and only when `answerStatus` is `unverified`. Never styled or worded as verified.
-- `unknown` status, missing or conflicting keys: no cue and no placeholder, even if option rows carry flags (stricter than the previous source-key line, which also fired for `unknown`).
+- `unknown` status and missing keys with no correct-option mapping: no cue and no placeholder, even if an unknown-status option row carries a flag.
+- **Deferred exception — RUNTIME-002:** a mapped key on an `unverified` record is currently eligible for the amber source cue when `showSourceKey` is enabled, even if the persisted Library/Master QB answer-exception metadata includes `conflicting_key` or another answer-critical reason. The renderer does not yet receive that metadata. This does not mean the source answer is safe or correct. The owner deferred exception-aware filtering to a later task; see `docs/RUNTIME_ISSUES.md`.
 - The cue is shown when explanation text/figures are absent; no explanation is fabricated. The Library Reader keeps its "source has no explanation" note.
 - Generic and publisher-neutral.
 
