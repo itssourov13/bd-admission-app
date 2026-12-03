@@ -1,4 +1,20 @@
-## Latest formatting audit — 2026-12-03 (read-only; remediation still pending)
+## Latest baseline — University question formatting remediation (2026-12-03)
+
+**Status: Host baseline verified; evidence-gated findings remain recorded; Android visual QA not performed.**
+
+- Implemented shared display-only math/notation handling for nested scripts, vectors/accents, selected LaTeX, roots/fractions inside script groups, scientific notation and clear chemical-formula spacing.
+- Implemented a shared figure-description fallback for written [image: ...] markers without bundled files. The UI labels the description as a figure fallback and does not invent artwork.
+- Added regression tests for plain notation, learner-view classification/scanning, figure marker splitting and advanced math formatting.
+- Full suite: 570 total / 569 passed / 0 failed / 1 skipped (optional RU-V staging pack absent). Focused remediation tests: 42/42. TypeScript and full ESLint pass; ESLint is 0 errors / 0 warnings.
+- Pack validation: 182 packs / 15,295 questions / 0 errors / 709 warnings. Asset check: 737 assets / 730 references / 729 unique / 6 held; 668 overlay records checksum-verified. Content build/check: 183 packs / 17,123 questions / 42.14 MiB seed; up to date.
+- Latest learner-view scan: 183 packs / 17,123 questions; 0 confirmed display defects. Remaining candidates: 57 university + 20 RU-V chemical-formula fields; 5 university + 15 RU-V Bangla caret fields; 6 truncated-math fields. Figure fallback: 16 fields / 5 questions.
+- No question-pack or RU-V Library source text, options, keys, provenance, statuses or gates were changed. RU q024/q052 figure records remain held.
+- Report: docs/audits/QUESTION_FORMATTING_REMEDIATION_BASELINE_2026-12-03.md. Candidate findings must remain unchanged until their exact fields are supported by original-paper/page evidence or another source explicitly accepted for that field.
+- Implementation commit: 1cad5d2 (fix: complete question formatting display remediation). Documentation closeout is committed separately. Android build and physical-device visual QA were not run; no push.
+
+---
+
+## Initial formatting audit — 2026-12-03 (historical; superseded by the latest baseline above)
 
 - Added `docs/audits/QUESTION_FORMATTING_SCAN_2026-12-03.md`. Scan covers 182 university packs / 15,295 questions, the separate RU-V Library pack / 1,828 questions, the 58-report intake and current rendering code. External ASPECT Master QB was checked separately as secondary evidence.
 - Confirmed visible problems remain: 15 lowercase `[image: ...]` option placeholders across 4 CU questions with no option assets; broken isotope subscript output; raw unsupported vector, overline, bullet and structured-math commands; plain-text scientific exponents and split chemical formulas; Bangla caret OCR artefacts.

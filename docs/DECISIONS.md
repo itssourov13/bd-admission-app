@@ -1,3 +1,19 @@
+## ADR-055 — Evidence-gated formatting findings and learner-view normalization (2026-12-03)
+
+**Status:** Accepted; renderer/UI implementation and host verification complete. Source-content candidates remain open pending evidence.
+
+**Decision:**
+- Normalize clearly identifiable mathematical/scientific notation at display time; do not rewrite canonical question-pack or SQLite strings merely to improve visual formatting.
+- Show a written source figure description through an accessible, explicitly labelled fallback when no real bundled figure is available. Never infer or draw a missing figure from its caption.
+- Treat scanner output as triage, not proof. Confirmed learner-visible renderer defects may be fixed in the shared renderer/UI. Ambiguous chemical-formula spacing, Bangla OCR/caret signals and truncated source math remain review candidates.
+- Promote a candidate to a source-content correction only when the exact affected field is supported by the original paper/page or another evidence source explicitly accepted for that field. Keep the raw finding and evidence reference in the audit record until then.
+- Preserve question IDs, option IDs/order, answer keys, provenance, verification statuses and practice gates. Use the guarded question-edit ledger for any evidenced content change.
+- Technical and subject approval remain separate for held university figures; q024/q052 must not be placed while either review remains pending.
+
+**Implementation commit:** 1cad5d2. **Verification:** 570 test cases / 569 passed / 0 failed / 1 skipped; typecheck and lint pass; pack and asset validation pass; content build/check pass. Full details and candidate queue: docs/audits/QUESTION_FORMATTING_REMEDIATION_BASELINE_2026-12-03.md.
+
+---
+
 ## ADR-054 — University question remediation evidence and formatting boundary (2026-12-03)
 
 Status: Accepted workflow constraint; implementation/pack remediation remains in progress.

@@ -3,6 +3,14 @@
 Date: 2026-11-23
 Status: Generated and integrated; static validation and automated tests passed. Physical Android device screenshot QA remains a final visual check.
 
+## 2026-12-03 — Learner-view figure-description fallback
+
+- QuestionCard now separates written lower-case [image: ...] descriptions from ordinary stem, option and explanation text. If the marker names a file, it is removed from text and the normal assetPaths renderer remains responsible for showing the bundled file. If it is a prose description without a mapped file, an accessible labelled Figure description card is shown.
+- This fallback does not create, redraw or imply the presence of the missing diagram. It tells the learner that the source figure is not included in this copy. Latest scanner: 16 description fields / 5 questions are handled this way.
+- This is distinct from the earlier 43-image reconstruction campaign recorded above; the older CU five-artwork mapping remains intact. The q024/q052 redraws remain separately held pending technical and subject review.
+- Host asset validation passes: 737 assets / 730 refs / 729 unique / 6 held; 668 overlay records checksum-verified. No image bytes, asset manifest or pack asset mapping was changed in this formatting remediation.
+- Physical Android visual QA for the description card and combining vector/overline font behaviour remains pending.
+
 ## Outcome
 
 A source-reviewed diagram-only artwork set was generated and integrated into the offline question bank.

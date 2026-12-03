@@ -1,3 +1,14 @@
+## Learner-visible question formatting pipeline — remediation baseline (2026-12-03)
+
+- QuestionCard splits source-capture figure markers from text using splitFigureText for the stem, each option and the explanation. File markers are omitted from learner text; written descriptions without an app asset are rendered by FigureDescriptions as an accessible labelled fallback. This is a description, not a reconstructed figure.
+- MathText continues to use parseMathLayout for structured expressions and formatMathText for inline display. plainNotation.ts provides conservative presentation-only normalization for clear chemical formulas and scientific exponents. Stored question-pack/SQLite strings are not rewritten by these services.
+- questionDisplay.ts exposes the learner-view transformation and classifies scanner output into confirmed display defects, review candidates and fallback information. scripts/scan-question-formatting.mjs scans all 182 university packs plus the separate RU-V Library pack and reports field and unique-question counts.
+- Latest scan (2026-12-03): 17,123 questions / 183 packs; zero confirmed display defects. Candidates remain: spaced chemical formula 57 university fields / 48 questions and 20 RU-V fields / 20 questions; Bangla caret 5 university fields / 5 questions and 15 RU-V fields / 14 questions; six truncated math-fragment fields. The UI figure fallback handles 16 described-figure fields across five questions.
+- Regression coverage: tests/plain-notation.test.ts, tests/question-display.test.ts, expanded tests/figure-placeholders.test.ts, and expanded tests/math-text.test.ts. Detailed verification and evidence boundary: docs/audits/QUESTION_FORMATTING_REMEDIATION_BASELINE_2026-12-03.md.
+- Implementation commit: 1cad5d2. Android-specific font and layout behaviour is not certified until device QA. No runtime network fetch is involved.
+
+---
+
 ## University figure and question-edit pipeline — 2026-12-03
 
 - Authoring: data/asset-masters/university/ stores editable masters/specs; tools/figure-masters/build_figure.py produces deterministic SVG/WebP outputs; sync_manifest.py derives manifest metrics/hashes and resets review when the source master changes.

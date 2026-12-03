@@ -1,5 +1,7 @@
 # Question text-quality audit
 
+> **Formatting remediation note (2026-12-03):** This document remains the structural/source-text quality candidate audit (duplicate options, OCR and provenance signals). Learner-visible math/figure formatting is tracked separately in docs/audits/QUESTION_FORMATTING_REMEDIATION_BASELINE_2026-12-03.md. That scan reports zero confirmed display defects; formula, Bangla caret and truncated-math candidates remain evidence-gated. No source question content was changed.
+
 Read-only scan of **182 packs** and **15,295 questions**. This is a candidate-finding heuristic, not a source-verification verdict. No question/option content is changed by the scanner.
 
 Showing findings at severity **review** or higher. Total findings: **154**; displayed: **130**.

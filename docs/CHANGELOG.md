@@ -1,3 +1,16 @@
+## 2026-12-03 — University learner-visible formatting remediation baseline
+
+- Added display-only notation normalization for nested/grouped scripts, vector/accent notation, supported math commands, roots/fractions in script groups, and clear scientific/chemical notation.
+- Added the FigureDescriptions fallback for source figure descriptions without a real bundled file; it is used in question stem, option and explanation rendering and does not invent missing artwork.
+- Added the learner-view formatting scanner and regression tests for plain notation, figure splitting, classification and advanced math.
+- Scanner covers 183 packs / 17,123 questions: zero confirmed visible formatting defects; evidence-review candidates are logged separately (chemical-formula spacing, Bangla caret/OCR and six truncated math fragments).
+- Verification: 570 total tests / 569 passed / 0 failed / 1 skipped; focused remediation tests 42/42; typecheck/lint pass; pack/assets validation and content build/check pass.
+- No source question-pack or RU-V Library content, answer key, status, provenance or practice gate was modified. Android device QA remains pending.
+- Implementation commit: 1cad5d2. Documentation closeout committed separately. No push.
+- Evidence: docs/audits/QUESTION_FORMATTING_REMEDIATION_BASELINE_2026-12-03.md.
+
+---
+
 ## 2026-12-03 — Read-only question formatting scan (corrections not yet applied)
 
 - Audited all app university packs, the RU-V Library pack, the 58-report intake and the current display-rendering code. Recorded results in `docs/audits/QUESTION_FORMATTING_SCAN_2026-12-03.md`.
