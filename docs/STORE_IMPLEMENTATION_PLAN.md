@@ -80,7 +80,7 @@ Publisher books reuse `installArchive`/`removeBook` (Format 2) and add figure ob
 
 | # | Phase | Status | Exit criteria (verification) |
 |---|---|---|---|
-| S0 | Investigation, audit verification, plan + doc scaffolding | **IN PROGRESS** | Plan/TASK_STATE/HANDOFF/DECISIONS updated; baseline test result recorded |
+| S0 | Investigation, audit verification, plan + doc scaffolding | **COMPLETED** | Plan/TASK_STATE/HANDOFF/DECISIONS updated; baseline test result recorded |
 | S1 | Contracts + schema v19 + repositories (types, catalogue/manifest validators, signature verify, hash utils, importer hook) | PENDING | Unit tests: validators reject malformed/unsafe input, signature verify pass/fail, v18→v19 migration keeps data, importer hook is transactional |
 | S2 | Publisher pipeline (`store:build/verify/serve/keygen`, collections config, legacy map generator) | PENDING | Real publish tree built from repo data; `store:verify` passes; counts equal 182 packs / 15,295 q (+ books); deterministic output |
 | S3 | Installer lifecycle (catalogue sync, install/update/remove/reinstall/recover, assets, books) | PENDING | Tests: fresh install, resume after interruption, hash mismatch, bad signature, low space, update diff, remove keeps learner refs, reinstall, atomic visibility, offline restart |

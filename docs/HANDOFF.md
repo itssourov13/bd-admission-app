@@ -5,7 +5,7 @@
 
 **Resume protocol:** (1) `git status` + `git log --oneline -15`; (2) compare the phase table in the plan with the actual files/commits (do not trust notes blindly); (3) `export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH`; (4) run the focused tests of the last completed phase; (5) continue with the first phase not `COMPLETED`.
 
-**Current position:** S0 in progress — plan written, no application code changed yet.
+**Current position:** S0 COMPLETED (plan, ADR-053..059, audit committed in dce9e45). S1 is next; tweetnacl@1.0.3 dependency verified (frozen-lockfile OK, additive lockfile diff, pnpm typecheck EXIT 0).
 
 **Key design in one paragraph:** Offers (university collections = QuestionPack JSON objects; publisher books = Format-2 ZIP) are published as a signed, content-addressed static tree (catalogue → manifests → objects incl. figures). The app caches the catalogue in SQLite (v19 `store_*` tables), installs on demand with hash verification, imports packs with the existing importer plus a hide-then-reveal hook for atomic visibility, stores figures as content-addressed files resolved by a dynamic asset map, and hides (never deletes referenced) rows on removal. New APKs bundle no packs/figures; an adoption step records already-present content for existing users.
 

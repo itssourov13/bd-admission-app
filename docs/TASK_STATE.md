@@ -5,7 +5,7 @@ Plan: `docs/STORE_IMPLEMENTATION_PLAN.md` · Decisions: ADR-053+ in `docs/DECISI
 
 | Phase | Status | Notes |
 |---|---|---|
-| S0 Investigation, audit verification, plan | IN PROGRESS | Plan written. Baseline verified: full suite 570 total / 569 pass / 0 fail / 1 skip (Node 22.23.1). |
+| S0 Investigation, audit verification, plan | COMPLETED | Plan written. Baseline verified: full suite 570 total / 569 pass / 0 fail / 1 skip (Node 22.23.1). |
 | S1 Contracts + schema v19 + repositories | PENDING | |
 | S2 Publisher pipeline (`store:*` scripts) | PENDING | |
 | S3 Installer lifecycle | PENDING | |
