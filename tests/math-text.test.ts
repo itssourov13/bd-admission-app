@@ -127,3 +127,16 @@ test("display text never loses information: segments reassemble to the normalise
     assert.equal(rejoined, sample);
   }
 });
+
+test("text wrappers and explicit symbol words render without backslash remnants (RU 2025-26 reports)", () => {
+  assert.equal(f("\\(_{\\text{29}}^{\\text{68}}\\text{Cu}\\)").includes("\\"), false);
+  assert.equal(f("\\(\\text{H}_2\\text{SO}_4\\)"), "H₂SO₄");
+  assert.equal(f("\\( \\text{CH}_3\\text{C}\\equiv\\text{CCH}_3 \\)"), " CH₃C≡CCH₃ ");
+  assert.equal(f("5\\( \\Omega \\)"), "5 Ω ");
+  assert.equal(f("\\(\\alpha=\\sqrt{x}\\)").includes("α"), true);
+  assert.equal(f("\\( x \\text { ও } y \\)"), " x  ও  y ");
+  assert.equal(f("\\(\\text{AgCl(s)} + \\text{e}^- \\rightleftharpoons \\text{Ag(s)}\\)"), "AgCl(s) + e⁻ ⇌ Ag(s)");
+  assert.equal(f("\\(A \\oplus B\\)"), "A ⊕ B");
+  assert.equal(f("\\vec{P}"), "\\vec{P}", "unsupported commands stay as written");
+  assert.equal(f("\\unknownword"), "\\unknownword");
+});

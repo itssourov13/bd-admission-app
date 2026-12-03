@@ -6,6 +6,7 @@ import { useT, useNum } from "@/i18n";
 import { useHaptics, useTheme } from "@/settings";
 import type { OptionView, QuestionView } from "../../types/domain";
 import { QuestionFigures } from "@/components/common/QuestionFigures";
+import { stripFigurePlaceholders } from "../../features/questions/figurePlaceholders";
 import { reviewSelection, selectionModeOf } from "../../services/answerSelection";
 import { answerSummaryLabel, deriveAnswerSummary, formatAnswerKeys } from "../../services/answerSummary";
 
@@ -42,6 +43,8 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
   const t = useT();
   const num = useNum();
   const spoken = useSpokenMath();
+  // `[IMAGE:..]` capture markers are provenance, not text: the figure is drawn from assetPaths below.
+  const stemText = stripFigurePlaceholders(question.text);
   // The answer-key status and transcription/content status are separate; preserve a verified key's
   // existing behavior even when the question text or figure still needs review.
   const verified = question.answerStatus === "verified";
@@ -65,9 +68,9 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
       : { bg: colors.sand100, border: colors.outline, text: colors.ink700, icon: "information-circle" as const };
 
   return (
-    <View>
+    <View style={{ minWidth: 0, maxWidth: "100%" }}>
       <View className="flex-row items-start gap-2">
-        <MathText weight="semibold" size={17} lineHeight={28} className="flex-1 text-ink-900">{question.text}</MathText>
+        {stemText !== "" ? <MathText weight="semibold" size={17} lineHeight={28} className="flex-1 text-ink-900">{stemText}</MathText> : <View className="flex-1" />}
         {onToggleBookmark || onReport ? (
           // Fixed-width (44px) vertical action stack: the question text keeps exactly the width it had with a lone
           // bookmark button, and the options below are outside this row so their columns are never affected.
@@ -126,7 +129,7 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
               accessibilityState={multiple ? { checked: isSelected, disabled } : { selected: isSelected, disabled }}
               disabled={disabled || !onSelect}
               onPress={() => { haptics.select(); onSelect?.(o.key); }}
-              style={{ borderColor: border, backgroundColor: bg, borderWidth: isSelected || isCorrect || isWrong ? 2 : 1, minHeight: 52 }}
+              style={{ borderColor: border, backgroundColor: bg, borderWidth: isSelected || isCorrect || isWrong ? 2 : 1, minHeight: 52, maxWidth: "100%", minWidth: 0 }}
               className="flex-row items-center gap-3 rounded-2xl px-3.5 py-3 active:opacity-80"
             >
               <View
@@ -138,7 +141,8 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
                   : isWrong ? <Ionicons name="close" size={18} color={colors.white} />
                   : <Txt weight="bold" className={`text-sm ${isSelected ? "text-white" : "text-ink-700"}`}>{optionLabel(o)}</Txt>}
               </View>
-              <View className="flex-1">
+              {/* minWidth 0 + flexShrink: the option column must shrink to the row so a wide figure cannot size the card. */}
+              <View className="flex-1" style={{ minWidth: 0, flexShrink: 1 }}>
                 {o.text.trim() !== "" ? <MathText size={16} lineHeight={24} className="text-ink-900">{o.text}</MathText> : null}
                 <QuestionFigures paths={o.assetPaths} role="option" optionLabel={optionLabel(o)} idPrefix={`${question.id}-o-${o.key}`} />
                 {annotate && multiple && (annotate.missing.includes(o.key) || annotate.extra.includes(o.key) || annotate.matched.includes(o.key)) ? (
@@ -174,7 +178,7 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
       ) : null}
 
       {reveal && hasExplanation ? (
-        <View className={`${summary ? "mt-3" : "mt-4"} rounded-2xl bg-sand-100 p-3.5`}>
+        <View className={`${summary ? "mt-3" : "mt-4"} rounded-2xl bg-sand-100 p-3.5`} style={{ minWidth: 0, maxWidth: "100%", overflow: "hidden" }}>
           <Txt weight="semibold" className="text-ink-900 text-sm">{t("question.explanation")}</Txt>
           {question.explanation ? <MathText size={14} lineHeight={24} className="text-ink-700 mt-1">{question.explanation}</MathText> : null}
           <QuestionFigures paths={question.explanationAssetPaths} role="explanation" idPrefix={question.id + "-e"} />

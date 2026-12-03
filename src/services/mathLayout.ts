@@ -14,6 +14,7 @@
  *   - a small, explicit symbol table for LaTeX words (`\ge`, `\sum`, `\alpha`, ...). Unknown commands stay as written.
  */
 import { formatMathText } from "./mathText.ts";
+import { SYMBOLS } from "./latexSymbols.ts";
 
 export type MathNode =
   | { kind: "text"; text: string }
@@ -21,18 +22,6 @@ export type MathNode =
   | { kind: "sqrt"; body: MathNode[]; index?: MathNode[] }
   | { kind: "matrix"; rows: MathNode[][][]; open: string; close: string; align: "center" | "left" }
   | { kind: "lines"; lines: MathNode[][] };
-
-const SYMBOLS: Record<string, string> = {
-  ge: "≥", geq: "≥", le: "≤", leq: "≤", ne: "≠", neq: "≠", approx: "≈", equiv: "≡", pm: "±", mp: "∓", infty: "∞",
-  sum: "∑", prod: "∏", int: "∫", partial: "∂", nabla: "∇", to: "→", rightarrow: "→", leftarrow: "←", Rightarrow: "⇒",
-  Leftrightarrow: "⇔", in: "∈", cup: "∪", cap: "∩", subset: "⊂", forall: "∀", exists: "∃", therefore: "∴",
-  times: "×", cdot: "·", div: "÷", circ: "°", lbrace: "{", rbrace: "}", lt: "<", gt: ">", ldots: "…", cdots: "⋯", dots: "…",
-  alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", varepsilon: "ε", zeta: "ζ", eta: "η", theta: "θ", lambda: "λ",
-  mu: "μ", nu: "ν", xi: "ξ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", phi: "φ", varphi: "φ", chi: "χ", psi: "ψ", omega: "ω",
-  Gamma: "Γ", Delta: "Δ", Theta: "Θ", Lambda: "Λ", Pi: "Π", Sigma: "Σ", Phi: "Φ", Psi: "Ψ", Omega: "Ω",
-  sin: "sin", cos: "cos", tan: "tan", cot: "cot", sec: "sec", csc: "csc", log: "log", ln: "ln", lim: "lim", exp: "exp",
-  max: "max", min: "min", det: "det"
-};
 
 const MATRIX_ENVS: Record<string, { open: string; close: string }> = {
   matrix: { open: "", close: "" }, array: { open: "", close: "" }, pmatrix: { open: "(", close: ")" },

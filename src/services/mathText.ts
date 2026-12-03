@@ -17,6 +17,8 @@
  * exponents (`PV^γ-1`, `3^bx`), decimal exponents, and nested powers.
  */
 
+import { EXTRA_SYMBOLS, SYMBOLS } from "./latexSymbols.ts";
+
 export type MathSegment =
   | { kind: "text"; source: string; display: string }
   | { kind: "sup"; source: string; display: string; content: string; charge?: boolean; leading?: boolean }
@@ -70,11 +72,15 @@ function matching(s: string, open: number, o: string, c: string): number {
 /** Explicit LaTeX remnants only. Anything else is left exactly as written. */
 function normalizeLatex(input: string): string {
   if (!input.includes("\\")) return input;
-  let s = input.replace(/\\\(|\\\)/g, "").replace(/\\left|\\right/g, "");
+  let s = input.replace(/\\\(|\\\)/g, "").replace(/\\left(?![A-Za-z])|\\right(?![A-Za-z])/g, "");
   s = s.replace(/\\mathrm\{([^{}]*)\}/g, (_m, inner: string) => inner.replace(/~/g, ""));
   s = s.replace(/\\hat\{([A-Za-z])\}/g, (_m, c: string) => (c + "\u0302").normalize("NFC"));
   s = s.replace(/\\times(?![A-Za-z])/g, "×").replace(/\\cdot(?![A-Za-z])/g, "·");
   s = s.replace(/\^\{\\circ\}|\^\\circ(?![A-Za-z])/g, "°").replace(/\\circ(?![A-Za-z])/g, "°");
+  // Explicit symbol words only (Greek letters, relations, arrows). Unknown commands such as \vec stay as written.
+  s = s.replace(/\\([A-Za-z]+)(?![A-Za-z])/g, (m, name: string) => SYMBOLS[name] ?? EXTRA_SYMBOLS[name] ?? m);
+  // Text-style wrappers: the braces only delimit upright text, so the content is shown as written (\text{29} -> 29).
+  s = s.replace(/\\(?:text|textrm|textbf|mathbf|operatorname)\s*\{([^{}]*)\}/g, (_m, inner: string) => inner);
   for (let guard = 0; guard < 8; guard++) {
     const at = s.indexOf("\\frac{");
     if (at < 0) break;
