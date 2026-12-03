@@ -341,3 +341,12 @@ Host checks at this checkpoint: TypeScript, lint, content:check and diff check p
 ## Telegram report relay (additive, optional)
 
 App → (HTTPS, only on user tap) → Neon Function `backend/telegram-reports` → Telegram Bot API `sendDocument`. Neon Postgres holds delivery metadata and idempotency only (key: installation id + report id + revision); report content is not stored. SQLite keeps report content and local delivery state (`telegram_report_deliveries`, `telegram_report_meta`, migration v18). Pure logic (`state.ts`, `client.ts`, `deliveryService.ts`, `telegramLabels.ts`) has no React Native imports and is tested with node:sqlite and a mocked relay. The core offline journeys never depend on it. Details: `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.
+
+
+## Online/Offline Store device runtime — S5 (2026-12-03)
+
+S5 adds the device boundary around the pure Store contracts and installer. The single runtime in `src/services/store/runtime.ts` is attached after the local database is ready. It adapts Expo SDK 57 document-directory files, native SHA-256 (with JS fallback), global fetch, disk-space reporting and the existing archive installer. Public build-time configuration is parsed from `EXPO_PUBLIC_STORE_BASE_URL` and `EXPO_PUBLIC_STORE_PUBLIC_KEYS`; production requires HTTPS plus a trusted key, while an unset base URL leaves the Store unconfigured. Startup does not contact the catalogue host.
+
+Offer jobs are managed by one module-level FIFO controller. It runs one operation at a time, while the device installer downloads up to four independent objects concurrently. Active network operations can be cancelled and resumed; staged objects are retained. The catalogue refresh operation is single-flight and age-throttled, but the UI must invoke it when the Store opens (S6).
+
+Question figure lookup is static Metro registry first, then the SQLite-indexed content-addressed file URI under app-private document storage. Dynamic file dimensions are measured on demand. Failed/missing Store files are marked broken and show the existing visible placeholder. Current React Native Image support in this path is WebP/PNG/JPG; SVG files are not renderable. Startup rebuilds the figure index, then performs delayed local integrity/orphan cleanup while protecting resumable staged objects. No cloud service or production host is provisioned. See `docs/store/RUNTIME.md`, `docs/store/BACKEND.md`, ADR-065–067 and the S5 section in `docs/TASK_STATE.md`.

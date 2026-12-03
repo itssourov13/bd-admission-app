@@ -254,3 +254,9 @@ export async function listEvents(db: SqlDb, limit = 50, offerId?: string): Promi
     `SELECT offer_id, action, ok, code, detail, at FROM store_events ${offerId ? "WHERE offer_id = ?" : ""} ORDER BY id DESC LIMIT ?`, offerId ? [offerId, limit] : [limit]);
   return rows.map((r) => ({ offerId: r.offer_id, action: r.action, ok: r.ok === 1, code: r.code, detail: r.detail, at: r.at }));
 }
+
+// ---- housekeeping helpers -------------------------------------------------------------------------------------------------
+/** All store_meta values whose key starts with `prefix` (used to find objects staged by interrupted installs). */
+export async function listMetaByPrefix(db: SqlDb, prefix: string): Promise<{ key: string; value: string }[]> {
+  return db.getAllAsync<{ key: string; value: string }>("SELECT key, value FROM store_meta WHERE key LIKE ? ESCAPE '\\' ORDER BY key", [`${prefix.replace(/[\\%_]/g, "\\$&")}%`]);
+}

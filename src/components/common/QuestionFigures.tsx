@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Image, View, type ImageSourcePropType, type LayoutChangeEvent } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Txt } from "@/components/ui";
 import { MathText, useSpokenMath } from "@/components/common/MathText";
 import { useTheme } from "@/settings";
 import { useNum, useT } from "@/i18n";
-import { resolveQuestionAssets } from "../../content/questionAssets";
+import { reportBrokenAsset, resolveQuestionAssets, useAssetRevision } from "../../content/assetSources";
 import { FIGURE_MAX_HEIGHT, fitFigure, figureAspectRatio } from "../../features/questions/figureLayout";
 
 export type FigureRole = "question" | "option" | "explanation";
@@ -22,6 +22,8 @@ export type FigureRole = "question" | "option" | "explanation";
 export function QuestionFigures({ paths, role, optionLabel, idPrefix }: { paths: readonly string[]; role: FigureRole; optionLabel?: string; idPrefix: string }) {
   const t = useT();
   const num = useNum();
+  // Store figures can appear (install), disappear (remove) or be repaired while a question is on screen: re-resolve on every change.
+  useAssetRevision();
   if (paths.length === 0) return null;
   const compact = role === "option";
   const items = resolveQuestionAssets(paths);
@@ -38,17 +40,30 @@ export function QuestionFigures({ paths, role, optionLabel, idPrefix }: { paths:
             </View>
           );
         }
-        const resolved = Image.resolveAssetSource(item.source as never) as { width?: number; height?: number } | null;
+        // Bundled figures know their size from Metro; a Store figure is a file URI whose size is read once when it is first shown.
+        const resolved = item.dynamic ? null : (Image.resolveAssetSource(item.source as never) as { width?: number; height?: number } | null);
         return (
-          <FigureFrame key={`${idPrefix}-${index}`} source={item.source} label={label} role={role} width={resolved?.width} height={resolved?.height} />
+          <FigureFrame key={`${idPrefix}-${index}-${item.path}`} source={item.source} label={label} role={role} width={resolved?.width} height={resolved?.height}
+            sizeFromUri={item.dynamic ? (item.source as { uri: string }).uri : undefined} onLoadError={item.dynamic ? () => reportBrokenAsset(item.path) : undefined} />
         );
       })}
     </View>
   );
 }
 
-function FigureFrame({ source, label, role, width, height }: { source: ImageSourcePropType; label: string; role: FigureRole; width?: number; height?: number }) {
+function FigureFrame({ source, label, role, width, height, sizeFromUri, onLoadError }: { source: ImageSourcePropType; label: string; role: FigureRole; width?: number; height?: number; sizeFromUri?: string; onLoadError?: () => void }) {
   const [available, setAvailable] = useState<number | null>(null);
+  const [measured, setMeasured] = useState<{ width: number; height: number } | null>(null);
+  useEffect(() => {
+    if (!sizeFromUri) return;
+    let live = true;
+    Image.getSize(sizeFromUri, (w, h) => { if (live && w > 0 && h > 0) setMeasured({ width: w, height: h }); }, () => { if (live) onLoadError?.(); });
+    return () => { live = false; };
+    // The URI identifies the file; the error callback is a stable per-path closure.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sizeFromUri]);
+  width = width ?? measured?.width;
+  height = height ?? measured?.height;
   const maxHeight = FIGURE_MAX_HEIGHT[role];
   const onLayout = (e: LayoutChangeEvent) => {
     const w = Math.floor(e.nativeEvent.layout.width);
@@ -68,6 +83,7 @@ function FigureFrame({ source, label, role, width, height }: { source: ImageSour
           accessibilityRole="image"
           accessibilityLabel={label}
           style={style}
+          onError={onLoadError}
         />
       </View>
     </View>

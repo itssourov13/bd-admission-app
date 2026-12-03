@@ -1,0 +1,91 @@
+import Constants from "expo-constants";
+import type { SqlDb } from "../../db/types";
+import { LATEST_VERSION } from "../../db/schema";
+import { STORE_CONFIG } from "../../config/store";
+import { devicePackageDeps } from "../packageRuntime";
+import { installArchive } from "../packageManager";
+import { sha256BytesNative } from "../deviceSha256";
+import { deviceObjectStorage, freeStorageBytes } from "./deviceStorage";
+import { createFetchBytes } from "./httpClient";
+import { storeAssetResolver } from "./dynamicAssets";
+import { loadAssetIndex, measureDiskUsage, sweepOrphans, type DiskUsage, type SweepResult } from "./housekeeping";
+import { checkAssets, type StoreDeps } from "./installer";
+import { createStoreJobs, type StoreJobs } from "./jobs";
+
+/**
+ * The app's single Store runtime (docs/store/RUNTIME.md): device adapters + one job controller + the dynamic figure resolver.
+ * Module-level on purpose, like packageJobsRuntime: transfers keep running while the student moves between screens, and the database
+ * handle is attached once startup has finished. Nothing here contacts the network until the Store is opened or a download is started.
+ */
+let currentDb: SqlDb | null = null;
+
+export const storeConfigured = (): boolean => STORE_CONFIG.baseUrl !== null;
+
+const fetchBytes = STORE_CONFIG.baseUrl
+  ? createFetchBytes({ baseUrl: STORE_CONFIG.baseUrl, fetchImpl: (url, init) => fetch(url, init as RequestInit) as never })
+  : async (): Promise<Uint8Array> => { throw new Error("The Store is not configured in this build."); };
+
+function deviceDeps(): StoreDeps {
+  return {
+    fetchBytes,
+    storage: deviceObjectStorage,
+    sha256Bytes: sha256BytesNative,
+    trustedKeys: STORE_CONFIG.trustedKeys,
+    allowUnsigned: STORE_CONFIG.allowUnsigned,
+    appVersion: Constants.expoConfig?.version,
+    freeBytes: async () => freeStorageBytes(),
+    downloadConcurrency: 4,
+    // Publisher books delivered as a Format-2 archive go through the existing, tested package manager (offline copy kept for reinstall).
+    installArchive: async (bytes) => {
+      const db = currentDb;
+      if (!db) return { ok: false, message: "The app is still starting." };
+      const outcome = await installArchive(db, bytes, devicePackageDeps(LATEST_VERSION), { source: "catalogue" });
+      return { ok: outcome.ok, ...(outcome.error ? { message: outcome.error.message } : {}) };
+    }
+  };
+}
+
+/** Rebuilds the figure map from SQLite (what is installed) and the disk (what is really there), after every Store change. */
+export async function refreshAssetIndex(db: SqlDb): Promise<void> {
+  storeAssetResolver.setIndex(await loadAssetIndex(db, deviceObjectStorage));
+}
+
+export const storeJobs: StoreJobs = createStoreJobs({
+  db: () => currentDb,
+  configured: storeConfigured,
+  deps: deviceDeps,
+  afterChange: async (db) => {
+    await checkAssets(db, { storage: deviceObjectStorage }).catch(() => []);
+    await refreshAssetIndex(db);
+  }
+});
+
+/**
+ * Called once startup finished. The figure map is built first so installed figures render immediately (including offline); the
+ * integrity check and orphan sweep run afterwards, off the critical path.
+ */
+export function attachStoreRuntime(db: SqlDb | null): void {
+  currentDb = db;
+  if (!db) return;
+  void refreshAssetIndex(db).catch(() => undefined);
+  setTimeout(() => {
+    void (async () => {
+      try {
+        await sweepOrphans(db, deviceObjectStorage);
+        if ((await checkAssets(db, { storage: deviceObjectStorage })).length > 0) await refreshAssetIndex(db);
+      } catch { /* housekeeping is retried on the next launch */ }
+    })();
+  }, 4000);
+}
+
+/** Student-initiated "free up space": removes orphaned/partial files and reports what was reclaimed. */
+export async function cleanUpStoreFiles(): Promise<SweepResult | null> {
+  const db = currentDb;
+  if (!db || storeJobs.getState().active) return null;
+  return sweepOrphans(db, deviceObjectStorage);
+}
+
+export async function storeDiskUsage(): Promise<DiskUsage | null> {
+  const db = currentDb;
+  return db ? measureDiskUsage(db, deviceObjectStorage) : null;
+}

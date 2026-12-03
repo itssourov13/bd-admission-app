@@ -1,13 +1,13 @@
-## 2026-12-03 — Online/Offline Store S4 completed; device runtime next
+## 2026-12-03 — Online/Offline Store S5 device runtime completed; S6 UI next
 
-S0–S4 are implemented. S4 adds metadata-only adoption for content already present in existing users' SQLite databases, an empty production content seed (`--bundle none`), an overlay-aware static asset registry, and a Store-delivered JU legacy remap applied atomically with offer activation.
+S0–S5 are implemented in source. S5 connects the signed catalogue/installer to Expo SDK 57 device storage and networking, keeps install jobs alive across navigation, and resolves Store-delivered figures from app-private storage after restart. The existing offline-first startup does not fetch the catalogue.
 
-- Production content check: 183 source packs validated, zero bundled packs/questions, 0.50 MiB seed.
-- Static asset check: 737 source assets checked; 668 ASPECT overlay-owned asset records remain bundled and checksum-verified; Store-owned figures are left for dynamic delivery.
-- Adoption and installer checks: 26/26 + 35/35. Historical Library/RU seed compatibility: 8/8. JU cutover/ASPECT/build-content compatibility: 25/25. Total focused S4 coverage: 94/94.
-- `pnpm typecheck` passed; scoped ESLint passed with 0 errors/0 warnings; `content:check`, `question-assets:check`, and `git diff --check` passed.
-- S4 did not run the full repository suite, Expo Android export/build, physical-device QA, or cloud deployment. The full suite/export/build remain for S7 after S5 runtime and S6 UI integration.
-- Next implementation phase: S5 device runtime and dynamic asset resolver. Current handoff: `docs/HANDOFF.md`; plan: `docs/STORE_IMPLEMENTATION_PLAN.md`; S4 runbook: `docs/store/ADOPTION_AND_BUNDLE_POLICY.md`.
+- Runtime coverage: `tests/store-runtime.test.ts` 12/12; focused compatibility regression across ASPECT visual integration, adoption, contracts and installer: 74/74.
+- `pnpm typecheck`, full `pnpm lint` (`expo lint`) and `git diff --check` passed on Node 22.23.1. S5 implementation and runbooks: `docs/store/RUNTIME.md` and `docs/store/BACKEND.md`; trust/storage/job decisions: ADR-065–067.
+- Configuration uses `EXPO_PUBLIC_STORE_BASE_URL` and `EXPO_PUBLIC_STORE_PUBLIC_KEYS`; no endpoint is configured in this source checkpoint and no production signing key or remote object tree has been provisioned.
+- The 668 independent ASPECT overlay visuals stay bundled. Store assets use the dynamic resolver; React Native Image rendering currently covers WebP/PNG/JPG, while SVG remains unsupported by this path.
+- Not performed: full repository suite, Expo Android export/native build, physical-device QA, real hosting/upload or production deployment. Device file persistence, background/process-kill transfer recovery and offline image rendering remain unverified.
+- Next: S6 Store UI/navigation, Store-open catalogue refresh, offer browse/detail and install/manage states, Home/Library integration, hidden Varsity/Medical routes and bn/en parity. S7 will run full integration verification and synchronize top-level docs. See `docs/HANDOFF.md` and `docs/STORE_IMPLEMENTATION_PLAN.md`.
 
 ---
 

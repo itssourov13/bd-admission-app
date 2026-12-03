@@ -20,6 +20,7 @@ import { LEGACY_BUNDLE_MAP } from "../content/legacyBundleMap";
 import { runStoreMaintenance } from "../services/store/maintenance";
 import { syncCatalogue } from "../services/bookCatalogue";
 import { attachPackageDb } from "../services/packageJobsRuntime";
+import { attachStoreRuntime } from "../services/store/runtime";
 
 export const DB_NAME = "bd-admission.db";
 
@@ -163,6 +164,7 @@ export function DbProvider({ children }: { children: ReactNode }) {
             syncCatalogue: (target, now) => syncCatalogue(target, BUNDLED_CATALOGUE, "bundled", now)
           });
           attachPackageDb(db);
+          attachStoreRuntime(db);
           report({ stage: "ready", fraction: overallFraction("ready") });
           emit(true);
           startupMetrics.mark("ready");

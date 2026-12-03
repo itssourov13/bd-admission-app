@@ -1,3 +1,22 @@
+## 2026-12-03 — Online/Offline Store S5 device runtime completed (host verification)
+
+S5 connects the S0–S4 Store contracts and installer to Expo SDK 57 device APIs without changing the app's offline-first startup path.
+
+- Added public build-time Store configuration with HTTPS/trusted-key enforcement in production, development-only HTTP/unsigned mode, and an explicit unconfigured state.
+- Added app-private document-directory object storage, temp-write/size-check/final-move handling, SHA-256 device hashing, and bounded retrying HTTP GET.
+- Added a shared FIFO job controller with cross-screen subscriptions, progress/outcomes, cancellation/resume, single-flight/throttled catalogue refresh and four-way object download concurrency in the device runtime.
+- Wired the runtime after database readiness. Startup builds the dynamic figure index and performs delayed local integrity/orphan housekeeping; it does not fetch the catalogue.
+- Integrated static-first / Store-file-second figure resolution into QuestionFigures, including dynamic size measurement, revision updates and a visible placeholder for unreadable/missing files.
+- Added 12 runtime tests and shared publisher test helpers. Focused compatibility regression tests remain green.
+
+**Verification (Node 22.23.1):** runtime tests 12/12; compatibility tests 74/74; pnpm typecheck pass; pnpm lint pass; final tracked and staged diff checks pass before commit.
+
+**Not performed:** full repository suite, Expo Android export/native build, physical Android/iOS QA, real hosting/catalogue upload, production signing-key setup or deployment. The fetch implementation buffers each object and progress updates at object completion rather than streaming byte-level progress. Store-open catalogue refresh and all Store UI remain S6.
+
+See docs/store/RUNTIME.md, docs/store/BACKEND.md, ADR-065–067, docs/TASK_STATE.md and docs/HANDOFF.md.
+
+---
+
 ## 2026-12-03 — Store S3: installer lifecycle
 
 - Reworked the draft `src/services/store/installer.ts` into the full lifecycle: catalogue sync (offline cache, rollback/bad-signature refusal), manifest verification, hash-verified staging with resume, install / update / reinstall / remove, `recoverInterrupted`, `checkAssets`, `storageUsage`, per-offer busy lock, status view (`offerStatusView`, `hasUpdate`).

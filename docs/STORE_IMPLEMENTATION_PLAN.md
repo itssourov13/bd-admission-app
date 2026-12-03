@@ -78,6 +78,14 @@ Publisher books are delivered as a Format-2 ZIP (`archive`) or a LibraryPack JSO
 - Bottom tabs: **Home · Store · Profile**. Varsity/Medical become non-tab routes (`href: null`) reached from Home, Store "Installed", and offer detail "Open". Library remains the publisher-book reader; its acquire shelf and "Manage packages" link into the Store.
 - Store screen: search + category chips; sections *Updates*, *Installed*, *Available*, *Coming soon*; each card shows kind, question count, size, state badge (`Available` / `Installed · works offline` / `Update` / `Figures needed` / `Failed — retry` / `Removed`), progress, offline notices. Offer detail: contents, version, size, install/update/remove/reinstall, storage use. Home empty state routes to the Store; Home shortcuts reflect installed state. All strings bn + en.
 
+### 3.7 Device runtime and dynamic assets (S5 completed)
+- `src/config/store.ts` parses the public build-time settings `EXPO_PUBLIC_STORE_BASE_URL` and `EXPO_PUBLIC_STORE_PUBLIC_KEYS`. Production accepts HTTPS only and refuses a configured backend without a valid trusted key; development may use HTTP and may accept an unsigned catalogue only when no trusted key is configured. With no base URL the Store is unconfigured. Startup does not fetch the catalogue.
+- `src/services/store/deviceStorage.ts` binds the pure object store to the Expo SDK 57 `File`/`Directory` API under `Paths.document/store/objects`. Objects are content-addressed by SHA-256, written to a temporary path, size-checked and moved into place. The document directory is used instead of a purgeable cache directory.
+- `httpClient.ts` provides bounded GET requests with safe relative paths, a 30-second default timeout, three attempts, linear retry backoff for network/timeout/5xx/429 failures, no retry for ordinary 4xx, cancellation and a maximum object size. Fetch currently buffers each object as an `ArrayBuffer`; progress advances after each object completes, not as a streaming byte counter.
+- `jobs.ts` is a module-scoped FIFO controller: one offer operation at a time, with the device installer downloading up to four objects concurrently inside that operation. Screens subscribe to the same state; active transfers can be cancelled and resumed, queued jobs can be removed, and completed operations rebuild the asset index. Catalogue sync is single-flight and supports a minimum-age throttle. S6 must call `refreshCatalogue()` when the Store screen opens.
+- `assetSources.ts` resolves bundled Metro assets first and Store-installed figures second. The dynamic resolver maps path keys through SQLite asset links to verified document-directory file URIs. `QuestionFigures` measures dynamic image dimensions, subscribes to resolver revisions and reports failed files so the existing visible placeholder is shown. React Native `Image` support is limited to WebP/PNG/JPG here; SVG objects are not rendered by this path.
+- `attachStoreRuntime()` is called when the database provider reaches ready. It builds the installed-figure index immediately, then runs integrity checking/orphan cleanup after a short delay. This is local filesystem work only; no catalogue request is made during startup.
+
 ## 4. Phases
 
 | # | Phase | Status | Exit criteria (verification) |
@@ -87,7 +95,7 @@ Publisher books are delivered as a Format-2 ZIP (`archive`) or a LibraryPack JSO
 | S2 | Publisher pipeline (`store:build/verify/serve/keygen`, collections config, legacy map generator) | **COMPLETED** | Real publish tree built from repo data; `store:verify` passes; counts = 136 packs / 11,046 q (retired `ru-` 46 packs excluded; the old 182 / 15,295 figure included them) + RU-V LibraryPack 1,828 q; deterministic output |
 | S3 | Installer lifecycle (catalogue sync, install/update/remove/reinstall/recover, assets, books) | **COMPLETED** | Tests: fresh install, resume after interruption, hash mismatch, bad signature, low space, update diff, remove keeps learner refs, reinstall, atomic visibility, offline restart |
 | S4 | Existing-user adoption + bundle policy (empty seed, legacy map/fingerprints, JU Store remap, overlay-aware asset registry) | **COMPLETED** | 94 focused tests pass; typecheck; scoped ESLint (0 errors/warnings); `content:check` (183 validated, 0 bundled); `question-assets:check` (668 overlay assets verified); diff check. No full suite/device export in this phase. |
-| S5 | Device runtime (fetch/file adapters, asset resolver, startup wiring, hooks) | PENDING | Typecheck/lint; resolver unit tests; Metro export succeeds |
+| S5 | Device runtime (fetch/file adapters, asset resolver, startup wiring, hooks) | **COMPLETED — host verified; physical-device QA pending** | Runtime tests 12/12; compatibility regressions 74/74; typecheck, lint and diff check pass. See `docs/store/RUNTIME.md`. Expo export and physical-device verification are deferred to S7/owner QA. |
 | S6 | UI/UX (Store tab, offer detail, manage, Home/Library/Varsity/Medical coherence, i18n) | PENDING | Typecheck/lint; UI-model tests; route/link audit; bn+en parity test |
 | S7 | Docs sync, full verification, final commits | PENDING | Full suite, typecheck, lint, packs:validate, content:check, question-assets:check, `expo export`; docs consistent |
 
@@ -95,6 +103,6 @@ Each phase ends with: tests run (commands + results recorded in TASK_STATE), doc
 
 ## 5. Out of scope / explicitly deferred (recorded, not hidden)
 - Account auth, entitlement/paid content, cross-device learner sync (ADR-054).
-- Physical-device QA (Android file storage, process kill during download, low-storage). Host tests cannot certify it; it is listed as unverified in TASK_STATE.
+- Physical-device QA (Android/iOS document-directory persistence, process kill/background during download, low-storage and actual offline figure rendering). Host tests cannot certify it; it remains unverified in TASK_STATE and docs/store/RUNTIME.md.
 - Provisioning a real Neon/S3 bucket or signing key (needs owner credentials). The tooling and runbook are delivered; nothing is deployed.
 - Finer-than-offer install granularity (year/unit). Manifest `groups` is reserved.

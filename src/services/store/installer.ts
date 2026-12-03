@@ -51,6 +51,8 @@ export interface StoreDeps {
   decodeUtf8?: (bytes: Uint8Array) => string;
   /** Legacy collection replacements this build can apply (default: JU). A manifest naming another set is refused. */
   legacyCutovers?: readonly LegacyCutoverSpec[];
+  /** Parallel object downloads (default 1; the device runtime uses 4 because a collection can carry hundreds of small figures). */
+  downloadConcurrency?: number;
 }
 
 export type StorePhase = "manifest" | "downloading" | "verifying" | "importing" | "finishing";
@@ -229,12 +231,23 @@ async function stageObjects(db: SqlDb, deps: StoreDeps, offerId: string, objects
   const total = missing.length;
   const bytesTotal = missing.reduce((a, o) => a + o.bytes, 0);
   let done = 0; let bytesDone = 0;
-  for (const o of missing) {
-    check(deps);
-    await download(deps, o);
-    done++; bytesDone += o.bytes;
-    deps.onProgress?.({ phase: "downloading", done, total, offerId, bytesDone, bytesTotal });
-  }
+  // A small worker pool (opt-in via deps.downloadConcurrency; 1 = strictly sequential). The first failure stops every worker and is rethrown.
+  const workers = Math.max(1, Math.min(deps.downloadConcurrency ?? 1, 8, missing.length || 1));
+  let next = 0; let failure: unknown = null;
+  const run = async () => {
+    while (failure === null) {
+      const i = next++;
+      if (i >= missing.length) return;
+      try {
+        check(deps);
+        await download(deps, missing[i]!);
+        done++; bytesDone += missing[i]!.bytes;
+        deps.onProgress?.({ phase: "downloading", done, total, offerId, bytesDone, bytesTotal });
+      } catch (e) { if (failure === null) failure = e; return; }
+    }
+  };
+  await Promise.all(Array.from({ length: workers }, run));
+  if (failure !== null) throw failure;
 }
 
 export async function installOffer(db: SqlDb, offerId: string, deps: StoreDeps): Promise<StoreResult> {
