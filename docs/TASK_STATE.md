@@ -1225,3 +1225,14 @@ Not started: reader, book home, FTS search, exam templates UI, visual pipeline, 
 No production branch/bucket changes, no APK/AAB build and no remote push were performed. Continue from `docs/HANDOFF.md` and the content repository's `docs/TASK_STATE.md`.
 
 ---
+
+
+## Full test verification after content-repository migration — 2026-12-04
+
+- [x] App full pnpm test: **721 total / 720 passed / 0 failed / 1 skipped / 0 cancelled**, exit 0. Sole skip: optional RU-V ASPECT staging dry-run; external staging fixture absent.
+- [x] App typecheck, lint, packs:validate (182 packs / 15,295 questions / 0 errors / 709 warnings), content:check (183 source packs / 0 bundled), question-assets:check (737 assets / 668 overlay records checksum-verified / 6 held) and git diff --check.
+- [x] Content repo CLI tests **23/23**, Python figure-master tests **8/8**, and bdc validate (9 offers / 862 objects).
+- [x] Telegram relay backend tests **61/61** and backend TypeScript check.
+- [x] All commands ran with Node 22.23.1 / pnpm 11.10.0. The real ASPECT Master QB v3 ZIP was present and its package-manager integration coverage ran.
+- [x] Final source verification was read-only; both pre-documentation worktrees were clean. Full evidence: docs/audits/FULL_TEST_VERIFICATION_2026-12-04.md.
+- [ ] Owner acceptance remains: EAS preview APK build, install on Android, and physical-device online/install/restart/airplane-mode/offline QA. Set the content GitHub repository Private before any future push.

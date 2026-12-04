@@ -1250,3 +1250,17 @@ Read first: `docs/audits/STORE_ONLINE_OFFLINE_ARCHITECTURE_AUDIT_2026-12-03.md`.
 **Status: audit complete; implementation not started.** Existing app bundles all 182 university packs into the generated SQLite seed and imports them at startup. Library ZIP packages support books only; university packs retain paper/rule/appearance semantics that the book package importer does not model. Package media is not supported by Format 2, image rendering depends on a static Metro registry, and the current 200-entry ZIP limit is below the present 737 image-file inventory. Existing installed-device migration, grouped-package atomicity, asset lifecycle, publisher authentication/signing and the Store route/navigation model are unresolved. Neon general content backend and learner sync are not implemented; the prior Neon provider decision was only proposed. This audit intentionally leaves architecture choice to the Claude implementation agent.
 
 No app source/schema/content/backend/credential/deployment/build/device QA changed during this audit. No push.
+
+
+## Full cross-repository test verification — 2026-12-04
+
+Verification was rerun read-only against the committed migration state (app baseline badd83e on feat/external-content-root-2026-12-04; content baseline 6e4b668 on main) using Node 22.23.1 and pnpm 11.10.0.
+
+- App root pnpm test: **721 total / 720 passed / 0 failed / 1 skipped / 0 cancelled**, exit 0. The only skip is “RU-V ASPECT pack: validates and dry-runs into an isolated database” because the external staging pack is absent. Real ASPECT Master QB v3 package-manager integration tests ran from the available ZIP.
+- App quality gates: pnpm typecheck, pnpm lint, pnpm packs:validate, pnpm content:check, pnpm question-assets:check and git diff --check all exited 0. Pack validation: 182 packs / 15,295 questions / 0 errors / 709 warnings. Content check: 183 source packs validated / 0 bundled. Asset check: 737 assets scanned; 668 overlay records checksum-verified; 6 held.
+- Content repo: pnpm test **23/23**, Python figure-master unittest suite **8/8**, and pnpm validate (9 offers / 862 objects) all passed.
+- Telegram relay backend: pnpm test **61/61**, plus pnpm typecheck, passed.
+- Consolidated evidence and exact /tmp log paths: docs/audits/FULL_TEST_VERIFICATION_2026-12-04.md. The content repo docs/CURRENT_STATE.md and docs/TASK_STATE.md record its own CLI/Python results.
+- Final post-test Git checks confirmed both repositories clean before this documentation update. The tests did not require source/config/data changes.
+
+Still owner-only: preview APK/EAS build, physical-device install and offline/restart QA, and making the public GitHub content repository private before any future push. No APK/EAS action, production mutation or push was performed during this verification.
