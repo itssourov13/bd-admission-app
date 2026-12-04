@@ -1,6 +1,200 @@
+<!-- STORE:BEGIN -->
+## Audit remediation — task state (2026-12-04)
+
+| Item | Status |
+|---|---|
+| AUD-01 CI content root | Fixed in workflow; **owner:** add `CONTENT_REPO_TOKEN`, push content repo; workflow not run on GitHub |
+| AUD-02 EAS Preview variables | **Configured and remotely verified:** `EXPO_PUBLIC_STORE_BASE_URL` + `EXPO_PUBLIC_STORE_PUBLIC_KEYS` in Preview only; both point to the Neon development Store. Production remains unset because its bucket is empty |
+| AUD-03 Store staging | Fixed for new books on book/libraryPack/archive paths + exact counts + state preservation; **deferred:** update-in-place visibility (needs shadow copy or long transaction) |
+| AUD-04/05/06/08 | Fixed (see remediation record) |
+| AUD-07/10/13 | Fixed in code; **device QA pending** |
+| Telegram relay infrastructure | Neon production DB migration applied/verified; function deployment and EAS URL wait for BotFather token + verified community permission |
+| AUD-09, AUD-11, AUD-12, AUD-14, RUNTIME-002 | Deferred / not changed |
+
+Verified on this implementation (Node 22.23.1 / pnpm 11.10.0, final candidate tree based on 76af914; committed locally after verification): full app `pnpm test` **739 total / 738 passed / 0 failed / 1 skipped / 0 cancelled, exit 0** (the one skip is the RU-V ASPECT staging dry-run: external staging pack absent); `pnpm typecheck` exit 0; `pnpm lint` exit 0 with no errors or warnings; `packs:validate` 182 packs / 15,295 questions / 0 errors / 709 warnings; `content:check` 183 source packs validated / 0 bundled; `question-assets:check` exit 0; Telegram relay `pnpm test` 63/63, relay typecheck exit 0, relay `bundle:check` exit 0; `npx expo config --type public` exit 0; bytecode-enabled `pnpm export:android` hit the local Hermes compiler failure; no-bytecode Android JS export passed (2,108 modules, 82 assets, 4.5 MiB JS bundle, 14 MiB output; not an APK/AAB); `git diff --check` exit 0; `.github/workflows/ci.yml` parses as YAML and `tests/ci-workflow.test.ts` passes (actionlint is not installed). Audit report SHA-256 unchanged (`114d424f6059c171a8e6b7d1ca0d47409ce33637b5a7f39a26bc1e29c9ebdc4d`). Focused Store/Library/archive/UI/CI remediation regression group: **99/99 passed**.
+
+## External setup checkpoint — 2026-12-04
+
+- Neon project `solitary-field-48581844`, production branch `br-delicate-wind-bi4stdkv`, database `bd_admission`: relay migration `001_telegram_report_relay.sql` applied and tables/indexes verified.
+- EAS Preview now has `EXPO_PUBLIC_STORE_BASE_URL` and `EXPO_PUBLIC_STORE_PUBLIC_KEYS`, sourced from the verified signed development Store (9 offers / 862 objects). Production Store bucket is empty; production env is intentionally not configured.
+- Local ignored file `backend/telegram-reports/.env.production` has been created mode 0600 with destination `@BDAdmissionCommunity`; BotFather token is intentionally blank until owner supplies it locally. No bot token was put in chat, Git, or the app.
+- Prepared Neon Functions Node.js 24 deployment ZIP: `/tmp/bd-admission-tgreports-function.zip`, root entry `index.mjs`, 32,808 bytes, SHA-256 `aa921d231b6f6e8ce1b90f4856359510c708f6d23c3b1e318b0a8589a30d5356`. No function deployed yet.
+- EAS Preview Android APK and device QA are waiting for the bot token, channel permission check, function deployment, and `EXPO_PUBLIC_TELEGRAM_REPORT_URL`. The host has no `adb` or attached USB device.
+
+## Full project deep audit — task state (2026-12-04, COMPLETE; read-only)
+
+**Report:** [docs/audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md](audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md).
+
+| Follow-up | Status |
+|---|---|
+| CI external content-root integration | HIGH — fix workflow checkout/pinning and fail fast without CONTENT_ROOT |
+| EAS Preview Store public variables | HIGH — verify Expo-hosted Preview environment; remote values not inspected during audit |
+| Store Format-2 book visibility/finalization boundary | MEDIUM — cross-check outer Store identity/count before Library content becomes visible |
+| Exam/Flash timer render isolation | MEDIUM — profile then isolate timer updates |
+| Telegram relay rate admission | MEDIUM — harden before deployment; relay remains undeployed |
+| Device UI/accessibility pass | OWNER-ONLY — safe area, Flag/Clear layout, TOC/Browse, large text and TalkBack |
+| RUNTIME-002 | DEFERRED BY OWNER — unchanged |
+
+Audit was source/configuration-only and read-only. No app implementation or test was changed; the verified test suite was not rerun. No EAS build/deploy/device QA/push was performed.
+
+---
+
+## Content-repository migration — task state (2026-12-04, COMPLETE; supersedes earlier incomplete checkpoints)
+
+| Item | Status |
+|---|---|
+| Canonical content repository `bd-admission-content` (branch `main`) | COMPLETED — populated, inventoried, `bdc` CLI (23 tests), Python authoring tools (8 tests), docs |
+| App `data/` removal (933 tracked files) | COMPLETED — no content on disk; fixtures in `tests/fixtures` and temporary test fixtures |
+| ASPECT static registry → Store overlay + dynamic figures | COMPLETED (host verified); device QA pending |
+| Streaming installer, ZIP32/ZIP64 guards | COMPLETED |
+| Neon development Store v1 | PUBLISHED + reconciled clean (870/870); development branch only |
+| Reproducible signed build check (two temp trees) | PASSED — byte-identical, both verified |
+| App `.env.local` (Neon secrets symlink) | REMOVED; app needs no secrets |
+| Full long suite and content/tool verification | COMPLETED — app 721 total / 720 passed / 0 failed / 1 skipped; content CLI 23/23; Python figure-master 8/8; Telegram relay 61/61 |
+| APK/AAB, EAS build and physical-device QA | OWNER-ONLY — pending |
+| GitHub visibility of content repo | OWNER-ONLY — currently public, must become private before any push |
+
+Final recorded verification (2026-12-04): app full suite 721 total / 720 passed / 0 failed / 1 skipped; content CLI 23/23; Python figure-master 8/8; Telegram relay 61/61; typecheck/lint and pack/content/asset checks pass. The full results and log paths are in `docs/audits/FULL_TEST_VERIFICATION_2026-12-04.md`. The full suite was not rerun during the deep audit. APK/AAB build, EAS Preview variable verification and physical-device QA remain owner-pending.
+
+> The sections below are **historical**. Historical record — written before the 2026-12-04 content-repository migration; paths such as `data/question-packs/` refer to the old app layout (now `<CONTENT_ROOT>/data/...` in `bd-admission-content`).
+
+## Store (Online/Offline) — S0–S7 task state (historical, 2026-12-03)
+
+Plan: docs/STORE_IMPLEMENTATION_PLAN.md · Decisions: ADR-053–069 in docs/DECISIONS.md · Handoff: docs/HANDOFF.md.
+
+| Phase | Status | Notes |
+|---|---|---|
+| S0 Investigation, audit verification, plan | COMPLETED | Commit dce9e45. Audit verified and resumable implementation plan created; original baseline full suite: 570 total / 569 pass / 0 fail / 1 skip (Node 22.23.1). |
+| S1 Contracts + schema v19 + repositories | COMPLETED | Commit b768064. Store contracts 9/9; related importer/schema/Telegram/repository/JU checks 60/60; additive schema v19, validators, signatures and transactional importer hook. |
+| S2 Publisher pipeline | COMPLETED | Commit d656b8a. Publisher/keygen/build/verify/serve, collections config and runbook. Published scope: 136 non-retired packs / 11,046 questions plus RU-V LibraryPack / 1,828 questions / 17 figures. |
+| S3 Installer lifecycle | COMPLETED | Commit f2fdd7c. Catalogue sync, verified staging, QuestionPack/LibraryPack/archive install, update/remove/reinstall/recovery and asset bookkeeping. |
+| S4 Existing-user adoption + bundle policy | COMPLETED | Commit ac243b0. Empty production seed, legacy fingerprints/adoption, atomic JU Store remap and overlay-aware static asset registry. Focused coverage 94/94. |
+| S5 Device runtime + dynamic asset resolver | COMPLETED — committed; host verified; device QA pending | Commit 0a97e31. Expo SDK 57 file/fetch adapters, SHA-256 object storage, FIFO jobs, retry/cancel/resume, startup resolver and offline figure rendering. Runtime 12/12; compatibility regression 74/74. |
+| S6 Store UI/UX | COMPLETED — committed; host verified; device QA pending | Commit e33bfc4. Home · Store · Profile tabs, hidden Varsity/Medical routes, browse/detail, pure offer model, actions/progress, storage cleanup, Home/Library links and bn/en parity. Focused tests 29/29. |
+| S7 Final integration, docs and verification | COMPLETED — locally verified; device/backend deployment pending | Commit `e457699`. Full suite 683 total / 682 passed / 0 failed / 1 skipped; typecheck/lint/content/pack/assets checks pass; publisher independent verification covers 160/160 objects; Android Expo export succeeds. |
+
+**Runtime/tooling:** Node 22.23.1 (export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH); pnpm 11.10.0.
+
+**S5 focused verification:** runtime tests 12/12; ASPECT visual integration + adoption + contracts + installer regression group 74/74; typecheck and lint pass. See ADR-065–067 and docs/store/RUNTIME.md.
+
+**S6 focused verification:** offer-model 14/14; i18n parity 5/5; navigation 5/5; Home hero structure 5/5 (29/29 total); typecheck and lint pass with 0 errors / 0 warnings. See ADR-068.
+
+**S7 full verification (Node 22.23.1 / pnpm 11.10.0):**
+- pnpm test — 683 total / 682 passed / 0 failed / 1 skipped / 0 cancelled; exit 0. The single skip is the optional external RU-V ASPECT staging-pack test because that staging package is not present.
+- pnpm typecheck — exit 0.
+- pnpm lint — exit 0, 0 errors / 0 warnings.
+- pnpm packs:validate — 182 packs / 15,295 questions / 0 errors / 709 warnings.
+- pnpm content:check — 183 source packs validated; production bundle=none, 0 bundled packs / 0 bundled questions; generated seed ≈0.50 MiB.
+- pnpm question-assets:check — 737 assets, 730 references / 729 unique, 6 held; 668 ASPECT overlay asset records checksum-verified.
+- Temporary development publisher tree /tmp/store-dev/out: 8 catalogue offers, 6 manifests, 160 objects. Built and independently verified; deterministic rebuild; deliberately wrong public key was rejected. A separate Node crypto verifier checked the Ed25519 envelope, rejected a tampered payload, verified all 6 manifest hashes and all 160 object references/files (including JU legacyRemap and LibraryPack object), with 0 orphan objects and 0 hash failures. No production secret was used.
+- Android JS export: pnpm exec expo export --platform android --no-bytecode — exit 0; output /tmp/expo-export, 750 assets, one Android JS bundle (4.9 MiB) and metadata.json. Output directory ≈27 MiB / 751 files. This is a Metro/Expo export, not a native APK/AAB build.
+- S7 integrity audit tests in tests/store-runtime.test.ts cover same-size corruption detection and re-download, shared-object ownership, audit budget/rotation/recheck interval, stop-on-active-job and unreadable-file retention. See ADR-069.
+
+**S7 integrity design (ADR-069):** installer hash-verifies objects when staged/consumed. To avoid hashing every figure on every render/startup, delayed housekeeping now audits at most 8 MiB / 40 objects per run, least-recently-verified first, with a 30-day recheck interval and a stop check between objects when a Store job is active. A mismatching file alone is deleted; SQLite ownership rows remain so all owners become assets_incomplete and the ordinary installer repair path re-downloads it. Unreadable files are skipped. Detection is eventual, not immediate.
+
+**Still not performed:** physical Android/iOS Store interaction and visual QA; real-device app-private filesystem persistence, airplane-mode figure rendering, app background/process-kill transfer recovery and low-storage testing; production object-storage/CDN provisioning, production signing-key provisioning, live catalogue publication or deployment. No device or live-host verification is claimed. No push.
+
+<!-- STORE:END -->
+
+## Latest baseline — University question formatting remediation (2026-12-03)
+
+**Status: Host baseline verified; evidence-gated findings remain recorded; Android visual QA not performed.**
+
+- Implemented shared display-only math/notation handling for nested scripts, vectors/accents, selected LaTeX, roots/fractions inside script groups, scientific notation and clear chemical-formula spacing.
+- Implemented a shared figure-description fallback for written [image: ...] markers without bundled files. The UI labels the description as a figure fallback and does not invent artwork.
+- Added regression tests for plain notation, learner-view classification/scanning, figure marker splitting and advanced math formatting.
+- Full suite: 570 total / 569 passed / 0 failed / 1 skipped (optional RU-V staging pack absent). Focused remediation tests: 42/42. TypeScript and full ESLint pass; ESLint is 0 errors / 0 warnings.
+- Pack validation: 182 packs / 15,295 questions / 0 errors / 709 warnings. Asset check: 737 assets / 730 references / 729 unique / 6 held; 668 overlay records checksum-verified. Content build/check: 183 packs / 17,123 questions / 42.14 MiB seed; up to date.
+- Latest learner-view scan: 183 packs / 17,123 questions; 0 confirmed display defects. Remaining candidates: 57 university + 20 RU-V chemical-formula fields; 5 university + 15 RU-V Bangla caret fields; 6 truncated-math fields. Figure fallback: 16 fields / 5 questions.
+- No question-pack or RU-V Library source text, options, keys, provenance, statuses or gates were changed. RU q024/q052 figure records remain held.
+- Report: docs/audits/QUESTION_FORMATTING_REMEDIATION_BASELINE_2026-12-03.md. Candidate findings must remain unchanged until their exact fields are supported by original-paper/page evidence or another source explicitly accepted for that field.
+- Implementation commit: 1cad5d2 (fix: complete question formatting display remediation). Documentation closeout is committed separately. Android build and physical-device visual QA were not run; no push.
+
+---
+
+## Initial formatting audit — 2026-12-03 (historical; superseded by the latest baseline above)
+
+- Added `docs/audits/QUESTION_FORMATTING_SCAN_2026-12-03.md`. Scan covers 182 university packs / 15,295 questions, the separate RU-V Library pack / 1,828 questions, the 58-report intake and current rendering code. External ASPECT Master QB was checked separately as secondary evidence.
+- Confirmed visible problems remain: 15 lowercase `[image: ...]` option placeholders across 4 CU questions with no option assets; broken isotope subscript output; raw unsupported vector, overline, bullet and structured-math commands; plain-text scientific exponents and split chemical formulas; Bangla caret OCR artefacts.
+- Static counts: 68 university questions with at least one selected unsupported math macro; 55 questions with a scientific-exponent spacing candidate; 109 questions with a spaced-chemical-formula candidate (heuristic, not all confirmed). Bangla caret signals: 4 university records and 14 RU-V Library records. Six malformed inline math-openers remain low-priority review candidates.
+- 44 uppercase `[IMAGE:...]` stem markers are correctly paired to existing asset files and stripped by `QuestionCard`; these are not the same issue as the lowercase CU option markers.
+- Examples confirmed against actual renderer output: RU 2025–26 C Unit Physics Q027 isotope options (`_{29}` stays literal), RU 2024–25 Physics Q009 vector macros, and RU 2025–26 ICT Q002 `\bullet` / `\overline`. Q017 `\Delta` now displays as `Δ`.
+- This was read-only: no pack, Library data, renderer code or seed was edited. The audit records that the earlier implementation did not include a full question-by-question formatting correction pass. See the audit for exact question IDs, sample strings and repair order.
+
+---
+
+## Task — University question quality, formatting and figure remediation (pipeline verified; pack corrections pending, 2026-12-03)
+
+Status: Shared renderer fixes are committed in a717e93. The manifest/edit-ledger/triage pipeline is verified and committed in 3b2a3fa. The 58 owner reports have been audited, but source-pack formatting/transcription issues have not all been corrected. No question-pack content was changed.
+
+- The 2026-12-03 issue intake contains 58 unique reports: RU Varsity 54, JU 1, DU 1, ASPECT Master QB Library 1, RU-V Library 1. The university source scan covers 182 packs / 15,295 questions / 154 candidate findings (130 at review severity or higher); these are review candidates, not confirmed defects.
+- Shared renderer hardening is implemented and committed in the existing baseline a717e93: measured image fit/shrink constraints for stem, option and explanation figures; display-only capture-marker removal; display-only LaTeX/math symbol fixes. These improve rendering but do not correct all source question formatting/content.
+- The committed university figure pipeline (commit `3b2a3fa`) includes manifest validation, deterministic SVG/master-to-WebP build, guarded edit ledgers, collision checks, and read-only quality triage. RU Physics q024 and RU Chemistry q052 redraws remain held with technical + subject review pending; their pending ledger is dry-run only and neither WebP is referenced by a question pack.
+- Source evidence: no original RU/JU/CU/HSTU paper PDFs/page images were found locally. ASPECT Master QB is a secondary transcription only. Cross-check of 125 candidates: 11 duplicate-option candidates corroborated as identical in ASPECT; 8 differed under same-university/subject matching (low-confidence candidates); 99 had no qualifying match. No source pack question, option, answer key, explanation, ID, provenance, verification status or practice gate was changed. See docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md.
+- Pipeline tests: 52 JS tests passed; Python figure-manifest tests: 8 passed. Figure build output is byte-deterministic; manifest sync is byte-idempotent; pending q024/q052 ledger dry-run passes its two identity-guarded edits without writing.
+- Full verification on Node 22.23.1 / pnpm 11.10.0: pnpm test = 555 total / 554 passed / 0 failed / 1 skipped (expected: optional RU-V staging pack not present); typecheck, lint, packs:validate, question-assets:index, question-assets:check, and git diff --check pass. Pack validator: 182 packs / 15,295 questions / 0 errors / 709 warnings. Asset check: 737 assets / 730 refs (729 unique) / 6 held; 668 ASPECT records checksum-verified; 2 university figure manifest records, 0 placed, both held.
+- pnpm content:build and pnpm content:check pass: 183 packs / 17,123 questions / 42.14 MiB local SQLite seed; check reports up to date. Non-fatal Node warnings: experimental SQLite API and module-type reparse for src/services/libraryPackValidator.ts.
+- Not performed: Android export/build or physical-device visual QA. No remote push/deploy. The current remediation work is committed locally in `3b2a3fa`; review later formatting fixes separately before any additional commit.
+
+
+### Remaining work
+1. Implement and regression-test the confirmed renderer issues from `docs/audits/QUESTION_FORMATTING_SCAN_2026-12-03.md` (CU option placeholders, isotope scripts, vector/overline/bullet/binomial macros).
+2. Build a conservative display-only formatter for clear scientific exponents and chemical-formula tokens; keep ambiguous candidates in a review queue.
+3. Review Bangla caret and source-transcription candidates against original paper pages. ASPECT can corroborate only; it is not original-paper proof.
+4. Apply only approved, source-supported question edits through the guarded ledger. Preserve IDs, option order, keys, provenance, verification state and practice gates.
+5. Obtain technical + subject review for RU q024/q052 before moving their pending ledger or placing the images.
+6. Complete university queue RU → JU → CU → HSTU, then separate RU-V Library review; DU remains outside the current repair queue unless separately requested.
+7. Android export/physical-device visual QA, then final commit after reviewing the diff. No push.
+
+---
+
+## Task — Automatic Answer-Key presentation (implemented; RUNTIME-002 deferred; device QA pending, 2026-12-03)
+
+**Status: Implemented; RUNTIME-002 deferred; physical-device QA pending.** Current HEAD `cd46cd1` on `feat/ju-final-import-readiness-2026-11-29`.
+
+- Shared `QuestionCard` renders one answer summary before the Explanation heading, derived by `src/services/answerSummary.ts` from `options[].isCorrect` + `answerStatus` (ADR-053). Verified single/multiple/no-correct-option states and permitted amber source-key display are implemented.
+- **Deferred RUNTIME-002:** Library `showSourceKey` can also surface mapped Master QB keys whose `answerStatus` is unverified because of answer-critical provenance such as `conflicting_key`. 23 mapped Master QB conflict records were reproduced. The renderer does not yet receive the persisted exception metadata. Owner deferred the correction for a later task; details and proposed follow-up are in `docs/RUNTIME_ISSUES.md`.
+- Shown even without explanation text/figures; nothing is fabricated. Duplicate lines removed (multi-select correct row, Flash line, old source-key line).
+- Tests: `tests/answer-summary.test.ts` (12); wider focused group 96/96 (Claude-reported); typecheck and lint independently rerun and passed on Node 22.23.1. Not run: full suite, pack/content checks, Android export/build.
+- Remaining: owner device QA for Browse/Bookmarks/Flash/Result/Library Reader (RU + ASPECT), Bangla/English, light/dark, narrow width and long multi-key lists. Keep the RUNTIME-002 source-key exception issue separate from visual QA.
+
+---
+
+## Handoff — shared Publication Browse and Contents UX (audit + fix, 2026-12-03)
+
+**Status: AUDIT COMPLETE → IMPLEMENTED (2026-12-03). Both issues fixed in code with regression tests; on-device visual/interaction check still pending.**
+
+- BRW-01: same-selected subject tap leaves Browse in `loading` because `changeSubject` changes the loading state but the subject value (and `first` effect dependency) remains unchanged. This shared screen serves book/unit and paper scopes.
+- TOC-01 implementation: branch-row body expands/collapses; a separate labelled **Open** action navigates to the reader; leaf rows open directly. Branch rows show a direct-child count, expanded tint, current-row accent, accessibility expanded state/hints and a legend. This supersedes the original audit observation that only a small chevron exposed expansion. The remaining gate is physical-device visual/interaction QA.
+- Both findings are shared/data-driven, not tied to an ASPECT Master QB ID or label. Current reader/browse data is local SQLite; this audit did not validate future cloud sync.
+- Focused tests: 18 passed / 0 failed / 0 skipped on Node 22.23.1. UI interaction regressions are not covered by the existing focused tests.
+- Full evidence: `docs/audits/ASPECT_PUBLICATION_BROWSE_AND_CONTENTS_UX_AUDIT_2026-12-03.md`. No app code, data, schema, version, build or deployment changed. No fix prompt was created.
+
+---
+
 ## Latest release state — v0.1.15 Android preview installed and owner-checked (2026-12-01)
 
 App/package/brand version `0.1.15`, Android `versionCode 15`; source commits `4d02468` and `8079a3f`. EAS build `367d7ea0-2553-4edf-b4c5-1c8275484294` was accepted and initially verified `IN_PROGRESS` at 11:30:10 Asia/Dhaka. Owner subsequently confirmed the APK was built and installed, and that the app checks performed are working correctly. Record as owner-reported completion/install and overall device smoke PASS; no later EAS status response, artifact URL, handset details or exhaustive test matrix were captured. The 668-image visual integration is present; validation of every individual image and dedicated airplane-mode coverage are not claimed. No billing/credential change, production AAB or push.
+
+## Future backend provider audit — Neon recommended over Supabase (2026-12-02; no provisioning)
+
+- Audited current app source/docs and official Neon/Supabase product, pricing, Auth, Functions, Storage, Realtime and offline-sync documentation.
+- Baseline confirmed: Expo SDK 57 / React Native 0.86, SQLite schema v17, local question/practice/report/Library state, versioned package imports and resumable downloads; no account service or general cloud sync exists.
+- Recommendation: Neon PostgreSQL + Neon Functions + Managed Better Auth + Object Storage. Keep SQLite as the offline operational store; do not replace it with remote queries. Store cloud user state/catalogue metadata in Postgres and ZIPs/assets in object storage.
+- Supabase is more turnkey and has mature built-in Realtime; Neon Realtime remains Beta. For eventual cross-device offline sync, define an outbox/cursor protocol first and evaluate PowerSync with Neon only when useful.
+- Full audit: `docs/audits/NEON_VS_SUPABASE_FUTURE_BACKEND_AUDIT_2026-12-02.md`; proposed direction recorded as ADR-052. No project/service/account was provisioned and no application code was changed.
+
+---
+
+## Historical audit snapshot — Direct Telegram question-report send (2026-12-02; superseded by implementation below)
+
+- Confirmed existing issue-report capture/edit/list/storage is offline SQLite; current `Share JSON` uses Expo's native Sharesheet and does not deliver anything automatically to Telegram.
+- Recommended design: separate user-triggered online send to the fixed support community through a private HTTPS relay that owns the Bot API token and posts one versioned `.json` document with a short caption. Keep manual Share JSON available; ZIP is unnecessary until genuine binary attachments are included.
+- Offline reports must remain saved and retryable; `exported_at` is not Telegram delivery state. Add distinct sent/failed state and relay-side idempotency. The app must not contain the Bot token.
+- Confirm the target chat type (group/supergroup/channel/private) and least-privilege bot permissions before implementation. First-send privacy notice must explain the report snapshot/note is visible to community members.
+- Performance note: one report can use its stored snapshot without an extra question query. Existing all-report query is limited to 500; batch pagination/count should be addressed. WhatsApp preparation delay remains unmeasured under `RUNTIME-001`.
+- Full audit and Claude-agent checklist: `docs/audits/QUESTION_REPORT_DIRECT_TELEGRAM_SEND_AUDIT_2026-12-02.md`.
+- No source/schema/dependency/build changes and no Telegram delivery attempt. Next: Claude agent plans implementation from this audit; this task itself does not authorize implementation.
 
 ---
 
@@ -991,3 +1185,109 @@ The implementation is source-gate complete and READY FOR APP BUILD. Do not treat
 ## 2026-11-29 - Library platform & ASPECT Master QB
 Done: tx hook fix, typecheck/lint/content:check/question-assets:check/tests green (347 tests incl. 10 new), real package install verified (14,564 q).
 Not started: reader, book home, FTS search, exam templates UI, visual pipeline, remote catalogue, APK size measurement, 736 vs 744 reconciliation.
+
+## Direct Telegram question reporting — 2026-12-03
+
+- Done locally: backend relay (61 backend tests passed in the earlier backend verification), app services/repository/schema v18, labels + focused tests, detail and list UI integration, consent, translations and setup guide.
+- Root verification completed 2026-12-03 on Node `22.23.1` / pnpm `11.10.0`: `pnpm test` **474 total / 473 passed / 0 failed / 1 skipped / 0 cancelled**, exit `0`. The only skip is the RU-V ASPECT isolated staging/dry-run test; its external staging pack is absent. Evidence: `/tmp/test-rerun-20261203.log`.
+- Additional app checks already recorded for this implementation: root TypeScript passed; root lint log recorded `EXIT 0`; focused Telegram app tests **22/22 passed**. Backend's 61 tests were passed in an earlier run and were not rerun as part of this documentation-only follow-up.
+- The earlier `308/359` / `EXIT 143` attempt was terminated by the recorded `pkill -f "node --test"` command while the test worker was active; it was not a test assertion failure. The subsequent fresh full run completed with exit `0`.
+- Implementation baseline: `685ded5`; this follow-up changes documentation only. Local commits only; no push.
+- Pending (needs credentials/owner): create bot and add to BDAdmissionCommunity, run `telegram-check`, provision Neon, apply migration, deploy, set `EXPO_PUBLIC_TELEGRAM_REPORT_URL`, physical-device QA and real delivery check. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.
+
+
+## Store / online-offline platform audit — 2026-12-03 (completed, findings only)
+
+- [x] Rechecked repository state, migrations, build/startup seed pipeline, university QuestionPack and LibraryPack contracts, package/catalogue/download services, asset registry/renderer, bottom navigation and prior limitations.
+- [x] Reconciled active inventory: 182 university packs / 15,295 questions; RU 46/4,249, CU 26/2,558, JU 86/7,253, HSTU verified 7/293 + HSTU unverified 15/762, DU 2/180; 737 current local image assets.
+- [x] Confirmed P0 seed auto-install conflict, missing university-package lifecycle, Format 2's book-only data model, absent ZIP asset payload path/dynamic file renderer, 200-entry archive limit and existing-device migration risk.
+- [x] Researched current official Neon Object Storage, Functions, regions, Auth/Data API, logical replication, PowerSync, Expo Metro and SQLite documentation.
+- [x] Wrote `docs/audits/STORE_ONLINE_OFFLINE_ARCHITECTURE_AUDIT_2026-12-03.md` with severity, evidence, migration considerations, open decisions and acceptance gates.
+- Scope deliberately limited to audit and documentation. No application code, data, schema, seed, dependency, backend, credentials, deployment, EAS build or device QA changed. No implementation architecture was prescribed.
+- Next implementation agent should read the audit before choosing a package/data model. Do not interpret this audit as an architecture approval or implementation authorization.
+
+## Store migration completion — checkpoint 2026-12-04 (session 1)
+
+### Verified facts (this session)
+- Node 22.23.1 is installed under nvm; the shell default is Node 24.19.0, so run `nvm use 22.23.1` first.
+- Neon dev branch (`development`, ap-southeast-1, db `bd_admission`): migrations 001–003 applied; every `content.*` table has 0 rows (nothing published yet). Reached via SQL-over-HTTP only.
+- Dev signing key file `/home/kali/.secrets/bd-admission-store-dev.key` does NOT exist (directory missing). A dev-only key must be generated outside Git (chmod 600) before `bdc sign`.
+- GitHub: `itssourov13/bd-admission-content` is still PUBLIC (unauthenticated API: private=false). No `gh` CLI, no token, no credential helper on this machine. **Owner action:** Settings → General → Danger Zone → Change visibility → Private (or provide a token/`gh auth login`), then re-verify.
+- `.env.example` in the content repo is stale (us-east-2, missing NEON_*, AWS_S3_FORCE_PATH_STYLE, CONTENT_ROOT); the real dev environment is ap-southeast-1, path-style.
+
+### Implemented
+- **Question-count bug confirmed and fixed.** `counts.questions` was 0 for `manifest.book` offers (the publisher fixture and the installer both derived it from packs), so catalogue offer, installed row and storage usage advertised 0. One semantic now: `counts.questions` = learner-visible questions in the payload. `payloadQuestionTotal()` (validators.ts) is used by the manifest validator (rejects mismatches for every offer kind) and by the installer when writing the install row.
+- Regression tests: install row, catalogue offer, storage usage, manifest count all equal 30 for the 30-question book-parts fixture; a manifest with `counts.questions: 0` is rejected.
+- Verification: `pnpm exec tsc --noEmit` passed; focused run `node --test tests/store*.test.ts tests/sha256-stream.test.ts` passed (all tests, 0 failures) after fixing `tests/storeFixtures.ts` to use `payloadQuestionTotal`.
+
+### Remaining (not started — do not claim done)
+1. Review streaming path vs real Expo FS (append/move/handle/hash/cancel) and `installBookPackage` peak memory for 14,564 questions; ZIP32/ZIP64 guard + boundary tests.
+2. Content-repo publisher: university packs, ASPECT format-2 book parts + overlay + figure objects (held assets preserved), RU-V as a separate offer; the existing app `scripts/store/lib.ts` only supports packs and libraryPack.
+3. `bdc` CLI: validate/build/sign/upload (SigV4 path-style)/register/reconcile/inspect, checkpoints, dry-run.
+4. Dev publish + reconcile; clean-install checks; then remove app `data/` production content and the static registries.
+5. Resolve stale `permission_pending` docs against the ASPECT v3 package rights block (owner attestation 2026-11-29; no written permission document exists).
+6. Full verification (full `pnpm test`, lint, packs:validate, content:check, question-assets:check, Android export) and docs in both repos; local commits only; never push.
+
+## Store migration checkpoint — 2026-12-04 (session 2)
+
+**This is a verified implementation checkpoint, not completion of the overall Store migration.**
+
+### Implemented and verified
+- The app no longer contains the static ASPECT question `require()` registry or generated static question-asset overlay module. Question figures from publications resolve through installed Store asset metadata and app-private object storage; overlay placements are stored in SQLite.
+- The app-side publisher supports Format-2 book parts, separate figure objects and dynamic overlay generation. The content config adds `aspect-master-qb-2026` as a distinct offer; `aspect-ru-verified-sets` remains separate.
+- A deterministic unsigned local build was made twice with the same fixed timestamp. The two output trees were byte-identical. Independent verification passed: **9 catalogue offers / 862 content-addressed objects**. The ASPECT Master QB entry contains **14,564 questions / 668 figure objects / 662 placed / 6 held**; RU-V is a separate **1,828-question** offer.
+- Store `counts.questions` now has one semantic: the learner-visible question count in the payload. The manifest validator rejects disagreement, and the installed Store row uses the same helper. The real publisher-tree test also asserts the new offer and overlay counts.
+- New delivery tests exercise book parts, tamper/checksum/count rejection, 4,000-question parts import, ranged large-object downloads, resume across a fresh dependency graph, corrupt-part discard, cancellation, no-Range refusal, low-space preflight and size boundaries.
+- Content root inventory remains 182 university packs / 15,295 questions. `pnpm content:build` regenerated the app's seed artifacts for schema v20; `pnpm content:check` now passes with bundle=none, 183 source packs validated, 0 bundled questions and an approximately 0.51 MiB empty-content seed.
+- Neon development SQL integration passed over neon-http: registration, idempotency, transition, immutability, audit and publish-gate checks all passed; the transaction rolled back. Migrations 001–003 were already applied. No release was registered or published by this checkpoint.
+
+### Final host verification
+- Full app suite: **705 tests / 704 passed / 0 failed / 1 skipped**. The skipped test is the existing optional test whose external RU-V staging fixture is absent.
+- `node --test tests/store-publisher.test.ts`: **4/4 passed**.
+- `pnpm exec tsc --noEmit`: passed.
+- `pnpm lint`: passed.
+- `pnpm packs:validate`: passed, 182 packs / 15,295 questions / 0 errors / 709 warnings.
+- `pnpm content:check`: passed after `pnpm content:build`.
+- `pnpm question-assets:check`: passed; 737 assets, 668 overlay records, 6 held assets.
+- `git diff --check`: passed before the documentation-only closeout.
+- Android no-bytecode Expo export: passed; Android JS bundle 4.5 MiB under `/tmp/bd-admission-store-export`. This is Metro/asset export only, not an APK/AAB or physical-device test.
+
+### Outstanding — do not claim complete
+1. The content repository's `bdc` CLI still only implements `inventory`; validation/build/sign/SigV4 upload/register/publish/reconcile/inspect are not implemented there.
+2. No real object was uploaded and no development release/catalogue was registered. Only the local unsigned `/tmp` rehearsal was verified.
+3. The dev signing-key file configured in `.env.local` does not exist. `.env.example` remains stale and needs correction.
+4. `installBookPackage` still accumulates the parsed question records and assembles a complete question array before import. Peak memory for the real 14,564-question package has not been brought down to a proven streaming/part-bounded import.
+5. `scripts/zip-package.mjs` still writes classic 32-bit ZIP sizes/offsets without complete overflow guards. The app ZIP reader explicitly rejects ZIP64; publisher boundary protection remains outstanding.
+6. Expo filesystem range append/move/hash/cancel semantics have only host-level abstraction tests; no real device QA for large-object transfer, restart/offline use, figures or storage recovery has been performed.
+7. The app repository still contains its production `data/` tree (~52 MiB at the last inventory). Do not remove it until development publish and a fresh clean install/offline restart are verified.
+8. GitHub still reports `itssourov13/bd-admission-content` as public. No GitHub CLI/token/credential helper is available in this environment; owner must set it Private before any push.
+9. The content repository currently has no `*.test.mjs` unit tests: `pnpm test` discovered 0 tests. Its dedicated rollback-only Neon integration suite passed, but that is not a general content unit-test suite.
+
+No production branch/bucket changes, no APK/AAB build and no remote push were performed. Continue from `docs/HANDOFF.md` and the content repository's `docs/TASK_STATE.md`.
+
+---
+
+
+## Full test verification after content-repository migration — 2026-12-04
+
+- [x] App full pnpm test: **721 total / 720 passed / 0 failed / 1 skipped / 0 cancelled**, exit 0. Sole skip: optional RU-V ASPECT staging dry-run; external staging fixture absent.
+- [x] App typecheck, lint, packs:validate (182 packs / 15,295 questions / 0 errors / 709 warnings), content:check (183 source packs / 0 bundled), question-assets:check (737 assets / 668 overlay records checksum-verified / 6 held) and git diff --check.
+- [x] Content repo CLI tests **23/23**, Python figure-master tests **8/8**, and bdc validate (9 offers / 862 objects).
+- [x] Telegram relay backend tests **61/61** and backend TypeScript check.
+- [x] All commands ran with Node 22.23.1 / pnpm 11.10.0. The real ASPECT Master QB v3 ZIP was present and its package-manager integration coverage ran.
+- [x] Final source verification was read-only; both pre-documentation worktrees were clean. Full evidence: docs/audits/FULL_TEST_VERIFICATION_2026-12-04.md.
+- [x] EAS Preview APK build `3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4` accepted; `build:view` confirms `IN_QUEUE` with version `0.2.0` / build `20` / Android / `preview` / `INTERNAL` / `com.admissionbd.app`.
+- [ ] Wait for cloud build completion, install the APK, and run physical-device online/install/restart/airplane-mode/offline QA. The build host has no ADB/attached device.
+- [ ] Set the content GitHub repository Private before any future push.
+
+## v0.2.0 Android Preview submission and Telegram relay — 2026-12-04
+
+- [x] Telegram read-only preflight: Bot API `getMe` valid for `@BDAdmissionReportBot`; `getChat` identifies `@BDAdmissionCommunity` as supergroup `BD Admission | Community & Support`; bot status administrator and permitted to post. No labelled test document was sent.
+- [x] Neon production `tgreports` Function deployment #2 completed on Node.js 24. Function secret names include `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `RELAY_PER_INSTALL_PER_HOUR`, `RELAY_GLOBAL_PER_HOUR`, `RELAY_LEASE_SECONDS`, `RELAY_TELEGRAM_TIMEOUT_MS`; no secret value is recorded. `/health`: HTTP 200, `configured: true`.
+- [x] EAS Preview `EXPO_PUBLIC_TELEGRAM_REPORT_URL` added and verified alongside Store URL/public key. Production EAS environment was left untouched.
+- [x] Release metadata verified: `0.2.0`, Android `versionCode 20`, `com.admissionbd.app`, existing Expo/EAS identity and existing EAS-managed Keystore retained.
+- [x] EAS build `3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4` accepted; exact `build:view` tuple verified, status `IN_QUEUE`. Submission accepted at 2026-12-04 18:26:14 Asia/Dhaka. No duplicate build submitted.
+- [x] Guide reviewed: `docs/ANDROID_BUILD_GUIDE.md`. The first EAS invocation omitted the guide's pseudo-TTY wrapper and `--no-wait`; EAS upload still completed (1m 24s) and returned a valid build ID. Future builds must use the canonical wrapper. `git diff --check` passed before submission.
+- [x] No test suites rerun, per owner request. The existing baseline (app 739/738 pass/0 fail/1 skip; focused remediation 99/99; relay 63/63) is prior verification only, not a fresh v0.2.0 test run.
+- [ ] Approve and send one labelled Telegram test document; verify actual document receipt and app delivery state.
+- [ ] After EAS finishes, install v0.2.0 over v0.1.15 and test app upgrade, offline Store behavior, Telegram consent/send/status/edit/resend/duplicate prevention. No physical-device QA has been performed yet.

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { Buffer } from "node:buffer";
+import { contentDataPath } from "./lib/content-root.mjs";
 // Stages the ASPECT Master QB 2026 offline visual sidecar into the app's shared offline asset system.
 //
 //   node scripts/stage-aspect-master-qb-visuals.mjs [--sidecar <tar.gz>] [--package <package dir>] [--workspace <reconstruction dir>]
@@ -30,8 +31,8 @@ const SIDECAR = arg("--sidecar", join(WORKSPACE, "dist/aspect-master-qb-offline-
 const PACKAGE = arg("--package", "/home/kali/gpt-workspace/bd-admission-app-data/aspect-master-qb-2026/package-v3/aspect-master-qb-2026");
 const SIDECAR_SHA256 = "63264e33e4ca9ed7758ef944045371d4be0cefcabc10ebb63ee171c2e24d58c7";
 const NAMESPACE = "aspect-master-qb-2026";
-const ASSET_DIR = join(root, "data/question-packs/assets", NAMESPACE);
-const OVERLAY_FILE = join(root, "data/asset-overlays", `${NAMESPACE}.json`);
+const ASSET_DIR = contentDataPath("question-packs", "assets", NAMESPACE);
+const OVERLAY_FILE = contentDataPath("asset-overlays", `${NAMESPACE}.json`);
 
 // Final placement decisions for the six held option mappings (see docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md).
 // Held files stay in the bundled collection but are attached to no stem, option or explanation.

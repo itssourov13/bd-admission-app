@@ -1,9 +1,8 @@
 import { AppState, Platform } from "react-native";
 import { inflateSync } from "fflate";
-import * as Crypto from "expo-crypto";
 import * as DocumentPicker from "expo-document-picker";
 import { Directory, DownloadTask, File, Paths, type DownloadPauseState } from "expo-file-system";
-import { sha256Bytes as sha256BytesJs, sha256Hex as sha256HexJs } from "./sha256";
+import { sha256BytesNative, sha256TextNative } from "./deviceSha256";
 import type { PackageDeps, PackageStore } from "./packageManager";
 import { DEFAULT_ZIP_LIMITS } from "./packageArchive";
 import { createResumableDownloader, type ResumeFs, type TaskLike, type CancelToken as ResumeCancelToken, type DownloadRequest as ResumeDownloadRequest, type DownloadOutcome } from "./downloadResume";
@@ -24,20 +23,6 @@ function ensureDir(dir: Directory): void {
 }
 function removeFile(file: File): void {
   try { if (file.exists) file.delete(); } catch { /* best effort */ }
-}
-
-function toHex(buffer: ArrayBuffer): string {
-  return Array.from(new Uint8Array(buffer), (b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-async function sha256BytesNative(bytes: Uint8Array): Promise<string> {
-  try { return toHex(await Crypto.digest(Crypto.CryptoDigestAlgorithm.SHA256, bytes as unknown as BufferSource)); }
-  catch { return sha256BytesJs(bytes); }
-}
-
-async function sha256TextNative(text: string): Promise<string> {
-  try { return toHex(await Crypto.digest(Crypto.CryptoDigestAlgorithm.SHA256, new TextEncoder().encode(text) as unknown as BufferSource)); }
-  catch { return sha256HexJs(text); }
 }
 
 export const packageStore: PackageStore = {

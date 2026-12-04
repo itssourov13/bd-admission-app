@@ -10,9 +10,13 @@ import { EmptyView, ErrorView, LoadingView } from "@/components/common/StateView
 import { useDb } from "@/db/provider";
 import { useQuery } from "@/hooks/useQuery";
 import { formatReportDate, shareStateLabel } from "@/features/reports/format";
+import { DeliveryStatusLine } from "@/features/reports/DeliveryStatusLine";
 import { useShareReports } from "@/features/reports/useShareReports";
+import { useTelegramSend } from "@/features/reports/useTelegramSend";
 import { useLang, useNum, useT } from "@/i18n";
 import { deleteIssueReport, getIssueReport, updateIssueReport } from "@/repositories/issueReports";
+import { loadDeliveries } from "@/repositories/telegramDelivery";
+import { deliveryInfoOf } from "@/services/telegramReports/state";
 import { useTheme } from "@/settings";
 
 export default function ReportDetailScreen() {
@@ -23,14 +27,21 @@ export default function ReportDetailScreen() {
   const db = useDb();
   const router = useRouter();
   const id = String(useLocalSearchParams<{ id: string }>().id ?? "");
-  const q = useQuery((d) => getIssueReport(d, id), [id]);
+  const q = useQuery(async (d) => {
+    const found = await getIssueReport(d, id);
+    if (!found) return null;
+    return { report: found, row: (await loadDeliveries(d, [id])).get(id) ?? null, now: Date.now() };
+  }, [id]);
   const { share, busy } = useShareReports(q.reload);
+  const tg = useTelegramSend(q.reload);
   const [editing, setEditing] = useState(false);
   const [editCount, setEditCount] = useState(0);
 
   if (q.loading) return <Screen edges={["top", "bottom"]}><ScreenHeader title={t("reports.detailTitle")} /><LoadingView /></Screen>;
   if (q.error && !q.data) return <Screen edges={["top", "bottom"]}><ScreenHeader title={t("reports.detailTitle")} /><ErrorView onRetry={q.reload} /></Screen>;
-  const report = q.data;
+  const report = q.data?.report ?? null;
+  const row = q.data?.row ?? null;
+  const now = q.data?.now ?? 0;
   if (!report) {
     return (
       <Screen edges={["top", "bottom"]}>
@@ -41,6 +52,8 @@ export default function ReportDetailScreen() {
   }
 
   const state = shareStateLabel(report);
+  const info = deliveryInfoOf(report, row, now);
+  const sendLabel = info.needsConfirmResend ? t("telegram.sendAgain") : info.view === "sent_edited" ? t("telegram.sendUpdate") : t("telegram.sendOne");
   const date = (ms: number) => num(formatReportDate(ms, lang));
 
   const submit = async (draft: ReportDraft) => {
@@ -76,10 +89,23 @@ export default function ReportDetailScreen() {
             <Txt className="text-ink-500 text-xs">{t("reports.created", { date: date(report.createdAt) })}</Txt>
             <Txt className="text-ink-500 text-xs">{t("reports.updated", { date: date(report.updatedAt) })}</Txt>
             <Txt className="text-ink-500 text-xs">{t(state.key, { date: state.date ? date(state.date) : "" })}</Txt>
+            <DeliveryStatusLine report={report} row={row} now={now} />
           </View>
           <View className="mt-4 gap-2.5">
             <Button label={t("reports.edit")} variant="outline" icon={<Ionicons name="create-outline" size={18} color={colors.brand700} />} onPress={() => { setEditCount((n) => n + 1); setEditing(true); }} />
             <Button label={busy ? t("reports.preparing") : t("reports.exportOne")} variant="outline" loading={busy} icon={<Ionicons name="share-outline" size={18} color={colors.brand700} />} onPress={() => void share([report])} />
+            {tg.enabled && info.view !== "sent" ? (
+              <>
+                <Button
+                  label={tg.progress ? t("telegram.sending", { done: num(tg.progress.done), total: num(tg.progress.total) }) : sendLabel}
+                  loading={tg.busy}
+                  disabled={tg.busy || info.view === "sending"}
+                  icon={<Ionicons name="paper-plane-outline" size={18} color={colors.white} />}
+                  onPress={() => void (info.needsConfirmResend ? tg.resend(report) : tg.send([report]))}
+                />
+                <Txt className="text-ink-500 text-xs leading-5">{t("telegram.note")}</Txt>
+              </>
+            ) : null}
           </View>
         </Card>
 

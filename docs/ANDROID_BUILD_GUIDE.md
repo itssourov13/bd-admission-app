@@ -2,14 +2,22 @@
 
 This is the canonical, repeatable procedure for preparing and submitting Android builds from this repository. It captures the host-specific EAS upload issue found on 2026-11-22 and the pseudo-terminal workflow that resolved it.
 
-## Current source version and latest device status
+## Latest EAS submission and device status
 
-- Current committed source metadata: `0.1.15` / Android `versionCode 15` (commits `4d02468` visual integration and `8079a3f` version bump).
-- EAS accepted build: v0.1.15, build `367d7ea0-2553-4edf-b4c5-1c8275484294`, Android / `preview` / `INTERNAL` / `com.admissionbd.app`, app version `0.1.15`, build version `15`. Initial `build:view` confirmed `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka. [Open EAS build](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/367d7ea0-2553-4edf-b4c5-1c8275484294).
-- **Owner follow-up:** the owner confirms the v0.1.15 APK was later built and installed, and all app checks performed are working. Overall owner-reported device smoke QA is PASS. No subsequent `build:view` payload or APK artifact URL was captured in this documentation pass; the latest precise EAS API snapshot remains the earlier `IN_PROGRESS` observation.
-- No handset model/Android version, per-screen case matrix, screenshots, all-668-image audit or dedicated airplane-mode cases were supplied. This is not exhaustive QA. The release remains an internal preview; no production AAB or Play submission.
-- The 49.1 MB archive uploaded in 1m 56s and the existing EAS-managed Android Keystore was reused. No billing or credential change was made.
-- Earlier quota-rejected attempts on 2026-11-30 and 2026-12-01 00:22 Asia/Dhaka are retained in `ANDROID_RELEASE.md` as historical attempts; neither created a build record.
+- Current workspace metadata for the submitted source: package / brand / Expo version `0.2.0`; Android `versionCode 20`; application ID `com.admissionbd.app`; Expo slug `bd-admission-app`; EAS project `16ba69b8-96d7-4856-a197-77acddebe1ec`.
+- EAS accepted build `3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4`. Verified with `build:view --json`: `IN_QUEUE`, Android / `preview` / `INTERNAL` / `com.admissionbd.app` / version `0.2.0` / build version `20`. [Open EAS build](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4).
+- `IN_QUEUE` means EAS accepted the submission; the APK is not yet available and cloud build completion is not claimed. Per the guide, stop monitoring after EAS acceptance; device QA remains pending.
+- Existing EAS-managed Android Keystore `Build Credentials 594v98UCsW` was reused. The production profile remains a separate AAB / Play workflow.
+- Telegram production relay deployment #2 is live; `/health` returned `{"ok":true,"configured":true}`. Read-only bot preflight passed for `@BDAdmissionReportBot` in `@BDAdmissionCommunity`; no public test report was sent. EAS Preview includes `EXPO_PUBLIC_TELEGRAM_REPORT_URL` plus the development Store URL/key.
+- The submission was accepted after 1m 24s archive upload. That initial command did not use this guide's pseudo-TTY wrapper or `--no-wait`; no duplicate retry was made. Future builds must use the canonical `script -q -f -e -c ... --no-wait` command below and verify the returned ID with `build:view`.
+- No test suite was rerun for this release, per owner request. The previously recorded 739 / 738 passed / 0 failed / 1 skipped full-suite baseline and 99/99 focused regression run remain historical verification; they are not a new run for this release. `git diff --check` passed before the submission.
+
+## Previous source and device status — v0.1.15
+
+- Previous source metadata was `0.1.15` / Android `versionCode 15` (commits `4d02468` visual integration and `8079a3f` version bump).
+- EAS build `367d7ea0-2553-4edf-b4c5-1c8275484294` was Android / `preview` / `INTERNAL` / `com.admissionbd.app`, app version `0.1.15`, build version `15`. Initial `build:view` confirmed `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka.
+- Owner confirms the v0.1.15 APK was later built and installed, and all app checks performed were working. This is owner-reported manual smoke QA, not exhaustive QA.
+- Earlier quota-rejected attempts on 2026-11-30 and 2026-12-01 are retained in `ANDROID_RELEASE.md` as historical attempts; neither created a build record.
 
 See [ANDROID_RELEASE.md](ANDROID_RELEASE.md), [HANDOFF.md](HANDOFF.md), [CURRENT_STATE.md](CURRENT_STATE.md), [TASK_STATE.md](TASK_STATE.md), [QA_CHECKLIST.md](QA_CHECKLIST.md), and the [Library package/asset limitation snapshot](audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md).
 

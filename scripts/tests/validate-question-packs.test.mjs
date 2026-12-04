@@ -1,3 +1,4 @@
+import { contentDataPath } from "../lib/content-root.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -8,7 +9,7 @@ import { validateDirectory } from "../validate-question-pack.mjs";
 test("directory validation checks all JSON packs and reports aggregate counts without mutating them", async () => {
   const directory = await mkdtemp(join(tmpdir(), "admission-pack-validation-"));
   try {
-    const sourcePath = resolve("data/question-packs/du-a-2024-2025.json");
+    const sourcePath = contentDataPath("question-packs", "du-a-2024-2025.json");
     const source = await readFile(sourcePath, "utf8");
     await writeFile(join(directory, "one.json"), source);
     await writeFile(join(directory, "two.json"), source);
@@ -27,7 +28,7 @@ test("directory validation reports invalid JSON and schema errors with the sourc
   const directory = await mkdtemp(join(tmpdir(), "admission-pack-validation-"));
   try {
     await writeFile(join(directory, "broken.json"), "{not json");
-    const source = JSON.parse(await readFile(resolve("data/question-packs/du-a-2024-2025.json"), "utf8"));
+    const source = JSON.parse(await readFile(contentDataPath("question-packs", "du-a-2024-2025.json"), "utf8"));
     source.schemaVersion = 999;
     await writeFile(join(directory, "schema.json"), JSON.stringify(source));
     const result = await validateDirectory(directory);

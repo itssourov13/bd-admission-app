@@ -29,11 +29,21 @@ const nonEmpty = (v: unknown): v is string => typeof v === "string" && v.trim().
  * Structural + legal validation of a library pack. Pure (no database). Errors block installation; warnings do not.
  * The licence gate is deliberate: content may only be installed when its licence status says it may be shipped.
  */
-export function validateLibraryPack(pack: unknown): LibraryValidation {
+export interface LibraryValidator {
+  /** Checks one chunk of questions against the head (units, source documents, ids seen so far). Memory is bounded by the chunk plus the id set. */
+  addQuestions(chunk: readonly unknown[]): void;
+  /** True once any error has been found, so a caller can stop reading further chunks. */
+  hasErrors(): boolean;
+  /** Runs the checks that need the whole picture (question count, tests) and returns the result. */
+  finish(): LibraryValidation;
+}
+
+/** Validates a pack whose `questions` may be absent: feed them with addQuestions(), then call finish(). */
+export function createLibraryValidator(pack: unknown): LibraryValidator {
   const errors: string[] = [];
   const warnings: string[] = [];
   const err = (m: string) => { if (errors.length < MAX_ERRORS) errors.push(m); };
-  if (!isObj(pack)) return { valid: false, errors: ["Pack must be an object."], warnings };
+  if (!isObj(pack)) { errors.push("Pack must be an object."); return { addQuestions() { /* nothing to check */ }, hasErrors: () => true, finish: () => ({ valid: false, errors, warnings }) }; }
   if (pack.schemaVersion !== 1 && pack.schemaVersion !== 2) err("schemaVersion must be 1 or 2.");
   const v2 = pack.schemaVersion === 2;
   if (pack.kind !== "library") err('kind must be "library".');
@@ -104,25 +114,11 @@ export function validateLibraryPack(pack: unknown): LibraryValidation {
     if (cursor !== null) { err(`Unit ${id} is part of a parent cycle.`); break; }
   }
 
-  const questions = Array.isArray(pack.questions) ? pack.questions : (err("questions must be an array."), []);
-  if (bookOk) {
-    const b = book as Record<string, unknown>;
-    const hasQuestions = (questions as unknown[]).length > 0;
-    if (hasQuestions && !licenseAllowsContent(b.licenseStatus as never)) {
-      err("licenseStatus metadata_only means catalogue metadata only; a pack with questions needs another licenseStatus.");
-    }
-    // Rights information is informational: an unverified or pending licence is surfaced, never an error.
-    if (b.licenseStatus === "permission_pending") warnings.push("Rights: licenseStatus is permission_pending; permission has not been verified (informational, not blocking).");
-    if (hasQuestions && !nonEmpty(b.rightsHolder)) warnings.push("Rights: no rightsHolder recorded (informational, not blocking).");
-    if (hasQuestions && b.verificationStatus === "metadata_only") err("A pack with questions cannot have verificationStatus metadata_only.");
-    if (!hasQuestions && b.verificationStatus !== "metadata_only") warnings.push("Pack has no questions; it will be recorded as catalogue metadata only.");
-    if (hasQuestions && (units as unknown[]).length === 0) err("A pack with questions needs at least one unit.");
-  }
-
   const qIds = new Set<string>();
   let unverified = 0;
-  for (const q of questions as unknown[]) {
-    if (!isObj(q) || typeof q.id !== "string" || !ID.test(q.id)) { err("A question has no valid id."); continue; }
+  let questionCount = 0;
+  const checkQuestion = (q: unknown): void => {
+    if (!isObj(q) || typeof q.id !== "string" || !ID.test(q.id)) { err("A question has no valid id."); return; }
     if (qIds.has(q.id)) err(`Duplicate question id ${q.id}.`);
     qIds.add(q.id);
     if (!nonEmpty(q.text)) err(`Question ${q.id} has no text.`);
@@ -157,7 +153,25 @@ export function validateLibraryPack(pack: unknown): LibraryValidation {
     for (const uid of qUnits) if (typeof uid !== "string" || !unitIds.has(uid)) err(`Question ${q.id} references missing unit ${String(uid)}.`);
     if (!isObj(q.source) || typeof q.source.documentId !== "string" || !docIds.has(q.source.documentId)) err(`Question ${q.id} references a missing source document.`);
     if (v2) validateV2Question(q, err);
+  };
+  return {
+    addQuestions(chunk) { for (const q of chunk) { questionCount++; checkQuestion(q); } },
+    hasErrors: () => errors.length > 0,
+    finish() {
+  if (bookOk) {
+    const b = book as Record<string, unknown>;
+    const hasQuestions = questionCount > 0;
+    if (hasQuestions && !licenseAllowsContent(b.licenseStatus as never)) {
+      err("licenseStatus metadata_only means catalogue metadata only; a pack with questions needs another licenseStatus.");
+    }
+    // Rights information is informational: an unverified or pending licence is surfaced, never an error.
+    if (b.licenseStatus === "permission_pending") warnings.push("Rights: licenseStatus is permission_pending; permission has not been verified (informational, not blocking).");
+    if (hasQuestions && !nonEmpty(b.rightsHolder)) warnings.push("Rights: no rightsHolder recorded (informational, not blocking).");
+    if (hasQuestions && b.verificationStatus === "metadata_only") err("A pack with questions cannot have verificationStatus metadata_only.");
+    if (!hasQuestions && b.verificationStatus !== "metadata_only") warnings.push("Pack has no questions; it will be recorded as catalogue metadata only.");
+    if (hasQuestions && (units as unknown[]).length === 0) err("A pack with questions needs at least one unit.");
   }
+
   if (v2) {
     const tests = pack.tests === undefined ? [] : pack.tests;
     if (!Array.isArray(tests)) err("tests must be an array.");
@@ -174,6 +188,18 @@ export function validateLibraryPack(pack: unknown): LibraryValidation {
   }
   if (unverified > 0) warnings.push(`${unverified} question(s) have unverified or unknown answers; they are practised only as provisional candidates.`);
   return { valid: errors.length === 0, errors, warnings };
+    }
+  };
+}
+
+/** Whole-pack validation (unchanged behaviour): the incremental validator fed with the pack's own questions. */
+export function validateLibraryPack(pack: unknown): LibraryValidation {
+  const v = createLibraryValidator(pack);
+  if (!isObj(pack)) return v.finish();
+  if (Array.isArray(pack.questions)) v.addQuestions(pack.questions);
+  const r = v.finish();
+  if (!Array.isArray(pack.questions)) { r.errors.unshift("questions must be an array."); r.valid = false; }
+  return r;
 }
 
 /** schemaVersion 2 questions must state their practice decision and provenance explicitly; unknown fields are rejected, never dropped. */

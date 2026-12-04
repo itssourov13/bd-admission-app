@@ -6,7 +6,8 @@ const K = new Uint32Array([
   0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
 ]);
 
-function utf8(text: string): Uint8Array {
+/** UTF-8 bytes of a string (surrogate-pair aware); exported for signature verification. */
+export function utf8(text: string): Uint8Array {
   const out: number[] = [];
   for (let i = 0; i < text.length; i++) {
     let c = text.charCodeAt(i);
@@ -27,35 +28,71 @@ export function sha256Hex(text: string): string {
   return sha256Bytes(utf8(text));
 }
 
-/** SHA-256 of raw bytes (used for whole-archive checksums). */
-export function sha256Bytes(data: Uint8Array): string {
-  const bitLen = data.length * 8;
-  const padded = new Uint8Array(((data.length + 9 + 63) >> 6) << 6);
-  padded.set(data);
-  padded[data.length] = 0x80;
-  const view = new DataView(padded.buffer);
-  view.setUint32(padded.length - 8, Math.floor(bitLen / 0x100000000));
-  view.setUint32(padded.length - 4, bitLen >>> 0);
-  const h = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
-  const w = new Uint32Array(64);
-  for (let off = 0; off < padded.length; off += 64) {
-    for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4);
+/**
+ * Incremental SHA-256: feed chunks with update(), read the digest once with digestHex(). Memory use is constant (one 64-byte block + state)
+ * whatever the input size, which is what lets the Store verify multi-hundred-MiB objects on disk without ever loading them.
+ */
+export class Sha256Stream {
+  private readonly h = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+  private readonly w = new Uint32Array(64);
+  private readonly buf = new Uint8Array(64);
+  private fill = 0;
+  private total = 0;
+  private done = false;
+
+  update(data: Uint8Array): this {
+    if (this.done) throw new Error("Sha256Stream: digest already taken.");
+    this.total += data.length;
+    let i = 0;
+    if (this.fill > 0) {
+      const take = Math.min(64 - this.fill, data.length);
+      this.buf.set(data.subarray(0, take), this.fill);
+      this.fill += take; i = take;
+      if (this.fill < 64) return this;
+      this.block(this.buf, 0); this.fill = 0;
+    }
+    for (; i + 64 <= data.length; i += 64) this.block(data, i);
+    if (i < data.length) { this.buf.set(data.subarray(i)); this.fill = data.length - i; }
+    return this;
+  }
+
+  digestHex(): string {
+    if (this.done) throw new Error("Sha256Stream: digest already taken.");
+    this.done = true;
+    const bitLen = this.total * 8;
+    const tail = new Uint8Array(this.fill < 56 ? 64 : 128);
+    tail.set(this.buf.subarray(0, this.fill));
+    tail[this.fill] = 0x80;
+    const view = new DataView(tail.buffer);
+    view.setUint32(tail.length - 8, Math.floor(bitLen / 0x100000000));
+    view.setUint32(tail.length - 4, bitLen >>> 0);
+    for (let off = 0; off < tail.length; off += 64) this.block(tail, off);
+    return Array.from(this.h, (x) => x.toString(16).padStart(8, "0")).join("");
+  }
+
+  private block(data: Uint8Array, off: number): void {
+    const w = this.w, h = this.h;
+    for (let i = 0; i < 16; i++) { const o = off + i * 4; w[i] = ((data[o]! << 24) | (data[o + 1]! << 16) | (data[o + 2]! << 8) | data[o + 3]!) >>> 0; }
     for (let i = 16; i < 64; i++) {
-      const a = w[i - 15], b = w[i - 2];
+      const a = w[i - 15]!, b = w[i - 2]!;
       const s0 = ((a >>> 7) | (a << 25)) ^ ((a >>> 18) | (a << 14)) ^ (a >>> 3);
       const s1 = ((b >>> 17) | (b << 15)) ^ ((b >>> 19) | (b << 13)) ^ (b >>> 10);
-      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      w[i] = (w[i - 16]! + s0 + w[i - 7]! + s1) >>> 0;
     }
-    let [a, b, c, d, e, f, g, hh] = h;
+    let [a, b, c, d, e, f, g, hh] = h as unknown as number[];
     for (let i = 0; i < 64; i++) {
-      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
-      const ch = (e & f) ^ (~e & g);
-      const t1 = (hh + S1 + ch + K[i] + w[i]) >>> 0;
-      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
-      const t2 = (S0 + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
-      hh = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      const S1 = ((e! >>> 6) | (e! << 26)) ^ ((e! >>> 11) | (e! << 21)) ^ ((e! >>> 25) | (e! << 7));
+      const ch = (e! & f!) ^ (~e! & g!);
+      const t1 = (hh! + S1 + ch + K[i]! + w[i]!) >>> 0;
+      const S0 = ((a! >>> 2) | (a! << 30)) ^ ((a! >>> 13) | (a! << 19)) ^ ((a! >>> 22) | (a! << 10));
+      const t2 = (S0 + ((a! & b!) ^ (a! & c!) ^ (b! & c!))) >>> 0;
+      hh = g; g = f; f = e; e = (d! + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
     }
-    h[0] += a; h[1] += b; h[2] += c; h[3] += d; h[4] += e; h[5] += f; h[6] += g; h[7] += hh;
+    h[0]! += a!; h[1]! += b!; h[2]! += c!; h[3]! += d!; h[4]! += e!; h[5]! += f!; h[6]! += g!; h[7]! += hh!;
   }
-  return Array.from(h, (x) => x.toString(16).padStart(8, "0")).join("");
+}
+
+/** SHA-256 of raw bytes (used for whole-archive checksums). */
+export function sha256Bytes(data: Uint8Array): string {
+  return new Sha256Stream().update(data).digestHex();
 }

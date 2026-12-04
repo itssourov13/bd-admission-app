@@ -6,8 +6,9 @@ import { booksForPublisher, effectivePublisherId, presentPublishers, universityK
 import { groupUnitsByRoot, hasSessionHierarchy, setCardTitle, splitSetTitle } from "../src/features/library/sessions.ts";
 import { KNOWN_UNIVERSITIES } from "../src/features/catalog/universities.ts";
 import type { BookSummary, PublisherSummary, UnitRow } from "../src/types/domain.ts";
+import { contentData } from "./contentRoot.ts";
 
-const PACK = JSON.parse(readFileSync(new URL("../data/library-packs/ruv-aspect-library-pack.json", import.meta.url), "utf8"));
+const PACK = JSON.parse(readFileSync(contentData("library-packs", "ruv-aspect-library-pack.json"), "utf8"));
 
 const pub = (id: string, slug: string, name: string, over: Partial<PublisherSummary> = {}): PublisherSummary => ({
   id, slug, name, nameBn: null, kind: "publisher", description: null, website: null, logoKey: null,

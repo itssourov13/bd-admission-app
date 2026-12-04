@@ -1,4 +1,18 @@
-## Latest Android preview — 2026-12-01 (v0.1.15; built, installed and owner-checked)
+## Latest Android preview — 2026-12-04 (v0.2.0; EAS accepted, queued)
+
+- Release metadata: package / brand / Expo version `0.2.0`; Android `versionCode 20`; application ID `com.admissionbd.app`; Expo slug `bd-admission-app`; EAS project `16ba69b8-96d7-4856-a197-77acddebe1ec`.
+- EAS accepted build `3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4`. A fresh `build:view --json` verified `IN_QUEUE` at 2026-12-04 12:26:14 UTC / 18:26:14 Asia/Dhaka creation time and confirmed Android / `preview` / `INTERNAL` / `com.admissionbd.app` / `0.2.0` / build version `20`. [Open EAS build](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4).
+- `IN_QUEUE` confirms EAS accepted the job; it is **not yet a finished build**. No APK artifact URL exists in the build record yet. Per `ANDROID_BUILD_GUIDE.md`, monitoring stopped at accepted/queued status; no duplicate build was submitted.
+- Profile / artifact: Android `preview` / `INTERNAL` / APK. This is not a production AAB or Google Play submission.
+- Existing EAS-managed Android Keystore `Build Credentials 594v98UCsW` was reused. No signing identity reset, plan change or billing action was made.
+- Telegram relay: production Neon Function `tgreports` deployment #2 is `completed` on Node.js 24; `GET /health` returned HTTP 200 with `configured: true`. Read-only Telegram preflight verified `@BDAdmissionReportBot` can post as an administrator in the target supergroup `BD Admission | Community & Support` (`@BDAdmissionCommunity`). EAS Preview has `EXPO_PUBLIC_TELEGRAM_REPORT_URL` alongside the development Store URL/public key. No public test document or real user report has been sent, so end-to-end Telegram delivery is not yet verified.
+- Submission deviation: the first invocation omitted the guide's `script` pseudo-TTY wrapper and `--no-wait`; despite hidden upload progress, EAS reported upload completion in 1m 24s and returned this build ID. It was verified with `build:view`; no retry was needed. Use the canonical wrapper in `ANDROID_BUILD_GUIDE.md` for future submissions.
+- No test suite was rerun for this release, per owner request. Previously recorded baseline remains 739 total / 738 passed / 0 failed / 1 skipped; focused remediation 99/99 and Telegram relay 63/63. `git diff --check` passed before submission. These are prior verification results, not a new release test run.
+- Physical-device installation and QA remain pending; the build host has no ADB/attached Android device. Do not claim APK completion or device QA until evidence is available.
+
+---
+
+## Previous Android preview — 2026-12-01 (v0.1.15; built, installed and owner-checked)
 
 - Source / Android build number: `0.1.15` / `15`; application ID `com.admissionbd.app`; Expo slug `bd-admission-app`; EAS project `16ba69b8-96d7-4856-a197-77acddebe1ec`.
 - EAS accepted build `367d7ea0-2553-4edf-b4c5-1c8275484294` from the canonical Android `preview` / `INTERNAL` submission. The initial fresh `build:view` snapshot returned `IN_PROGRESS` at 2026-12-01 05:30:10 UTC / 11:30:10 Asia/Dhaka, with the expected Android/profile/distribution/package/version tuple.
@@ -115,7 +129,7 @@ The `preview` profile uses internal distribution and creates an installable APK.
 - Automated verification is complete. EAS v0.1.4 preview build 040c75b2-0bbd-47b5-b859-cdb7f179f968 completed successfully (FINISHED) on 2026-11-05 at 14:59:43 UTC / 20:59:43 Asia/Dhaka. Build metrics: queue 23m07.529s, worker build 18m48.733s (Gradle phase 17m19.883s), total 42m00.902s. App version 0.1.4, Android versionCode 5, application ID com.admissionbd.app. APK: https://expo.dev/artifacts/eas/ePmli5F3NH4vc9q1RupboKmJbt2FxkI8YdjbMW54-Jo.apk (~112 MiB; 117,408,124 bytes). APK SHA-256: 980cdfdd216ac588148b8d78a079df6660143a35f793d543b24fc25d8bfab670. The embedded assets/content_seed.db is 23,724,032 bytes; its SHA-256 1f26f2eb1ad59b2d3dee7272908bc1e91476452dc1c1035dfb06a60785fbf32e exactly matches the generated source seed. ZIP integrity passed, SQLite quick_check is ok, user_version=5, and foreign_key_check reports zero violations. Seed catalogue counts: 217 exam papers/packs, 13,609 questions, 54,436 options, 217 question batches. User-owned bookmarks, profiles and practice-session tables are empty in the bundled seed as expected. Expo Doctor: 20/21 checks passed; only an SDK patch-version mismatch across five Expo packages failed. This did not block prebuild, Gradle or APK creation. Align patches and rerun Doctor in a separate maintenance pass. The owner has now installed and verified v0.1.4 on a physical phone and reports that everything works as expected. The original v0.1.3 first-import issue is considered resolved for this candidate. The subtle loading-to-home square flash and Expo Doctor patch alignment are tracked as non-blocking follow-ups in docs/QA_CHECKLIST.md.
 - Keep the existing app installed when updating. Do not uninstall or clear app storage; the package ID and EAS-managed signing identity are unchanged.
 
-Last updated: 2026-11-22 (v0.1.12 EAS submission accepted; build guide added)
+Last updated: 2026-12-04 (EAS Preview Store environment guidance added; current submission procedure remains in ANDROID_BUILD_GUIDE.md)
 
 ## Release configuration
 
@@ -148,6 +162,27 @@ pnpm dlx eas-cli@27.11.0 project:info
 ```
 
 The project must remain linked to the EAS account above. Do not commit EAS auth tokens, Android keystores, service-account JSON, or other credentials.
+
+### Build-time Store environment (reviewed 2026-12-04)
+
+The current app build intentionally bundles no production question/book content. A content-enabled fresh-install APK therefore needs the signed Store's **public** catalogue URL and public verification key at build time. The app remains usable offline after content is installed; an unconfigured Store only removes the in-app catalogue/download path.
+
+The preview profile uses internal distribution and explicitly selects the EAS **preview** environment. As of 2026-12-04, EXPO_PUBLIC_STORE_BASE_URL and EXPO_PUBLIC_STORE_PUBLIC_KEYS are configured and remotely verified in Preview only; they point to the signed Neon development Store (bd-admission-dev-2026). Production EAS variables remain unset because the production object bucket is empty. EXPO_PUBLIC_TELEGRAM_REPORT_URL is not yet configured; add it only after tgreports is deployed and a Telegram send test is approved. To re-check current values stored on Expo (names only; do not dump plaintext values):
+
+```sh
+pnpm dlx eas-cli@27.11.0 env:list --environment preview
+```
+
+Confirm both `EXPO_PUBLIC_STORE_BASE_URL` and `EXPO_PUBLIC_STORE_PUBLIC_KEYS` exist in that Preview environment and match the intended signed catalogue. The values are public client configuration and can use plaintext visibility. If missing, add them through the Expo dashboard or EAS CLI, for example:
+
+```sh
+pnpm dlx eas-cli@27.11.0 env:set --name EXPO_PUBLIC_STORE_BASE_URL --value '<public-catalogue-url>' --environment preview --visibility plaintext
+pnpm dlx eas-cli@27.11.0 env:set --name EXPO_PUBLIC_STORE_PUBLIC_KEYS --value '<public-key-json>' --environment preview --visibility plaintext
+```
+
+Set `"environment": "preview"` explicitly on `build.preview` in eas.json as a configuration-hardening step so the profile's intended environment is visible in source. EAS cloud workers use Expo-hosted environment variables; a local `export` alone does not prove that those values are present in the cloud build environment. Never expose the private signing key, Neon credentials, object-storage credentials or Telegram bot token in `EXPO_PUBLIC_*` variables. Configure `EXPO_PUBLIC_TELEGRAM_REPORT_URL` only after the relay is deployed and its real-delivery setup is verified.
+
+Official guidance: https://docs.expo.dev/eas/environment-variables/usage/ and https://docs.expo.dev/eas/environment-variables/faq/.
 
 ## First preview APK — build and published artifact (v0.1.0-preview.1)
 

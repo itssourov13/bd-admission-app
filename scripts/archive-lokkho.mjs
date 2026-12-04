@@ -1,15 +1,18 @@
 #!/usr/bin/env node
+// HISTORICAL one-off (2026-11): created/verifies an external RU archive. Pack sources now come from the external content root (CONTENT_ROOT),
+// see docs/store/CONTENT_ROOT.md; kept for --verify of that archive and as a record.
 // Copies the RU Lokkho candidate packs + referenced assets to an external archive,
 // writes MANIFEST.json / SHA256SUMS, and verifies them. Never deletes anything.
 //   node scripts/archive-lokkho.mjs --create [--dest DIR]
 //   node scripts/archive-lokkho.mjs --verify [--dest DIR]
 import { createHash } from "node:crypto";
+import { contentDataPath } from "./lib/content-root.mjs";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const packsDir = resolve(here, "../data/question-packs");
+const packsDir = contentDataPath("question-packs");
 const arg = (n) => { const i = process.argv.indexOf(n); return i > -1 ? process.argv[i + 1] : undefined; };
 const dest = resolve(arg("--dest") ?? "/home/kali/gpt-workspace/bd-admission-app-data/ru/lokkho-archive");
 const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");

@@ -49,6 +49,7 @@ Practice university and medical admission questions in Bangla or English — wit
 | | |
 |---|---|
 | **📴 Offline-first** | Question banks, practice sessions, bookmarks, profile and history live in a local SQLite database. No account or connection required. |
+| **🛍️ Online/Offline Store** | Browse signed content offers and install/update/remove university collections and publications. Once installed, content and supported figures work offline. Downloads require a build configured with a Store HTTPS endpoint and trusted public key; no production host is included by default. |
 | **🏛️ University + Medical** | Institution-based catalogues with papers, sessions, units and subject filters. |
 | **⚡ Flash Questions** | Timed, one-question-at-a-time practice with instant feedback and persistent history. |
 | **📝 Standard Exam** | Paper-specific exam patterns where a complete, sourced configuration exists; configurable marking profiles; review flags and result summaries. |
@@ -60,7 +61,7 @@ Practice university and medical admission questions in Bangla or English — wit
 
 ## Content coverage
 
-Question content ships as versioned JSON packs under `data/question-packs/` and is compiled into a bundled SQLite seed at build time.
+Canonical question packs, books and figures live in the separate `bd-admission-content` repository (not in this app repository); tooling finds it through `CONTENT_ROOT` or the sibling checkout. Production builds ship an empty question-content seed (bundle=none); collections are delivered by the signed Online/Offline Store and installed into local SQLite, so they work offline after installation and restart. Collections are acquired on demand through the optional signed Online/Offline Store when its HTTPS base URL and trusted public key are configured. Existing installations adopt previously bundled content without rewriting question or learner-owned records. Local SQLite remains the operational source for practice and installed content.
 
 | Collection | Scope |
 |---|---|
@@ -92,6 +93,7 @@ Builds are internal EAS **preview APKs** for `com.admissionbd.app`. They are not
 
 | Version | Status | Link |
 |---|---|---|
+| **v0.2.0** (versionCode 20) | EAS accepted; queued (APK not yet available) | [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4) |
 | **v0.1.14** (versionCode 14) | Built, installed and owner-checked | [Download APK](https://expo.dev/artifacts/eas/h88cTwcEB06zeI78bAEoaKCHha8bKBb0_xzFXQn1PnM.apk) · [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508) |
 | **v0.1.12** (versionCode 12) | Built, installed and owner-checked | [Download APK](https://expo.dev/artifacts/eas/TMGMPfAQMCOrlZ4hKHmZSx-iDDCLjN57_FwM5zGA66Y.apk) · [Build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/32339eb3-cef2-45fa-b268-2917fecd82be) |
 
@@ -109,20 +111,26 @@ EAS artifacts expire. The v0.1.14 APK link is valid until about 2026-12-13 04:56
 | Content pipeline | Node.js build scripts that validate packs and generate the seed |
 | Builds | EAS Build (Android preview / internal distribution) |
 
+## Content repository and Store delivery
+
+The canonical content source is the sibling repository `bd-admission-content` (private-intended; local commits only). Its `bdc` CLI validates, builds, signs, verifies, uploads and publishes the signed Store tree (reusing this repository's publisher). The app downloads and verifies offers, installs them into SQLite and app-private storage, and then works offline, including after restart. Configure builds with the public `EXPO_PUBLIC_STORE_BASE_URL` and `EXPO_PUBLIC_STORE_PUBLIC_KEYS` only; never put signing keys, database URLs or storage credentials in this repository. See `docs/store/CONTENT_ROOT.md`, `docs/store/ARCHITECTURE.md` and `docs/HANDOFF.md`.
+
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A["data/question-packs/*.json<br/>versioned source packs"] --> B["scripts/build-content.mjs<br/>validate + compile"]
-    B --> C["Bundled SQLite seed<br/>+ compact manifest"]
-    C --> D["Startup seed sync<br/>transactional · idempotent"]
-    D --> E[("On-device SQLite")]
-    E --> F["Repositories &amp; services"]
-    F --> G["Expo Router screens<br/>Varsity · Medical · Flash · Exam · Library · Profile"]
-    U["User data<br/>bookmarks · history · reports"] --- E
+    A["bd-admission-content<br/>canonical packs, books, figures"] --> B["scripts/build-content.mjs<br/>production bundle=none"]
+    A --> P["bdc build --sign<br/>signed catalogue + manifests + objects"]
+    P -. "optional HTTPS" .-> C["Store catalogue / object downloads"]
+    C --> D["App-private content-addressed files"]
+    B --> E[("On-device SQLite")]
+    D --> E
+    E --> F["Repositories & services"]
+    F --> G["Home · Store · Varsity · Medical · Flash · Exam · Library · Profile"]
+    U["Learner data<br/>bookmarks · history · reports"] --- E
 ```
 
-Content sync is recoverable and never touches user-owned tables. Details are in [ARCHITECTURE.md](docs/ARCHITECTURE.md), [DECISIONS.md](docs/DECISIONS.md) and [STARTUP_PERFORMANCE.md](docs/STARTUP_PERFORMANCE.md).
+Content sync and Store installation are recoverable and preserve user-owned tables. The signed publisher tree is static and optional; app startup never requires a Store network request. Details are in [ARCHITECTURE.md](docs/ARCHITECTURE.md), [DECISIONS.md](docs/DECISIONS.md), [Store runtime](docs/store/RUNTIME.md), [Store backend/hosting](docs/store/BACKEND.md), [Store publishing](docs/store/PUBLISHING.md) and [STARTUP_PERFORMANCE.md](docs/STARTUP_PERFORMANCE.md).
 
 <details>
 <summary><strong>Project structure</strong></summary>
@@ -140,7 +148,7 @@ bd-admission-app/
 │   ├── i18n/               # Bangla / English translations
 │   ├── settings/           # Theme, haptics and preferences
 │   └── types/              # Shared types (question-pack schema, …)
-├── data/question-packs/    # Canonical versioned question packs
+├── (no data/)              # Production content lives in the sibling bd-admission-content repository
 ├── scripts/                # Content build, validation and asset tooling
 ├── tests/                  # Node test runner suites
 └── docs/                   # Product, engineering and release documentation
@@ -189,7 +197,7 @@ Manual device checks are recorded in [QA_CHECKLIST.md](docs/QA_CHECKLIST.md). Fe
 | Area | Documents |
 |---|---|
 | Product | [App overview](docs/APP_OVERVIEW.md) · [Project context](docs/PROJECT_CONTEXT.md) · [Current state](docs/CURRENT_STATE.md) · [Branding](docs/BRANDING.md) |
-| Engineering | [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md) · [Startup performance](docs/STARTUP_PERFORMANCE.md) · [Implementation log](docs/implementation/IMPLEMENTATION_LOG.md) · [Package management](docs/library/PACKAGE_MANAGEMENT.md) |
+| Engineering | [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md) · [Startup performance](docs/STARTUP_PERFORMANCE.md) · [Implementation log](docs/implementation/IMPLEMENTATION_LOG.md) · [Package management](docs/library/PACKAGE_MANAGEMENT.md) · [Store runtime](docs/store/RUNTIME.md) · [Store backend](docs/store/BACKEND.md) · [Store publishing](docs/store/PUBLISHING.md) |
 | Content | [Data schema](docs/QUESTION_DATA_SCHEMA.md) · [Import workflow](docs/QUESTION_IMPORT_WORKFLOW.md) · [Visual assets](docs/QUESTION_VISUAL_ASSETS.md) · [Quality audit](docs/QUESTION_QUALITY_AUDIT.md) · [Exam-rule research](docs/EXAM_RULE_RESEARCH.md) · [JU migration](docs/JU_COLLECTION_MIGRATION.md) · [ASPECT import](docs/RUV_ASPECT_IMPORT.md) · [Master QB answer-status reconciliation](docs/audits/ASPECT_MASTER_QB_ANSWER_STATUS_RECONCILIATION_2026-11-29.md) |
 | Release & QA | [Android releases](docs/ANDROID_RELEASE.md) · [Build guide](docs/ANDROID_BUILD_GUIDE.md) · [QA checklist](docs/QA_CHECKLIST.md) · [Runtime issues](docs/RUNTIME_ISSUES.md) · [Changelog](docs/CHANGELOG.md) |
 | Handoff | [Task state](docs/TASK_STATE.md) · [Handoff](docs/HANDOFF.md) |
@@ -207,4 +215,4 @@ Admission question content, institutional names and logos, and other third-party
 
 ## ASPECT Master QB visual assets
 
-The ASPECT Master QB v3 visual collection is bundled offline as 668 lossless WebP assets. Question-specific stem, option and explanation visuals are resolved through an asset overlay, so mapped visuals remain available in Browse Question even when a question is practice-blocked; existing practice and exam eligibility rules are unchanged. Six suspicious option placements remain held rather than attached to an incorrect option. Integration details and verification evidence are in [`docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`](docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md). The owner installed v0.1.15 and reports an overall app QA pass; a per-placement audit of all 668 images and a separately enumerated airplane-mode matrix are not claimed. See [`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md) and [`docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`](docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md).
+The ASPECT Master QB v3 visual collection is delivered through the Store as 668 lossless WebP figure objects (662 placed / 6 held) and installed offline into app-private storage; it is not bundled in the APK. Question-specific stem, option and explanation visuals are resolved through an asset overlay, so mapped visuals remain available in Browse Question even when a question is practice-blocked; existing practice and exam eligibility rules are unchanged. Six suspicious option placements remain held rather than attached to an incorrect option. Integration details and verification evidence are in [`docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`](docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md). The owner installed v0.1.15 and reports an overall app QA pass; a per-placement audit of all 668 images and a separately enumerated airplane-mode matrix are not claimed. See [`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md) and [`docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`](docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md).

@@ -95,7 +95,16 @@ async function tableColumns(tx: SqlDb, table: string): Promise<Set<string>> {
   return new Set(rows.map((row) => row.name));
 }
 
-export async function importQuestionPack(db: SqlDb, pack: unknown, now: number = Date.now(), metrics: StartupMetrics = NOOP_METRICS, adoptFrom: readonly LegacyCutoverSpec[] = [JU_CUTOVER]): Promise<ImportReport> {
+export interface ImportHooks {
+  /**
+   * Runs INSIDE the import transaction after the pack's rows are written. Throwing rolls the whole pack back.
+   * The Store uses it to hide a freshly imported paper atomically (docs/store/ARCHITECTURE.md): there is no instant in which a
+   * half-installed offer is visible to browse/practice queries.
+   */
+  afterImport?: (tx: SqlDb, pack: QuestionPack) => Promise<void>;
+}
+
+export async function importQuestionPack(db: SqlDb, pack: unknown, now: number = Date.now(), metrics: StartupMetrics = NOOP_METRICS, adoptFrom: readonly LegacyCutoverSpec[] = [JU_CUTOVER], hooks: ImportHooks = {}): Promise<ImportReport> {
   const report = emptyReport();
   const validation = metrics.time("import.validate", () => validateQuestionPack(pack));
   report.warnings = validation.warnings;
@@ -301,6 +310,7 @@ export async function importQuestionPack(db: SqlDb, pack: unknown, now: number =
           else report.appearances.skipped++;
         }
       }
+      if (hooks.afterImport) await hooks.afterImport(tx, p);
     }));
     report.ok = true;
     if (adopted.questions > 0 || adopted.sourceDocuments > 0) report.adopted = adopted;

@@ -6,7 +6,7 @@ import type {
 import { resolveRule, UNCONFIGURED_RULE, type ScoringRule } from "../services/scoring.ts";
 import { groupExamPatterns, patternScope, type ExamPatternOption, type PatternPaper } from "../services/exam.ts";
 import { applyAssetOverlays } from "../services/assetOverlay.ts";
-import { QUESTION_ASSET_OVERLAYS } from "../content/questionAssetOverlays.ts";
+import { loadInstalledOverlays } from "../services/store/overlayRuntime.ts";
 
 /**
  * Scored-practice questions require verified content and key, 2+ options and a correct-option count that matches the
@@ -398,9 +398,10 @@ export async function loadQuestions(db: SqlDb, ids: string[]): Promise<QuestionV
       byId.get(a.question_id)?.appearances.push(view);
     }
   }
-  // Bundled offline asset overlays (e.g. ASPECT Master QB visuals) attach to installed Library questions here, so Browse,
-  // Practice, Exam review and reports all see the same figures. Visibility never depends on status or practice gate.
-  return applyAssetOverlays(ids.map((id) => byId.get(id)).filter((q): q is QuestionView => Boolean(q)), QUESTION_ASSET_OVERLAYS);
+  // Figure placements installed by the Store (SQLite store_asset_overlays) attach to questions here, so Browse, Practice, Exam review, Library
+  // and reports all see the same figures. Visibility never depends on answer/content verification or the practice gate.
+  const dynamicOverlays = await loadInstalledOverlays(db, ids);
+  return applyAssetOverlays(ids.map((id) => byId.get(id)).filter((q): q is QuestionView => Boolean(q)), dynamicOverlays);
 }
 
 interface RuleRow {

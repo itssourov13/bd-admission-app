@@ -184,3 +184,11 @@ Statuses: Not Started → In Progress → Implemented → Pending Owner Verifica
 2. Owner installed v0.1.14 / Android versionCode 14 and reports all performed checks pass, including the Issue Report bottom sheet no longer showing the previously reported bottom gap.
 3. UI-002 moved to Resolved / closed in `docs/RUNTIME_ISSUES.md`. Record is owner-reported manual smoke QA; handset model/Android version and a detailed case-by-case test matrix were not supplied.
 4. QA, release, current-state, task-state, handoff, changelog, build guide and README release status were reconciled. No app source, data, dependency, build configuration or version changes were made in this documentation follow-up; no push performed.
+
+## 2026-12-03 — Telegram report relay full-suite verification
+
+1. Re-ran the complete root `pnpm test` command on the project Node version `22.23.1` (pnpm `11.10.0`); this was a fresh run after the earlier interrupted attempt.
+2. Final TAP totals: **474 tests / 473 passed / 0 failed / 1 skipped / 0 cancelled / 0 todo**; command exit code **0**. Full output: `/tmp/test-rerun-20261203.log`.
+3. The sole skipped test is `RU-V ASPECT pack: validates and dry-runs into an isolated database` (test 362); its external staging pack is not present. This is an environment/data-availability skip, not a failure.
+4. Diagnosed the previous `308/359` / `EXIT 143` record from command history: `pkill -f "node --test"` was issued while the Node test worker was active. The earlier run was terminated by that command; the fresh run completed normally with no `not ok` records.
+5. This verification follow-up changed documentation only. It did not change app/backend source, dependencies, schema, package data, app version, build configuration or deployment state. Neon/bot/device/real-delivery checks remain pending.

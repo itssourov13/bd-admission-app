@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Records the owner's verification attestation (2026-11-18) in data/library-packs/ruv-aspect-library-pack.json.
+// Records the owner's verification attestation (2026-11-18) in <content root>/data/library-packs/ruv-aspect-library-pack.json.
 //   node scripts/ruv-aspect-attest.mjs           apply (idempotent) and write the pack
 //   node scripts/ruv-aspect-attest.mjs --check   write nothing; exit 1 when the pack is not in the attested state
 //
@@ -9,11 +9,11 @@
 //   - no key is solved or invented (one printed marker is restored, see RESTORE);
 //   - items whose printed key is contradicted by the printed working stay unverified and unscored.
 import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { requireContentRoot } from "./lib/content-root.mjs";
 
-const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const PACK = join(repo, "data", "library-packs", "ruv-aspect-library-pack.json");
+const PACK = join(requireContentRoot(), "data", "library-packs", "ruv-aspect-library-pack.json");
 const ATTESTED_ON = "2026-11-18";
 const CONTENT_VERSION = 2;
 
