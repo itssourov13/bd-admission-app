@@ -1,6 +1,13 @@
 <!-- STORE:BEGIN -->
 ## Final handoff — content-repository migration complete (2026-12-04)
 
+### Full project deep audit — completed 2026-12-04
+
+Read the full report: [docs/audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md](audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md).
+
+The audit was read-only; app code/config/data/tests remain unchanged and no test suite was rerun. Highest-priority follow-ups are (1) CI must checkout/pin bd-admission-content and set CONTENT_ROOT for content-dependent tests, and (2) confirm EXPO_PUBLIC_STORE_BASE_URL / EXPO_PUBLIC_STORE_PUBLIC_KEYS exist in the Expo-hosted Preview environment before the next EAS cloud build. The report also records the Store book transaction boundary, timer re-render pattern and Telegram relay rate-limit design risks. Do not deploy the Telegram relay before its admission limiter is hardened. RUNTIME-002 remains deferred by the owner. No EAS build, device QA, deployment or push was performed during this audit.
+
+
 Read `AGENTS.md`, `docs/CURRENT_STATE.md`, `docs/store/ARCHITECTURE.md`, `docs/store/CONTENT_ROOT.md`, `docs/store/PACKAGE_DELIVERY.md`, `docs/store/OVERLAYS.md`, `docs/store/PUBLISHING.md` and the content repo's `docs/HANDOFF.md`.
 
 **Canonical content source:** the sibling repository `bd-admission-content` (branch `main`, local commits only; GitHub currently reports it *public* — the owner must make it private before any push). The app repository contains **no production question packs, books, figures, overlays or Store collections**; only code, the publisher/validators, and small synthetic fixtures (`tests/fixtures/`, temporary per-test fixtures).
@@ -1240,7 +1247,9 @@ The app and relay implementation is committed locally; implementation baseline c
 
 ## Handoff — Publication Browse and Contents UX audit (2026-12-03)
 
-Audit-only result: both BRW-01 (same-selected subject leaves Browse loading) and TOC-01 (chevron expands but title selects the unit/opens the reader) are confirmed. These are shared UI behaviors across compatible Library imports, not ASPECT-specific package defects. Browse is also shared with paper question scopes. Four supplied Contents screenshots were reviewed. Focused related tests passed 18/18 on Node 22.23.1. Both findings remain open for a separate implementation task. No app code/data/schema/version/build changed and no Claude implementation recommendation or prompt was prepared. Full evidence: `docs/audits/ASPECT_PUBLICATION_BROWSE_AND_CONTENTS_UX_AUDIT_2026-12-03.md`.
+Audit-only result at the time of the initial review: BRW-01 (same-selected subject leaves Browse loading) and TOC-01 (branch row navigation/expand affordance confusion) were confirmed shared UI behaviors, not ASPECT-specific package defects. Browse is also shared with paper question scopes. Four supplied Contents screenshots were reviewed. Focused related tests passed 18/18 on Node 22.23.1. Original audit evidence: `docs/audits/ASPECT_PUBLICATION_BROWSE_AND_CONTENTS_UX_AUDIT_2026-12-03.md`.
+
+**Implementation follow-up (2026-12-03): both are now fixed in code.** Browse ignores re-selecting the active filter before entering loading. Contents branch rows expand/collapse on body tap, display direct-child counts and expose a distinct labelled Open action; leaf rows open directly. The shared implementation and regression coverage are recorded in `docs/CHANGELOG.md`, `docs/ARCHITECTURE.md` and `docs/library/BOOK_READER.md`. Physical-device visual/interaction QA remains pending.
 
 
 ## Handoff — Store / online-offline content platform audit (2026-12-03)

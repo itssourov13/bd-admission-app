@@ -2,6 +2,10 @@
 
 This is the canonical log for owner-observed runtime behavior that needs follow-up. Distinguish a reproducible defect from a perceived delay; do not change app code based on an unisolated observation alone.
 
+## Full project deep-audit cross-reference — 2026-12-04
+
+The source/configuration findings from the read-only audit are recorded in [docs/audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md](audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md). They are not all owner-observed runtime incidents and are intentionally not duplicated as RUNTIME IDs here. **RUNTIME-002 remains deferred by owner** and its status/content is unchanged. Telegram delivery is still pre-deployment; no live relay behavior was tested.
+
 ## Open items
 
 ### RUNTIME-001 — Delay while WhatsApp prepares a shared question-report export
@@ -49,16 +53,16 @@ This is the canonical log for owner-observed runtime behavior that needs follow-
 
 ---
 
-## Related documented limitations (reviewed 2026-12-03)
+## Related documented limitations (reviewed 2026-12-04)
 
 These are tracked in their owning documents rather than duplicated as new runtime defects:
 
 - **Telegram direct-send deployment/real-delivery QA:** locally implemented and host-tested, but not deployed. No Neon project/migration, bot token/permissions, actual community delivery or physical-device send test has been completed. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md` (deployment/remaining setup).
 - **Latest question UI device QA:** the automatic answer summary (`cd46cd1`) and the 2026-12-03 Browse/Contents UX change have host verification only. Their updated UI has not yet been checked in a newly built APK on the owner's phone. The current v0.1.15 owner-reported smoke pass predates these later source commits. See `docs/QA_CHECKLIST.md`.
-- **Library package media delivery:** Book Package Format 2 accepts structured question/book payloads but no package-contained `assets/**` binaries. The current ASPECT figures are in the app's static Metro asset bundle; arbitrary new images from a future imported book are not dynamically resolved from the ZIP. Future per-book/online asset delivery and sync compatibility remain unresolved. See `docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`.
+- **Library package media delivery:** Book Package Format 2 still accepts structured question/book payloads but no package-contained `assets/**` binaries. After the 2026-12-04 content migration, ASPECT figures are delivered as independent Store objects and resolved through SQLite overlay rows; they are no longer part of a static Metro image registry. That dedicated ASPECT delivery path does not provide a generic per-book asset directory for arbitrary local Format-2 ZIPs. Future generic per-book asset delivery and user-state sync compatibility remain unresolved. See `docs/library/BOOK_PACKAGE_FORMAT.md` and `docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md` (historical baseline).
 - **Native package download verification:** host tests do not prove Android/iOS pause/resume, Files picker permissions, Hermes File API behavior, disk pressure or process-recreation behavior. iOS safely restarts when genuine native resume data is unavailable; an OS kill can occur before the JavaScript AppState checkpoint. See `docs/library/PACKAGE_MANAGEMENT.md`.
 - **Production release:** the latest APK is an internal preview, not a production AAB or Play Store release. Production identity/listing, policy/data-safety material, final AAB and rollout remain open in `docs/ANDROID_RELEASE.md`.
-- **ASPECT visual completion:** the 499 extracted original page crops remain intentionally excluded under ADR-043; 668 independently regenerated WebP assets are bundled, while held/unresolved mappings and visual-dependent practice gates remain distinct from answer verification. Remaining original app-native visual recreation/placement review is a separate content phase, not an answer-summary defect. See the ASPECT figure-recreation and visual-integration audits.
+- **ASPECT visual completion:** the 499 extracted original page crops remain intentionally excluded under ADR-043; 668 independently regenerated WebP assets are delivered as separate Store content objects and mapped through the SQLite overlay. Held/unresolved mappings and visual-dependent practice gates remain distinct from answer verification. Remaining original app-native visual recreation/placement review is a separate content phase, not an answer-summary defect. See the ASPECT figure-recreation and visual-integration audits.
 - **Expo SDK patch-alignment note:** later package-management/current-state snapshots record eight pre-existing Expo patch-version mismatches, while an older handoff snapshot records an install-check pass. This is a documentation snapshot inconsistency, not a confirmed runtime defect. Re-run expo install --check against the current SDK before the next release; no dependency change was made here.
 - **Historical ASPECT Library UX/runtime audit:** `docs/audits/ASPECT_LIBRARY_UX_RUNTIME_AUDIT_2026-11-17.md` is a historical audit, not a list of current unimplemented tasks. Publisher/brand presentation, session drawers, timed Custom Practice and the major query optimisations were implemented on 2026-11-18 (see `docs/CURRENT_STATE.md`, section “ASPECT Library UX, verification and performance — implemented 2026-11-18”). Its original device-level visual/TalkBack/light-dark coverage was not exhaustive. The current answer-summary conflict limitation is separately tracked as RUNTIME-002.
 
@@ -66,4 +70,4 @@ These are tracked in their owning documents rather than duplicated as new runtim
 
 No runtime observation yet: the feature has not run against a deployed relay, a real bot or a physical device. When tested, record: whether the community is a group or channel, bot permission result, document arrival, behavior on airplane mode, timeouts, and bulk send of more than 20 reports.
 
-Last updated: 2026-12-03.
+Last updated: 2026-12-04.

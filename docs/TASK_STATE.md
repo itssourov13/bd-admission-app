@@ -1,4 +1,22 @@
 <!-- STORE:BEGIN -->
+## Full project deep audit — task state (2026-12-04, COMPLETE; read-only)
+
+**Report:** [docs/audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md](audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md).
+
+| Follow-up | Status |
+|---|---|
+| CI external content-root integration | HIGH — fix workflow checkout/pinning and fail fast without CONTENT_ROOT |
+| EAS Preview Store public variables | HIGH — verify Expo-hosted Preview environment; remote values not inspected during audit |
+| Store Format-2 book visibility/finalization boundary | MEDIUM — cross-check outer Store identity/count before Library content becomes visible |
+| Exam/Flash timer render isolation | MEDIUM — profile then isolate timer updates |
+| Telegram relay rate admission | MEDIUM — harden before deployment; relay remains undeployed |
+| Device UI/accessibility pass | OWNER-ONLY — safe area, Flag/Clear layout, TOC/Browse, large text and TalkBack |
+| RUNTIME-002 | DEFERRED BY OWNER — unchanged |
+
+Audit was source/configuration-only and read-only. No app implementation or test was changed; the verified test suite was not rerun. No EAS build/deploy/device QA/push was performed.
+
+---
+
 ## Content-repository migration — task state (2026-12-04, COMPLETE; supersedes earlier incomplete checkpoints)
 
 | Item | Status |
@@ -10,10 +28,11 @@
 | Neon development Store v1 | PUBLISHED + reconciled clean (870/870); development branch only |
 | Reproducible signed build check (two temp trees) | PASSED — byte-identical, both verified |
 | App `.env.local` (Neon secrets symlink) | REMOVED; app needs no secrets |
-| Full long suite, APK/AAB, EAS, device QA | OWNER-ONLY — pending |
+| Full long suite and content/tool verification | COMPLETED — app 721 total / 720 passed / 0 failed / 1 skipped; content CLI 23/23; Python figure-master 8/8; Telegram relay 61/61 |
+| APK/AAB, EAS build and physical-device QA | OWNER-ONLY — pending |
 | GitHub visibility of content repo | OWNER-ONLY — currently public, must become private before any push |
 
-Final verification: typecheck 0, lint 0, focused tests 325/325, packs/content/asset checks pass, `git diff --check` clean. Commands and the manual QA checklist are in `docs/HANDOFF.md`.
+Final recorded verification (2026-12-04): app full suite 721 total / 720 passed / 0 failed / 1 skipped; content CLI 23/23; Python figure-master 8/8; Telegram relay 61/61; typecheck/lint and pack/content/asset checks pass. The full results and log paths are in `docs/audits/FULL_TEST_VERIFICATION_2026-12-04.md`. The full suite was not rerun during the deep audit. APK/AAB build, EAS Preview variable verification and physical-device QA remain owner-pending.
 
 > The sections below are **historical**. Historical record — written before the 2026-12-04 content-repository migration; paths such as `data/question-packs/` refer to the old app layout (now `<CONTENT_ROOT>/data/...` in `bd-admission-content`).
 
@@ -124,7 +143,7 @@ Status: Shared renderer fixes are committed in a717e93. The manifest/edit-ledger
 **Status: AUDIT COMPLETE → IMPLEMENTED (2026-12-03). Both issues fixed in code with regression tests; on-device visual/interaction check still pending.**
 
 - BRW-01: same-selected subject tap leaves Browse in `loading` because `changeSubject` changes the loading state but the subject value (and `first` effect dependency) remains unchanged. This shared screen serves book/unit and paper scopes.
-- TOC-01: `TocPanel` gives chevron and title separate actions. Chevron expands/collapses; title closes Contents and selects the unit in the reader. The screenshots show Subject → Paper → Chapter → Topic. The expand affordance is only the small chevron and no textual child-count cue is present.
+- TOC-01 implementation: branch-row body expands/collapses; a separate labelled **Open** action navigates to the reader; leaf rows open directly. Branch rows show a direct-child count, expanded tint, current-row accent, accessibility expanded state/hints and a legend. This supersedes the original audit observation that only a small chevron exposed expansion. The remaining gate is physical-device visual/interaction QA.
 - Both findings are shared/data-driven, not tied to an ASPECT Master QB ID or label. Current reader/browse data is local SQLite; this audit did not validate future cloud sync.
 - Focused tests: 18 passed / 0 failed / 0 skipped on Node 22.23.1. UI interaction regressions are not covered by the existing focused tests.
 - Full evidence: `docs/audits/ASPECT_PUBLICATION_BROWSE_AND_CONTENTS_UX_AUDIT_2026-12-03.md`. No app code, data, schema, version, build or deployment changed. No fix prompt was created.

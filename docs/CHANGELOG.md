@@ -1,3 +1,12 @@
+## 2026-12-04 — Full project deep audit completed (read-only)
+
+- Added `docs/audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md`, covering code defects, CI/build configuration, Store/package transaction boundaries, timers/performance, Telegram relay deployment readiness, UI gaps and product/platform boundaries.
+- Cross-checked earlier app-wide and UI/UX audits against current source. Browse same-subject selection and Contents TOC interactions are implemented; Standard Exam Flag/Clear layout and several device-level UX checks remain open.
+- Updated CURRENT_STATE, TASK_STATE, HANDOFF, RUNTIME_ISSUES, ANDROID_RELEASE, ARCHITECTURE and BOOK_PACKAGE_FORMAT with the audit outcome, current Store figure-delivery boundary and remediation priorities; appended a migration addendum to the 2026-12-01 package-asset audit. RUNTIME-002 remains owner-deferred.
+- Read-only audit: no app code, dependencies, content data or tests changed; no test suite rerun, EAS build, relay deployment, device QA or push.
+
+---
+
 ## 2026-12-04 — Content-repository migration complete
 
 - `bd-admission-content` is the canonical source of question packs, books, figures, overlays and Store collections; the app no longer carries production content (933 tracked `data/` files removed). Authoring tools moved to the content repo (`tools/authoring/`); `data/dev-fixtures/README.md` became `tests/fixtures/README.md`.

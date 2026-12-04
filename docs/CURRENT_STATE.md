@@ -1,5 +1,15 @@
 # Current checkpoint — 2026-12-04 (content-repository migration complete; supersedes earlier 2026-12-04 migration checkpoints)
 
+## Full-project deep audit — 2026-12-04
+
+**Status: AUDIT COMPLETE — read-only.** Report: [docs/audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md](audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md).
+
+- Priority gates: add a pinned external content root to GitHub Actions; verify the Expo-hosted EAS Preview Store URL/public-key variables before another cloud APK build.
+- Medium findings: make Store-delivered book validation/visibility atomic, reduce screen-level timer invalidation, and make relay rate admission resistant to UUID rotation/concurrent requests before deployment.
+- Lower-priority UI/runtime follow-ups: book removal atomicity, fixed tab-bar inset, exam Flag/Clear layout, timeout retry, History/Bookmarks caps, and Reader save feedback. Device QA remains owner-pending.
+- No application code/config/data/tests were changed by the audit; the already-recorded test verification was not rerun. No EAS build, relay deployment, push or device test was performed. RUNTIME-002 remains owner-deferred as recorded in docs/RUNTIME_ISSUES.md.
+
+
 **Canonical content source:** the sibling repository `bd-admission-content` (branch `main`, local commits only; GitHub currently reports it *public* — the owner must make it private before any push). The app repository contains **no production question packs, books, figures, overlays or Store collections**; only code, the publisher/validators, and small synthetic fixtures (`tests/fixtures/`, temporary per-test fixtures).
 
 **Delivery path:** `bdc validate → build --sign → verify → register → upload → publish → reconcile` (content repo) reuses the app's S7 publisher via `APP_ROOT` and publishes a signed Ed25519 catalogue, versioned manifests and SHA-256 content-addressed objects to an S3-compatible bucket with Postgres release metadata. The app downloads through the signed Store, verifies catalogue signature, manifest hashes and object SHA-256 before install, and writes questions, books and overlay placements to local SQLite and figures to app-private storage. After installation the app works **offline, including after restart**; the Store is optional and never required at startup.
