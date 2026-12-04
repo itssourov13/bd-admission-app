@@ -1,3 +1,12 @@
+## 2026-12-04 — Deep-audit remediation (local, unpushed)
+
+- CI checks out and pins `bd-admission-content`; EAS preview profile sets `environment: preview`.
+- Store books/library packs/archives import a new book hidden and promote it in the offer-finalising commit; manifest identity and **exact** question count are enforced; staging preserves an existing `bundled`/`installed` state. Book removal purge is atomic with the offer's removed state.
+- Exam countdown isolated in `ExamClock`/`ExamTimeWarning` (ref refreshed in an effect, lint clean); bounded deadline-finalisation retry; Reader bookmark failure notice; tab-bar inset and Flag/Clear layout; relay admission serialised with an advisory lock.
+- Verification: full suite 739 / 738 pass / 0 fail / 1 skip; focused Store/Library/archive/UI/CI remediation regression group 99/99; typecheck, lint, packs (182 / 15,295 / 0 errors), content, assets, relay (63/63, typecheck, bundle), Expo config and `git diff --check` pass. Bytecode-enabled `pnpm export:android` failed at the local Hermes compiler; no-bytecode Android JS export passed (2,108 modules, 82 assets, 4.5 MiB JS bundle, 14 MiB output; not an APK/AAB). No device QA, EAS build, relay deployment or push.
+
+---
+
 ## 2026-12-04 — Full project deep audit completed (read-only)
 
 - Added `docs/audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md`, covering code defects, CI/build configuration, Store/package transaction boundaries, timers/performance, Telegram relay deployment readiness, UI gaps and product/platform boundaries.

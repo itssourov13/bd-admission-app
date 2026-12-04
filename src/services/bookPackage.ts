@@ -25,6 +25,9 @@ export interface BookPackageManifest {
 /** A part or file whose SHA-256 differs from the manifest. */
 class PackageIntegrityError extends Error {}
 
+/** The identity/count an outer contract (the Store manifest) promises; checked before anything is written. */
+export interface BookPackageExpectation { bookId?: string; packageId?: string; questionCount?: number }
+
 export interface BookPackageInstallReport extends LibraryInstallReport { packageId: string | null; filesVerified: number }
 
 const SAFE_PATH = /^(book|units)\.json$|^questions\/part-\d{4}\.json$/;
@@ -40,7 +43,7 @@ function fail(report: BookPackageInstallReport, message: string): BookPackageIns
  * parsed, validated, written and released before the next is read, so peak memory is one part plus its parsed records, never the whole question
  * list. Nothing becomes visible until the transaction commits; any mismatch, unreadable part, count error or cancellation rolls everything back.
  */
-export async function installBookPackage(db: SqlDb, reader: PackageReader, sha256: Sha256, opts: LibraryInstallOptions & { minDbVersion?: number } = {}): Promise<BookPackageInstallReport> {
+export async function installBookPackage(db: SqlDb, reader: PackageReader, sha256: Sha256, opts: LibraryInstallOptions & { minDbVersion?: number; expect?: BookPackageExpectation } = {}): Promise<BookPackageInstallReport> {
   const report: BookPackageInstallReport = {
     ok: false, bookId: null, errors: [], warnings: [], previousVersion: null, questions: { inserted: 0, updated: 0, skipped: 0 }, units: 0, memberships: 0, packageId: null, filesVerified: 0
   };
@@ -54,6 +57,12 @@ export async function installBookPackage(db: SqlDb, reader: PackageReader, sha25
   if (manifest?.packageFormat !== 2) return failWith("Unsupported packageFormat (expected 2).");
   if (typeof manifest.bookId !== "string" || typeof manifest.packageId !== "string" || !Array.isArray(manifest.files)) return failWith("Manifest is malformed.");
   report.bookId = manifest.bookId; report.packageId = manifest.packageId;
+  const want = opts.expect;
+  if (want) {
+    if (want.bookId !== undefined && want.bookId !== manifest.bookId) return failWith("The book package does not match the manifest (book id).");
+    if (want.packageId !== undefined && want.packageId !== manifest.packageId) return failWith("The book package does not match the manifest (package id).");
+    if (want.questionCount !== undefined && want.questionCount !== manifest.counts?.questions) return failWith("The book package does not match the manifest (question count).");
+  }
   if (opts.minDbVersion !== undefined && manifest.schemaTarget?.minDbVersion > opts.minDbVersion) return failWith(`Package needs database version ${manifest.schemaTarget.minDbVersion}; this app has ${opts.minDbVersion}.`);
 
   const seen = new Set<string>();
@@ -109,14 +118,17 @@ export async function installBookPackage(db: SqlDb, reader: PackageReader, sha25
 
   const manifestHash = await sha256(manifestText);
   const installedAt = opts.now ?? Date.now();
+  const { expect: _expect, minDbVersion: _minDb, ...libraryOpts } = opts;
   const installed = await installLibraryPackStreamed(db, head, source, {
-    ...opts,
-    onInstalled: async (tx) => {
+    ...libraryOpts,
+    onInstalled: async (tx, r) => {
       await tx.runAsync(
         `INSERT INTO book_installations (book_id, package_format, package_id, package_sha256, installed_at, question_count) VALUES (?, 2, ?, ?, ?, ?)
          ON CONFLICT(book_id) DO UPDATE SET package_format = 2, package_id = excluded.package_id, package_sha256 = excluded.package_sha256, installed_at = excluded.installed_at, question_count = excluded.question_count`,
         [manifest.bookId, manifest.packageId, manifestHash, installedAt, manifest.counts.questions]
       );
+      // The caller's own check runs inside the same transaction: a throw rolls the whole install back.
+      if (opts.onInstalled) await opts.onInstalled(tx, r);
     }
   });
   return { ...installed, packageId: manifest.packageId, filesVerified: report.filesVerified };
@@ -133,8 +145,15 @@ export interface PurgeReport { removedQuestions: number; keptReferenced: number 
  * catalogue_only so it can be reinstalled from a package. Never touches university packs or other books' questions.
  */
 export async function purgeBookContent(db: SqlDb, bookId: string, now: number = Date.now()): Promise<PurgeReport> {
+  let out: PurgeReport = { removedQuestions: 0, keptReferenced: 0 };
+  await db.withTransactionAsync(async (tx) => { out = await purgeBookContentInTransaction(tx, bookId, now); });
+  return out;
+}
+
+/** The purge steps on an already-open transaction handle, so a caller (Store removal) can commit them together with its own state change. */
+export async function purgeBookContentInTransaction(tx: SqlDb, bookId: string, now: number = Date.now()): Promise<PurgeReport> {
   const out: PurgeReport = { removedQuestions: 0, keptReferenced: 0 };
-  await db.withTransactionAsync(async (tx) => {
+  {
     const refs = await tx.getAllAsync<{ tbl: string }>(
       `SELECT DISTINCT m.name AS tbl FROM sqlite_master m, pragma_foreign_key_list(m.name) f WHERE m.type = 'table' AND f."table" = 'questions'`
     );
@@ -162,6 +181,6 @@ export async function purgeBookContent(db: SqlDb, bookId: string, now: number = 
     await dropBookSearchIndex(tx, bookId);
     await tx.runAsync("UPDATE content_books SET install_state = 'catalogue_only', question_count = ?, updated_at = ? WHERE id = ?", [out.keptReferenced, now, bookId]);
     await tx.runAsync("DROP TABLE IF EXISTS _purge_ids");
-  });
+  }
   return out;
 }

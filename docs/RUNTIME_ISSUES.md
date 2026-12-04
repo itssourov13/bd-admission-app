@@ -6,6 +6,10 @@ This is the canonical log for owner-observed runtime behavior that needs follow-
 
 The source/configuration findings from the read-only audit are recorded in [docs/audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md](audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md). They are not all owner-observed runtime incidents and are intentionally not duplicated as RUNTIME IDs here. **RUNTIME-002 remains deferred by owner** and its status/content is unchanged. Telegram delivery is still pre-deployment; no live relay behavior was tested.
 
+## Audit remediation cross-reference — 2026-12-04
+
+Fixes and deferrals are in [docs/audits/AUDIT_REMEDIATION_2026-12-04.md](audits/AUDIT_REMEDIATION_2026-12-04.md). RUNTIME-002 remains owner-deferred and untouched. AUD-03 residual: updating an already-installed Store book is visible before offer finalisation (atomic and count-guarded; learner data unaffected; retry idempotent). AUD-07/10/13 need physical-device confirmation.
+
 ## Open items
 
 ### RUNTIME-001 — Delay while WhatsApp prepares a shared question-report export

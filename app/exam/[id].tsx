@@ -9,20 +9,20 @@ import { selectionModeOf, toggleSelection } from "@/services/answerSelection";
 import { ExamPalette } from "@/components/common/ExamPalette";
 import { EmptyView, ErrorView, LoadingView } from "@/components/common/StateViews";
 import { useDb } from "@/db/provider";
-import { useNow } from "@/hooks/useNow";
+import { ExamClock, ExamTimeWarning } from "@/components/common/ExamClock";
+import { createTimeoutRetry } from "@/services/examTimeoutPolicy";
 import { href } from "@/features/navigation/links";
 import { useNum, useT, type TranslationKey } from "@/i18n";
 import type { QuestionView } from "@/types/domain";
 import { useTheme } from "@/settings";
 import { bookmarkedIds, toggleBookmark } from "@/repositories/userData";
 import { finalizeStandardExam, loadExam, persistFlag, persistSelection, type LoadedExam } from "@/services/practiceService";
-import { activeWarning, examProgress, timeLevel } from "@/services/examReview";
+import { examProgress } from "@/services/examReview";
 import { createSelectionQueue, type SelectionQueue } from "@/services/examSelectionQueue";
 import { buildExamSections, SUBJECT_LABEL_KEYS } from "@/services/subjects";
-import { formatClock } from "@/services/timer";
 
 export default function ExamScreen() {
-  const { colors, feedback } = useTheme();
+  const { colors } = useTheme();
   const t = useT();
   const num = useNum();
   const db = useDb();
@@ -39,7 +39,9 @@ export default function ExamScreen() {
   const listRef = useRef<SectionList<{ question: QuestionView; number: number }, { subject: string | null; key: string; data: { question: QuestionView; number: number }[] }>>(null);
   const scrollTarget = useRef<{ sectionIndex: number; itemIndex: number } | null>(null);
   const finalizing = useRef(false);
-  const timeoutTriggered = useRef(false);
+  const timeoutRetry = useRef(createTimeoutRetry());
+  const timeoutTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [expired, setExpired] = useState(false);
   const selectionQueue = useRef<SelectionQueue | null>(null);
 
   const load = useCallback(() => (
@@ -71,8 +73,8 @@ export default function ExamScreen() {
 
   const deadline = exam?.session.deadlineAt ?? 0;
   const active = state === "ready" && !busy;
-  const now = useNow(active, 500);
-  const remaining = Math.max(0, Math.ceil((deadline - now) / 1000));
+  // The countdown ticks inside <ExamClock>/<ExamTimeWarning>, never in this screen (AUD-04). Interaction guards read the absolute deadline.
+  const pastDeadline = useCallback(() => deadline > 0 && Date.now() >= deadline, [deadline]);
   const sections = useMemo(
     () => exam ? buildExamSections(exam.questions, exam.session.filter.paperId) : [],
     [exam]
@@ -117,15 +119,19 @@ export default function ExamScreen() {
     }
   }, [db, deadline, id, router]);
 
-  useEffect(() => {
-    if (state !== "ready" || deadline <= 0 || now < deadline || timeoutTriggered.current) return undefined;
-    timeoutTriggered.current = true;
-    const timer = setTimeout(() => void submit("time_expired"), 0);
-    return () => clearTimeout(timer);
-  }, [state, now, deadline, submit]);
+  // Deadline reached (reported once per clock mount). A failed finalisation remounts the clock after the busy state clears, which re-enters here:
+  // the bounded retry policy spaces the automatic attempts and stops after its cap (AUD-08); manual Submit stays available.
+  const handleExpire = useCallback(() => {
+    setExpired(true);
+    const attempt = timeoutRetry.current.next();
+    if (attempt === null) return;
+    if (timeoutTimer.current !== null) clearTimeout(timeoutTimer.current);
+    timeoutTimer.current = setTimeout(() => { timeoutTimer.current = null; void submit("time_expired"); }, attempt.delayMs);
+  }, [submit]);
+  useEffect(() => () => { if (timeoutTimer.current !== null) clearTimeout(timeoutTimer.current); }, []);
 
   const choose = (questionId: string, key: string | null) => {
-    if (busy || finalizing.current || remaining <= 0) return;
+    if (busy || finalizing.current || expired || pastDeadline()) return;
     let keys: string[] = [];
     if (key !== null) {
       const question = exam?.questions.find((qv) => qv.id === questionId);
@@ -148,7 +154,7 @@ export default function ExamScreen() {
   };
 
   const toggleFlag = (questionId: string) => {
-    if (busy || finalizing.current || remaining <= 0) return;
+    if (busy || finalizing.current || expired || pastDeadline()) return;
     const next = !flagged.has(questionId);
     const apply = (on: boolean) => setFlagged((current) => { const copy = new Set(current); if (on) copy.add(questionId); else copy.delete(questionId); return copy; });
     apply(next);
@@ -168,7 +174,7 @@ export default function ExamScreen() {
   };
 
   const confirmSubmit = useCallback(() => {
-    if (remaining <= 0) {
+    if (expired || pastDeadline()) {
       void submit("time_expired");
       return;
     }
@@ -183,7 +189,7 @@ export default function ExamScreen() {
         { text: t("exam.submit"), style: "destructive", onPress: () => void submit("submitted") }
       ]
     );
-  }, [num, progress, remaining, submit, t]);
+  }, [num, progress, expired, pastDeadline, submit, t]);
 
   const confirmLeave = useCallback(() => {
     if (busy || finalizing.current) return;
@@ -205,11 +211,9 @@ export default function ExamScreen() {
   if (state === "missing" || !exam) {
     return <Screen edges={["top", "bottom"]}><EmptyView title={t("result.notFound")} actionLabel={t("common.home")} onAction={() => router.replace("/")} /></Screen>;
   }
-  if (busy) return <Screen edges={["top", "bottom"]}><LoadingView label={remaining === 0 ? t("exam.timeUp") : t("exam.finalizing")} /></Screen>;
+  if (busy) return <Screen edges={["top", "bottom"]}><LoadingView label={expired ? t("exam.timeUp") : t("exam.finalizing")} /></Screen>;
 
-  const level = timeLevel(remaining, exam.session.durationSeconds ?? 3600);
-  const low = level !== "normal";
-  const warning = activeWarning(remaining, exam.session.durationSeconds ?? 3600);
+  const durationSeconds = exam.session.durationSeconds ?? 3600;
   return (
     <Screen edges={["top", "bottom"]}>
       <View className="flex-row items-center px-4 pt-2 pb-2 gap-2 border-b border-sand-200">
@@ -223,18 +227,10 @@ export default function ExamScreen() {
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: paletteOpen }} accessibilityLabel={paletteOpen ? t("exam.paletteClose") : t("exam.palette")} onPress={() => setPaletteOpen((v) => !v)} hitSlop={6} className="w-11 h-11 items-center justify-center rounded-full active:bg-sand-100">
           <Ionicons name={paletteOpen ? "close-circle-outline" : "grid-outline"} size={22} color={colors.ink900} />
         </Pressable>
-        <View accessibilityRole="timer" accessibilityLabel={`${t("exam.timeLeft")} ${num(formatClock(remaining))}`} className="rounded-2xl px-3.5 py-1.5" style={{ backgroundColor: low ? feedback.danger100 : colors.brand100 }}>
-          <Txt weight="bold" className="text-lg" style={{ color: low ? feedback.danger700 : colors.brand700 }}>{num(formatClock(remaining))}</Txt>
-        </View>
+        <ExamClock deadline={deadline} durationSeconds={durationSeconds} active={active} onExpire={handleExpire} />
       </View>
 
-      {warning !== null ? (
-        <Card className="mx-4 mt-3 p-3" style={{ backgroundColor: feedback.danger100 }}>
-          <Txt accessibilityRole="alert" accessibilityLiveRegion="polite" weight="semibold" className="text-sm" style={{ color: feedback.danger700 }}>
-            {warning === 60 ? t("exam.warnOneMinute") : t("exam.warnMinutes", { m: num(warning / 60) })}
-          </Txt>
-        </Card>
-      ) : null}
+      <ExamTimeWarning deadline={deadline} durationSeconds={durationSeconds} active={active} />
       {paletteOpen ? <ExamPalette items={paletteItems} selected={selected} flagged={flagged} onGo={(item) => goTo(item.id)} /> : null}
       {exam.session.filter.reviewUnverified ? <Card className="mx-4 mt-3 p-3.5"><Txt className="text-ink-700 text-sm leading-5">{t("practice.provisionalBanner")}</Txt></Card> : null}
       {exam.session.filter.customPractice ? <Card className="mx-4 mt-3 p-3.5"><Txt className="text-ink-700 text-sm leading-5">{t("exam.customBanner")}</Txt></Card> : null}
@@ -282,7 +278,7 @@ export default function ExamScreen() {
                 selected={chosen}
                 provisionalScoring={exam.session.filter.reviewUnverified === true}
                 onSelect={(key) => choose(question.id, key)}
-                disabled={remaining <= 0 || busy}
+                disabled={expired || busy}
                 bookmarked={marks.has(question.id)}
                 onToggleBookmark={() => {
                   void toggleBookmark(db, question.id).then(
@@ -293,9 +289,9 @@ export default function ExamScreen() {
                 onReport={() => reporting.open(question)}
                 reported={reporting.reported.has(question.id)}
               />
-              <View className="mt-2 flex-row flex-wrap">
-                <Button label={flagged.has(question.id) ? t("exam.unflag") : t("exam.flag")} variant="ghost" size="md" onPress={() => toggleFlag(question.id)} />
-                {chosen.length > 0 ? <Button label={t("exam.clear")} variant="ghost" size="md" onPress={() => choose(question.id, null)} /> : null}
+              <View className="mt-2 flex-row flex-wrap gap-2">
+                <Button label={flagged.has(question.id) ? t("exam.unflag") : t("exam.flag")} variant="ghost" size="md" fullWidth={false} onPress={() => toggleFlag(question.id)} />
+                {chosen.length > 0 ? <Button label={t("exam.clear")} variant="ghost" size="md" fullWidth={false} onPress={() => choose(question.id, null)} /> : null}
               </View>
             </Card>
           );

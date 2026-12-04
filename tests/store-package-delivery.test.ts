@@ -427,3 +427,103 @@ test("a corrupt part that appears after earlier parts were written fails as hash
   assert.equal(await count(db, "SELECT COUNT(*) AS n FROM questions WHERE id LIKE 'syn-q%'"), 0);
   assert.equal(await count(db, "SELECT COUNT(*) AS n FROM book_installations"), 0);
 });
+
+// ---- AUD-03 / AUD-06 regression: staged visibility and atomic removal ---------------------------------------------------------------
+const bookState = async (db: Awaited<ReturnType<typeof freshDb>>) =>
+  (await db.getFirstAsync<{ s: string }>(`SELECT install_state AS s FROM content_books WHERE id = '${BOOK}'`))?.s ?? null;
+
+test("a Store book stays hidden (catalogue_only) until the offer is finalised, then becomes installed in the same commit", async () => {
+  const db = await freshDb();
+  const pub = new Publisher();
+  const { deps } = setup(pub);
+  publish(pub);
+  await syncCatalogue(db, deps);
+  // The importer has fully committed by "finishing"; capture the book state at that moment.
+  const seen: { state: string | null; questions: number }[] = [];
+  const probe: Promise<void>[] = [];
+  const spy: typeof deps = {
+    ...deps,
+    onProgress: (p) => {
+      if (p.phase === "finishing") probe.push(bookState(db).then(async (state) => { seen.push({ state, questions: await count(db, `SELECT COUNT(*) AS n FROM content_unit_questions WHERE book_id = '${BOOK}'`) }); }));
+    }
+  };
+  const r = await installOffer(db, "syn-parts", spy);
+  await Promise.all(probe);
+  assert.equal(r.ok, true, JSON.stringify(r));
+  const atFinishing = seen[0];
+  assert.equal(atFinishing?.state, "catalogue_only", "imported content is not visible before finalisation");
+  assert.equal(atFinishing?.questions, 30);
+  assert.equal(await bookState(db), "installed");
+});
+
+test("an outer-manifest identity or count that disagrees with the package is refused before anything is written", async () => {
+  for (const [label, patch] of [
+    ["package id", { packageId: "syn-book@other" }],
+    ["question count", { questionCount: 31 }]
+  ] as const) {
+    const db = await freshDb();
+    const pub = new Publisher();
+    const { deps } = setup(pub);
+    pub.offer({ id: "syn-parts", kind: "publisher_book", version: 1, bookParts: { ...bookPackage(30, 10), ...patch }, assets: [] });
+    pub.publish();
+    await syncCatalogue(db, deps);
+    const r = await installOffer(db, "syn-parts", deps);
+    assert.equal(r.ok, false, `${label}: ${JSON.stringify(r)}`);
+    assert.equal(await bookState(db), null, `${label}: no Library row is created`);
+    assert.equal(await count(db, "SELECT COUNT(*) AS n FROM questions WHERE id LIKE 'syn-q%'"), 0, label);
+    assert.notEqual((await getInstall(db, "syn-parts"))?.state, "installed", label);
+  }
+});
+
+test("a staged book left by an interrupted install is never visible and a retry completes it", async () => {
+  const db = await freshDb();
+  const pub = new Publisher();
+  const { deps } = setup(pub);
+  publish(pub);
+  await syncCatalogue(db, deps);
+  // Fail the finalising transaction (offer -> installed) after the book content was committed in its staged state.
+  const flaky = Object.create(db) as typeof db;
+  flaky.withTransactionAsync = (task) => db.withTransactionAsync(async (tx) => {
+    const guarded = Object.create(tx) as typeof tx;
+    guarded.runAsync = async (sql, params) => {
+      if (/UPDATE store_installs/.test(sql) && Array.isArray(params) && params.includes("installed")) throw new Error("simulated crash in finalisation");
+      return tx.runAsync(sql, params);
+    };
+    await task(guarded);
+  });
+  const cut = await installOffer(flaky, "syn-parts", deps);
+  assert.equal(cut.ok, false);
+  assert.equal(await bookState(db), "catalogue_only", "content stays hidden when finalisation never committed");
+  assert.notEqual((await getInstall(db, "syn-parts"))?.state, "installed");
+  const retry = await installOffer(db, "syn-parts", deps);
+  assert.equal(retry.ok, true, JSON.stringify(retry));
+  assert.equal(await bookState(db), "installed");
+});
+
+test("book removal commits the content purge and the offer's removed state atomically", async () => {
+  const db = await freshDb();
+  const pub = new Publisher();
+  const { deps } = setup(pub);
+  publish(pub);
+  await syncCatalogue(db, deps);
+  assert.equal((await installOffer(db, "syn-parts", deps)).ok, true);
+
+  const flaky = Object.create(db) as typeof db;
+  flaky.withTransactionAsync = (task) => db.withTransactionAsync(async (tx) => {
+    const guarded = Object.create(tx) as typeof tx;
+    guarded.runAsync = async (sql, params) => {
+      if (/UPDATE store_installs/.test(sql) && Array.isArray(params) && params.includes("removed")) throw new Error("simulated crash before the removed state commits");
+      return tx.runAsync(sql, params);
+    };
+    await task(guarded);
+  });
+  const cut = await removeOffer(flaky, "syn-parts", deps);
+  assert.equal(cut.ok, false);
+  assert.equal(await bookState(db), "installed", "the purge rolled back with the failed state update");
+  assert.equal(await count(db, `SELECT COUNT(DISTINCT question_id) AS n FROM content_unit_questions WHERE book_id = '${BOOK}'`), 30);
+  assert.equal((await getInstall(db, "syn-parts"))?.state, "installed");
+
+  assert.equal((await removeOffer(db, "syn-parts", deps)).ok, true);
+  assert.equal(await bookState(db), "catalogue_only");
+  assert.equal((await getInstall(db, "syn-parts"))?.state, "removed");
+});

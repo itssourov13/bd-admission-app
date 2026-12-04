@@ -13,6 +13,7 @@ import { listCatalogueOffers, parseCatalogueIndex, syncCatalogue, validateCatalo
 import { BUNDLED_CATALOGUE } from "../src/content/bundledCatalogue.ts";
 import { LATEST_VERSION } from "../src/db/schema.ts";
 import { getBook, listAllBooks } from "../src/repositories/library.ts";
+import { activateStagedBook } from "../src/services/libraryImporter.ts";
 import { ELIGIBLE_SQL } from "../src/repositories/content.ts";
 // @ts-ignore plain .mjs build script without type declarations
 import { buildZip } from "../scripts/zip-package.mjs";
@@ -290,4 +291,35 @@ test("catalogue: remote index parsing rejects malformed entries, plain-http link
   assert.deepEqual(p.rejected.map((r) => r.bookId), ["x-http", "x-unlicensed", "x-hash", good.bookId]);
   assert.throws(() => parseCatalogueIndex("not json"), /valid JSON/);
   assert.throws(() => parseCatalogueIndex(JSON.stringify({ catalogueFormat: 2, entries: [] })), /Unsupported/);
+});
+
+// ---- AUD-03: Store-delivered archives are staged and checked against the signed manifest ------------------------------------------------
+test("a staged archive install stays hidden until promoted, refuses a disagreeing manifest contract, and an update never hides an installed book", async () => {
+  const db = await freshDb();
+  const deps = mkDeps(new MemoryStore());
+  const state = async () => (await db.getFirstAsync<{ s: string }>("SELECT install_state AS s FROM content_books WHERE id = 'test-pm-book'"))?.s ?? null;
+  const contract = (version: number, questionCount: number) => ({ bookId: "test-pm-book", packageId: `test-pm-book@${version}`, questionCount });
+
+  const wrongCount = await installArchive(db, synthZip(1, [1, 2, 3]), deps, { source: "catalogue", stage: true, expect: contract(1, 4) });
+  assert.equal(wrongCount.ok, false);
+  const wrongPackage = await installArchive(db, synthZip(1, [1, 2, 3]), deps, { source: "catalogue", stage: true, expect: { ...contract(1, 3), packageId: "test-pm-book@other" } });
+  assert.equal(wrongPackage.ok, false);
+  assert.equal(await state(), null, "a refused contract writes nothing");
+  assert.equal(await n(db, "SELECT COUNT(*) AS n FROM questions WHERE id LIKE 'test-pm-q%'"), 0);
+
+  const staged = await installArchive(db, synthZip(1, [1, 2, 3]), deps, { source: "catalogue", stage: true, expect: contract(1, 3) });
+  assert.equal(staged.ok, true, JSON.stringify(staged.error));
+  assert.equal(await state(), "catalogue_only", "the book is not visible before its Store offer is finalised");
+  assert.equal(await n(db, "SELECT COUNT(DISTINCT question_id) AS n FROM content_unit_questions WHERE book_id = 'test-pm-book'"), 3);
+  assert.equal(await activateStagedBook(db, "test-pm-book", 10), true);
+  assert.equal(await state(), "installed");
+
+  const update = await installArchive(db, synthZip(2, [1, 2, 3, 4]), deps, { source: "catalogue", stage: true, expect: contract(2, 4) });
+  assert.equal(update.ok, true, JSON.stringify(update.error));
+  assert.equal(await state(), "installed", "an update of an available book keeps it available");
+
+  const manualDb = await freshDb();
+  const manual = await installArchive(manualDb, synthZip(1, [1, 2, 3]), mkDeps(new MemoryStore()), { source: "file" });
+  assert.equal(manual.ok, true, JSON.stringify(manual.error));
+  assert.equal((await manualDb.getFirstAsync<{ s: string }>("SELECT install_state AS s FROM content_books WHERE id = 'test-pm-book'"))?.s, "installed", "manual import is unchanged: visible immediately");
 });

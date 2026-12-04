@@ -728,3 +728,16 @@ test("after a completed Store replacement, later launches never re-adopt or dist
   assert.deepEqual([r.adopted, r.skipped, r.failed], [[], [], []]);
   assert.equal(JSON.stringify(await store.getInstall(db, "uni")), snap);
 });
+
+test("an archive offer hands the signed manifest's book identity to the archive installer (AUD-03)", async () => {
+  const pub = new Publisher();
+  const bytes = enc("PK-fake-archive-2"); const object = ref(bytes, "zip"); pub.put(objectPath(object), bytes);
+  const manifest = makeManifest({ offerId: "arch2", offerKind: "publisher_book", version: 1, packs: [], assets: [], archive: { bookId: "test-arch-book", packageId: "test-arch-pkg", contentVersion: 1, object } });
+  const mb = enc(manifest); pub.put(manifestPath("arch2", 1), mb);
+  pub.offers = [makeOffer({ offerId: "arch2", offerKind: "publisher_book", version: 1, manifest: { sha256: sha256Bytes(mb), bytes: mb.length }, questionCount: 0, packCount: 0, totalBytes: bytes.length, assetCount: 0 })]; pub.publish();
+  const contracts: unknown[] = [];
+  const { db, deps } = await ready(pub, { installArchive: async (_b, c) => { contracts.push(c); return { ok: true }; } });
+  const r = await installOffer(db, "arch2", deps);
+  assert.equal(r.ok, true, r.message);
+  assert.deepEqual(contracts, [{ bookId: "test-arch-book", packageId: "test-arch-pkg" }], "identity is passed; a manifest without a count passes none");
+});

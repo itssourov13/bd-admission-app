@@ -1,6 +1,12 @@
 <!-- STORE:BEGIN -->
 ## Final handoff — content-repository migration complete (2026-12-04)
 
+### Audit remediation — 2026-12-04
+
+Read [docs/audits/AUDIT_REMEDIATION_2026-12-04.md](audits/AUDIT_REMEDIATION_2026-12-04.md). Work is committed locally only (never pushed). Verified on this implementation (Node 22.23.1 / pnpm 11.10.0, final candidate tree based on 76af914; committed locally after verification): full app `pnpm test` **739 total / 738 passed / 0 failed / 1 skipped / 0 cancelled, exit 0** (the one skip is the RU-V ASPECT staging dry-run: external staging pack absent); `pnpm typecheck` exit 0; `pnpm lint` exit 0 with no errors or warnings; `packs:validate` 182 packs / 15,295 questions / 0 errors / 709 warnings; `content:check` 183 source packs validated / 0 bundled; `question-assets:check` exit 0; Telegram relay `pnpm test` 63/63, relay typecheck exit 0, relay `bundle:check` exit 0; `npx expo config --type public` exit 0; bytecode-enabled `pnpm export:android` hit the local Hermes compiler failure; the no-bytecode Android JS export passed (2,108 modules, 82 assets, 4.5 MiB JS bundle, 14 MiB output; not an APK/AAB); `git diff --check` exit 0; `.github/workflows/ci.yml` parses as YAML and `tests/ci-workflow.test.ts` passes (actionlint is not installed). Audit report SHA-256 unchanged (`114d424f6059c171a8e6b7d1ca0d47409ce33637b5a7f39a26bc1e29c9ebdc4d`). Focused Store/Library/archive/UI/CI remediation regression group: **99/99 passed**.
+
+Owner actions: (1) create a read-only `CONTENT_REPO_TOKEN` secret and push/pin the content repo; (2) add `EXPO_PUBLIC_STORE_BASE_URL` / `EXPO_PUBLIC_STORE_PUBLIC_KEYS` to the EAS preview environment; (3) Android device QA (tab bar insets, Flag/Clear layout, countdown across backgrounding and forced finalisation failure, Reader bookmark failure notice); (4) deploy/test the relay before exposing it. Deferred: AUD-03 update-in-place, AUD-09, AUD-11, AUD-12, AUD-14, RUNTIME-002.
+
 ### Full project deep audit — completed 2026-12-04
 
 Read the full report: [docs/audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md](audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md).

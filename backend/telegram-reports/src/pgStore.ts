@@ -43,22 +43,29 @@ export class PgStore implements DeliveryStore {
 
   async admit(installId: string, limits: RateLimits, itemCount: number, requestId: string, now: Date): Promise<RateDecision> {
     const hourAgo = new Date(now.getTime() - 3_600_000);
-    const { rows } = await this.db.query(
-      `SELECT count(*) FILTER (WHERE install_id = $1) AS mine, count(*) AS total,
-              min(created_at) FILTER (WHERE install_id = $1) AS oldest_mine, min(created_at) AS oldest
-         FROM telegram_report_requests WHERE created_at > $2`,
-      [installId, hourAgo]
-    );
-    const r = rows[0] ?? {};
-    const mine = Number(r.mine ?? 0), total = Number(r.total ?? 0);
-    const overMine = mine >= limits.perInstallPerHour;
-    if (overMine || total >= limits.globalPerHour) {
-      const oldest = new Date((overMine ? r.oldest_mine : r.oldest) as Date | string).getTime();
-      return { allowed: false, retryAfterSeconds: Math.max(1, Math.ceil((oldest + 3_600_000 - now.getTime()) / 1000)) };
-    }
-    await this.db.query("INSERT INTO telegram_report_requests (install_id, request_id, item_count, created_at) VALUES ($1, $2, $3, $4)", [installId, requestId, itemCount, now]);
-    if (this.random() < 0.05) await this.db.query("DELETE FROM telegram_report_requests WHERE created_at < $1", [new Date(now.getTime() - 2 * 86_400_000)]).catch(() => undefined);
-    return { allowed: true, retryAfterSeconds: 0 };
+    // Count and insert run in ONE transaction behind a transaction-scoped advisory lock, so concurrent requests are admitted one at a time:
+    // each sees every earlier admission and the per-installation / global caps cannot be exceeded by a SELECT/INSERT race.
+    // The lock is global because the global breaker needs a single serialisation point; it is held only for these two statements.
+    const decision = await this.db.transaction<RateDecision>(async (tx) => {
+      await tx.query("SELECT pg_advisory_xact_lock(hashtext('bd_admission_telegram_report_admit'))");
+      const { rows } = await tx.query(
+        `SELECT count(*) FILTER (WHERE install_id = $1) AS mine, count(*) AS total,
+                min(created_at) FILTER (WHERE install_id = $1) AS oldest_mine, min(created_at) AS oldest
+           FROM telegram_report_requests WHERE created_at > $2`,
+        [installId, hourAgo]
+      );
+      const r = rows[0] ?? {};
+      const mine = Number(r.mine ?? 0), total = Number(r.total ?? 0);
+      const overMine = mine >= limits.perInstallPerHour;
+      if (overMine || total >= limits.globalPerHour) {
+        const oldest = new Date((overMine ? r.oldest_mine : r.oldest) as Date | string).getTime();
+        return { allowed: false, retryAfterSeconds: Math.max(1, Math.ceil((oldest + 3_600_000 - now.getTime()) / 1000)) };
+      }
+      await tx.query("INSERT INTO telegram_report_requests (install_id, request_id, item_count, created_at) VALUES ($1, $2, $3, $4)", [installId, requestId, itemCount, now]);
+      return { allowed: true, retryAfterSeconds: 0 };
+    });
+    if (decision.allowed && this.random() < 0.05) await this.db.query("DELETE FROM telegram_report_requests WHERE created_at < $1", [new Date(now.getTime() - 2 * 86_400_000)]).catch(() => undefined);
+    return decision;
   }
 
   async claim(installId: string, items: readonly ClaimItem[], requestId: string, allowResend: boolean, leaseSeconds: number, now: Date): Promise<Claim[]> {

@@ -104,4 +104,12 @@ for (const [name, make] of Object.entries(factories)) {
     assert.equal(global.allowed, false, "the global breaker trips at three admitted requests per hour");
     assert.equal((await s.admit(INSTALL, limits, 1, uuid(6), at(3700))).allowed, true, "the window slides");
   });
+
+  t("concurrent admissions cannot exceed the caps (no SELECT/INSERT race, AUD-05)", async (s) => {
+    const limits = { perInstallPerHour: 2, globalPerHour: 3 };
+    const sameInstall = await Promise.all(Array.from({ length: 8 }, (_, i) => s.admit(INSTALL, limits, 1, uuid(10 + i), at(i))));
+    assert.equal(sameInstall.filter((d) => d.allowed).length, 2, "exactly the per-installation cap is admitted");
+    const others = await Promise.all(Array.from({ length: 8 }, (_, i) => s.admit(`2222222${i}-2222-4222-8222-222222222222`, limits, 1, uuid(30 + i), at(20 + i))));
+    assert.equal(others.filter((d) => d.allowed).length, 1, "the global cap (3) counts the two already admitted, so only one more passes");
+  });
 }

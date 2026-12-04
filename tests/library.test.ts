@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { freshDb, syntheticPack } from "./helpers.ts";
 import { importQuestionPack } from "../src/services/importer.ts";
-import { installLibraryPack, libraryBatchId } from "../src/services/libraryImporter.ts";
+import { activateStagedBook, installLibraryPack, libraryBatchId } from "../src/services/libraryImporter.ts";
 import { validateLibraryPack } from "../src/services/libraryPackValidator.ts";
 import { getBook, getBookScopeLabel, getPublisher, listBookQuestionIds, listBooks, listPublishers, listUnits, refreshBookCounts, setBookAvailable } from "../src/repositories/library.ts";
 import { countEligible, countPoolBySubject, eligibleQuestionIds, resolveRuleForQuestions } from "../src/repositories/content.ts";
@@ -354,4 +354,34 @@ test("permission_pending content installs and practises normally; the pending st
   assert.equal(book?.licenseStatus, "permission_pending");
   assert.equal(book?.installState, "installed");
   assert.ok((book?.questionCount ?? 0) > 0);
+});
+
+test("stage: a new book is written hidden and promoted explicitly; an already-installed book keeps its state on update (AUD-03)", async () => {
+  const db = await freshDb();
+  const state = async () => (await db.getFirstAsync<{ s: string }>("SELECT install_state AS s FROM content_books WHERE id = 'test-book-1'"))?.s;
+  const staged = await installLibraryPack(db, libPack(), { installState: "installed", stage: true });
+  assert.equal(staged.ok, true, staged.errors.join("; "));
+  assert.equal(await state(), "catalogue_only");
+  assert.equal((await listBooks(db, {})).some((b) => b.id === "test-book-1" && isBookAvailable(b)), false, "a staged book is not available to the student");
+  assert.equal(await activateStagedBook(db, "test-book-1", 5), true);
+  assert.equal(await state(), "installed");
+  assert.equal(await activateStagedBook(db, "test-book-1", 6), false, "promotion is a one-way, idempotent transition");
+  const update = await installLibraryPack(db, libPack({}, 6, 2), { installState: "installed", stage: true });
+  assert.equal(update.ok, true, update.errors.join("; "));
+  assert.equal(await state(), "installed", "an update never hides content the student is already using");
+  const rolledBack = await installLibraryPack(db, libPack({ id: "test-book-2" } as never, 6, 1), { stage: true, onInstalled: async () => { throw new Error("outer contract mismatch"); } });
+  assert.equal(rolledBack.ok, false);
+  assert.equal((await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM content_books WHERE id = 'test-book-2'"))?.n, 0);
+});
+
+test("stage never converts a bundled book into an installed one, and an exact existing state survives an update (AUD-03)", async () => {
+  const db = await freshDb();
+  const state = async () => (await db.getFirstAsync<{ s: string }>("SELECT install_state AS s FROM content_books WHERE id = 'test-book-1'"))?.s;
+  assert.equal((await installLibraryPack(db, libPack(), { installState: "bundled" })).ok, true);
+  assert.equal(await state(), "bundled");
+  const update = await installLibraryPack(db, libPack({}, 6, 2), { installState: "installed", stage: true });
+  assert.equal(update.ok, true, update.errors.join("; "));
+  assert.equal(await state(), "bundled", "staging preserves the existing available state instead of overwriting it");
+  assert.equal(await activateStagedBook(db, "test-book-1", 9), false, "a bundled book is not a staged book");
+  assert.equal(await state(), "bundled");
 });

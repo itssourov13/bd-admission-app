@@ -49,6 +49,7 @@ export default function BookReaderScreen() {
   const [marks, setMarks] = useState<Set<string>>(new Set());
   const [shown, setShown] = useState<Set<string>>(new Set());
   const [tocOpen, setTocOpen] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const reporting = useQuestionReporting("browse");
   const listRef = useRef<FlatList<QuestionView>>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -135,7 +136,8 @@ export default function BookReaderScreen() {
     try {
       const on = await toggleBookmark(db, id);
       setMarks((cur) => { const next = new Set(cur); if (on) next.add(id); else next.delete(id); return next; });
-    } catch { /* keep visual state when the write fails */ }
+      setSaveFailed(false);
+    } catch { setSaveFailed(true); /* the bookmark state is not toggled optimistically; tell the student the tap did not persist */ }
   };
   const flip = (id: string) => setShown((cur) => { const next = new Set(cur); if (next.has(id)) next.delete(id); else next.add(id); return next; });
   const goUnit = (u: UnitRow) => { setTocOpen(false); setFocusQ(null); setUnitId(u.id); };
@@ -165,6 +167,7 @@ export default function BookReaderScreen() {
           </View>
         }
       />
+      {saveFailed ? <Card className="mx-5 mb-2 p-3"><Txt accessibilityRole="alert" accessibilityLiveRegion="polite" className="text-ink-700 text-sm">{t("error.saveFailed")}</Txt></Card> : null}
       {state === "loading" ? <LoadingView /> : (
         <FlatList
           ref={listRef}

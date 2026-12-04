@@ -24,6 +24,12 @@ export interface LibraryInstallOptions {
   installState?: "bundled" | "installed";
   now?: number;
   /**
+   * Store installs: a book that is not already available (bundled/installed) is written as the hidden `catalogue_only` state, and the caller
+   * promotes it (activateStagedBook) in the same transaction that finalises its Store offer. A book that is already available keeps its state,
+   * so an update never hides content the student is using.
+   */
+  stage?: boolean;
+  /**
    * Runs inside the install transaction after the book, units and questions are written and counts refreshed.
    * It receives the active transaction handle; if it throws, the whole installation rolls back and the report is a failure.
    */
@@ -116,7 +122,11 @@ async function runLibraryInstall(db: SqlDb, p: Omit<LibraryPack, "questions">, s
 
   try {
     await db.withTransactionAsync(async (tx) => {
-      const existing = await tx.getFirstAsync<{ content_version: number }>("SELECT content_version FROM content_books WHERE id = ?", [bookId]);
+      const existing = await tx.getFirstAsync<{ content_version: number; install_state: string }>("SELECT content_version, install_state FROM content_books WHERE id = ?", [bookId]);
+      const alreadyAvailable = existing?.install_state === "installed" || existing?.install_state === "bundled";
+      // Staging hides a NEW book until its Store offer is finalised; a book that is already available (bundled/installed) keeps exactly that state,
+      // so an update neither hides content in use nor turns a bundled book into an installed one.
+      const writeState = opts.stage === true && hasQuestions ? (alreadyAvailable && existing ? existing.install_state : "catalogue_only") : state;
       if (existing) {
         report.previousVersion = Number(existing.content_version);
         if (report.previousVersion > p.book.contentVersion) {
@@ -168,7 +178,7 @@ async function runLibraryInstall(db: SqlDb, p: Omit<LibraryPack, "questions">, s
            exam_relevance_json = excluded.exam_relevance_json, coverage_note = excluded.coverage_note,
            rights_holder = excluded.rights_holder, rights_reference = excluded.rights_reference, rights_reviewed_on = excluded.rights_reviewed_on`,
         [b.id, pub.id, b.title, b.titleBn ?? null, b.edition ?? null, b.publicationYear ?? null, b.subject ?? null, b.language, b.targetCategory, b.contentType,
-          b.verificationStatus, b.contentVersion, b.versionLabel ?? null, b.sourceNote ?? null, b.licenseStatus, b.licenseNote ?? null, state, now,
+          b.verificationStatus, b.contentVersion, b.versionLabel ?? null, b.sourceNote ?? null, b.licenseStatus, b.licenseNote ?? null, writeState, now,
           b.authors ?? null, b.description ?? null, b.collection ?? null,
           b.identifiers && Object.keys(b.identifiers).length > 0 ? JSON.stringify(b.identifiers) : null,
           b.examRelevance && b.examRelevance.length > 0 ? JSON.stringify(b.examRelevance) : null, b.coverageNote ?? null,
@@ -284,4 +294,17 @@ async function runLibraryInstall(db: SqlDb, p: Omit<LibraryPack, "questions">, s
     failed.cause = error;
     return failed;
   }
+}
+
+/**
+ * Promotes a book staged by `installLibraryPack*({ stage: true })` to `installed`. Call it with the transaction handle of the Store finalisation
+ * so the book becomes visible in the same commit that marks its offer installed. Only a hidden (`catalogue_only`) book with content is promoted;
+ * a book that is already installed/bundled is left untouched. Returns whether a row was promoted.
+ */
+export async function activateStagedBook(tx: SqlDb, bookId: string, now: number = Date.now()): Promise<boolean> {
+  const r = await tx.runAsync(
+    "UPDATE content_books SET install_state = 'installed', updated_at = ? WHERE id = ? AND install_state = 'catalogue_only' AND EXISTS (SELECT 1 FROM content_unit_questions m WHERE m.book_id = content_books.id)",
+    [now, bookId]
+  );
+  return r.changes > 0;
 }

@@ -53,10 +53,11 @@ function deviceDeps(): StoreDeps {
     freeBytes: async () => freeStorageBytes(),
     downloadConcurrency: 4,
     // Publisher books delivered as a Format-2 archive go through the existing, tested package manager (offline copy kept for reinstall).
-    installArchive: async (bytes) => {
+    installArchive: async (bytes, contract) => {
       const db = currentDb;
       if (!db) return { ok: false, message: "The app is still starting." };
-      const outcome = await installArchive(db, bytes, devicePackageDeps(LATEST_VERSION), { source: "catalogue" });
+      // Staged: the book stays hidden until the Store offer is finalised, and its identity/count must match the signed manifest.
+      const outcome = await installArchive(db, bytes, devicePackageDeps(LATEST_VERSION), { source: "catalogue", stage: true, ...(contract ? { expect: contract } : {}) });
       return { ok: outcome.ok, ...(outcome.error ? { message: outcome.error.message } : {}) };
     }
   };

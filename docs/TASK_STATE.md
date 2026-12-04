@@ -1,4 +1,17 @@
 <!-- STORE:BEGIN -->
+## Audit remediation — task state (2026-12-04)
+
+| Item | Status |
+|---|---|
+| AUD-01 CI content root | Fixed in workflow; **owner:** add `CONTENT_REPO_TOKEN`, push content repo; workflow not run on GitHub |
+| AUD-02 EAS Preview variables | Repo `environment: preview` set; **owner:** create the two public variables (remote still empty, untouched) |
+| AUD-03 Store staging | Fixed for new books on book/libraryPack/archive paths + exact counts + state preservation; **deferred:** update-in-place visibility (needs shadow copy or long transaction) |
+| AUD-04/05/06/08 | Fixed (see remediation record) |
+| AUD-07/10/13 | Fixed in code; **device QA pending** |
+| AUD-09, AUD-11, AUD-12, AUD-14, RUNTIME-002 | Deferred / not changed |
+
+Verified on this implementation (Node 22.23.1 / pnpm 11.10.0, final candidate tree based on 76af914; committed locally after verification): full app `pnpm test` **739 total / 738 passed / 0 failed / 1 skipped / 0 cancelled, exit 0** (the one skip is the RU-V ASPECT staging dry-run: external staging pack absent); `pnpm typecheck` exit 0; `pnpm lint` exit 0 with no errors or warnings; `packs:validate` 182 packs / 15,295 questions / 0 errors / 709 warnings; `content:check` 183 source packs validated / 0 bundled; `question-assets:check` exit 0; Telegram relay `pnpm test` 63/63, relay typecheck exit 0, relay `bundle:check` exit 0; `npx expo config --type public` exit 0; bytecode-enabled `pnpm export:android` hit the local Hermes compiler failure; no-bytecode Android JS export passed (2,108 modules, 82 assets, 4.5 MiB JS bundle, 14 MiB output; not an APK/AAB); `git diff --check` exit 0; `.github/workflows/ci.yml` parses as YAML and `tests/ci-workflow.test.ts` passes (actionlint is not installed). Audit report SHA-256 unchanged (`114d424f6059c171a8e6b7d1ca0d47409ce33637b5a7f39a26bc1e29c9ebdc4d`). Focused Store/Library/archive/UI/CI remediation regression group: **99/99 passed**.
+
 ## Full project deep audit — task state (2026-12-04, COMPLETE; read-only)
 
 **Report:** [docs/audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md](audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md).

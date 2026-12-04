@@ -1,5 +1,7 @@
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { tabBarMetrics } from "@/features/navigation/tabBarMetrics";
 import { useLang, useT } from "@/i18n";
 import { useTheme } from "@/settings";
 
@@ -15,6 +17,8 @@ export default function TabsLayout() {
   const { colors } = useTheme();
   const t = useT();
   const { lang } = useLang();
+  const insets = useSafeAreaInsets();
+  const bar = tabBarMetrics(insets.bottom);
 
   return (
     <Tabs
@@ -30,9 +34,9 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: colors.surface,
           borderTopColor: colors.sand200,
-          height: 64,
-          paddingTop: 6,
-          paddingBottom: 7
+          height: bar.height,
+          paddingTop: bar.paddingTop,
+          paddingBottom: bar.paddingBottom
         },
         tabBarIcon: ({ color, size, focused }) => (
           <Ionicons

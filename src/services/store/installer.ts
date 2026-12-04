@@ -14,8 +14,8 @@
 import type { SqlDb } from "../../db/types.ts";
 import * as store from "../../repositories/store.ts";
 import { importQuestionPack, packSignature } from "../importer.ts";
-import { installLibraryPack } from "../libraryImporter.ts";
-import { installBookPackage, purgeBookContent } from "../bookPackage.ts";
+import { activateStagedBook, installLibraryPack, type LibraryInstallReport } from "../libraryImporter.ts";
+import { installBookPackage, purgeBookContentInTransaction } from "../bookPackage.ts";
 import { sha256Hex } from "../sha256.ts";
 import { JU_CUTOVER, legacyCutoverPending, runLegacyCutoverInTransaction, type LegacyCutoverSpec } from "../legacyCutover.ts";
 import { legacyRemapSignature } from "../../content/seedFormat.ts";
@@ -66,7 +66,7 @@ export interface StoreDeps {
   /** SHA-256 of a UTF-8 string (package file checksums); defaults to the dependency-free JS implementation. */
   sha256Text?: (text: string) => string | Promise<string>;
   /** Installs a Format-2 book archive (wired to packageManager.installArchive by the app). */
-  installArchive?: (bytes: Uint8Array) => Promise<{ ok: boolean; message?: string }>;
+  installArchive?: (bytes: Uint8Array, contract?: { bookId: string; packageId: string; questionCount?: number }) => Promise<{ ok: boolean; message?: string }>;
   decodeUtf8?: (bytes: Uint8Array) => string;
   /** Legacy collection replacements this build can apply (default: JU). A manifest naming another set is refused. */
   legacyCutovers?: readonly LegacyCutoverSpec[];
@@ -300,6 +300,20 @@ async function stageObjects(db: SqlDb, deps: StoreDeps, offerId: string, objects
  * (installBookPackage): each part is read (and its object hash proven) only when it is needed and released straight after parsing, so peak
  * memory is one part plus the parsed questions, never an archive. The package manifest's own per-file SHA-256 is verified once more there.
  */
+/**
+ * In-transaction guard for a Store-delivered book: the imported identity and distinct question count must equal what the outer Store manifest
+ * promised. It runs before the importing transaction commits, so a disagreement rolls everything back and nothing is written.
+ */
+function bookContractGuard(expected: { bookId: string; questionCount: number }) {
+  return async (tx: SqlDb, report: LibraryInstallReport): Promise<void> => {
+    if (report.bookId !== expected.bookId) throw new Fail("pack_invalid", "The book package does not match the manifest.");
+    const distinct = await tx.getFirstAsync<{ n: number }>("SELECT COUNT(DISTINCT question_id) AS n FROM content_unit_questions WHERE book_id = ?", [expected.bookId]);
+    // Exact equality: the importer rebuilds the book's memberships wholesale, so after the import the distinct count must be precisely the promised one
+    // (fewer = missing questions, more = foreign/stale rows). Either rolls the whole transaction back.
+    if ((distinct?.n ?? 0) !== expected.questionCount) throw new Fail("count_mismatch", `Book ${expected.bookId} has ${distinct?.n ?? 0} of ${expected.questionCount} questions.`);
+  };
+}
+
 async function installBookParts(db: SqlDb, deps: StoreDeps, book: NonNullable<StoreManifest["book"]>): Promise<void> {
   const byPath = new Map<string, ObjectRef>([["manifest.json", book.manifest], ...book.files.map((f) => [f.path, f.object] as [string, ObjectRef])]);
   const reader = {
@@ -311,7 +325,13 @@ async function installBookParts(db: SqlDb, deps: StoreDeps, book: NonNullable<St
     }
   };
   let report;
-  try { report = await installBookPackage(db, reader, deps.sha256Text ?? sha256Hex, { installState: "installed", now: nowOf(deps) }); }
+  try {
+    report = await installBookPackage(db, reader, deps.sha256Text ?? sha256Hex, {
+      installState: "installed", stage: true, now: nowOf(deps),
+      expect: { bookId: book.bookId, packageId: book.packageId, questionCount: book.questionCount },
+      onInstalled: bookContractGuard({ bookId: book.bookId, questionCount: book.questionCount })
+    });
+  }
   catch (e) { if (e instanceof Fail) throw e; throw new Fail("import_failed", e instanceof Error ? e.message : String(e)); }
   if (!report.ok) {
     // A typed failure raised while a part was being read inside the transaction (cancellation, network after cache loss) keeps its code; the transaction already rolled back.
@@ -321,6 +341,7 @@ async function installBookParts(db: SqlDb, deps: StoreDeps, book: NonNullable<St
     if (deps.signal?.aborted) throw new Fail("cancelled", "Cancelled.");
     throw new Fail(/Checksum mismatch/.test(report.errors[0] ?? "") ? "hash_mismatch" : "import_failed", report.errors.slice(0, 2).join("; ") || "book package rejected");
   }
+  // Defence in depth: the importer already refused a mismatch before committing.
   if (report.bookId !== book.bookId || report.packageId !== book.packageId) throw new Fail("pack_invalid", "The book package does not match the manifest.");
 }
 
@@ -432,12 +453,18 @@ async function runInstall(db: SqlDb, offerId: string, deps: StoreDeps): Promise<
       await store.upsertInstallBatch(db, offerId, { batchId: part.batchId, packSignature: part.signature, paperIds: part.paperIds, questionCount: part.questionCount });
     }
     if (libraryJson) {
-      const r = await installLibraryPack(db, libraryJson, { installState: "installed", now: nowOf(deps) });
-      if (!r.ok) throw new Fail("import_failed", r.errors.slice(0, 2).join("; ") || "library pack rejected");
+      const lp = manifest.libraryPack!;
+      const r = await installLibraryPack(db, libraryJson, { installState: "installed", stage: true, now: nowOf(deps), onInstalled: bookContractGuard({ bookId: lp.bookId, questionCount: lp.questionCount }) });
+      if (!r.ok) {
+        if (r.cause instanceof Fail) throw r.cause;
+        throw new Fail("import_failed", r.errors.slice(0, 2).join("; ") || "library pack rejected");
+      }
     }
     if (manifest.book) await installBookParts(db, deps, manifest.book);
     if (archiveBytes) {
-      const r = await deps.installArchive!(archiveBytes);
+      // The archive is imported hidden (staged) and checked against the manifest's identity/count before it commits; it is promoted in the finalising commit.
+      const a = manifest.archive!;
+      const r = await deps.installArchive!(archiveBytes, { bookId: a.bookId, packageId: a.packageId, ...(a.questionCount !== undefined ? { questionCount: a.questionCount } : {}) });
       if (!r.ok) throw new Fail("import_failed", r.message ?? "archive rejected");
     }
 
@@ -451,17 +478,17 @@ async function runInstall(db: SqlDb, offerId: string, deps: StoreDeps): Promise<
       const bookId = manifest.libraryPack.bookId;
       const row = await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM content_unit_questions WHERE book_id = ?", [bookId]);
       const distinct = await db.getFirstAsync<{ n: number }>("SELECT COUNT(DISTINCT question_id) AS n FROM content_unit_questions WHERE book_id = ?", [bookId]);
-      if ((distinct?.n ?? row?.n ?? 0) < manifest.libraryPack.questionCount) throw new Fail("count_mismatch", `Book ${bookId} has ${distinct?.n ?? 0} of ${manifest.libraryPack.questionCount} questions.`);
+      if ((distinct?.n ?? row?.n ?? 0) !== manifest.libraryPack.questionCount) throw new Fail("count_mismatch", `Book ${bookId} has ${distinct?.n ?? 0} of ${manifest.libraryPack.questionCount} questions.`);
     }
     if (manifest.book) {
       const bookId = manifest.book.bookId;
       const distinct = await db.getFirstAsync<{ n: number }>("SELECT COUNT(DISTINCT question_id) AS n FROM content_unit_questions WHERE book_id = ?", [bookId]);
-      if ((distinct?.n ?? 0) < manifest.book.questionCount) throw new Fail("count_mismatch", `Book ${bookId} has ${distinct?.n ?? 0} of ${manifest.book.questionCount} questions.`);
+      if ((distinct?.n ?? 0) !== manifest.book.questionCount) throw new Fail("count_mismatch", `Book ${bookId} has ${distinct?.n ?? 0} of ${manifest.book.questionCount} questions.`);
     }
     if (manifest.archive?.questionCount !== undefined) {
       const bookId = manifest.archive.bookId;
       const distinct = await db.getFirstAsync<{ n: number }>("SELECT COUNT(DISTINCT question_id) AS n FROM content_unit_questions WHERE book_id = ?", [bookId]);
-      if ((distinct?.n ?? 0) < manifest.archive.questionCount) throw new Fail("count_mismatch", `Book ${bookId} has ${distinct?.n ?? 0} of ${manifest.archive.questionCount} questions.`);
+      if ((distinct?.n ?? 0) !== manifest.archive.questionCount) throw new Fail("count_mismatch", `Book ${bookId} has ${distinct?.n ?? 0} of ${manifest.archive.questionCount} questions.`);
     }
     const keep = new Set(manifest.packs.map((p) => p.batchId));
     const keepPapers = new Set(manifest.packs.flatMap((p) => p.paperIds));
@@ -489,6 +516,10 @@ async function runInstall(db: SqlDb, offerId: string, deps: StoreDeps): Promise<
         await store.replaceOverlay(tx, { offerId, overlayId: o.overlayId, bookId: o.bookId, contentVersion: o.contentVersion, sha256: o.object.sha256, assetCount: o.assetCount, placedCount: o.placedAssetCount, heldCount: o.heldAssetCount, questionCount: o.questionCount }, overlayRows(overlayDoc));
       } else await store.deleteOverlay(tx, offerId);
       await store.revealPapers(tx, offerId, [...keepPapers]);
+      // Staged Library books become visible in this same commit (never before the offer is finalised).
+      if (manifest.libraryPack) await activateStagedBook(tx, manifest.libraryPack.bookId, t);
+      if (manifest.book) await activateStagedBook(tx, manifest.book.bookId, t);
+      if (manifest.archive) await activateStagedBook(tx, manifest.archive.bookId, t);
       await store.upsertInstall(tx, offerId, {
         state: "installed", version: manifest.version, fingerprint: manifest.fingerprint, manifestSha256: offer.manifest!.sha256, manifestJson: JSON.stringify(manifest), targetVersion: null,
         assetsState: manifest.assets.length > 0 ? "complete" : "none", questionCount: payloadQuestionTotal(manifest) ?? manifest.counts.questions,
@@ -537,8 +568,9 @@ async function runRemove(db: SqlDb, offerId: string, deps: StoreDeps): Promise<S
     } else {
       let bookId: string | null = null;
       try { const m = JSON.parse(install.manifestJson ?? "{}") as StoreManifest; bookId = m.libraryPack?.bookId ?? m.archive?.bookId ?? m.book?.bookId ?? null; } catch { bookId = null; }
-      if (bookId) await purgeBookContent(db, bookId, t);
+      // Content purge and the offer's removed state commit together: a process kill leaves either the old installed state or the complete removal.
       await db.withTransactionAsync(async (tx) => {
+        if (bookId) await purgeBookContentInTransaction(tx, bookId, t);
         await store.unlinkOfferAssets(tx, offerId);
         await store.deleteOverlay(tx, offerId);
         await store.upsertInstall(tx, offerId, { state: "removed", assetsState: "none", stage: null, targetVersion: null, errorCode: null, errorDetail: null }, t);

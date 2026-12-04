@@ -1,5 +1,13 @@
 # Current checkpoint — 2026-12-04 (content-repository migration complete; supersedes earlier 2026-12-04 migration checkpoints)
 
+## Audit remediation — 2026-12-04 (implemented locally, not pushed)
+
+Fixes for AUD-01…AUD-08, AUD-10 and AUD-13 are in the working tree/commit on `feat/external-content-root-2026-12-04`; see [docs/audits/AUDIT_REMEDIATION_2026-12-04.md](audits/AUDIT_REMEDIATION_2026-12-04.md). AUD-03 now stages new books on the `book`, `libraryPack` and `archive` Store paths, enforces exact question-count equality, and preserves an existing `bundled`/`installed` state; updating an already-installed book remains visible before offer finalisation (deferred, architectural). ExamClock refreshes its `onExpire` ref in an effect (React Hooks lint clean).
+
+Verified on this implementation (Node 22.23.1 / pnpm 11.10.0, final candidate tree based on 76af914; committed locally after verification): full app `pnpm test` **739 total / 738 passed / 0 failed / 1 skipped / 0 cancelled, exit 0** (the one skip is the RU-V ASPECT staging dry-run: external staging pack absent); `pnpm typecheck` exit 0; `pnpm lint` exit 0 with no errors or warnings; `packs:validate` 182 packs / 15,295 questions / 0 errors / 709 warnings; `content:check` 183 source packs validated / 0 bundled; `question-assets:check` exit 0; Telegram relay `pnpm test` 63/63, relay typecheck exit 0, relay `bundle:check` exit 0; `npx expo config --type public` exit 0; standard bytecode-enabled `pnpm export:android` failed when the local Hermes bytecode compiler exited non-zero, but the documented no-bytecode Android JS export succeeded to `/tmp/bdv/export-out` (2,108 modules, 82 assets, 4.5 MiB JS bundle, 14 MiB output; not an APK/AAB); `git diff --check` exit 0; `.github/workflows/ci.yml` parses as YAML and `tests/ci-workflow.test.ts` passes (actionlint is not installed). Audit report SHA-256 unchanged (`114d424f6059c171a8e6b7d1ca0d47409ce33637b5a7f39a26bc1e29c9ebdc4d`). Focused Store/Library/archive/UI/CI remediation regression group: **99/99 passed**.
+
+Still open: physical Android UI QA for AUD-07/10/13; owner must add the `CONTENT_REPO_TOKEN` secret (private content repo) and EAS Preview Store public variables (the preview environment currently has none; nothing was created remotely). AUD-09, AUD-11, AUD-12, AUD-14 and RUNTIME-002 unchanged.
+
 ## Full-project deep audit — 2026-12-04
 
 **Status: AUDIT COMPLETE — read-only.** Report: [docs/audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md](audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md).
