@@ -16,7 +16,7 @@
 
 **Not done / owner-only:** full long test suite after cleanup, APK/AAB build, EAS, physical-device install and offline QA, making the GitHub content repo private, any production Neon/bucket/catalogue. No push was performed.
 
-**Commits:** app `2245dd9`, `ee00137` + the closeout commit (tip of `feat/external-content-root-2026-12-04`); content `8fde2c8`, `ed243b5`, `241ca73` + the closeout commit (tip of `main`). Run `git log --oneline -5` in each repository for the final hashes.
+**Commits (local, not pushed):** app branch `feat/external-content-root-2026-12-04`: `2245dd9`, `ee00137`, `4fbcd9f` (data removal + docs) then a docs-only commit recording these hashes (tip; see `git log -1`). Content branch `main`: `8fde2c8`, `ed243b5`, `241ca73`, `3b13849` (bdc CLI + docs) then a docs-only hash commit (tip).
 
 > Everything below this line is **historical**. Historical record — written before the 2026-12-04 content-repository migration; paths such as `data/question-packs/` refer to the old app layout (now `<CONTENT_ROOT>/data/...` in `bd-admission-content`).
 

@@ -13,6 +13,8 @@ Read `AGENTS.md`, `docs/CURRENT_STATE.md`, `docs/store/ARCHITECTURE.md`, `docs/s
 
 **Content-root resolution for tooling:** `--content-root`, then `CONTENT_ROOT`, then the sibling `../bd-admission-content` (see `docs/store/CONTENT_ROOT.md`). Normal app build, lint, typecheck and runtime do not read the deleted `data/` directory.
 
+**Final commits (local, unpushed):** app `4fbcd9f` on `feat/external-content-root-2026-12-04`; content `3b13849` on `main`; each followed by a docs-only commit recording these hashes (the branch tip).
+
 **Do not** republish or upload to Neon, add production content back into this repository, or push either repository without explicit owner instruction. Routine content releases are made in `bd-admission-content` (see its `docs/PUBLISHING.md`); the app needs no change for a new pack or book unless the format changes.
 
 ### Owner-only: full suite, APK and device QA (not run by the agent)
