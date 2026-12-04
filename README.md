@@ -93,6 +93,7 @@ Builds are internal EAS **preview APKs** for `com.admissionbd.app`. They are not
 
 | Version | Status | Link |
 |---|---|---|
+| **v0.2.0** (versionCode 20) | EAS accepted; queued (APK not yet available) | [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4) |
 | **v0.1.14** (versionCode 14) | Built, installed and owner-checked | [Download APK](https://expo.dev/artifacts/eas/h88cTwcEB06zeI78bAEoaKCHha8bKBb0_xzFXQn1PnM.apk) · [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508) |
 | **v0.1.12** (versionCode 12) | Built, installed and owner-checked | [Download APK](https://expo.dev/artifacts/eas/TMGMPfAQMCOrlZ4hKHmZSx-iDDCLjN57_FwM5zGA66Y.apk) · [Build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/32339eb3-cef2-45fa-b268-2917fecd82be) |
 

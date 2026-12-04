@@ -1,4 +1,15 @@
-## 2026-12-04 — Neon production relay DB + EAS Preview Store connection checkpoint
+## 2026-12-04 — v0.2.0 EAS Preview accepted; Telegram relay live
+
+- Bumped package / brand / Expo version to `0.2.0` and Android `versionCode` to `20`; preserved `com.admissionbd.app`, Expo slug, EAS project and existing Android signing identity.
+- Configured EAS Preview `EXPO_PUBLIC_TELEGRAM_REPORT_URL` to the deployed production Neon Function. The Preview environment now contains the development Store URL/public key and Telegram relay URL; production Expo settings remain untouched.
+- Deployed Neon `tgreports` Function deployment #2 (Node.js 24) with the BotFather token stored as a Neon secret. Health check returned HTTP 200 and `configured: true`. Read-only Telegram preflight passed for `@BDAdmissionReportBot` in `@BDAdmissionCommunity`.
+- EAS accepted Android Preview / INTERNAL APK build `3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4`; `build:view` verified `IN_QUEUE`, app `0.2.0`, build version `20`, package `com.admissionbd.app`. This is a queued build, not a completed APK or Play submission.
+- No test suite rerun per owner request; prior baseline remains 739 / 738 passed / 0 failed / 1 skipped, and 99/99 focused remediation tests. `git diff --check` passed before submission. No public Telegram test document, real user report or physical-device QA performed.
+- The initial EAS invocation did not use the documented pseudo-TTY `script` wrapper or `--no-wait`; upload nevertheless completed in 1m 24s and the returned build ID was verified. No duplicate retry. Use `docs/ANDROID_BUILD_GUIDE.md`'s canonical command next time.
+
+---
+
+## 2026-12-04 — Earlier Neon production relay DB + EAS Preview Store connection checkpoint (superseded by the release entry above)
 
 - Connected the existing Neon bd-admission project. Applied and verified 001_telegram_report_relay.sql on production branch br-delicate-wind-bi4stdkv; schema_migrations, telegram_report_items, telegram_report_requests and required indexes are present.
 - Verified the signed development Store catalogue over HTTPS (HTTP 200) and verified the local signed tree (9 offers / 862 objects / signature OK).

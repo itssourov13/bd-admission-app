@@ -1,4 +1,18 @@
-## Latest Android preview — 2026-12-01 (v0.1.15; built, installed and owner-checked)
+## Latest Android preview — 2026-12-04 (v0.2.0; EAS accepted, queued)
+
+- Release metadata: package / brand / Expo version `0.2.0`; Android `versionCode 20`; application ID `com.admissionbd.app`; Expo slug `bd-admission-app`; EAS project `16ba69b8-96d7-4856-a197-77acddebe1ec`.
+- EAS accepted build `3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4`. A fresh `build:view --json` verified `IN_QUEUE` at 2026-12-04 12:26:14 UTC / 18:26:14 Asia/Dhaka creation time and confirmed Android / `preview` / `INTERNAL` / `com.admissionbd.app` / `0.2.0` / build version `20`. [Open EAS build](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4).
+- `IN_QUEUE` confirms EAS accepted the job; it is **not yet a finished build**. No APK artifact URL exists in the build record yet. Per `ANDROID_BUILD_GUIDE.md`, monitoring stopped at accepted/queued status; no duplicate build was submitted.
+- Profile / artifact: Android `preview` / `INTERNAL` / APK. This is not a production AAB or Google Play submission.
+- Existing EAS-managed Android Keystore `Build Credentials 594v98UCsW` was reused. No signing identity reset, plan change or billing action was made.
+- Telegram relay: production Neon Function `tgreports` deployment #2 is `completed` on Node.js 24; `GET /health` returned HTTP 200 with `configured: true`. Read-only Telegram preflight verified `@BDAdmissionReportBot` can post as an administrator in the target supergroup `BD Admission | Community & Support` (`@BDAdmissionCommunity`). EAS Preview has `EXPO_PUBLIC_TELEGRAM_REPORT_URL` alongside the development Store URL/public key. No public test document or real user report has been sent, so end-to-end Telegram delivery is not yet verified.
+- Submission deviation: the first invocation omitted the guide's `script` pseudo-TTY wrapper and `--no-wait`; despite hidden upload progress, EAS reported upload completion in 1m 24s and returned this build ID. It was verified with `build:view`; no retry was needed. Use the canonical wrapper in `ANDROID_BUILD_GUIDE.md` for future submissions.
+- No test suite was rerun for this release, per owner request. Previously recorded baseline remains 739 total / 738 passed / 0 failed / 1 skipped; focused remediation 99/99 and Telegram relay 63/63. `git diff --check` passed before submission. These are prior verification results, not a new release test run.
+- Physical-device installation and QA remain pending; the build host has no ADB/attached Android device. Do not claim APK completion or device QA until evidence is available.
+
+---
+
+## Previous Android preview — 2026-12-01 (v0.1.15; built, installed and owner-checked)
 
 - Source / Android build number: `0.1.15` / `15`; application ID `com.admissionbd.app`; Expo slug `bd-admission-app`; EAS project `16ba69b8-96d7-4856-a197-77acddebe1ec`.
 - EAS accepted build `367d7ea0-2553-4edf-b4c5-1c8275484294` from the canonical Android `preview` / `INTERNAL` submission. The initial fresh `build:view` snapshot returned `IN_PROGRESS` at 2026-12-01 05:30:10 UTC / 11:30:10 Asia/Dhaka, with the expected Android/profile/distribution/package/version tuple.

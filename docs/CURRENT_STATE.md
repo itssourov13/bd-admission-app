@@ -1,4 +1,13 @@
-# Current checkpoint — 2026-12-04 (content-repository migration complete; supersedes earlier 2026-12-04 migration checkpoints)
+# Current checkpoint — 2026-12-04 (v0.2.0 EAS preview submitted)
+
+## Android release and Telegram relay — 2026-12-04
+
+- Release metadata in the submitted source: package / brand / Expo `0.2.0`; Android `versionCode 20`; application ID, Expo slug and EAS project identity unchanged.
+- EAS Preview build `3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4` was accepted and `build:view` verified status `IN_QUEUE` with Android / `preview` / `INTERNAL` / `com.admissionbd.app` / `0.2.0` / `20`. This confirms submission only; no finished APK/artifact or device QA is claimed.
+- Neon production Function `tgreports` deployment #2 is completed. `/health` returned HTTP 200 with `configured: true`. Read-only Telegram preflight verifies `@BDAdmissionReportBot` is an administrator of `@BDAdmissionCommunity` and can post; no public test document or real report delivery has been performed.
+- EAS Preview environment has `EXPO_PUBLIC_STORE_BASE_URL`, `EXPO_PUBLIC_STORE_PUBLIC_KEYS` and `EXPO_PUBLIC_TELEGRAM_REPORT_URL`. The Store URL/key target the development Store only; the production Store bucket remains empty and production Expo variables are untouched.
+- Existing EAS Android Keystore was reused. No full test suite was rerun, per owner request; prior full-suite baseline remains 739 / 738 passed / 0 failed / 1 skipped and focused regression baseline 99/99. `git diff --check` passed before EAS submission.
+- Next: wait for EAS cloud completion only if requested, install the APK when available, complete device/offline and Telegram delivery QA; the current build host has no ADB/attached device. GitHub content-repository token/private-repo follow-up and AUD-09/AUD-11/AUD-12/AUD-14/RUNTIME-002 remain separate.
 
 ## Audit remediation — 2026-12-04 (implemented locally, not pushed)
 
@@ -8,16 +17,16 @@ Verified on this implementation (Node 22.23.1 / pnpm 11.10.0, final candidate tr
 
 External setup checkpoint (2026-12-04): Neon project `bd-admission` is connected. The production branch migration `001_telegram_report_relay.sql` is applied and verified (tables `schema_migrations`, `telegram_report_items`, `telegram_report_requests` and required indexes). Neon development Store v1 is publicly reachable (HTTP 200) and its local signed tree verifies: 9 offers / 862 objects / signature OK. EAS Preview variables `EXPO_PUBLIC_STORE_BASE_URL` and `EXPO_PUBLIC_STORE_PUBLIC_KEYS` are now configured and verified by name; they point only to the development Store. Production object bucket is empty; no production Store endpoint/key is configured.
 
-Still open: add GitHub `CONTENT_REPO_TOKEN`; create BotFather bot, add it to `@BDAdmissionCommunity` with post permission and fill the ignored `backend/telegram-reports/.env.production`; deploy `tgreports`, verify it and set EAS Preview `EXPO_PUBLIC_TELEGRAM_REPORT_URL`; then bump release version and run Preview APK build. Physical Android UI QA remains pending (no ADB/attached device on the build host). AUD-09, AUD-11, AUD-12, AUD-14 and RUNTIME-002 unchanged.
+Still open: add GitHub `CONTENT_REPO_TOKEN`; wait for EAS build `3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4` to finish and install its APK; complete physical Android UI/offline QA and one explicitly approved Telegram test-document delivery. The build host has no ADB/attached device. AUD-09, AUD-11, AUD-12, AUD-14 and RUNTIME-002 unchanged.
 
 ## Full-project deep audit — 2026-12-04
 
 **Status: AUDIT COMPLETE — read-only.** Report: [docs/audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md](audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md).
 
-- Priority gates: add a pinned external content root to GitHub Actions; verify the Expo-hosted EAS Preview Store URL/public-key variables before another cloud APK build.
-- Medium findings: make Store-delivered book validation/visibility atomic, reduce screen-level timer invalidation, and make relay rate admission resistant to UUID rotation/concurrent requests before deployment.
+- Priority gates at audit time: add a pinned external content root to GitHub Actions and verify the Expo-hosted EAS Preview Store URL/public-key variables before another cloud APK build. The Preview variables have since been verified and the v0.2.0 build was accepted; the pinned content-root follow-up remains open.
+- Medium findings at audit time: make Store-delivered book validation/visibility atomic, reduce screen-level timer invalidation, and harden relay rate admission against UUID rotation/concurrent requests. Subsequent remediation serialized relay admission with a Postgres advisory lock before the production Function deployment; other findings remain tracked below.
 - Lower-priority UI/runtime follow-ups: book removal atomicity, fixed tab-bar inset, exam Flag/Clear layout, timeout retry, History/Bookmarks caps, and Reader save feedback. Device QA remains owner-pending.
-- No application code/config/data/tests were changed by the audit; the already-recorded test verification was not rerun. No EAS build, relay deployment, push or device test was performed. RUNTIME-002 remains owner-deferred as recorded in docs/RUNTIME_ISSUES.md.
+- No application code/config/data/tests were changed by the audit itself; the already-recorded test verification was not rerun. The later 2026-12-04 release checkpoint above supersedes its EAS/deployment status: the relay is deployed and v0.2.0 is queued, while physical-device QA remains pending. RUNTIME-002 remains owner-deferred as recorded in docs/RUNTIME_ISSUES.md.
 
 
 **Canonical content source:** the sibling repository `bd-admission-content` (branch `main`, local commits only; GitHub currently reports it *public* — the owner must make it private before any push). The app repository contains **no production question packs, books, figures, overlays or Store collections**; only code, the publisher/validators, and small synthetic fixtures (`tests/fixtures/`, temporary per-test fixtures).

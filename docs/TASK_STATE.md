@@ -1276,4 +1276,18 @@ No production branch/bucket changes, no APK/AAB build and no remote push were pe
 - [x] Telegram relay backend tests **61/61** and backend TypeScript check.
 - [x] All commands ran with Node 22.23.1 / pnpm 11.10.0. The real ASPECT Master QB v3 ZIP was present and its package-manager integration coverage ran.
 - [x] Final source verification was read-only; both pre-documentation worktrees were clean. Full evidence: docs/audits/FULL_TEST_VERIFICATION_2026-12-04.md.
-- [ ] Owner acceptance remains: EAS preview APK build, install on Android, and physical-device online/install/restart/airplane-mode/offline QA. Set the content GitHub repository Private before any future push.
+- [x] EAS Preview APK build `3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4` accepted; `build:view` confirms `IN_QUEUE` with version `0.2.0` / build `20` / Android / `preview` / `INTERNAL` / `com.admissionbd.app`.
+- [ ] Wait for cloud build completion, install the APK, and run physical-device online/install/restart/airplane-mode/offline QA. The build host has no ADB/attached device.
+- [ ] Set the content GitHub repository Private before any future push.
+
+## v0.2.0 Android Preview submission and Telegram relay — 2026-12-04
+
+- [x] Telegram read-only preflight: Bot API `getMe` valid for `@BDAdmissionReportBot`; `getChat` identifies `@BDAdmissionCommunity` as supergroup `BD Admission | Community & Support`; bot status administrator and permitted to post. No labelled test document was sent.
+- [x] Neon production `tgreports` Function deployment #2 completed on Node.js 24. Function secret names include `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `RELAY_PER_INSTALL_PER_HOUR`, `RELAY_GLOBAL_PER_HOUR`, `RELAY_LEASE_SECONDS`, `RELAY_TELEGRAM_TIMEOUT_MS`; no secret value is recorded. `/health`: HTTP 200, `configured: true`.
+- [x] EAS Preview `EXPO_PUBLIC_TELEGRAM_REPORT_URL` added and verified alongside Store URL/public key. Production EAS environment was left untouched.
+- [x] Release metadata verified: `0.2.0`, Android `versionCode 20`, `com.admissionbd.app`, existing Expo/EAS identity and existing EAS-managed Keystore retained.
+- [x] EAS build `3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4` accepted; exact `build:view` tuple verified, status `IN_QUEUE`. Submission accepted at 2026-12-04 18:26:14 Asia/Dhaka. No duplicate build submitted.
+- [x] Guide reviewed: `docs/ANDROID_BUILD_GUIDE.md`. The first EAS invocation omitted the guide's pseudo-TTY wrapper and `--no-wait`; EAS upload still completed (1m 24s) and returned a valid build ID. Future builds must use the canonical wrapper. `git diff --check` passed before submission.
+- [x] No test suites rerun, per owner request. The existing baseline (app 739/738 pass/0 fail/1 skip; focused remediation 99/99; relay 63/63) is prior verification only, not a fresh v0.2.0 test run.
+- [ ] Approve and send one labelled Telegram test document; verify actual document receipt and app delivery state.
+- [ ] After EAS finishes, install v0.2.0 over v0.1.15 and test app upgrade, offline Store behavior, Telegram consent/send/status/edit/resend/duplicate prevention. No physical-device QA has been performed yet.
