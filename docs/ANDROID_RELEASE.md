@@ -153,7 +153,7 @@ The project must remain linked to the EAS account above. Do not commit EAS auth 
 
 The current app build intentionally bundles no production question/book content. A content-enabled fresh-install APK therefore needs the signed Store's **public** catalogue URL and public verification key at build time. The app remains usable offline after content is installed; an unconfigured Store only removes the in-app catalogue/download path.
 
-The preview profile uses internal distribution and currently infers the EAS **preview** environment. Before a cloud build, inspect the variables stored on Expo (not just the local shell):
+The preview profile uses internal distribution and explicitly selects the EAS **preview** environment. As of 2026-12-04, EXPO_PUBLIC_STORE_BASE_URL and EXPO_PUBLIC_STORE_PUBLIC_KEYS are configured and remotely verified in Preview only; they point to the signed Neon development Store (bd-admission-dev-2026). Production EAS variables remain unset because the production object bucket is empty. EXPO_PUBLIC_TELEGRAM_REPORT_URL is not yet configured; add it only after tgreports is deployed and a Telegram send test is approved. To re-check current values stored on Expo (names only; do not dump plaintext values):
 
 ```sh
 pnpm dlx eas-cli@27.11.0 env:list --environment preview

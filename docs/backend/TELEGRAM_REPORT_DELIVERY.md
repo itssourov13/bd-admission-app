@@ -1,6 +1,6 @@
 # Direct Telegram question reporting
 
-Status (2026-12-03): **implemented locally and unit-tested; not deployed.** No Neon project was provisioned, no Telegram bot credentials were configured, and nothing was ever delivered to the real community. Everything below marked "Not verified" must be done once credentials exist (see [Remaining setup](#remaining-setup)).
+Status (2026-12-04): **app and relay code are implemented and tested; production DB migration is applied; function is not deployed yet.** Neon project `bd-admission` exists, production relay tables/indexes are verified, and the local git-ignored `.env.production` template is ready. The BotFather token and the bot's community permissions remain owner actions; no real Telegram delivery has occurred.
 
 Target community: <https://t.me/BDAdmissionCommunity>. Whether it is a group or a channel, and whether the bot can post there, is **unknown until the bot token exists** (`pnpm telegram:check` reports it).
 
@@ -55,10 +55,10 @@ Tables `telegram_report_deliveries` (one row per report, `ON DELETE CASCADE`) an
 
 ## Neon setup
 
-Not performed in this session (no Neon account/CLI/credentials available on the machine).
+Neon project is connected through the Neon integration. Production branch `br-delicate-wind-bi4stdkv` / database `bd_admission` has migration `001_telegram_report_relay.sql` applied and verified. The three tables and required indexes exist. The Function itself remains undeployed until the bot token and destination permissions are verified.
 
-1. Install the Neon CLI and authenticate; create or choose a Neon project.
-2. Apply the migration (direct connection, safe to repeat):
+1. Neon project is already provisioned: `bd-admission`; use production branch `br-delicate-wind-bi4stdkv` for the relay.
+2. Migration is already applied and verified. The repeatable local command remains:
    ```bash
    cd backend/telegram-reports
    pnpm install
@@ -67,8 +67,8 @@ Not performed in this session (no Neon account/CLI/credentials available on the 
    node --env-file=.env.local scripts/migrate.mjs
    ```
    `migrations/001_telegram_report_relay.sql` creates the relay's delivery, claim and rate-limit tables.
-3. Deploy the function after configuring the bot (next section): `neon deploy --env .env.production` (`neon.ts` defines the single function `tgreports`).
-4. Note the deployed function URL and check `GET <url>/health`.
+3. After configuring the bot (next section), deploy `tgreports` with Node.js 24 using `neon deploy --env .env.production` or the connected Neon Function deployment integration.
+4. Retrieve the invocation URL from Neon (do not guess it), then check `GET <url>/health`.
 
 ## Telegram bot and community setup
 
@@ -77,7 +77,7 @@ Not performed in this session (no Neon account/CLI/credentials available on the 
    - **Channel**: add it as an administrator with *Post messages*.
    - **Group / supergroup**: add it as a member; if members are restricted from sending files, make it an administrator or grant it permission to send media/documents. If the group uses topics, set `TELEGRAM_THREAD_ID`.
 3. `TELEGRAM_CHAT_ID` is `@BDAdmissionCommunity` if that is a public username, otherwise the numeric id (e.g. `-100…`).
-4. Copy `backend/telegram-reports/.env.example` to `.env.production` (git-ignored) and fill it in.
+4. The ignored local file `backend/telegram-reports/.env.production` has already been created with mode 0600 and destination `@BDAdmissionCommunity`. Fill only `TELEGRAM_BOT_TOKEN` locally; never paste it into ChatGPT or commit the file.
 5. Verify before deploying (never prints the token):
    ```bash
    node --env-file=.env.production scripts/telegram-check.mjs               # bot identity, chat type, posting permission
@@ -96,7 +96,7 @@ Not performed in this session (no Neon account/CLI/credentials available on the 
 | `RELAY_LEASE_SECONDS`, `RELAY_TELEGRAM_TIMEOUT_MS` | function, optional | claim lease (default 90 s) and Bot API timeout (default 25 s) |
 | `DATABASE_URL` | injected by Neon at runtime | pooled Postgres connection |
 | `DATABASE_URL_UNPOOLED` | local, for migrations only | direct connection |
-| `EXPO_PUBLIC_TELEGRAM_REPORT_URL` | app build (`eas.json` env or `.env`) | deployed function base URL (https); unset hides Send |
+| `EXPO_PUBLIC_TELEGRAM_REPORT_URL` | EAS Preview (pending) | deployed function base URL (https); unset hides Send |
 
 ## Local development and testing
 
@@ -119,7 +119,7 @@ To try the app against a local/dev relay, set `EXPO_PUBLIC_TELEGRAM_REPORT_URL` 
 
 ## Deployment checklist
 
-1. Neon project + migration applied. 2. Bot created, added to the community, `telegram-check` passes (and a `--send-test` document arrived). 3. `neon deploy --env .env.production`. 4. `curl <url>/health`. 5. Set `EXPO_PUBLIC_TELEGRAM_REPORT_URL` for the Android build. 6. On a device: save a report offline, go online, send, confirm the document arrives, confirm the status becomes "Sent". 7. Edit the report and confirm the update posts as a new message. 8. Send the same revision again and confirm nothing new posts.
+1. Neon production DB migration applied/verified. 2. Owner creates BotFather bot, adds it to the community with Post Messages permission, and fills the ignored local `.env.production`. 3. Read-only `telegram-check` passes; owner approves one labelled test document and it arrives. 4. Deploy `tgreports`, retrieve its invocation URL, and verify `/health`. 5. Set EAS Preview `EXPO_PUBLIC_TELEGRAM_REPORT_URL`. 6. Bump app patch version and Android versionCode, then run the Preview APK cloud build. 7. On a device: save a report offline, go online, send, confirm the document arrives and state becomes "Sent". 8. Edit and resend to confirm update behaviour; send the same revision again and confirm no duplicate.
 
 ## Troubleshooting
 
@@ -156,11 +156,12 @@ The relay is additive and optional: practice, bookmarks, exams, Library packages
 | --- | --- |
 | App UI, labels, hook, local SQLite state, consent, tests | Implemented and tested locally |
 | Relay code, migration, setup scripts (61 backend tests from earlier sessions) | Implemented, tested locally; not re-run in this session (no backend change) |
-| Neon project, migration, deployed function | **Not done** |
-| Bot token, community permissions, group/channel type | **Not verified** |
+| Neon production project + relay DB migration | **Done; migration verified** |
+| Neon Function deployment | **Pending BotFather token / community verification** |
+| Bot token, community permissions, group/channel type | **Owner action pending; token not stored in Git or chat** |
 | Real delivery to t.me/BDAdmissionCommunity | **Not performed** |
-| On-device UI check | **Not performed** |
+| On-device UI check | **Not performed; host has no ADB/attached handset** |
 
 ## Remaining setup
 
-Create the bot; add it to the community with the right permission; run `telegram-check`; provision Neon and apply the migration; deploy; set `EXPO_PUBLIC_TELEGRAM_REPORT_URL`; build and test on a device; then update this table.
+Create the bot; add it to the community with the right permission; fill the ignored local `.env.production`; run `telegram-check`; approve one test post; deploy the already-prepared Function; set Preview `EXPO_PUBLIC_TELEGRAM_REPORT_URL`; bump app version and build; then install and test on an Android device.

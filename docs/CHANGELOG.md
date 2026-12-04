@@ -1,3 +1,14 @@
+## 2026-12-04 — Neon production relay DB + EAS Preview Store connection checkpoint
+
+- Connected the existing Neon bd-admission project. Applied and verified 001_telegram_report_relay.sql on production branch br-delicate-wind-bi4stdkv; schema_migrations, telegram_report_items, telegram_report_requests and required indexes are present.
+- Verified the signed development Store catalogue over HTTPS (HTTP 200) and verified the local signed tree (9 offers / 862 objects / signature OK).
+- Configured and remotely verified EAS Preview EXPO_PUBLIC_STORE_BASE_URL and EXPO_PUBLIC_STORE_PUBLIC_KEYS (plaintext public client configuration). Production EAS environment remains unset because its Store bucket is empty.
+- Created the local git-ignored backend/telegram-reports/.env.production template (mode 0600) with destination @BDAdmissionCommunity; BotFather token remains blank and must be added locally by the owner. No token is in Git, Expo or the app.
+- Prepared the Neon Node.js 24 Function ZIP (index.mjs, 32,808 bytes, SHA-256 aa921d231b6f6e8ce1b90f4856359510c708f6d23c3b1e318b0a8589a30d5356). Function deployment, real-send test, Telegram EAS URL, Preview APK build and physical-device QA remain pending the bot token and channel permission check.
+- No source-code, content, app-version or Android versionCode changes; no EAS build, Telegram send, relay deployment, push or device QA in this checkpoint.
+
+---
+
 ## 2026-12-04 — Deep-audit remediation (local, unpushed)
 
 - CI checks out and pins `bd-admission-content`; EAS preview profile sets `environment: preview`.
