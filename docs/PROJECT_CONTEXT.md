@@ -1,5 +1,8 @@
 ## 2026-12-03 — Online/Offline Store S0–S7 implementation completed (host verified)
 
+> **Current (2026-12-04):** production content is owned by the sibling `bd-admission-content` repository and delivered through the signed Store into local SQLite (offline after restart). See `docs/CURRENT_STATE.md` and `docs/store/ARCHITECTURE.md`. Statements below that place content in app-local `data/` or bundle ASPECT assets statically are historical.
+
+
 The Store implementation is complete through S7 and committed locally. The app remains offline-first: the Store does not require a network connection for startup, already-installed content or offline practice. A signed static catalogue can be configured at build time, but no production endpoint, bucket, signing key or catalogue is provisioned in this repository.
 
 - S0–S7 commits: dce9e45, b768064, d656b8a, f2fdd7c, ac243b0, 0a97e31, e33bfc4 and e457699.

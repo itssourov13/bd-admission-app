@@ -61,7 +61,7 @@ Practice university and medical admission questions in Bangla or English — wit
 
 ## Content coverage
 
-Question source data lives as versioned JSON packs under data/question-packs/. Production builds validate the source packs but default to an empty question-content seed (bundle=none); collections are acquired on demand through the optional signed Online/Offline Store when its HTTPS base URL and trusted public key are configured. Existing installations adopt previously bundled content without rewriting question or learner-owned records. Local SQLite remains the operational source for practice and installed content.
+Canonical question packs, books and figures live in the separate `bd-admission-content` repository (not in this app repository); tooling finds it through `CONTENT_ROOT` or the sibling checkout. Production builds ship an empty question-content seed (bundle=none); collections are delivered by the signed Online/Offline Store and installed into local SQLite, so they work offline after installation and restart. Collections are acquired on demand through the optional signed Online/Offline Store when its HTTPS base URL and trusted public key are configured. Existing installations adopt previously bundled content without rewriting question or learner-owned records. Local SQLite remains the operational source for practice and installed content.
 
 | Collection | Scope |
 |---|---|
@@ -110,12 +110,16 @@ EAS artifacts expire. The v0.1.14 APK link is valid until about 2026-12-13 04:56
 | Content pipeline | Node.js build scripts that validate packs and generate the seed |
 | Builds | EAS Build (Android preview / internal distribution) |
 
+## Content repository and Store delivery
+
+The canonical content source is the sibling repository `bd-admission-content` (private-intended; local commits only). Its `bdc` CLI validates, builds, signs, verifies, uploads and publishes the signed Store tree (reusing this repository's publisher). The app downloads and verifies offers, installs them into SQLite and app-private storage, and then works offline, including after restart. Configure builds with the public `EXPO_PUBLIC_STORE_BASE_URL` and `EXPO_PUBLIC_STORE_PUBLIC_KEYS` only; never put signing keys, database URLs or storage credentials in this repository. See `docs/store/CONTENT_ROOT.md`, `docs/store/ARCHITECTURE.md` and `docs/HANDOFF.md`.
+
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A["data/question-packs/*.json<br/>validated source packs"] --> B["scripts/build-content.mjs<br/>production bundle=none"]
-    A --> P["store:build<br/>signed catalogue + manifests + objects"]
+    A["bd-admission-content<br/>canonical packs, books, figures"] --> B["scripts/build-content.mjs<br/>production bundle=none"]
+    A --> P["bdc build --sign<br/>signed catalogue + manifests + objects"]
     P -. "optional HTTPS" .-> C["Store catalogue / object downloads"]
     C --> D["App-private content-addressed files"]
     B --> E[("On-device SQLite")]
@@ -143,7 +147,7 @@ bd-admission-app/
 │   ├── i18n/               # Bangla / English translations
 │   ├── settings/           # Theme, haptics and preferences
 │   └── types/              # Shared types (question-pack schema, …)
-├── data/question-packs/    # Canonical versioned question packs
+├── (no data/)              # Production content lives in the sibling bd-admission-content repository
 ├── scripts/                # Content build, validation and asset tooling
 ├── tests/                  # Node test runner suites
 └── docs/                   # Product, engineering and release documentation
@@ -210,4 +214,4 @@ Admission question content, institutional names and logos, and other third-party
 
 ## ASPECT Master QB visual assets
 
-The ASPECT Master QB v3 visual collection is bundled offline as 668 lossless WebP assets. Question-specific stem, option and explanation visuals are resolved through an asset overlay, so mapped visuals remain available in Browse Question even when a question is practice-blocked; existing practice and exam eligibility rules are unchanged. Six suspicious option placements remain held rather than attached to an incorrect option. Integration details and verification evidence are in [`docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`](docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md). The owner installed v0.1.15 and reports an overall app QA pass; a per-placement audit of all 668 images and a separately enumerated airplane-mode matrix are not claimed. See [`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md) and [`docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`](docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md).
+The ASPECT Master QB v3 visual collection is delivered through the Store as 668 lossless WebP figure objects (662 placed / 6 held) and installed offline into app-private storage; it is not bundled in the APK. Question-specific stem, option and explanation visuals are resolved through an asset overlay, so mapped visuals remain available in Browse Question even when a question is practice-blocked; existing practice and exam eligibility rules are unchanged. Six suspicious option placements remain held rather than attached to an incorrect option. Integration details and verification evidence are in [`docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`](docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md). The owner installed v0.1.15 and reports an overall app QA pass; a per-placement audit of all 668 images and a separately enumerated airplane-mode matrix are not claimed. See [`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md) and [`docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`](docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md).

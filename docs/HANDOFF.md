@@ -1,17 +1,62 @@
 <!-- STORE:BEGIN -->
-## Store migration continuation — current checkpoint (2026-12-04)
+## Final handoff — content-repository migration complete (2026-12-04)
 
-This is the latest verified position. The broader migration is **not complete**; do not publish or remove the app's production data yet.
+Read `AGENTS.md`, `docs/CURRENT_STATE.md`, `docs/store/ARCHITECTURE.md`, `docs/store/CONTENT_ROOT.md`, `docs/store/PACKAGE_DELIVERY.md`, `docs/store/OVERLAYS.md`, `docs/store/PUBLISHING.md` and the content repo's `docs/HANDOFF.md`.
 
-- App branch `feat/external-content-root-2026-12-04`; Node 22.23.1 / pnpm 11.10.0.
-- App full suite: 705 total / 704 passed / 0 failed / 1 skipped. Typecheck, lint, packs:validate, content:check, question-assets:check and `git diff --check` pass. Android no-bytecode Expo export passed (4.5 MiB JS bundle); this is not an APK/AAB or device test. Exact records are in `docs/TASK_STATE.md`.
-- App publisher builds ASPECT Master QB v3 as Format-2 content parts plus a dynamic overlay and 668 independent figures (662 placed / 6 held). RU-V remains separate. Two local unsigned builds with a fixed timestamp were byte-identical; independent verification checked 9 offers / 862 objects.
-- The installed Store question count is unified with the payload count. Delivery tests cover the main part/range/resume/cancel/integrity boundaries.
-- Neon development rollback-only integration passes; migrations 001–003 are applied. Nothing has been uploaded or registered.
+**Canonical content source:** the sibling repository `bd-admission-content` (branch `main`, local commits only; GitHub currently reports it *public* — the owner must make it private before any push). The app repository contains **no production question packs, books, figures, overlays or Store collections**; only code, the publisher/validators, and small synthetic fixtures (`tests/fixtures/`, temporary per-test fixtures).
 
-**Next blockers:** finish the content-repo `bdc` publisher CLI and tests; correct `.env.example`; provision a dev signing key outside Git; implement SigV4 upload and idempotent Neon registration/reconcile; verify the development bucket; reduce peak memory in real book import; add ZIP32 overflow/ZIP64 guards; test Expo filesystem behavior on a real Android device; install cleanly and verify offline after restart; only then remove the app's bundled production `data/`.
+**Delivery path:** `bdc validate → build --sign → verify → register → upload → publish → reconcile` (content repo) reuses the app's S7 publisher via `APP_ROOT` and publishes a signed Ed25519 catalogue, versioned manifests and SHA-256 content-addressed objects to an S3-compatible bucket with Postgres release metadata. The app downloads through the signed Store, verifies catalogue signature, manifest hashes and object SHA-256 before install, and writes questions, books and overlay placements to local SQLite and figures to app-private storage. After installation the app works **offline, including after restart**; the Store is optional and never required at startup.
 
-GitHub currently reports the content repository as public. The environment has no authenticated GitHub CLI/token; owner must make it private before any push. No push is authorized. Production branch/bucket must remain untouched.
+**Neon development Store v1 (published, development branch only):** catalogue v1, key id `bd-admission-dev-2026`, 9 offers, 862 content objects / 870 files under `v1/`, region `aws-ap-southeast-1`. Signature verified; deep reconciliation clean (870/870, all discrepancy counts 0). No production project, bucket or catalogue exists or is approved.
+
+**ASPECT Master QB 2026:** delivered as Format-2 book parts + overlay document + 668 independent figure objects (662 placed / 6 held); RU-V is a separate offer. The static `require()` image registry and generated overlay modules were removed; placements load from SQLite overlay rows. Answer/content verification, practice gates and rights status are unchanged and independent of figure presence.
+
+**Content-root resolution for tooling:** `--content-root`, then `CONTENT_ROOT`, then the sibling `../bd-admission-content` (see `docs/store/CONTENT_ROOT.md`). Normal app build, lint, typecheck and runtime do not read the deleted `data/` directory.
+
+**Do not** republish or upload to Neon, add production content back into this repository, or push either repository without explicit owner instruction. Routine content releases are made in `bd-admission-content` (see its `docs/PUBLISHING.md`); the app needs no change for a new pack or book unless the format changes.
+
+### Owner-only: full suite, APK and device QA (not run by the agent)
+
+```bash
+export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH
+cd /home/kali/gpt-workspace/bd-admission-app
+git status --short && git log --oneline -3
+pnpm install --frozen-lockfile
+pnpm typecheck && pnpm lint
+export CONTENT_ROOT=/home/kali/gpt-workspace/bd-admission-content     # optional: the sibling checkout is auto-detected
+pnpm packs:validate && pnpm content:check && pnpm question-assets:check
+pnpm test                                                              # FULL suite (long); expect 0 failed
+pnpm export:android                                                    # optional JS bundle check (not an APK)
+cd ../bd-admission-content
+node bin/bdc.mjs validate && pnpm test
+python3 -m unittest discover -s tools/authoring/figure-masters -p "test_*.py"
+node bin/bdc.mjs verify --tree dist/store && node bin/bdc.mjs inspect && node bin/bdc.mjs reconcile --tree dist/store
+```
+
+Build the preview APK with the **public** Store settings only (never put the private key, `DATABASE_URL` or `AWS_*` values in the app or `eas.json`):
+
+```bash
+cd /home/kali/gpt-workspace/bd-admission-app
+export EXPO_PUBLIC_STORE_BASE_URL=<HTTPS base URL whose root contains v1/>
+export EXPO_PUBLIC_STORE_PUBLIC_KEYS='[{"keyId":"bd-admission-dev-2026","publicKey":"<STORE_PUBLIC_KEY from the content repo .env.local>"}]'
+eas build --platform android --profile preview        # APK; production profile is an AAB and is NOT approved
+```
+
+Manual APK/device QA checklist:
+1. Fresh install: Home, Browse and Library open with **no** content and no network (empty-state behaviour correct).
+2. Online: Store tab lists 9 offers (JU, CU, DU, HSTU, HSTU unverified, ASPECT Master QB, ASPECT RU-V, Medical and Engineering coming soon) with correct counts/sizes.
+3. Install one small offer (DU), then JU, CU, HSTU, ASPECT RU-V and ASPECT Master QB; progress, cancel, retry and resume after backgrounding work; no crash or out-of-memory on the large ASPECT book.
+4. Force-stop and restart; enable airplane mode; confirm installed offers still open, practice/exam/flash work, books read, and figures (university, RU-V, ASPECT stem/option/explanation) render offline.
+5. ASPECT: spot-check mapped visuals; the 6 held visuals are not attached to options; practice-blocked questions still show visuals in Browse.
+6. Update, remove and reinstall an offer; storage cleanup; shared figures survive while another installed offer owns them; bookmarks, history, attempts and reading progress persist.
+7. Upgrade-over-existing install (older build with bundled content): existing content is adopted without losing learner data.
+8. Low storage / interrupted download / offline Store open: clear, recoverable messages; cached catalogue remains visible.
+9. Bangla and English labels; dark/light; Android back navigation; rotation.
+10. Record device model, Android version and results honestly in `docs/TASK_STATE.md`.
+
+Limitations: ZIP/package delivery and the Expo filesystem adapters are host-tested only; real Android behaviour (memory on the 14,564-question ASPECT book, background resume) is unverified until device QA. The development catalogue is signed with a development key and is not a production release.
+
+> Everything below this line is **historical**. Historical record — written before the 2026-12-04 content-repository migration; paths such as `data/question-packs/` refer to the old app layout (now `<CONTENT_ROOT>/data/...` in `bd-admission-content`).
 
 ---
 

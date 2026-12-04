@@ -283,11 +283,11 @@ test("CLI: dry-run, apply, --check and a failing --check exit codes", () => {
     mkdirSync(join(root, "data/question-edits"), { recursive: true });
     mkdirSync(join(root, "scripts/lib"), { recursive: true });
     mkdirSync(join(root, "src/services"), { recursive: true });
-    // the CLI resolves its root from its own location, so run a copy that lives inside the fixture
+    // run a copy that lives inside the fixture; the fixture is also its content root (CONTENT_ROOT)
     const repo = new URL("../../", import.meta.url).pathname;
-    for (const f of ["scripts/apply-question-edits.mjs", "scripts/lib/question-edits.mjs", "src/services/assetRefs.mjs"]) writeFileSync(join(root, f), readFileSync(join(repo, f)));
+    for (const f of ["scripts/apply-question-edits.mjs", "scripts/lib/question-edits.mjs", "scripts/lib/content-root.mjs", "src/services/assetRefs.mjs"]) writeFileSync(join(root, f), readFileSync(join(repo, f)));
     writeFileSync(join(root, "data/question-edits/one.json"), JSON.stringify({ schema: "question-edit-ledger/1", edits: [edit()] }));
-    const cli = (...args) => { try { return { code: 0, out: execFileSync("node", ["scripts/apply-question-edits.mjs", ...args], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }) }; } catch (e) { return { code: e.status, out: String(e.stdout) + String(e.stderr) }; } };
+    const cli = (...args) => { try { return { code: 0, out: execFileSync("node", ["scripts/apply-question-edits.mjs", ...args], { cwd: root, env: { ...process.env, CONTENT_ROOT: root }, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }) }; } catch (e) { return { code: e.status, out: String(e.stdout) + String(e.stderr) }; } };
     assert.equal(cli("--check").code, 1, "an unapplied ledger fails --check");
     const dry = cli("--dry-run");
     assert.equal(dry.code, 0);

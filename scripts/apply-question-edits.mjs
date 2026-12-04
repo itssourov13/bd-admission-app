@@ -3,13 +3,16 @@
 //   node scripts/apply-question-edits.mjs [ledger.json ...]            apply (idempotent; all-or-nothing per pack file)
 //   node scripts/apply-question-edits.mjs --dry-run [ledger.json ...]  verify pre-conditions + identity, write nothing
 //   node scripts/apply-question-edits.mjs --check [--baseline REF]     every edit is applied AND identity equals REF (default HEAD)
-// With no ledger arguments every data/question-edits/*.json is used.
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+// With no ledger arguments every <content root>/data/question-edits/*.json is used. Select the workspace with CONTENT_ROOT or --content-root.
+import { resolve } from "node:path";
 import { applyLedgers, auditAgainstBaseline, loadLedgers } from "./lib/question-edits.mjs";
+import { requireContentRoot } from "./lib/content-root.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const args = process.argv.slice(2);
+// Ledgers and packs live in the external content workspace (CONTENT_ROOT / --content-root, docs/store/CONTENT_ROOT.md).
+let root;
+try { root = requireContentRoot(); } catch (e) { console.error(e.message); process.exit(2); }
+const args = stripContentRoot(process.argv.slice(2));
+function stripContentRoot(a) { const out = []; for (let i = 0; i < a.length; i++) { if (a[i] === "--content-root") { i++; continue; } if (a[i].startsWith("--content-root=")) continue; out.push(a[i]); } return out; }
 const flag = (n) => args.includes(n);
 const baselineAt = args.indexOf("--baseline");
 const baseline = baselineAt >= 0 ? args[baselineAt + 1] : "HEAD";

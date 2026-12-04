@@ -6,14 +6,16 @@
 // Classes: confirmed defects (exit code 1), review candidates (need a source/human check, never auto-fixed) and
 // informational counts (figures shown through the described-figure fallback card).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { findResidualDefects, learnerView } from "../src/services/questionDisplay.ts";
+import { requireContentRoot } from "./lib/content-root.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+/** The external content workspace (CONTENT_ROOT / --content-root); resolved lazily so tests that pass explicit sources need none. */
+const contentRoot = () => requireContentRoot();
 
 /** Loads { group, file, doc } sources. Exported so tests can scan fixtures instead of the real packs. */
-export function loadSources({ packDir = join(root, "data", "question-packs"), libraryFile = join(root, "data", "library-packs", "ruv-aspect-library-pack.json") } = {}) {
+export function loadSources({ packDir = join(contentRoot(), "data", "question-packs"), libraryFile = join(contentRoot(), "data", "library-packs", "ruv-aspect-library-pack.json") } = {}) {
   const sources = [];
   for (const f of readdirSync(packDir).filter((f) => f.endsWith(".json")).sort()) {
     sources.push({ group: "university", file: f, doc: JSON.parse(readFileSync(join(packDir, f), "utf8")) });

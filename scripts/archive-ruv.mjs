@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// HISTORICAL one-off (2026-11): created/verifies an external RU archive. Pack sources now come from the external content root (CONTENT_ROOT),
+// see docs/store/CONTENT_ROOT.md; kept for --verify of that archive and as a record.
 // Creates / verifies the external archive of the RU-V verified question packs (15 batch files = 17 printed source sets).
 //   node scripts/archive-ruv.mjs --create [--dest DIR]
 //   node scripts/archive-ruv.mjs --verify [--dest DIR]

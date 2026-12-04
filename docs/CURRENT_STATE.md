@@ -1,10 +1,24 @@
-# Current checkpoint — 2026-12-04
+# Current checkpoint — 2026-12-04 (content-repository migration complete; supersedes earlier 2026-12-04 migration checkpoints)
 
-The Store migration is in progress. The static ASPECT question `require()` registry has been removed from the app; installed book figure placements now load from Store overlay rows in SQLite and figure objects in app-private storage. The app-side publisher now builds the new ASPECT Master QB Format-2 offer while retaining RU-V as a separate offer.
+**Canonical content source:** the sibling repository `bd-admission-content` (branch `main`, local commits only; GitHub currently reports it *public* — the owner must make it private before any push). The app repository contains **no production question packs, books, figures, overlays or Store collections**; only code, the publisher/validators, and small synthetic fixtures (`tests/fixtures/`, temporary per-test fixtures).
 
-A deterministic local **unsigned** publisher rehearsal passed independent verification (9 catalogue offers / 862 objects). Full app host verification is 705 tests / 704 passed / 0 failed / 1 skipped; typecheck, lint, pack validation, generated seed check and asset validation passed. Android no-bytecode Expo export passed with a 4.5 MiB JS bundle (not a native APK/AAB). No development upload/registration or physical-device install/offline QA has occurred. See the 2026-12-04 Store checkpoint in `docs/TASK_STATE.md` for exact results and blockers.
+**Delivery path:** `bdc validate → build --sign → verify → register → upload → publish → reconcile` (content repo) reuses the app's S7 publisher via `APP_ROOT` and publishes a signed Ed25519 catalogue, versioned manifests and SHA-256 content-addressed objects to an S3-compatible bucket with Postgres release metadata. The app downloads through the signed Store, verifies catalogue signature, manifest hashes and object SHA-256 before install, and writes questions, books and overlay placements to local SQLite and figures to app-private storage. After installation the app works **offline, including after restart**; the Store is optional and never required at startup.
 
-The earlier S0–S7 summary below is the 2026-12-03 baseline and is historical; its 8-offer/160-object rehearsal numbers are not the current publisher result.
+**Neon development Store v1 (published, development branch only):** catalogue v1, key id `bd-admission-dev-2026`, 9 offers, 862 content objects / 870 files under `v1/`, region `aws-ap-southeast-1`. Signature verified; deep reconciliation clean (870/870, all discrepancy counts 0). No production project, bucket or catalogue exists or is approved.
+
+**ASPECT Master QB 2026:** delivered as Format-2 book parts + overlay document + 668 independent figure objects (662 placed / 6 held); RU-V is a separate offer. The static `require()` image registry and generated overlay modules were removed; placements load from SQLite overlay rows. Answer/content verification, practice gates and rights status are unchanged and independent of figure presence.
+
+**Content-root resolution for tooling:** `--content-root`, then `CONTENT_ROOT`, then the sibling `../bd-admission-content` (see `docs/store/CONTENT_ROOT.md`). Normal app build, lint, typecheck and runtime do not read the deleted `data/` directory.
+
+**Cleanup:** 933 tracked `data/` files were removed from the app (staged, then committed on `feat/external-content-root-2026-12-04`); the Python authoring tools (`figure-masters`, `quality-triage`) moved to `bd-admission-content/tools/authoring/`; `data/dev-fixtures/README.md` moved to `tests/fixtures/README.md`. The app's ignored `.env.local` (a symlink to the content repo's secrets file) was removed; the app needs no Neon, AWS or database variables — only the public `EXPO_PUBLIC_STORE_BASE_URL` / `EXPO_PUBLIC_STORE_PUBLIC_KEYS` at build time. Secret files stay outside Git.
+
+**Final host verification (2026-12-04, Node 22.23.1 / pnpm 11.10.0):** typecheck exit 0; lint exit 0; focused tests 325/325; `packs:validate` (182 packs / 15,295 questions / 0 errors / 709 warnings), `content:check`, `question-assets:check` (737 assets, 6 held, 668 overlay records checksum-verified), syntax and `git diff --check` pass. Content CLI tests 23/23, Python figure-master tests 8/8. Reproducible signed build: two fixed-timestamp builds (870 files each) byte-identical, both independently verified (9 offers / 862 objects, signature OK). The last full-suite run (705 tests / 704 passed / 0 failed / 1 skipped) predates the data cleanup; the owner runs the new full suite (see HANDOFF).
+
+**Not done / owner-only:** full long test suite after cleanup, APK/AAB build, EAS, physical-device install and offline QA, making the GitHub content repo private, any production Neon/bucket/catalogue. No push was performed.
+
+**Commits:** app `2245dd9`, `ee00137` + the closeout commit (tip of `feat/external-content-root-2026-12-04`); content `8fde2c8`, `ed243b5`, `241ca73` + the closeout commit (tip of `main`). Run `git log --oneline -5` in each repository for the final hashes.
+
+> Everything below this line is **historical**. Historical record — written before the 2026-12-04 content-repository migration; paths such as `data/question-packs/` refer to the old app layout (now `<CONTENT_ROOT>/data/...` in `bd-admission-content`).
 
 ---
 

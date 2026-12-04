@@ -376,3 +376,54 @@ test("a manifest whose counts.questions disagrees with the book payload is rejec
   assert.equal(checked.ok, false);
   assert.match(checked.errors.join(" "), /counts\.questions/);
 });
+
+test("cancelling while later book parts are imported rolls the whole book back with the cancelled code, then resume completes", async () => {
+  const db = await freshDb();
+  const pub = new Publisher();
+  const { deps } = setup(pub);
+  const { manifest } = publish(pub, bookPackage(30, 10));
+  const second = manifest.book!.files.find((file) => file.path === "questions/part-0002.json")!.object;
+  const ac = new AbortController();
+  // Abort the moment part 2 has been handed to the importer; part 1 is already written inside the open transaction at that point.
+  const storage = Object.assign(Object.create(deps.storage), {
+    read: async (ref: Parameters<typeof deps.storage.read>[0]) => { const bytes = await deps.storage.read(ref); if (ref.sha256 === second.sha256) ac.abort(); return bytes; }
+  });
+  await syncCatalogue(db, deps);
+
+  const cut = await installOffer(db, "syn-parts", { ...deps, storage, signal: ac.signal });
+  assert.deepEqual([cut.ok, cut.code], [false, "cancelled"], JSON.stringify(cut));
+  assert.equal(await count(db, "SELECT COUNT(*) AS n FROM questions WHERE id LIKE 'syn-q%'"), 0, "part 1 was rolled back with the rest");
+  assert.equal(await count(db, `SELECT COUNT(*) AS n FROM content_books WHERE id = '${BOOK}'`), 0);
+  assert.equal(await count(db, "SELECT COUNT(*) AS n FROM book_installations"), 0);
+  assert.equal(await count(db, `SELECT COUNT(*) AS n FROM content_units WHERE book_id = '${BOOK}'`), 0);
+  const row = await getInstall(db, "syn-parts");
+  assert.notEqual(row?.state, "installed", "a cancelled install is never reported as installed");
+  assert.equal(row?.errorCode, "cancelled", "the typed cancelled code survives the transaction rollback");
+
+  const resumed = await installOffer(db, "syn-parts", deps);
+  assert.equal(resumed.ok, true, JSON.stringify(resumed));
+  assert.equal(await count(db, `SELECT COUNT(DISTINCT question_id) AS n FROM content_unit_questions WHERE book_id = '${BOOK}'`), 30);
+  assert.equal((await getInstall(db, "syn-parts"))?.state, "installed");
+});
+
+test("a corrupt part that appears after earlier parts were written fails as hash_mismatch and leaves no content", async () => {
+  const db = await freshDb();
+  const pub = new Publisher();
+  const { deps } = setup(pub);
+  const { manifest } = publish(pub, bookPackage(30, 10));
+  const third = manifest.book!.files.find((file) => file.path === "questions/part-0003.json")!.object;
+  // The staged copy of part 3 rots on disk AND the server now serves corrupt bytes for it, after parts 1 and 2 are already inside the transaction.
+  const storage = Object.assign(Object.create(deps.storage), {
+    read: async (ref: Parameters<typeof deps.storage.read>[0]) => {
+      const bytes = await deps.storage.read(ref);
+      if (ref.sha256 !== third.sha256) return bytes;
+      pub.tamper.add(objectPath(third));
+      const bad = bytes.slice(); bad[0] ^= 0xff; return bad;
+    }
+  });
+  await syncCatalogue(db, deps);
+  const r = await installOffer(db, "syn-parts", { ...deps, storage });
+  assert.deepEqual([r.ok, r.code], [false, "hash_mismatch"], JSON.stringify(r));
+  assert.equal(await count(db, "SELECT COUNT(*) AS n FROM questions WHERE id LIKE 'syn-q%'"), 0);
+  assert.equal(await count(db, "SELECT COUNT(*) AS n FROM book_installations"), 0);
+});

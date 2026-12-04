@@ -1,6 +1,6 @@
 # Store runtime — S5–S7
 
-**Status:** Implemented and host-verified on 2026-12-03. Physical Android/iOS verification and a live Store host are still pending. The source repository remains offline-first: no Store request is required to open the app, browse already-installed content, or use downloaded figures.
+**Status:** Implemented and host-verified (2026-12-03; streaming installer, overlay rows and static-registry removal 2026-12-04). A development Store host is published; physical Android/iOS verification is still pending (owner task, see `docs/HANDOFF.md`). The source repository remains offline-first: no Store request is required to open the app, browse already-installed content, or use downloaded figures.
 
 ## Runtime composition
 
@@ -56,9 +56,9 @@ The Store screen triggers catalogue refresh on focus through a five-minute minim
 
 ## Figure resolution
 
-Resolution order is deliberate:
+Resolution order (current):
 
-1. The static Metro registry (`getQuestionAssetSource`) supplies the 668 independent ASPECT overlay visuals retained by S4.
+1. *(Removed 2026-12-04, ADR-072.)* There is no static Metro registry; no figure is bundled in the APK.
 2. The Store resolver maps an installed question asset key through SQLite's asset-link rows to its content hash and verified app-private file URI.
 3. If neither source resolves the path, or a dynamic file fails to load, `QuestionFigures` shows the existing missing-figure placeholder instead of a blank image.
 

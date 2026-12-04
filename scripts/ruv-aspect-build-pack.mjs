@@ -7,8 +7,8 @@
 //                                                      shared content build bundles them into the offline seed.
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join, resolve } from "node:path";
+import { requireContentRoot } from "./lib/content-root.mjs";
 
 const STAGING = process.env.RUV_STAGING ?? "/home/kali/gpt-workspace/bd-admission-app-data/ru/ruv-aspect-staging";
 const OUT = join(STAGING, "library-pack");
@@ -106,7 +106,8 @@ const manifest = {
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify(manifest, null, 1));
 
 if (publish) {
-  const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+  // Published output belongs to the external content workspace (CONTENT_ROOT / --content-root), never to the app repository.
+  const repo = requireContentRoot();
   mkdirSync(join(repo, "data", "library-packs"), { recursive: true });
   writeFileSync(join(repo, "data", "library-packs", "ruv-aspect-library-pack.json"), packText);
   const assetDir = join(repo, "data", "question-packs", "assets", ASSET_NS);

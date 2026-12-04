@@ -7,7 +7,7 @@
  * Words such as "answer", "page", "source" or "solution" are legitimate MCQ content, so no rule deletes or rewrites
  * anything and every finding carries the exact pack, question id, paper appearance and source page.
  *
- *   node scripts/audit-question-quality.mjs [--dir data/question-packs] [--json out.json] [--md out.md] [--min review|info]
+ *   node scripts/audit-question-quality.mjs [--dir <content root>/data/question-packs] [--json out.json] [--md out.md] [--min review|info]
  *
  * Exit code is 0 even when findings exist (findings are review items); it is non-zero only for unreadable input.
  */

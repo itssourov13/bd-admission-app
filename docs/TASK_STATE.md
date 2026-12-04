@@ -1,5 +1,23 @@
 <!-- STORE:BEGIN -->
-## Store (Online/Offline) — task state (updated 2026-12-03)
+## Content-repository migration — task state (2026-12-04, COMPLETE; supersedes earlier incomplete checkpoints)
+
+| Item | Status |
+|---|---|
+| Canonical content repository `bd-admission-content` (branch `main`) | COMPLETED — populated, inventoried, `bdc` CLI (23 tests), Python authoring tools (8 tests), docs |
+| App `data/` removal (933 tracked files) | COMPLETED — no content on disk; fixtures in `tests/fixtures` and temporary test fixtures |
+| ASPECT static registry → Store overlay + dynamic figures | COMPLETED (host verified); device QA pending |
+| Streaming installer, ZIP32/ZIP64 guards | COMPLETED |
+| Neon development Store v1 | PUBLISHED + reconciled clean (870/870); development branch only |
+| Reproducible signed build check (two temp trees) | PASSED — byte-identical, both verified |
+| App `.env.local` (Neon secrets symlink) | REMOVED; app needs no secrets |
+| Full long suite, APK/AAB, EAS, device QA | OWNER-ONLY — pending |
+| GitHub visibility of content repo | OWNER-ONLY — currently public, must become private before any push |
+
+Final verification: typecheck 0, lint 0, focused tests 325/325, packs/content/asset checks pass, `git diff --check` clean. Commands and the manual QA checklist are in `docs/HANDOFF.md`.
+
+> The sections below are **historical**. Historical record — written before the 2026-12-04 content-repository migration; paths such as `data/question-packs/` refer to the old app layout (now `<CONTENT_ROOT>/data/...` in `bd-admission-content`).
+
+## Store (Online/Offline) — S0–S7 task state (historical, 2026-12-03)
 
 Plan: docs/STORE_IMPLEMENTATION_PLAN.md · Decisions: ADR-053–069 in docs/DECISIONS.md · Handoff: docs/HANDOFF.md.
 

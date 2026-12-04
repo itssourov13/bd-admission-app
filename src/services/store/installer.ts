@@ -313,7 +313,14 @@ async function installBookParts(db: SqlDb, deps: StoreDeps, book: NonNullable<St
   let report;
   try { report = await installBookPackage(db, reader, deps.sha256Text ?? sha256Hex, { installState: "installed", now: nowOf(deps) }); }
   catch (e) { if (e instanceof Fail) throw e; throw new Fail("import_failed", e instanceof Error ? e.message : String(e)); }
-  if (!report.ok) throw new Fail(/Checksum mismatch/.test(report.errors[0] ?? "") ? "hash_mismatch" : "import_failed", report.errors.slice(0, 2).join("; ") || "book package rejected");
+  if (!report.ok) {
+    // A typed failure raised while a part was being read inside the transaction (cancellation, network after cache loss) keeps its code; the transaction already rolled back.
+    const root = report.cause instanceof Error && report.cause.cause !== undefined ? report.cause.cause : report.cause;
+    if (report.cause instanceof Fail) throw report.cause;
+    if (root instanceof Fail) throw root;
+    if (deps.signal?.aborted) throw new Fail("cancelled", "Cancelled.");
+    throw new Fail(/Checksum mismatch/.test(report.errors[0] ?? "") ? "hash_mismatch" : "import_failed", report.errors.slice(0, 2).join("; ") || "book package rejected");
+  }
   if (report.bookId !== book.bookId || report.packageId !== book.packageId) throw new Fail("pack_invalid", "The book package does not match the manifest.");
 }
 

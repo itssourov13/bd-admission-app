@@ -1,6 +1,6 @@
 import type { SqlDb, SqlParam } from "../db/types.ts";
 import type { LibraryPack, LibraryPackQuestion, LibraryPackUnit } from "../types/library-pack.ts";
-import { installLibraryPack, libraryBatchId, type LibraryInstallOptions, type LibraryInstallReport } from "./libraryImporter.ts";
+import { installLibraryPackStreamed, libraryBatchId, type LibraryInstallOptions, type LibraryInstallReport, type LibraryQuestionSource } from "./libraryImporter.ts";
 import { dropBookSearchIndex } from "../repositories/bookSearch.ts";
 
 /**
@@ -22,6 +22,9 @@ export interface BookPackageManifest {
   files: { path: string; kind: "book" | "units" | "questions"; bytes: number; sha256: string }[];
 }
 
+/** A part or file whose SHA-256 differs from the manifest. */
+class PackageIntegrityError extends Error {}
+
 export interface BookPackageInstallReport extends LibraryInstallReport { packageId: string | null; filesVerified: number }
 
 const SAFE_PATH = /^(book|units)\.json$|^questions\/part-\d{4}\.json$/;
@@ -32,75 +35,87 @@ function fail(report: BookPackageInstallReport, message: string): BookPackageIns
 }
 
 /**
- * Verify-then-install: every file is read through the reader, its SHA-256 must equal the manifest entry, counts and ids must agree,
- * and only then is the assembled pack handed to the library importer (one transaction; any failure leaves the database unchanged).
+ * Verify-then-install with bounded memory. The manifest, book.json and units.json are read and hash-checked first (they are small). Question
+ * parts are then streamed through the library importer ONE AT A TIME inside its single transaction: each part is read, its SHA-256 proven,
+ * parsed, validated, written and released before the next is read, so peak memory is one part plus its parsed records, never the whole question
+ * list. Nothing becomes visible until the transaction commits; any mismatch, unreadable part, count error or cancellation rolls everything back.
  */
 export async function installBookPackage(db: SqlDb, reader: PackageReader, sha256: Sha256, opts: LibraryInstallOptions & { minDbVersion?: number } = {}): Promise<BookPackageInstallReport> {
   const report: BookPackageInstallReport = {
     ok: false, bookId: null, errors: [], warnings: [], previousVersion: null, questions: { inserted: 0, updated: 0, skipped: 0 }, units: 0, memberships: 0, packageId: null, filesVerified: 0
   };
+  const failWith = (message: string, cause?: unknown): BookPackageInstallReport => { const r = fail(report, message); if (cause !== undefined) r.cause = cause; return r; };
   let manifestText: string;
   let manifest: BookPackageManifest;
   try {
     manifestText = await reader.readText("manifest.json");
     manifest = JSON.parse(manifestText) as BookPackageManifest;
-  } catch (e) { return fail(report, `Cannot read manifest.json: ${e instanceof Error ? e.message : String(e)}`); }
-  if (manifest?.packageFormat !== 2) return fail(report, "Unsupported packageFormat (expected 2).");
-  if (typeof manifest.bookId !== "string" || typeof manifest.packageId !== "string" || !Array.isArray(manifest.files)) return fail(report, "Manifest is malformed.");
+  } catch (e) { return failWith(`Cannot read manifest.json: ${e instanceof Error ? e.message : String(e)}`, e); }
+  if (manifest?.packageFormat !== 2) return failWith("Unsupported packageFormat (expected 2).");
+  if (typeof manifest.bookId !== "string" || typeof manifest.packageId !== "string" || !Array.isArray(manifest.files)) return failWith("Manifest is malformed.");
   report.bookId = manifest.bookId; report.packageId = manifest.packageId;
-  if (opts.minDbVersion !== undefined && manifest.schemaTarget?.minDbVersion > opts.minDbVersion) return fail(report, `Package needs database version ${manifest.schemaTarget.minDbVersion}; this app has ${opts.minDbVersion}.`);
+  if (opts.minDbVersion !== undefined && manifest.schemaTarget?.minDbVersion > opts.minDbVersion) return failWith(`Package needs database version ${manifest.schemaTarget.minDbVersion}; this app has ${opts.minDbVersion}.`);
 
   const seen = new Set<string>();
-  const texts = new Map<string, string>();
-  // Question parts are parsed as soon as their checksum is proven and the text is released: peak memory is one part plus the parsed records.
-  const questionParts = new Map<string, LibraryPackQuestion[]>();
   for (const f of manifest.files) {
-    if (!SAFE_PATH.test(f.path) || seen.has(f.path)) return fail(report, `Manifest lists an invalid or duplicate path: ${String(f.path)}`);
-    if (!HEX64.test(f.sha256)) return fail(report, `Manifest has an invalid checksum for ${f.path}.`);
+    if (!SAFE_PATH.test(f.path) || seen.has(f.path)) return failWith(`Manifest lists an invalid or duplicate path: ${String(f.path)}`);
+    if (!HEX64.test(f.sha256)) return failWith(`Manifest has an invalid checksum for ${f.path}.`);
     seen.add(f.path);
+  }
+  if (!seen.has("book.json") || !seen.has("units.json")) return failWith("Package must contain book.json and units.json.");
+
+  const readChecked = async (f: BookPackageManifest["files"][number]): Promise<string> => {
     let text: string;
-    try { text = await reader.readText(f.path); } catch (e) { return fail(report, `Cannot read ${f.path}: ${e instanceof Error ? e.message : String(e)}`); }
-    if ((await sha256(text)) !== f.sha256) return fail(report, `Checksum mismatch for ${f.path}; package refused.`);
-    if (f.kind === "questions") {
-      try { questionParts.set(f.path, (JSON.parse(text) as { questions: LibraryPackQuestion[] }).questions); }
-      catch (e) { return fail(report, `Package content is not valid JSON: ${f.path}: ${e instanceof Error ? e.message : String(e)}`); }
-    } else texts.set(f.path, text);
+    try { text = await reader.readText(f.path); } catch (e) { throw new Error(`Cannot read ${f.path}: ${e instanceof Error ? e.message : String(e)}`, { cause: e }); }
+    if ((await sha256(text)) !== f.sha256) throw new PackageIntegrityError(`Checksum mismatch for ${f.path}; package refused.`);
     report.filesVerified++;
-  }
-  if (!seen.has("book.json") || !seen.has("units.json")) return fail(report, "Package must contain book.json and units.json.");
+    return text;
+  };
 
-  let pack: LibraryPack;
+  let head: Omit<LibraryPack, "questions">;
   try {
-    const book = JSON.parse(texts.get("book.json")!) as Omit<LibraryPack, "units" | "questions">;
-    const units = (JSON.parse(texts.get("units.json")!) as { units: LibraryPackUnit[] }).units;
-    const questions: LibraryPackQuestion[] = [];
-    for (const f of manifest.files.filter((x) => x.kind === "questions").sort((a, b) => a.path.localeCompare(b.path))) {
-      const part = questionParts.get(f.path);
-      if (!Array.isArray(part)) throw new Error(`${f.path}: questions must be an array`);
-      for (const q of part) questions.push(q);
-      questionParts.delete(f.path);
-    }
-    pack = { ...book, units, questions } as LibraryPack;
-  } catch (e) { return fail(report, `Package content is not valid JSON: ${e instanceof Error ? e.message : String(e)}`); }
-
-  if (pack.book?.id !== manifest.bookId || pack.book?.contentVersion !== manifest.contentVersion) return fail(report, "Manifest and book.json disagree on book id or contentVersion.");
-  if (pack.questions.length !== manifest.counts.questions || pack.units.length !== manifest.counts.units) return fail(report, "Manifest counts do not match package content.");
-
-  if (manifest.rights) {
-    const lic = pack.book?.licenseStatus as string | undefined;
-    if (manifest.rights.licenseStatus !== lic) return fail(report, "Manifest rights.licenseStatus disagrees with book.json.");
-    if (manifest.rights.distributable !== (lic === "licensed")) return fail(report, "Manifest rights.distributable is inconsistent with the licence status.");
+    const bookFile = manifest.files.find((f) => f.path === "book.json")!;
+    const unitsFile = manifest.files.find((f) => f.path === "units.json")!;
+    const book = JSON.parse(await readChecked(bookFile)) as Omit<LibraryPack, "units" | "questions">;
+    const units = (JSON.parse(await readChecked(unitsFile)) as { units: LibraryPackUnit[] }).units;
+    head = { ...book, units } as Omit<LibraryPack, "questions">;
+  } catch (e) {
+    if (e instanceof PackageIntegrityError) return failWith(e.message, e);
+    return failWith(e instanceof SyntaxError || e instanceof TypeError ? `Package content is not valid JSON: ${e.message}` : (e instanceof Error ? e.message : String(e)), e);
   }
+
+  if (head.book?.id !== manifest.bookId || head.book?.contentVersion !== manifest.contentVersion) return failWith("Manifest and book.json disagree on book id or contentVersion.");
+  if (!Array.isArray(head.units) || head.units.length !== manifest.counts.units) return failWith("Manifest counts do not match package content.");
+  if (manifest.rights) {
+    const lic = head.book?.licenseStatus as string | undefined;
+    if (manifest.rights.licenseStatus !== lic) return failWith("Manifest rights.licenseStatus disagrees with book.json.");
+    if (manifest.rights.distributable !== (lic === "licensed")) return failWith("Manifest rights.distributable is inconsistent with the licence status.");
+  }
+
+  const partFiles = manifest.files.filter((x) => x.kind === "questions").sort((a, b) => a.path.localeCompare(b.path));
+  const source: LibraryQuestionSource = {
+    count: manifest.counts.questions,
+    chunks: async function* () {
+      for (const f of partFiles) {
+        const text = await readChecked(f);
+        let part: unknown;
+        try { part = (JSON.parse(text) as { questions: unknown }).questions; }
+        catch (e) { throw new Error(`Package content is not valid JSON: ${f.path}: ${e instanceof Error ? e.message : String(e)}`); }
+        if (!Array.isArray(part)) throw new Error(`Package content is not valid JSON: ${f.path}: questions must be an array`);
+        yield part as LibraryPackQuestion[];
+      }
+    }
+  };
 
   const manifestHash = await sha256(manifestText);
   const installedAt = opts.now ?? Date.now();
-  const installed = await installLibraryPack(db, pack, {
+  const installed = await installLibraryPackStreamed(db, head, source, {
     ...opts,
     onInstalled: async (tx) => {
       await tx.runAsync(
         `INSERT INTO book_installations (book_id, package_format, package_id, package_sha256, installed_at, question_count) VALUES (?, 2, ?, ?, ?, ?)
          ON CONFLICT(book_id) DO UPDATE SET package_format = 2, package_id = excluded.package_id, package_sha256 = excluded.package_sha256, installed_at = excluded.installed_at, question_count = excluded.question_count`,
-        [manifest.bookId, manifest.packageId, manifestHash, installedAt, pack.questions.length]
+        [manifest.bookId, manifest.packageId, manifestHash, installedAt, manifest.counts.questions]
       );
     }
   });

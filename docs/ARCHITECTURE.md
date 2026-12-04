@@ -1,3 +1,19 @@
+## Content ownership and delivery — current architecture (2026-12-04)
+
+**Canonical content source:** the sibling repository `bd-admission-content` (branch `main`, local commits only; GitHub currently reports it *public* — the owner must make it private before any push). The app repository contains **no production question packs, books, figures, overlays or Store collections**; only code, the publisher/validators, and small synthetic fixtures (`tests/fixtures/`, temporary per-test fixtures).
+
+**Delivery path:** `bdc validate → build --sign → verify → register → upload → publish → reconcile` (content repo) reuses the app's S7 publisher via `APP_ROOT` and publishes a signed Ed25519 catalogue, versioned manifests and SHA-256 content-addressed objects to an S3-compatible bucket with Postgres release metadata. The app downloads through the signed Store, verifies catalogue signature, manifest hashes and object SHA-256 before install, and writes questions, books and overlay placements to local SQLite and figures to app-private storage. After installation the app works **offline, including after restart**; the Store is optional and never required at startup.
+
+**Neon development Store v1 (published, development branch only):** catalogue v1, key id `bd-admission-dev-2026`, 9 offers, 862 content objects / 870 files under `v1/`, region `aws-ap-southeast-1`. Signature verified; deep reconciliation clean (870/870, all discrepancy counts 0). No production project, bucket or catalogue exists or is approved.
+
+**ASPECT Master QB 2026:** delivered as Format-2 book parts + overlay document + 668 independent figure objects (662 placed / 6 held); RU-V is a separate offer. The static `require()` image registry and generated overlay modules were removed; placements load from SQLite overlay rows. Answer/content verification, practice gates and rights status are unchanged and independent of figure presence.
+
+**Content-root resolution for tooling:** `--content-root`, then `CONTENT_ROOT`, then the sibling `../bd-admission-content` (see `docs/store/CONTENT_ROOT.md`). Normal app build, lint, typecheck and runtime do not read the deleted `data/` directory.
+
+Flow: `bd-admission-content/data` → `bdc validate/build/sign/verify` (app publisher via `APP_ROOT`) → bucket + Postgres release metadata → signed `v1/catalogue.json` → app Store (signature, manifest and SHA-256 verification) → SQLite rows + app-private figure files → offline reading/practice.
+
+> The sections below are the earlier architecture record. Historical record — written before the 2026-12-04 content-repository migration; paths such as `data/question-packs/` refer to the old app layout (now `<CONTENT_ROOT>/data/...` in `bd-admission-content`). Figure resolution is now Store-installed app-private files only (no static Metro assets).
+
 ## Online/Offline Store — S0–S7 architecture (2026-12-03)
 
 The complete Store path consists of a signed static publisher, a pure catalogue/manifest installer, metadata-only adoption for existing installs, Expo SDK 57 device adapters, a module-level job controller and a bilingual Store UI. SQLite remains the on-device source of truth for question content and learner state. Network access is optional and is initiated when the student opens the Store or requests a download; app startup and existing offline journeys do not depend on a remote service.
@@ -6,7 +22,7 @@ The complete Store path consists of a signed static publisher, a pure catalogue/
 
 **Device storage and install lifecycle:** the runtime stores verified objects below the app-private document directory at store/objects/<aa>/<sha256>.<ext>. Writes use a temporary file, expected-size check and final move. The installer verifies SHA-256 before parsing/consuming downloaded or staged objects. One FIFO controller keeps install/remove operations alive across route changes; up to four independent object downloads run concurrently inside the active install. Cancellation leaves a resumable operation. Existing local content is adopted through the generated legacy map without rewriting question or learner-owned rows.
 
-**Figures:** resolution order is static Metro assets (668 independent ASPECT overlay visuals) then Store-installed file URIs resolved through SQLite ownership links. Failed/missing figures display the existing placeholder. React Native Image currently renders WebP, PNG and JPG; SVG objects are not rendered by this path. Shared objects stay present while any installed offer owns them.
+**Figures (historical; current behaviour: Store-installed app-private files only, see ADR-072):** resolution order was static Metro assets (668 independent ASPECT overlay visuals) then Store-installed file URIs resolved through SQLite ownership links. Failed/missing figures display the existing placeholder. React Native Image currently renders WebP, PNG and JPG; SVG objects are not rendered by this path. Shared objects stay present while any installed offer owns them.
 
 **Post-install integrity (ADR-069):** delayed housekeeping performs a rotating SHA-256 audit of at most 8 MiB / 40 objects per run, rechecking verified objects after 30 days and stopping between objects when a Store job is active. Corrupt files are deleted without deleting ownership rows; the normal asset-completeness and installer repair path marks every owner incomplete and re-downloads the shared object. Unreadable files are skipped. This is eventual detection, not a per-render or immediate integrity guarantee.
 

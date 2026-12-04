@@ -1,7 +1,7 @@
 # Store publishing runbook
 
 The Store content is a **static, signed, content-addressed tree** produced by `scripts/store/*` from repository data.
-Any static HTTPS host can serve it (Neon Object Storage, S3, Cloudflare R2, a CDN). Nothing here deploys anything.
+Any static HTTPS host can serve it (Neon Object Storage, S3, Cloudflare R2, a CDN). Scripts in this repository only build and verify; uploading, registration and publication are done by the content repository's `bdc` CLI (see `bd-admission-content/docs/PUBLISHING.md`), which reuses this publisher via `APP_ROOT`. Collections, packs and books are read from the content root (`--content-root`, `CONTENT_ROOT`, or the sibling `../bd-admission-content`; see `CONTENT_ROOT.md`).
 
 ```
 <base>/v1/catalogue.json                       signed envelope (Ed25519) → catalogue of offers
@@ -9,10 +9,10 @@ Any static HTTPS host can serve it (Neon Object Storage, S3, Cloudflare R2, a CD
 <base>/v1/objects/<aa>/<sha256>.<ext>          immutable objects: QuestionPack JSON, LibraryPack JSON, figures
 ```
 
-## Scope: `data/store/collections.json`
-- University offers select packs from `data/question-packs` by **file-name prefix** (`ju-`, `cu-`, `du-`, `hstu-` excluding `hstu-unverified-`, and `hstu-unverified-` as its own offer).
+## Scope: `<CONTENT_ROOT>/data/store/collections.json`
+- University offers select packs from `<CONTENT_ROOT>/data/question-packs` by **file-name prefix** (`ju-`, `cu-`, `du-`, `hstu-` excluding `hstu-unverified-`, and `hstu-unverified-` as its own offer).
 - Retired Rajshahi `ru-` question packs are **excluded** (replaced by the ASPECT RU-V book offer). Every other pack file must belong to exactly one offer, otherwise `store:build` fails ("not assigned to any offer").
-- `aspect-ru-verified-sets` is a `publisher_book` delivered as a **LibraryPack JSON** (`data/library-packs/ruv-aspect-library-pack.json`), installed on the device with the existing `installLibraryPack`. No Format-2 ZIP exists for it; see ADR-056.
+- `aspect-ru-verified-sets` is a `publisher_book` delivered as a **LibraryPack JSON** (`<CONTENT_ROOT>/data/library-packs/ruv-aspect-library-pack.json`), installed on the device with the existing `installLibraryPack`. No Format-2 ZIP exists for it; see ADR-056.
 - `medical` and `engineering` are `coming_soon` catalogue entries (no content).
 - Figures are discovered from each pack's asset references and published as separate content-addressed objects.
 

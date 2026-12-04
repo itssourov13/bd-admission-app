@@ -1,6 +1,6 @@
 # Store backend and static hosting
 
-**Status:** Client contract and publishing format are implemented. No production bucket, CDN, signing key or remote catalogue has been provisioned or deployed.
+**Status (2026-12-04):** Client contract, publishing format and the content repository's `bdc` publisher are implemented. A **development** Store (Neon `development` branch + matching bucket, catalogue v1, key id `bd-admission-dev-2026`, 9 offers / 862 objects / 870 files) is published, signature-verified and deep-reconciled clean. No production bucket, CDN, signing key or catalogue exists or is approved.
 
 ## Hosting model
 

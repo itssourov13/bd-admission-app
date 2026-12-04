@@ -1,4 +1,14 @@
-## 2026-12-04 — Format-2 Store publishing checkpoint (host-verified, not yet published)
+## 2026-12-04 — Content-repository migration complete
+
+- `bd-admission-content` is the canonical source of question packs, books, figures, overlays and Store collections; the app no longer carries production content (933 tracked `data/` files removed). Authoring tools moved to the content repo (`tools/authoring/`); `data/dev-fixtures/README.md` became `tests/fixtures/README.md`.
+- Content root resolution (`--content-root` → `CONTENT_ROOT` → sibling checkout) added to build, validation, audit and authoring scripts; tests use temporary fixtures.
+- Format-2 book delivery with streaming install and ZIP32/ZIP64 safeguards; ASPECT Master QB delivered as book parts + Store overlay rows + 668 dynamic figures; static question-figure registry removed.
+- Neon development Store v1 published and reconciled (9 offers, 862 objects, 870 files, signature OK). Reproducible signed build verified (two builds byte-identical). Removed the unneeded Neon secrets symlink from the app workspace.
+- Verification: typecheck/lint 0; focused tests 325/325; pack/content/asset checks pass. Not run: full long suite, APK/AAB, EAS, device QA, push (owner tasks).
+
+---
+
+## 2026-12-04 — Format-2 Store publishing checkpoint (historical; superseded by the migration-complete entry above)
 
 - Removed static ASPECT question figure `require()` registry/generated overlay modules from the app runtime; Store-installed overlay placements and assets resolve dynamically.
 - Added app-side publisher support for Format-2 book parts, overlay documents and separate figure objects; configured a separate `aspect-master-qb-2026` offer while preserving the independent RU-V offer.
