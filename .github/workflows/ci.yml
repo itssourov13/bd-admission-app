@@ -20,7 +20,7 @@ env:
   # Pinned bd-admission-content revision (AUD-01). Content-dependent tests and checks run against exactly this commit, never a moving branch.
   # Bump deliberately, together with any app change that needs newer content (docs/store/CONTENT_ROOT.md).
   CONTENT_REPO: itssourov13/bd-admission-content
-  CONTENT_REF: 163fa0d9dda3b3d88d2e1f8439bd49dfe1fe57e9
+  CONTENT_REF: deb8343273c471e593407d2d9e89c0523ae41515
 
 jobs:
   verify:

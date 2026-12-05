@@ -26,6 +26,12 @@ The root must contain `data/question-packs`. Tools that need production content 
 
 Retired/historical one-off tools (`ju-collection-swap`, `ju-cutover-rehearsal`, `archive-ruv`, `archive-lokkho`, `ruv-count-reconciliation.py`) are marked in their headers; the Python authoring tools `figure-masters` and `quality-triage` moved to `bd-admission-content/tools/authoring/`.
 
+## GitHub Actions content pin
+
+`.github/workflows/ci.yml` checks out this repository at the exact 40-character `CONTENT_REF` commit, then verifies `git rev-parse HEAD` before any content-dependent test. The current pin is `deb8343273c471e593407d2d9e89c0523ae41515` (`bd-admission-content` commit `fix(store): publish curated RU university collection`), which includes the curated RU university offer (`ru-sci-*`, 46 packs / 4,249 questions).
+
+When an app CI test depends on a newer content change, advance `CONTENT_REF` to the exact tested content commit in the same app change and keep this note current. Do not pin a moving branch such as `main`; do not update the pin merely because an unrelated content commit exists.
+
 ## Bundle policy
 
 Shipped builds use bundle policy `none`: no question pack, LibraryPack or figure is bundled. The ASPECT Master QB visuals (668 records: 662 placed, 6 held) arrive as Store figure objects with their placements in the offer's overlay document (`OVERLAYS.md`), stored in SQLite and resolved from app-private storage (`src/content/assetSources.ts`, `src/services/store/assetResolver.ts`). `build-content --bundle all` (development, tests, benchmarks) still bundles packs from the content root into a local seed; it is never used for a release.
