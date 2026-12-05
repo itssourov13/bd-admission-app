@@ -27,20 +27,27 @@ test("real publish tree: scope, counts, signature and independent verification",
   try {
     const res = buildStore({ root, outDir: out, config, now: NOW, signing });
     assert.equal(res.ok, true, res.problems.join("\n"));
-    assert.deepEqual(res.offers.map((o) => o.offerId).sort(), ["aspect-master-qb-2026", "aspect-ru-verified-sets", "cu", "du", "hstu", "hstu-unverified", "ju"]);
+    assert.deepEqual(res.offers.map((o) => o.offerId).sort(), ["aspect-master-qb-2026", "aspect-ru-verified-sets", "cu", "du", "hstu", "hstu-unverified", "ju", "ru"]);
     const master = res.offers.find((o) => o.offerId === "aspect-master-qb-2026")!;
     assert.deepEqual([master.questions, master.packs, master.assets], [14564, 0, 668]);
     const masterManifest = JSON.parse(readFileSync(join(out, "v1/manifests/aspect-master-qb-2026@1.json"), "utf8"));
     assert.deepEqual([masterManifest.book.questionCount, masterManifest.overlay.assetCount, masterManifest.overlay.placedAssetCount, masterManifest.overlay.heldAssetCount], [14564, 668, 662, 6]);
-    // Retired "ru-" question packs are not published; every other pack file belongs to exactly one offer.
-    const published = readdirSync(contentData("question-packs")).filter((f) => f.endsWith(".json") && !f.startsWith("ru-"));
+    // Curated RU university packs are a separate offer; only legacy ru-c-/ru-vq- identifiers remain excluded.
+    const excluded = config.excluded ?? [];
+    const published = readdirSync(contentData("question-packs")).filter((f) => f.endsWith(".json") && !excluded.some((e) => f.startsWith(e.filePrefix)));
     assert.equal(res.offers.reduce((a, o) => a + o.packs, 0), published.length);
+    const ru = res.offers.find((o) => o.offerId === "ru")!;
+    assert.deepEqual([ru.questions, ru.packs], [4249, 46]);
+    assert.equal(excluded.some((e) => "ru-sci-".startsWith(e.filePrefix)), false, "curated RU packs must not match legacy exclusions");
+    const ruManifest = JSON.parse(readFileSync(join(out, "v1/manifests/ru@1.json"), "utf8"));
+    assert.deepEqual([ruManifest.offerId, ruManifest.counts.questions, ruManifest.counts.packs], ["ru", 4249, 46]);
     const book = res.offers.find((o) => o.offerId === "aspect-ru-verified-sets")!;
     assert.ok(book.questions > 0 && book.packs === 0 && book.assets > 0);
+    assert.equal(book.questions, 1828, "ASPECT RU-V remains a distinct LibraryPack offer");
     const v = verifyStore({ dir: out, trustedKeys: trusted, requireSignature: true });
     assert.equal(v.ok, true, v.errors.join("\n"));
     assert.equal(v.signed, true);
-    assert.equal(v.offers, 9);
+    assert.equal(v.offers, 10);
   } finally { rmSync(out, { recursive: true, force: true }); }
 });
 
