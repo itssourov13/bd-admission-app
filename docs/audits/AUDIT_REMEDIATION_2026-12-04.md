@@ -33,7 +33,7 @@
 
 ## Owner actions (external blockers)
 
-1. Create a **read-only** access token for `itssourov13/bd-admission-content` and store it as the repository secret `CONTENT_REPO_TOKEN` (fork PRs cannot read secrets). Confirm the pinned `CONTENT_REF` commit exists on GitHub (push the content repo yourself) and make the repository private as already noted in the handoff.
+1. The read-only repository secret CONTENT_REPO_TOKEN is configured and verified by PR #15 CI run 47532989011: token check, private content checkout, and pinned-revision verification all passed. The old content pin 317934aa00499c6385176c843370c050d44be9e2 predates the branding registry and caused three ENOENT test failures. CI now pins the exact content commit that introduced the registry, 163fa0d9dda3b3d88d2e1f8439bd49dfe1fe57e9. The local origin/main tracking ref is 09e241aede428d85c8ce1e5aa2e25418a34bb58a and confirms the registry commit is an ancestor; that pin contains data/branding/registry.json and all six referenced logo files. GitHub Actions still needs to confirm this exact SHA is fetchable on the private remote after the updated app workflow is pushed; do not rotate the token.
 2. In the Expo dashboard or with `eas env:create`, add `EXPO_PUBLIC_STORE_BASE_URL` and `EXPO_PUBLIC_STORE_PUBLIC_KEYS` (public values only) to the **preview** environment, then re-run `eas env:list preview`. No private key, `DATABASE_URL` or `AWS_*` value belongs there.
 3. Run a real Android device QA pass (tab bar in gesture and 3-button modes, Flag/Clear layout, countdown across backgrounding and a forced finalisation failure, Reader bookmark failure message).
 4. Deploy and test the relay with real sends before exposing it.
