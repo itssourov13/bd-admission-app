@@ -1,3 +1,20 @@
+## Runtime catalogue caching and pool index — 2026-12-06 (ADR-078)
+
+- The SQL adapter exposes a per-connection content epoch and bounded memo map. Writes to catalogue-defining tables advance the epoch before and after settlement; content transactions invalidate at the transaction boundary. Bookmark/profile/session/answer writes deliberately do not invalidate catalogue aggregates.
+- queryMemo shares in-flight aggregate loads, removes failed promises and bounds the cache. It is not used for user-data-dependent values or inside transaction handles.
+- poolIndex builds a single active-question snapshot using the same ELIGIBLE_SQL and REVIEW_CANDIDATE_SQL definitions as the SQL fallback. The index stores the question classification plus active paper/institution appearances for per-scope aggregates.
+- Book/unit/retry scopes remain on SQL because they depend on membership/history outside the index. Narrow paper scopes do not trigger an index build independently. The SQL path remains the oracle in tests.
+- Home uses catalogueSize for first paint and loads eligibleTotal separately after interactions. catalogueWarmup builds the pool index first and warms the aggregates after startup/Store changes, waiting for UI idle and stopping while a Store transfer is active.
+- The index is in-memory only; no eligibility classification is persisted in SQLite. The next app launch rebuilds it.
+
+## Store asset-index refresh — 2026-12-06 (ADR-079)
+
+- assetIndexRefresher scopes an install/remove inspection to the operated offer and offers sharing its figures. inspectAssets returns status transitions and missing file hashes separately.
+- Existing verified files are reused while rebuilding the installed-offer key map. New files are statted; removed offer keys disappear; shared files remain while an installed owner references them.
+- Missing files, completeness changes and failed inspection trigger a full fresh file check/rebuild. This explicitly handles the case where an offer was already marked incomplete before a different figure disappeared.
+- Catalogue-only sync does not inspect object files or rebuild the resolver. Startup still performs a full rebuild; delayed startup housekeeping performs whole-catalogue completeness inspection and a bounded SHA-256 audit.
+- Integrity limitation: every operation checks its changed offer and asset-sharing closure, not all unrelated offers. Whole-catalogue checks remain on startup housekeeping. See ADR-079 and the runtime performance audit.
+
 ## Navigation and shared UI kit — 2026-12-06 (ADR-077)
 
 - **Bottom bar:** `app/(tabs)/_layout.tsx` renders `src/components/navigation/AppTabBar.tsx` through the Tabs `tabBar` prop. `ROOT_TABS` (`index, library, store, profile`) fixes the visible order and is independent of the Tabs.Screen declaration order; routes outside it (varsity, medical) never get a slot. Bar height and safe-area padding come from `src/features/navigation/tabBarMetrics.ts`, so the system inset is added below the designed content band.

@@ -1,3 +1,18 @@
+## 2026-12-06 — Runtime performance, pool index and incremental Store asset refresh
+
+- Added content-epoch invalidation and bounded in-memory memoization for catalogue aggregates. User-owned writes do not evict the catalogue cache; content writes and content transactions do.
+- Added a one-pass in-memory pool index that shares the eligibility and provisional-candidate SQL definitions with the fallback path. Book/retry and narrow paper scopes preserve SQL behaviour.
+- Reduced Home first-paint work to lightweight catalogue size + active exam + profile; eligibility loads after interactions. Added an idle-aware, debounced catalogue warm-up after startup and Store changes.
+- Avoided redundant useQuery state updates when refreshed JSON-like data is unchanged.
+- Replaced Store's all-offer after-change file scan with a scoped completeness check and incremental resolver index refresh. Catalogue-only sync skips file work; shared figures are checked once.
+- Fixed a reproduced stale-URI case: missing figure files are now reported independently from offer status transitions, so another missing file in an already-incomplete offer forces a fresh resolver rebuild.
+- Added sequential journey and Store after-change benchmarks, SQL-equivalence/performance tests, and Store integrity regression tests. The Store benchmark compares twin DBs against the original baseline commit and measures file-operation counts.
+- Verification (Node 22.23.1 / pnpm 11.10.0): full suite **787 / 786 passed / 0 failed / 1 skipped**; typecheck, lint, content build/check, asset integrity, Expo config, Android no-bytecode export and diff check passed. One RU-V ASPECT staging dry-run is skipped because its external staging pack is absent.
+- Host-only results: sequential cold journey 1,660.6 → 293.3 ms; warmed 52.1 ms; revisit 14.6 ms. No Android timing is claimed. Full details: docs/audits/RUNTIME_PERFORMANCE_AUDIT_2026-12-06.md.
+- Deferred findings: Exam Setup has a per-paper rule lookup for multi-paper scopes; production setTimeout(0) yield mode increases some host benchmark wall times; scoped Store operations do not scan unrelated offers on every operation. No broad refactor or question-content change was made.
+
+---
+
 ## 2026-12-06 — Premium UI/UX upgrade: four-tab navigation and shared UI kit
 
 - Bottom navigation is now Home → Library → Store → Profile via a custom animated `AppTabBar` (brand pill, haptic tick, safe-area aware). Library moved into the tab group (`app/library/index.tsx` → `app/(tabs)/library.tsx`); `/library` and all Library sub-routes are unchanged. Varsity/Medical stay routable but hidden.

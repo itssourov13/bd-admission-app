@@ -218,6 +218,22 @@ export async function listOfferAssets(db: SqlDb, offerId: string): Promise<{ key
     .map((r) => ({ key: r.asset_key, sha256: r.sha256 }));
 }
 
+/**
+ * The given offers plus every offer that links at least one of the same figure files (shared figures are ONE file owned by several offers).
+ * This is the set whose completeness an operation on `offerIds` can change: finishing one offer can complete another that shares its figures.
+ */
+export async function offersSharingAssets(db: SqlDb, offerIds: readonly string[]): Promise<string[]> {
+  const out = new Set(offerIds);
+  for (const part of chunks(offerIds)) {
+    const rows = await db.getAllAsync<{ offer_id: string }>(
+      `SELECT DISTINCT other.offer_id AS offer_id FROM store_install_assets mine
+         JOIN store_install_assets other ON other.sha256 = mine.sha256
+        WHERE mine.offer_id IN (${ph(part.length)})`, part);
+    for (const r of rows) out.add(r.offer_id);
+  }
+  return [...out];
+}
+
 /** Everything the runtime resolver needs: asset key -> stored file identity. Installed (non-removed) offers only. */
 export async function listAssetMap(db: SqlDb): Promise<{ key: string; sha256: string; ext: ObjectExt }[]> {
   return (await db.getAllAsync<{ asset_key: string; sha256: string; ext: ObjectExt }>(

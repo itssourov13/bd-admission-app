@@ -1,3 +1,21 @@
+## Handoff checkpoint — Runtime performance and Store asset index — 2026-12-06
+
+Branch: feat/runtime-benchmark-issue-fixes. The runtime performance work, regression tests, benchmarks and documentation are committed in local HEAD; nothing was pushed or merged. Baseline was f182bb1.
+
+- Catalogue reads now use a per-connection content epoch, bounded in-memory memoization and a shared pool index. User-owned writes do not invalidate catalogue data; derived classifications are not persisted in SQLite.
+- Home uses lightweight catalogue size for first paint; eligibility is deferred and the index is warmed after interactions.
+- Store post-change work is scoped to the operated offer and offers sharing its figures. Missing-file findings are independent of assetsState transitions and force a full resolver rebuild. Catalogue-only sync skips file checks.
+- Full app test suite: 787 total / 786 passed / 0 failed / 1 skipped / 0 cancelled. The skip is the RU-V ASPECT staging dry-run because the external staging pack is not present.
+- Local CI-equivalent gates all passed: content build/check, generated manifest, question assets, full tests, TypeScript, ESLint, Expo public config, Android no-bytecode export (4.4 MiB JS bundle) and git diff check. This is not an APK/AAB build.
+- GitHub-hosted Actions was not dispatched against this exact tree: changes were local and unpushed, and the available GitHub integration did not expose workflow dispatch. The remote branch still points at baseline f182bb1. Do not claim a hosted run.
+- Performance numbers are host-only: sequential journey 1,660.6 ms baseline → 293.3 ms cold / 52.1 ms warmed / 14.6 ms revisit. No Android device timings or visual QA are claimed.
+- Deferred finding: Exam Setup resolves rules for multi-paper scopes with one getPaperRule query per paper. Keep this separate from the completed performance task unless a dedicated batching change is requested.
+- Other documented limitations: per-operation Store checks do not scan unrelated offers; full integrity rebuilds remain expensive; setTimeout(0) host timings differ from benchmark-only immediate-yield measurements.
+
+Full report: docs/audits/RUNTIME_PERFORMANCE_AUDIT_2026-12-06.md. Continue with device/emulator profiling when one is available; avoid changing question/answer content or persisting derived pool state without a separate decision.
+
+---
+
 ## Handoff checkpoint — 2026-12-06 — Premium UI/UX upgrade
 
 Branch `feat/runtime-benchmark-issue-fixes` (base 4260442) carries the four-tab navigation and shared UI kit as one local commit; nothing is pushed. Verification: Node 22.23.1 / pnpm 11.10.0: `pnpm typecheck` exit 0; `pnpm lint` exit 0 (no errors or warnings; the 4 `react-hooks/immutability` errors in AppTabBar/Tappable are resolved); full `pnpm test` **751 total / 750 passed / 0 failed / 1 skipped / 0 cancelled, exit 0**; `git diff --check` clean. Not performed: Android build, physical-device or emulator visual QA (no ADB on this host).

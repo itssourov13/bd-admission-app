@@ -5,17 +5,40 @@ import type { DiskObjectStorage } from "./objectStorage.ts";
 import type { DynamicAssetEntry } from "./assetResolver.ts";
 import type { ObjectRef } from "./types.ts";
 
+export interface LoadAssetIndexOptions {
+  /**
+   * A previously built index. Entries whose file was already verified there (same figure file) are reused WITHOUT another native stat, so
+   * after an install only the new figures are checked and after a removal none are. Callers rebuild without it (a full pass) whenever the
+   * files themselves may have changed behind the database: startup, a completeness change, a failed integrity audit.
+   */
+  reuse?: readonly DynamicAssetEntry[];
+}
+
 /** Asset map for the resolver: only figures of currently installed offers whose file is fully present on disk. */
-export async function loadAssetIndex(db: SqlDb, storage: Pick<DiskObjectStorage, "uriOf">): Promise<DynamicAssetEntry[]> {
+export async function loadAssetIndex(db: SqlDb, storage: Pick<DiskObjectStorage, "uriOf">, opts: LoadAssetIndexOptions = {}): Promise<DynamicAssetEntry[]> {
   const sizes = new Map((await store.listAllAssets(db)).map((a) => [a.sha256, a.bytes] as const));
+  const verified = new Set<string>();
+  for (const e of opts.reuse ?? []) verified.add(`${e.sha256}.${e.ext}`);
   const out: DynamicAssetEntry[] = [];
+  let stats = 0;
   for (const row of await store.listAssetMap(db)) {
     const bytes = sizes.get(row.sha256);
     if (bytes === undefined) continue;
-    if (storage.uriOf({ sha256: row.sha256, ext: row.ext, bytes }) === null) continue;
+    if (!verified.has(`${row.sha256}.${row.ext}`)) {
+      // uriOf is a synchronous native stat per figure: hand the thread back to the UI every slice.
+      if (++stats % 64 === 0) await new Promise<void>((r) => setTimeout(r, 0));
+      if (storage.uriOf({ sha256: row.sha256, ext: row.ext, bytes }) === null) continue;
+    }
     out.push({ key: row.key, sha256: row.sha256, ext: row.ext, bytes });
   }
   return out;
+}
+
+/** Whether two indexes resolve every key to the same file (replacing an identical index would only re-render every figure for nothing). */
+export function sameAssetIndex(a: readonly DynamicAssetEntry[] | null, b: readonly DynamicAssetEntry[]): boolean {
+  if (!a || a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i]!.key !== b[i]!.key || a[i]!.sha256 !== b[i]!.sha256 || a[i]!.ext !== b[i]!.ext) return false;
+  return true;
 }
 
 export interface SweepResult { removedFiles: number; removedBytes: number; keptStaged: number }

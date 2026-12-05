@@ -1,3 +1,22 @@
+## 2026-12-06 — Runtime performance completion checkpoint
+
+- [x] Add content-epoch invalidation and bounded aggregate memoization; preserve non-content user writes without catalogue invalidation.
+- [x] Add the in-memory pool index using shared eligibility/provisional SQL predicates and retain the SQL fallback/oracle.
+- [x] Reduce Home first-paint work and schedule idle-aware catalogue warm-up.
+- [x] Add structural equality guard to avoid redundant query state updates.
+- [x] Scope Store after-change asset inspection and incrementally refresh the figure resolver.
+- [x] Reproduce/fix stale URI when a figure disappears from an offer that is already incomplete.
+- [x] Add SQL-equivalence, cache invalidation, Store after-change and benchmark coverage.
+- [x] Re-run sequential journey benchmark and Store v3 benchmarks against baseline f182bb1.
+- [x] Run focused tests, full suite, typecheck, lint, content build/check, question-asset check, Expo config, Android no-bytecode export and git diff check.
+- [x] Document benchmark methods, decisions, limitations and handoff in the audit/docs.
+- [ ] Device/emulator performance profiling and visual QA (no ADB/device on this host).
+- [ ] Consider batching Exam Setup getPaperRule lookups for multi-paper scopes; deferred N+1-shaped performance finding.
+- [ ] Consider device-based tuning of Store file-check yield cadence; host timings differ substantially between setTimeout(0) and benchmark-only immediate-yield mode.
+- [ ] Hosted GitHub Actions run against these exact changes. Not dispatched because changes remain uncommitted/unpushed; local CI-equivalent gates all passed.
+
+---
+
 ## 2026-12-06 — Premium UI/UX upgrade checkpoint
 
 - [x] Four-tab navigation, `AppTabBar`, Library into tabs, Profile/Home/Store redesign, shared UI components, navigation/store tests.

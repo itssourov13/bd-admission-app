@@ -1,3 +1,18 @@
+## Current checkpoint — 2026-12-06 — Runtime performance and Store asset-index optimization
+
+- **Runtime cache:** added a per-connection content epoch and bounded in-memory query memoization. Catalogue writes invalidate derived aggregates; user-owned writes do not.
+- **Pool index:** active questions are classified once per content epoch using the same eligibility/provisional SQL predicates as the fallback. Book/retry scopes and narrow paper scopes keep their SQL behaviour.
+- **Home/warm-up:** Home first paint uses lightweight catalogue size; eligibility is deferred after interactions. Startup and Store changes warm the shared index while the UI is idle and no Store transfer is active.
+- **Store figure resolver:** install/remove checks are scoped to the changed offer and offers sharing its figures. Catalogue-only sync skips file checks. Missing files are reported independently from status transitions so an already-incomplete offer cannot leave a stale URI in the resolver.
+- **Sequential host benchmark:** original cold journey 1,660.6 ms; current cold 293.3 ms, warmed 52.1 ms and revisit 14.6 ms. Home first paint 120.2 → 19.8 ms. Android device timings were not measured.
+- **Store host benchmark:** at 15,000 base assets, dense install 50,160 → 8,475 file operations; sparse install 45,660 → 1,350; metadata-only catalogue sync and removal perform zero file stats in the measured topology. Integrity-triggered full rebuilds intentionally retain more work. Host time depends strongly on yield mode; see the audit report.
+- **Verification (Node 22.23.1 / pnpm 11.10.0):** full suite **787 total / 786 passed / 0 failed / 1 skipped / 0 cancelled**; typecheck, lint, content build/check, generated manifest check, question-asset check, Expo public config, Android no-bytecode export and diff check all exit 0. The one skip is the RU-V ASPECT staging dry-run (external staging pack absent).
+- **Screen review finding:** Exam Setup still calls getPaperRule once per paper for a multi-paper selection. This N+1-shaped lookup is deferred; no broad screen refactor was added.
+- **Limitations:** host-only performance results; no Android device/emulator QA. The local CI-equivalent workflow passed, but hosted GitHub Actions was not dispatched because the current changes are uncommitted/unpushed. No push or merge performed.
+- Full methodology and results: audits/RUNTIME_PERFORMANCE_AUDIT_2026-12-06.md.
+
+---
+
 ## Current checkpoint — 2026-12-06 — Premium UI/UX upgrade
 
 - **Navigation:** four root tabs Home · Library · Store · Profile (`ROOT_TABS`); varsity/medical hidden (`href: null`). See ADR-077 and ARCHITECTURE "Navigation and shared UI kit".

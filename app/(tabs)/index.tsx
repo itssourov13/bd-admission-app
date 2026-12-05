@@ -1,5 +1,5 @@
 import { BRAND } from "@/brand";
-import { ScrollView, View } from "react-native";
+import { InteractionManager, ScrollView, View } from "react-native";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
@@ -12,7 +12,7 @@ import { useQuery } from "@/hooks/useQuery";
 import { href } from "@/features/navigation/links";
 import { useLang, useNum, useT } from "@/i18n";
 import { useTheme } from "@/settings";
-import { contentTotals } from "@/repositories/content";
+import { catalogueSize, eligibleTotal } from "@/repositories/content";
 import { getActiveExam } from "@/repositories/sessions";
 import { getProfile } from "@/repositories/userData";
 
@@ -25,11 +25,19 @@ export default function HomeScreen() {
   const { state } = useDbState();
   const markHomeScreenReady = useMarkHomeScreenReady();
   const [contentViewLaidOut, setContentViewLaidOut] = useState(false);
+  // First paint needs only the cheap catalogue size, the unfinished exam and the profile (milliseconds, no eligibility pass). The eligible
+  // count needs the shared pool index (the expensive cold-start step), so it is loaded separately once the screen has settled and filled
+  // in place; until then the same-height line below states the catalogue size, so nothing shifts when it arrives.
   const q = useQuery(async (db) => ({
-    totals: await contentTotals(db),
+    size: await catalogueSize(db),
     active: await getActiveExam(db),
     profile: await getProfile(db)
   }));
+  const eligibleQuery = useQuery(async (db) => {
+    await new Promise<void>((resolve) => { InteractionManager.runAfterInteractions(() => resolve()); });
+    return eligibleTotal(db);
+  });
+  const eligible = eligibleQuery.data;
 
   const handleContentLayout = useCallback(() => setContentViewLaidOut(true), []);
   useEffect(() => {
@@ -46,8 +54,8 @@ export default function HomeScreen() {
       </Screen>
     );
   }
-  const { totals, active, profile } = q.data!;
-  const empty = totals.questions === 0;
+  const { size, active, profile } = q.data!;
+  const empty = size.questions === 0;
 
   // Large category card (Varsity / Medical) and compact destination tile (Library / Store).
   const categoryCard = (icon: keyof typeof Ionicons.glyphMap, tone: IconTone, title: string, subtitle: string, to: string) => (
@@ -101,7 +109,7 @@ export default function HomeScreen() {
               eyebrow={t("home.eyebrow")}
               title={t("home.title")}
               subtitle={t("home.subtitle")}
-              contextLine={empty ? undefined : t("home.heroReady", { n: totals.eligible })}
+              contextLine={empty ? undefined : eligible === null ? t("home.heroCatalogue", { n: size.questions }) : t("home.heroReady", { n: eligible })}
               primaryLabel={t("home.heroStart")}
               onPrimary={() => router.push(href("/flash/setup"))}
               secondaryLabel={t("home.heroExamLink")}
@@ -120,7 +128,7 @@ export default function HomeScreen() {
           {empty ? (
             <Card className="mb-3"><EmptyView title={t("store.home.emptyTitle")} body={t("store.home.emptyBody")} icon="storefront-outline" actionLabel={t("store.home.openStore")} onAction={() => router.push(href("/(tabs)/store"))} /></Card>
           ) : (
-            <Txt className="text-ink-500 text-xs mb-3">{t("home.stats", { eligible: totals.eligible, total: totals.questions })}</Txt>
+            <Txt className="text-ink-500 text-xs mb-3">{eligible === null ? t("home.statsTotal", { total: size.questions }) : t("home.stats", { eligible, total: size.questions })}</Txt>
           )}
 
           <View className="flex-row gap-3 mb-5">
@@ -165,7 +173,7 @@ export default function HomeScreen() {
               <Chip label={t("common.comingSoon")} />
             </Card>
           </Tappable>
-          <Txt className="text-ink-500 text-[11px] mt-5 text-center">{num(totals.institutions) !== "" ? t("profile.localOnly") : ""}</Txt>
+          <Txt className="text-ink-500 text-[11px] mt-5 text-center">{num(size.institutions) !== "" ? t("profile.localOnly") : ""}</Txt>
       </ScrollView>
     </Screen>
   );

@@ -62,6 +62,8 @@ export const translations = {
   "home.featOffline": { bn: "অফলাইনে চলে", en: "Works offline" },
   "home.browseTitle": { bn: "প্রশ্ন ব্রাউজ করুন", en: "Browse questions" },
   "home.quickTitle": { bn: "দ্রুত অনুশীলন", en: "Quick practice" },
+  "home.heroCatalogue": { bn: "অফলাইন ক্যাটালগে {n}টি প্রশ্ন", en: "{n} questions in your offline catalogue" },
+  "home.statsTotal": { bn: "ক্যাটালগে মোট প্রশ্ন: {total}", en: "Questions in the catalogue: {total}" },
   "home.heroReady": { bn: "{n}টি প্রশ্ন অফলাইনে প্রস্তুত", en: "{n} questions ready offline" },
   "home.sectionTitle": { bn: "আপনার প্রস্তুতি", en: "Your preparation" },
   "home.sectionSubtitle": { bn: "প্রথমে প্রশ্নের বিভাগ বেছে নিন।", en: "Start by choosing a question category." },
