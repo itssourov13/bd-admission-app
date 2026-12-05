@@ -16,7 +16,7 @@ The content publisher turns the registry document and logo files into ordinary S
 4. The active brand resolver restores the stored registry at startup and switches to it only after a valid update. The runtime does not make a network request at app startup.
 5. `UniversityLogo`, `PublisherMark` and Store offer marks render verified app-private files. SVG uses `SvgXml` after the safety check; raster images use `Image`. Missing, not-yet-downloaded, corrupt or undecodable artwork falls back to the identity monogram/category icon. Branding failure never blocks Store, Library or question practice.
 
-Names, ordering and grouping remain available offline from the seed even before a user has refreshed the Store. After a registry and its logos have been downloaded, the local copies work offline. Existing installed users who upgrade before a new brand-bearing catalogue is published may temporarily see monograms; this is expected and does not affect content access.
+Names, ordering and grouping remain available offline from the seed before Store refresh. Development catalogue v2 is now published with registry v1 and six logos. A client receives artwork when it refreshes/syncs this catalogue; until then it may show the monogram/category fallback. Once downloaded, local copies work offline; content access is unaffected.
 
 ## Adding or changing an identity
 
@@ -30,6 +30,6 @@ No university-specific app code, Metro import, app asset or APK rebuild is requi
 
 ## Neon metadata
 
-Migration `004_brand_registry.sql` is applied to the `bd-admission` project's `development` branch (`br-wandering-queen-bidiwu5f`), database `bd_admission`. It adds `content.brand_registries`, `content.brand_logos`, `content.brand_identities`, nullable `content.offers.publisher_id`, and the registry/offer registration functions. The tables hold immutable metadata and hashes only. The registry is registered when the next signed brand-bearing catalogue is registered; the migration itself intentionally inserts no registry rows. Production was not modified.
+Migration 004_brand_registry.sql is applied to the bd-admission project (solitary-field-48581844), branch development (br-wandering-queen-bidiwu5f), database bd_admission. It adds content.brand_registries, content.brand_logos, content.brand_identities, nullable content.offers.publisher_id, and registry/offer registration functions. The tables hold immutable metadata and hashes only. Registry v1 is now registered (5 institutions, 1 publisher, 6 logos, 2 publisher-offer links), and signed catalogue v2 is published on development. Production was not modified.
 
 See the content repo's `docs/BRANDING.md` for the publisher/database runbook.

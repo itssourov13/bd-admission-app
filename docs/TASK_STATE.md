@@ -1,12 +1,12 @@
 ## 2026-12-05 — Branding and migration checkpoint
 
-- [x] Neon migration 004 applied and recorded by checksum on `bd-admission` / `development` only. Tables/functions verified; registry tables remain empty until future signed registry registration.
+- [x] Neon migration 004 applied on bd-admission / development only; registry v1 registered with 5 institutions, 1 publisher, 6 logos and 2 publisher-linked offers.
 - [x] Remove university/publisher logo image files and static map from app assets; retain app-owned branding and source/provenance records in the content repo.
 - [x] Convert logo resolution to Store-delivered hash-verified files with monogram/category fallback; retain offline identity seed.
 - [x] Update OfferCard identity mark and Store → Varsity navigation regression expectations.
 - [x] Add app branding runbook and ADR-075/076.
 - [x] App typecheck and lint pass; full app suite 748 total / 747 passed / 0 failed / 1 skipped; Android no-bytecode Metro export pass (not APK).
-- [x] Content suite 23/23, `bdc validate` 9 offers / 869 objects, signed local catalogue v2 / 869 objects verification and register dry-run pass.
+- [x] Content suite 23/23; bdc validate 9 offers / 869 objects; signed catalogue v2 independently verified, registered, uploaded and published to development; bdc inspect and deep reconcile pass (877 expected files, zero discrepancies).
 - [x] Both repositories pass `git diff --check`.
 - [ ] Issue 4 Home/Profile performance investigation intentionally deferred; no Android performance claim.
 
