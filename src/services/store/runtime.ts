@@ -13,6 +13,8 @@ import { storeAssetResolver } from "./dynamicAssets";
 import { auditObjects, loadAssetIndex, measureDiskUsage, sweepOrphans, type DiskUsage, type SweepResult } from "./housekeeping";
 import { checkAssets, type StoreDeps } from "./installer";
 import { createStoreJobs, type StoreJobs } from "./jobs";
+import { getBrandRegistry } from "../../repositories/brand";
+import { setBrandDocument, setBrandFileUriResolver } from "../../features/branding/brandState";
 
 /**
  * The app's single Store runtime (docs/store/RUNTIME.md): device adapters + one job controller + the dynamic figure resolver.
@@ -68,6 +70,19 @@ export async function refreshAssetIndex(db: SqlDb): Promise<void> {
   storeAssetResolver.setIndex(await loadAssetIndex(db, deviceObjectStorage));
 }
 
+// Store-delivered brand logos share the same app-private content-addressed storage as figure objects (ADR-075).
+setBrandFileUriResolver((ref) => deviceObjectStorage.uriOf(ref));
+
+let brandSignature = "";
+/** Restore the held registry from SQLite; names and grouping also have an offline metadata seed. */
+export async function refreshBrand(db: SqlDb): Promise<void> {
+  const held = await getBrandRegistry(db).catch(() => null);
+  const signature = held ? `${held.sha256}|${held.logos.map((l) => l.sha256).join(",")}` : "";
+  if (signature === brandSignature) return;
+  brandSignature = signature;
+  setBrandDocument(held?.document ?? null);
+}
+
 export const storeJobs: StoreJobs = createStoreJobs({
   db: () => currentDb,
   configured: storeConfigured,
@@ -75,6 +90,7 @@ export const storeJobs: StoreJobs = createStoreJobs({
   afterChange: async (db) => {
     await checkAssets(db, { storage: deviceObjectStorage }).catch(() => []);
     await refreshAssetIndex(db);
+    await refreshBrand(db);
   }
 });
 
@@ -86,6 +102,7 @@ export function attachStoreRuntime(db: SqlDb | null): void {
   currentDb = db;
   if (!db) return;
   void refreshAssetIndex(db).catch(() => undefined);
+  void refreshBrand(db);
   setTimeout(() => {
     void (async () => {
       try {

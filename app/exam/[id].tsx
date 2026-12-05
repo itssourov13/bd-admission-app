@@ -289,7 +289,7 @@ export default function ExamScreen() {
                 onReport={() => reporting.open(question)}
                 reported={reporting.reported.has(question.id)}
               />
-              <View className="mt-2 flex-row flex-wrap gap-2">
+              <View className="mt-2 flex-row flex-wrap items-center justify-center gap-2" testID="exam-question-actions">
                 <Button label={flagged.has(question.id) ? t("exam.unflag") : t("exam.flag")} variant="ghost" size="md" fullWidth={false} onPress={() => toggleFlag(question.id)} />
                 {chosen.length > 0 ? <Button label={t("exam.clear")} variant="ghost" size="md" fullWidth={false} onPress={() => choose(question.id, null)} /> : null}
               </View>

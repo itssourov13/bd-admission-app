@@ -4,7 +4,8 @@ import { test } from "node:test";
 import { orderUnitTree } from "../src/features/library/model.ts";
 import { booksForPublisher, effectivePublisherId, presentPublishers, universityKeyForBook } from "../src/features/library/presentation.ts";
 import { groupUnitsByRoot, hasSessionHierarchy, setCardTitle, splitSetTitle } from "../src/features/library/sessions.ts";
-import { KNOWN_UNIVERSITIES } from "../src/features/catalog/universities.ts";
+import { universityMetas } from "../src/features/catalog/universities.ts";
+const KNOWN_UNIVERSITIES = universityMetas();
 import type { BookSummary, PublisherSummary, UnitRow } from "../src/types/domain.ts";
 import { contentData } from "./contentRoot.ts";
 

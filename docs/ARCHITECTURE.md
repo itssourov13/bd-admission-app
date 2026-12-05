@@ -139,7 +139,7 @@ The final downloaded bytes must match catalogue size and SHA-256 before preview/
 - The existing schema-v1 university pack contract and `data/question-packs/*.json` content-build pipeline ingest CU. The 26 CU A Unit packs are flat files under institution `cu` / `CU`, category `varsity`; they are not LibraryPacks and do not touch the ASPECT/Library tree.
 - `scripts/build-content.mjs` regenerated the tracked `src/content/bundledManifest.ts` and local ignored SQLite seed. The app's existing seed sync/importer, schema v12, question eligibility predicates and scoring/practice services are unchanged.
 - CU's normal verified pool is 2,185; 373 answer-unverified questions remain browsable with hidden key. Every paper has at least one verified-eligible item, so the existing provisional-only fallback is not activated for this institution. The partial CU 2025–26 marking data does not form a complete Standard Exam rule.
-- `assets/universities/cu.png` is the original 429×581 PNG served in the University's official website header. It is registered through the existing static university logo map; `UniversityLogo`/`BrandLogo` handles the rendering. No generated/dynamic asset path or new UI logic was introduced.
+- Historical source note: the original CU 429×581 PNG was previously bundled and served through a static registry. That app-bundled path was retired on 2026-12-05 by ADR-075; artwork/provenance now live in the content repository brand registry and are delivered by the signed Store.
 
 ---
 
@@ -181,7 +181,7 @@ The two RU datasets are externalized separately and absent from the active app s
 
 Migration v11 adds nullable retired_at tombstones to exam_papers and question_batches. Existing RU/RU-V rows are marked retired; active catalogue, paper browsing, eligible/provisional pools, review counts, exam patterns and batch lists exclude retired content. Historical by-ID question loading, source/provenance resolution, bookmarks, saved answer arrays, active/completed sessions and immutable result/rule snapshots remain available. Seed-sync upserts do not write retired_at, so repeated sync does not reactivate existing retired rows.
 
-Both external archives pass their dedicated verifier and SHA-256 checks (Lokkho 90/90; RU-V 36/36). The active university catalogue contains 158 non-RU packs / 7,772 questions. Separately, one RU-V LibraryPack is bundled under ASPECT (26 units / 1,828 questions / 20 figures); it does not recreate RU/RU-V university papers or batches. `assets/universities/ru.svg` is retained. Lokkho remains unverified and outside ASPECT.
+Both external archives pass their dedicated verifier and SHA-256 checks (Lokkho 90/90; RU-V 36/36). The active university catalogue contains 158 non-RU packs / 7,772 questions. Separately, one RU-V LibraryPack is bundled under ASPECT (26 units / 1,828 questions / 20 figures); it does not recreate RU/RU-V university papers or batches. The RU logo was retained in the app at this historical checkpoint; university/publisher logos were later moved to the content-only Store registry by ADR-075. Lokkho remains unverified and outside ASPECT.
 
 ## Current implementation
 Standalone Expo SDK 57 / React Native app using TypeScript, Expo Router and NativeWind. It borrows selected UI primitives and design tokens from the separate ScholarHub mobile client, but has its own branding, app identifiers, localization keys and Git history.
@@ -285,7 +285,7 @@ This is intentionally separate from `data/question-packs/`: external validation 
 
 ### Roadmap Phase 2 architecture (2026-11-13)
 
-`src/features/catalog/universities.ts` (pure grouping/naming), `VarsityScreen` (filter bar, merged papers via `listPapersByInstitutions`), `UniversityLogo` + `universityLogos.ts` registry, `PoolFilter.institutionIds` handled in `filterClauses`/`resolveRuleForQuestions` and route parsing in `links.ts`.
+`src/features/catalog/universities.ts` (pure grouping/naming), `VarsityScreen` (filter bar, merged papers via `listPapersByInstitutions`), `UniversityLogo` + the content-backed `useBrand` / `brandState` resolver (ADR-075), `PoolFilter.institutionIds` handled in `filterClauses`/`resolveRuleForQuestions` and route parsing in `links.ts`.
 
 ### Roadmap Phase 3 architecture (2026-11-13)
 
@@ -306,7 +306,7 @@ Exam review helpers are pure (`examReview.ts`): palette state, progress, time le
 
 ## Brand assets and library (Phase 8)
 
-Static SVGs are compiled to react-native-svg components by react-native-svg-transformer (metro.config.js, .svgrrc.js keeps viewBox). BrandLogo renders a LogoAsset (svg | raster) unchanged on a white tile; registries (features/catalog/universityLogos.ts, features/library/publisherLogos.ts) use static imports. Library data lives in migration v8 tables; SQL stays in src/repositories/library.ts; book/unit scope travels in PoolFilter and the persisted session filter.
+University/publisher logos are no longer compiled as static Metro assets. The signed Store registry delivers hash-verified image/SVG objects; `BrandLogo` renders app-private files and shows a monogram when an object is absent or fails validation (ADR-075). `StoredSvg` rechecks SVG safety before `SvgXml`. Library data lives in migration v8 tables; SQL stays in src/repositories/library.ts; book/unit scope travels in PoolFilter and the persisted session filter.
 
 ## Optional content management (Phase 9)
 

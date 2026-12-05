@@ -58,6 +58,8 @@ export interface OfferView {
   installedVersion: number | null;
   availableVersion: number | null;
   institutionIds: readonly string[];
+  /** Brand-registry publisher id for a publisher_book offer (identity/logo come from the registry, never from app code). */
+  publisherId: string | null;
   sortOrder: number;
   progress: OfferProgress | null;
   /** Ordered; the first entry is the primary action. */
@@ -135,10 +137,15 @@ const SECTION_OF: Record<OfferState, OfferSection> = {
   unavailable: "later", coming_soon: "later"
 };
 
-/** Where the "Open" action leads for an installed offer: the content the student can now practise or read. */
+/**
+ * Where the "Open" action leads for an installed offer: the content the student can now practise or read.
+ * A varsity offer opens the Varsity tab with its university already selected (`institution` = stored institution id; the tab resolves
+ * the parent-university group, so internal bank variants stay merged). The former intermediate institution screen duplicated that view
+ * (practice, Standard Exam and papers) without the university filter, so it was removed (ADR-076).
+ */
 export function openTargetFor(kind: OfferKind, category: OfferCategory, institutionIds: readonly string[]): OpenTarget {
   if (kind === "publisher_book" || category === "books") return { path: "/library" };
-  if (institutionIds.length === 1 && category === "varsity") return { path: `/institution/${encodeURIComponent(institutionIds[0]!)}`, params: { category } };
+  if (institutionIds.length >= 1 && category === "varsity") return { path: "/(tabs)/varsity", params: { institution: institutionIds[0]! } };
   return { path: category === "medical" ? "/(tabs)/medical" : "/(tabs)/varsity" };
 }
 
@@ -202,7 +209,7 @@ export function buildOfferView(offerId: string, offer: CatalogueOffer | null, in
     bytes: offer?.totalBytes ?? install?.bytes ?? 0,
     installedVersion: install?.version ?? null,
     availableVersion: offer?.version ?? null,
-    institutionIds, sortOrder: offer?.sortOrder ?? 1000,
+    institutionIds, publisherId: offer?.publisherId ?? null, sortOrder: offer?.sortOrder ?? 1000,
     progress, actions: actionsFor(state, note, offer !== null, offerAvailable, progress), note, error,
     blockedReason: ctx.configured ? null : "not_configured",
     open: usable ? openTargetFor(kind, category, institutionIds) : null

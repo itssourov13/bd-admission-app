@@ -1,3 +1,5 @@
+> **Historical asset note (2026-12-05):** the app-bundled CU logo and static logo-registry step below were superseded by ADR-075. Logo artwork and provenance now live in `bd-admission-content/data/branding/`; the app does not bundle university/publisher logos.
+
 ## CU A Unit Science — imported into Varsity catalogue — 2026-11-19
 
 **Source package:** `/home/kali/gpt-workspace/bd-admission-app-data/CU/CU_Science_AI_Import_Ready_2026-11-19/` (ZIP SHA-256 `0a2b398bbdaf2554ec3cc8ecd8dd1098e282534de686ed24c29d5cdecec521ba`). The original source ZIP (`0a79ef22193144c069b74e2caac537d870f6abeedbbb95c36baca17f66187c74`) and extracted source snapshot remain untouched.

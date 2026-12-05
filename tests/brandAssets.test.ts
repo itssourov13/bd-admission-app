@@ -1,34 +1,28 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import { contentData, HAS_CONTENT_ROOT } from "./contentRoot.ts";
 
 const root = new URL("../", import.meta.url);
-const read = (p: string) => readFileSync(new URL(p, root), "utf8");
 
-/** Every asset referenced by the logo registries must exist, and bundled SVGs must be plain, self-contained vector files. */
-function referencedAssets(registrySource: string): string[] {
-  const found = new Set<string>();
-  for (const m of registrySource.matchAll(/["']((?:\.\.\/)+assets\/[^"']+\.(?:svg|png))["']/g)) found.add(m[1].replace(/^(?:\.\.\/)+/, ""));
-  return [...found];
-}
+test("university and publisher logos are not bundled in the app", () => {
+  for (const path of [
+    "assets/universities/du.svg", "assets/universities/ru.svg", "assets/universities/ju.svg",
+    "assets/universities/hstu.png", "assets/universities/cu.png", "assets/publishers/aspect.png",
+    "src/features/branding/bundledLogos.ts"
+  ]) assert.equal(existsSync(new URL(path, root)), false, `${path} must remain outside the app bundle`);
+  // App identity artwork is separate and must remain intact.
+  for (const path of ["assets/brand/app-icon.png", "assets/brand/adaptive-icon.png", "assets/brand/splash-icon.png"]) {
+    assert.ok(existsSync(new URL(path, root)), `${path} is the app's own branding, not a university/publisher logo`);
+  }
+});
 
-for (const [name, file] of [["university", "src/features/catalog/universityLogos.ts"], ["publisher", "src/features/library/publisherLogos.ts"]] as const) {
-  test(`${name} logo registry only references existing, safe assets`, () => {
-    const assets = referencedAssets(read(file).split("\n").filter((l) => !l.trim().startsWith("*") && !l.trim().startsWith("//")).join("\n"));
-    for (const a of assets) {
-      assert.ok(existsSync(new URL(a, root)), `missing asset ${a}`);
-      if (a.endsWith(".svg")) {
-        const svg = read(a);
-        assert.match(svg, /<svg[\s>]/);
-        assert.match(svg.trimEnd(), /<\/svg>$/);
-        assert.doesNotMatch(svg, /<script|foreignObject|javascript:/i, `${a} must not contain active content`);
-        assert.match(svg, /viewBox=/, `${a} needs a viewBox to scale`);
-      }
-    }
-  });
-}
-
-test("university logos are documented with source and permission", () => {
-  const sources = read("assets/universities/SOURCES.md");
-  for (const key of ["du", "ru", "ju", "hstu"]) assert.ok(sources.includes(`| \`${key}\` |`), `SOURCES.md must record ${key}`);
+test("the content registry retains source, licence, permission and real logo files", { skip: !HAS_CONTENT_ROOT }, () => {
+  const doc = JSON.parse(readFileSync(contentData("branding", "registry.json"), "utf8"));
+  assert.equal(doc.registryVersion, 1);
+  assert.ok(doc.logos.length >= 1);
+  for (const logo of doc.logos) {
+    for (const field of ["source", "licence", "permission"]) assert.ok(typeof logo[field] === "string" && logo[field].trim().length > 0, `${logo.key}.${field} must be retained`);
+    assert.ok(existsSync(contentData("branding", logo.file)), `missing content logo ${logo.file}`);
+  }
 });

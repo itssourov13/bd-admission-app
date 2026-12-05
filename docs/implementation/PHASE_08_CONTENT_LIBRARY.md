@@ -1,3 +1,7 @@
+> **Branding update (2026-12-05):** this phase's static Metro-imported logo registry and app-bundled university/publisher image files were retired by ADR-075. The current source of truth is `bd-admission-content/data/branding/registry.json`; the app downloads hash-verified artwork through the signed Store and otherwise renders monograms. See `docs/store/BRANDING.md`. The historical implementation details below describe the original Phase 8 rollout only.
+
+---
+
 # Phase 8 — Publications & Books Library
 
 **Status:** Implemented — Pending Owner Verification (2026-11-13). Related local commit: see `git log` entry "feat(library): phase 8 publications and books library".

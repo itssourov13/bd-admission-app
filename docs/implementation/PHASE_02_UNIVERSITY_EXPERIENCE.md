@@ -1,3 +1,5 @@
+> **Current branding update (2026-12-05):** the historical app-local logo path described below has been retired by ADR-075. University/publisher logos are content-only in the sibling repository; the app uses the signed Store registry and monogram fallback.
+
 # Phase 2 — University Identity, Logos & Varsity Filters
 
 **Status:** Implemented — Pending Owner Verification (2026-11-13). Logos: infrastructure only (no artwork bundled — owner action).

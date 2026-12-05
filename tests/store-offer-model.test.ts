@@ -34,7 +34,7 @@ test("catalogue-only states: available, coming soon, unavailable", () => {
 test("installed offers work offline, can be opened or removed, and expose their counts", () => {
   const v = view(offer(), install());
   assert.equal(v.state, "installed"); assert.equal(v.usableOffline, true); assert.deepEqual(v.actions, ["open", "remove"]);
-  assert.deepEqual(v.open, { path: "/institution/ju", params: { category: "varsity" } });
+  assert.deepEqual(v.open, { path: "/(tabs)/varsity", params: { institution: "ju" } });
   assert.equal(v.section, "installed"); assert.equal(v.questionCount, 100); assert.equal(v.installedVersion, 2); assert.equal(v.availableVersion, 2);
 });
 
@@ -158,10 +158,11 @@ test("list building: catalogue + off-catalogue installs, removed orphans hidden,
 });
 
 test("open targets and size formatting", () => {
-  assert.deepEqual(openTargetFor("university_collection", "varsity", ["a", "b"]), { path: "/(tabs)/varsity" });
+  assert.deepEqual(openTargetFor("university_collection", "varsity", ["a", "b"]), { path: "/(tabs)/varsity", params: { institution: "a" } });
+  assert.deepEqual(openTargetFor("university_collection", "varsity", []), { path: "/(tabs)/varsity" });
   assert.deepEqual(openTargetFor("university_collection", "medical", []), { path: "/(tabs)/medical" });
   assert.deepEqual(openTargetFor("publisher_book", "books", []), { path: "/library" });
-  assert.deepEqual(openTargetFor("university_collection", "varsity", ["hstu-unverified-bank"]), { path: "/institution/hstu-unverified-bank", params: { category: "varsity" } });
+  assert.deepEqual(openTargetFor("university_collection", "varsity", ["hstu-unverified-bank"]), { path: "/(tabs)/varsity", params: { institution: "hstu-unverified-bank" } });
   assert.equal(formatBytes(0), "0 B"); assert.equal(formatBytes(900), "900 B"); assert.equal(formatBytes(2048), "2 KB");
   assert.equal(formatBytes(5 * 1048576), "5.0 MB"); assert.equal(formatBytes(120 * 1048576), "120 MB"); assert.equal(formatBytes(3 * 1073741824), "3.0 GB");
   assert.equal(formatBytes(Number.NaN), "0 B");

@@ -595,3 +595,12 @@ Audit files are in `/home/kali/gpt-workspace/bd-admission-app-data/ru/science-un
 | Device/emulator visual QA, dark theme, narrow widths, TalkBack, restart/offline on device | [ ] NOT RUN | No device in this session. `MathBlock` is untested visually. |
 | Question Browse / Flash / Exam / Custom / Result screens with matrices | [ ] NOT RUN | Same limitation; `QuestionCard` uses `MathText` for stem, options and explanation, so all paths share the renderer. |
 
+
+
+## 2026-12-05 — Store-delivered branding acceptance
+
+- [x] University/publisher image files and static logo registry removed from the app bundle; app-owned `assets/brand` preserved.
+- [x] Offline seed metadata continues to resolve names, order, aliases and variants without artwork.
+- [x] Missing/unavailable logo falls back to monogram/category mark; a delivered file is hash-pinned and checked before rendering.
+- [x] SVG content is checked before `SvgXml`.
+- [ ] Install a future signed brand-bearing catalogue on a physical Android device; verify each downloaded logo and restart/airplane-mode behavior.

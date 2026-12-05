@@ -66,11 +66,14 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
   const hasExplanation = Boolean(explanationParts.text.trim()) || explanationParts.descriptions.length > 0 || question.explanationAssetPaths.length > 0;
   const describedFigure = (desc: string, role: "question" | "option" | "explanation", label?: string) =>
     `${role === "option" ? t("question.optionFigure", { option: label ?? "", n: num(1) }) : role === "explanation" ? t("question.explanationFigure", { n: num(1) }) : t("question.figure", { n: num(1) })}. ${t("question.figureDescribed")}: ${spoken(desc)}`;
+  // Answer key strip (ADR-053, presentation revised 2026-12-05): deliberately NOT a second green option. The correct
+  // option keeps its green fill + border + check circle; the summary is a flat neutral strip with a left accent bar,
+  // a key icon and primary-ink text, so the two never read as the same element. Unverified/source keys keep amber.
   const summaryTone = summary?.kind === "verified"
-    ? { bg: colors.brand100, border: colors.brand500, text: colors.brand700, icon: "checkmark-circle" as const }
+    ? { bg: colors.sand100, bar: colors.brand500, icon: colors.brand700, name: "key" as const }
     : summary?.kind === "source"
-      ? { bg: colors.gold100, border: colors.gold500, text: colors.gold700, icon: "help-circle" as const }
-      : { bg: colors.sand100, border: colors.outline, text: colors.ink700, icon: "information-circle" as const };
+      ? { bg: colors.gold100, bar: colors.gold500, icon: colors.gold700, name: "help-circle" as const }
+      : { bg: colors.sand100, bar: colors.outline, icon: colors.ink500, name: "information-circle" as const };
 
   return (
     <View style={{ minWidth: 0, maxWidth: "100%" }}>
@@ -178,11 +181,11 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
           accessibilityRole="summary"
           accessibilityLabel={t(summaryLabel.key, summaryLabel.params)}
           testID="answer-summary"
-          className="mt-4 flex-row items-center gap-2.5 rounded-2xl px-3.5 py-3"
-          style={{ backgroundColor: summaryTone.bg, borderColor: summaryTone.border, borderWidth: 1.5 }}
+          className="mt-4 flex-row items-center gap-2.5 rounded-lg py-2.5 pr-3.5 overflow-hidden"
+          style={{ backgroundColor: summaryTone.bg, borderLeftColor: summaryTone.bar, borderLeftWidth: 4, paddingLeft: 12 }}
         >
-          <Ionicons name={summaryTone.icon} size={22} color={summaryTone.text} />
-          <Txt weight="bold" className="flex-1 text-base" style={{ color: summaryTone.text }}>{t(summaryLabel.key, summaryLabel.params)}</Txt>
+          <Ionicons name={summaryTone.name} size={20} color={summaryTone.icon} />
+          <Txt weight="semibold" className="flex-1 text-sm text-ink-900">{t(summaryLabel.key, summaryLabel.params)}</Txt>
         </View>
       ) : null}
 

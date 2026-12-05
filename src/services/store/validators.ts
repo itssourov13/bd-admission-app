@@ -3,6 +3,7 @@ import {
   type CatalogueOffer, type LocalizedText, type ObjectExt, type ObjectRef, type StoreCatalogue, type StoreManifest, type Validation
 } from "./types.ts";
 import { ASSET_KEY_RE, OFFER_ID_RE, SHA256_RE, computeFingerprint, isSafeAssetKey } from "./paths.ts";
+import { BRAND_KEY_RE, validateBrandRef } from "./brand.ts";
 
 type Rec = Record<string, unknown>;
 const isRec = (v: unknown): v is Rec => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -71,18 +72,20 @@ export function validateCatalogue(input: unknown): Validation<StoreCatalogue> {
     } else if (raw.manifest !== undefined && !isRec(raw.manifest)) errors.push(`${p}.manifest: malformed`);
     if (raw.fingerprint !== undefined && (typeof raw.fingerprint !== "string" || !SHA256_RE.test(raw.fingerprint))) errors.push(`${p}.fingerprint: expected sha256 hex`);
     if (raw.updatedAt !== undefined && (typeof raw.updatedAt !== "string" || Number.isNaN(Date.parse(raw.updatedAt)))) errors.push(`${p}.updatedAt: expected an ISO date`);
+    if (raw.publisherId !== undefined && (typeof raw.publisherId !== "string" || !BRAND_KEY_RE.test(raw.publisherId))) errors.push(`${p}.publisherId: expected a brand key`);
     if (errors.length === before && title) {
       offers.push({
         offerId: raw.offerId as string, offerKind: raw.offerKind as CatalogueOffer["offerKind"], status: raw.status as CatalogueOffer["status"], category: raw.category as CatalogueOffer["category"],
         title, ...(subtitle ? { subtitle } : {}), ...(description ? { description } : {}), sortOrder: raw.sortOrder as number,
         ...(isInt(raw.version, 1) ? { version: raw.version } : {}), ...(manifest ? { manifest } : {}), ...(typeof raw.fingerprint === "string" ? { fingerprint: raw.fingerprint } : {}),
         questionCount: raw.questionCount as number, packCount: raw.packCount as number, totalBytes: raw.totalBytes as number, assetCount: raw.assetCount as number,
-        institutionIds: raw.institutionIds as string[], access: "public", ...(typeof raw.updatedAt === "string" ? { updatedAt: raw.updatedAt } : {})
+        institutionIds: raw.institutionIds as string[], ...(typeof raw.publisherId === "string" ? { publisherId: raw.publisherId } : {}), access: "public", ...(typeof raw.updatedAt === "string" ? { updatedAt: raw.updatedAt } : {})
       });
     }
   });
+  const brand = validateBrandRef(input.brand, errors);
   if (errors.length > 0) return { ok: false, value: null, errors };
-  return { ok: true, value: { format: STORE_FORMAT, type: "store-catalogue", catalogueVersion: input.catalogueVersion as number, generatedAt: input.generatedAt as string, offers }, errors };
+  return { ok: true, value: { format: STORE_FORMAT, type: "store-catalogue", catalogueVersion: input.catalogueVersion as number, generatedAt: input.generatedAt as string, ...(brand ? { brand } : {}), offers }, errors };
 }
 
 export interface ManifestExpectations {

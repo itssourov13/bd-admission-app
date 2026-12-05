@@ -56,6 +56,8 @@ export interface CatalogueOffer {
   totalBytes: number;
   assetCount: number;
   institutionIds: string[];
+  /** Brand-registry publisher key for a publisher book (ADR-075). Identity and logo come from the registry, never from app code. */
+  publisherId?: string;
   access: "public";
   updatedAt?: string;
 }
@@ -66,6 +68,8 @@ export interface StoreCatalogue {
   /** Monotonic; the client refuses to go backwards (rollback protection). */
   catalogueVersion: number;
   generatedAt: string;
+  /** University/publisher identity registry (services/store/brand.ts). Optional: a catalogue without it simply leaves the cached registry in place. */
+  brand?: { version: number; object: ObjectRef };
   offers: CatalogueOffer[];
 }
 

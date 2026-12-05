@@ -1,3 +1,13 @@
+## 2026-12-05 — Dynamic branding registry and Neon development migration
+
+University/publisher identity is now content-managed through `bd-admission-content/data/branding/registry.json`; university/publisher image assets and static logo maps have been removed from the app bundle. App-owned icons and `assets/brand/*` remain. The app keeps offline identity metadata and uses a monogram/category fallback until signed Store logo objects are present locally. See `docs/store/BRANDING.md` and ADR-075.
+
+Neon migration 004 (`d546a62439cdd46a07eacc2a2a6f04723437cddaf03609f01ca62c10bda6c7a2`) is applied to `bd-admission` / `development` (`br-wandering-queen-bidiwu5f`) / `bd_admission`. Registry tables are empty until a subsequent signed catalogue is registered; no content catalogue or logo objects were published in this task. Production was not modified. Store → Varsity navigation is documented by ADR-076. Issue 4 performance work is explicitly deferred.
+
+Post-cleanup verification and commits are recorded in `docs/CURRENT_STATE.md` and the task handoff.
+
+---
+
 ## 2026-12-03 — Online/Offline Store S0–S7 implementation completed (host verified)
 
 > **Current (2026-12-04):** production content is owned by the sibling `bd-admission-content` repository and delivered through the signed Store into local SQLite (offline after restart). See `docs/CURRENT_STATE.md` and `docs/store/ARCHITECTURE.md`. Statements below that place content in app-local `data/` or bundle ASPECT assets statically are historical.

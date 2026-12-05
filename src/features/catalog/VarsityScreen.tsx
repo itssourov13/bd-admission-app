@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FlatList, Pressable, ScrollView, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { Button, Card, Chip, Screen, Txt, UniversityLogo } from "@/components/ui";
 import { EmptyView, ErrorView, LoadingView } from "@/components/common/StateViews";
@@ -49,6 +49,23 @@ export function VarsityScreen() {
     institutions: await listInstitutions(db, "varsity")
   }));
   const groups = useMemo(() => groupInstitutions(base.data?.institutions ?? []), [base.data]);
+  // Deep link from the Store ("Open" on an installed university): `institution` is a stored institution id; it selects the
+  // parent-university group that owns it (all internal bank variants included), then is consumed so the tab does not stay pinned.
+  const params = useLocalSearchParams<{ institution?: string }>();
+  const requestedInstitution = typeof params.institution === "string" ? params.institution : "";
+  // The selection is applied while rendering (derived from the param, once per distinct link) and the param is cleared in an effect, which
+  // only talks to the router. `appliedLink` re-arms when the param is empty, so opening the same university again works.
+  const [appliedLink, setAppliedLink] = useState("");
+  if (!requestedInstitution && appliedLink) setAppliedLink("");
+  if (requestedInstitution && base.data && appliedLink !== requestedInstitution) {
+    setAppliedLink(requestedInstitution);
+    const target = groups.find((g) => g.institutionIds.includes(requestedInstitution));
+    if (target) setSelected(target.key);
+  }
+  const linkReady = !!requestedInstitution && !!base.data;
+  useEffect(() => {
+    if (linkReady) router.setParams({ institution: undefined });
+  }, [linkReady, router]);
   const group = groups.find((g) => g.key === selected) ?? null;
   const activeKey = group ? group.key : ALL;
   const idsKey = group ? group.institutionIds.join(",") : "";

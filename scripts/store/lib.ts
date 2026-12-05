@@ -11,6 +11,7 @@ import { packSignature } from "../../src/services/importer.ts";
 import { signPayload, unsignedEnvelope, verifyEnvelope } from "../../src/services/store/signature.ts";
 import { CATALOGUE_PATH, computeFingerprint, manifestPath, objectPath } from "../../src/services/store/paths.ts";
 import { validateManifest } from "../../src/services/store/validators.ts";
+import { BRAND_FORMAT, MAX_BRAND_LOGO_BYTES, serializeBrandDocument, svgProblem, validateBrandDocument, validateBrandReferences, type BrandDocument, type BrandLogoRecord, type BrandRegistryRef } from "../../src/services/store/brand.ts";
 import { countPlacements, OVERLAY_FORMAT, validateOverlay, type OverlayAssetRecord, type OverlayDocument, type OverlayQuestionEntry } from "../../src/services/store/overlay.ts";
 import {
   MAX_BOOK_FILES, MAX_BOOK_STRUCTURED_BYTES, MAX_STRUCTURED_OBJECT_BYTES,
@@ -27,11 +28,15 @@ export interface OfferConfig {
   subtitle?: { en: string; bn: string };
   description?: { en: string; bn: string };
   institutionIds: string[];
+  /** Brand-registry publisher key (required for a publisher book; the registry owns the publisher's name and logo). */
+  publisherId?: string;
   source?: { filePrefix?: string; excludePrefixes?: string[]; libraryPack?: string; /** Repo-relative Format-2 book package directory (manifest.json, book.json, units.json, questions/part-NNNN.json). */ bookPackage?: string; /** Repo-relative source overlay JSON (figure placements for the book package). */ overlay?: string; /** Repo-relative directory that overlay/asset keys are relative to (default data/question-packs). */ assetRoot?: string; /** Repo-relative path of a legacy question-id remap set ({ id, rows }) applied after the packs are installed. */ legacyRemap?: string };
   minAppVersion?: string;
 }
 export interface StoreConfig {
   format: 1;
+  /** Repo-relative path of the university/publisher identity registry source (data/branding/registry.json). See docs/store/BRANDING.md. */
+  brandRegistry?: string;
   excluded?: { filePrefix: string; reason: string }[];
   offers: OfferConfig[];
 }
@@ -156,6 +161,55 @@ function overlayFromSource(srcFile: string, book: BookPart, questionIds: Set<str
     counts: { assets: assets.length, placed, held: assets.length - placed, questions: Object.keys(questions).length, ...countPlacements(questions) }
   };
   return { doc, keys: assets.map((a) => a.key) };
+}
+
+/** Source registry (content repository): identities plus logo files with provenance; `file` is relative to the registry's directory. */
+interface BrandSource { format?: number; registryVersion?: number; variantSuffixes?: string[]; institutions?: unknown[]; publishers?: unknown[]; logos?: { key?: string; file?: string; source?: string; licence?: string; permission?: string; note?: string }[] }
+
+/**
+ * Turns data/branding/registry.json + its logo files into the hash-pinned brand document object and logo objects (ADR-075). Deterministic:
+ * entries are sorted by key, so unchanged inputs give byte-identical output. Every logo's bytes are verified here (size, type, SVG safety).
+ */
+function buildBrand(root: string, rel: string, outDir: string, problems: string[], prev: StoreCatalogue | null): { ref: BrandRegistryRef; doc: BrandDocument } | null {
+  const file = resolve(root, rel);
+  if (rel.startsWith("/") || rel.split("/").includes("..")) { problems.push(`brandRegistry ${rel} must be a safe repo-relative path`); return null; }
+  if (!existsSync(file)) { problems.push(`brand registry ${rel} is missing`); return null; }
+  const src = JSON.parse(readFileSync(file, "utf8")) as BrandSource;
+  const dir = dirname(file);
+  const logos: BrandLogoRecord[] = [];
+  const logoErrors: string[] = [];
+  for (const l of src.logos ?? []) {
+    const label = `brand logo ${String(l.key)}`;
+    if (typeof l.file !== "string" || l.file.startsWith("/") || l.file.split("/").includes("..")) { logoErrors.push(`${label}: file must be a safe path relative to the registry`); continue; }
+    const path = join(dir, l.file);
+    const ext = EXT_MAP[l.file.split(".").pop()!.toLowerCase()];
+    if (!existsSync(path) || !ext || ext === undefined) { logoErrors.push(`${label}: ${l.file} is missing or not svg/png/webp/jpg`); continue; }
+    const bytes = readFileSync(path);
+    if (bytes.length > MAX_BRAND_LOGO_BYTES) { logoErrors.push(`${label}: ${bytes.length} bytes exceeds ${MAX_BRAND_LOGO_BYTES}`); continue; }
+    if (ext === "svg") { const bad = svgProblem(bytes.toString("utf8")); if (bad) { logoErrors.push(`${label}: ${bad}`); continue; } }
+    const object: ObjectRef = { sha256: sha256(bytes), bytes: bytes.length, ext };
+    writeObject(outDir, object, bytes);
+    logos.push({ key: l.key as string, object, ...(l.source ? { source: l.source } : {}), ...(l.licence ? { licence: l.licence } : {}), ...(l.permission ? { permission: l.permission } : {}), ...(l.note ? { note: l.note } : {}) });
+  }
+  problems.push(...logoErrors);
+  const byKey = <T extends { key: string }>(a: T[]) => [...a].sort((x, y) => x.key.localeCompare(y.key));
+  const candidate = {
+    format: BRAND_FORMAT, type: "brand-registry", registryVersion: src.registryVersion, variantSuffixes: src.variantSuffixes ?? [],
+    institutions: byKey((src.institutions ?? []) as { key: string }[]), publishers: byKey((src.publishers ?? []) as { key: string }[]), logos: byKey(logos)
+  };
+  const checked = validateBrandDocument(candidate);
+  if (!checked.ok || !checked.value) { problems.push(...checked.errors.slice(0, 8).map((e) => `brand registry: ${e}`)); return null; }
+  if (problems.length > 0) return null;
+  const doc = checked.value;
+  const text = Buffer.from(serializeBrandDocument(doc), "utf8");
+  if (text.length > MAX_STRUCTURED_OBJECT_BYTES) { problems.push("brand registry exceeds the structured-object limit"); return null; }
+  const object: ObjectRef = { sha256: sha256(text), bytes: text.length, ext: "json" };
+  if (prev?.brand) {
+    if (doc.registryVersion < prev.brand.version) problems.push(`brand registry version ${doc.registryVersion} is lower than the published ${prev.brand.version} (devices refuse a lower version)`);
+    else if (doc.registryVersion === prev.brand.version && object.sha256 !== prev.brand.object.sha256) problems.push(`brand registry changed but registryVersion is still ${doc.registryVersion}: bump registryVersion in ${rel}`);
+  }
+  writeObject(outDir, object, text);
+  return { ref: { version: doc.registryVersion, object: { sha256: object.sha256, bytes: object.bytes, ext: "json" } }, doc };
 }
 
 export interface BuildOptions {
@@ -284,12 +338,16 @@ export function buildStore(opts: BuildOptions): BuildResult {
     built.push({ cfg, manifest: reused ?? draft });
     legacy.push({ offerId: cfg.offerId, fingerprint: draft.fingerprint, batches: packs.map((p) => ({ batchId: p.batchId, signature: p.signature })), ...(archive ? { bookId: archive.bookId, bookVersion: archive.contentVersion, bookQuestions: archive.questionCount } : {}), ...(book ? { bookId: book.bookId, bookVersion: book.contentVersion, bookQuestions: book.questionCount } : {}) });
   }
+  const brand = opts.config.brandRegistry ? buildBrand(opts.root, opts.config.brandRegistry, opts.outDir, problems, prev) : null;
+  if (brand) {
+    problems.push(...validateBrandReferences(brand.doc, opts.config.offers.map((o) => ({ offerId: o.offerId, offerKind: o.offerKind, institutionIds: o.institutionIds, ...(o.publisherId ? { publisherId: o.publisherId } : {}) }))));
+  } else if (!opts.config.brandRegistry && opts.config.offers.some((o) => o.publisherId)) problems.push("an offer names a publisherId but the config has no brandRegistry");
   if (problems.length > 0) return { ok: false, problems, catalogueVersion: prev?.catalogueVersion ?? 0, offers: [], signed: false, legacy };
 
   const offers: CatalogueOffer[] = [];
   const summary: BuiltOffer[] = [];
   for (const { cfg, manifest } of built) {
-    const base = { offerId: cfg.offerId, offerKind: cfg.offerKind, category: cfg.category, title: cfg.title, ...(cfg.subtitle ? { subtitle: cfg.subtitle } : {}), ...(cfg.description ? { description: cfg.description } : {}), sortOrder: cfg.sortOrder, institutionIds: cfg.institutionIds, access: "public" as const };
+    const base = { offerId: cfg.offerId, offerKind: cfg.offerKind, category: cfg.category, title: cfg.title, ...(cfg.subtitle ? { subtitle: cfg.subtitle } : {}), ...(cfg.description ? { description: cfg.description } : {}), sortOrder: cfg.sortOrder, institutionIds: cfg.institutionIds, ...(cfg.publisherId ? { publisherId: cfg.publisherId } : {}), access: "public" as const };
     if (!manifest) {
       offers.push({ ...base, status: cfg.status ?? "coming_soon", questionCount: 0, packCount: 0, totalBytes: 0, assetCount: 0 });
       continue;
@@ -305,12 +363,12 @@ export function buildStore(opts: BuildOptions): BuildResult {
     });
     summary.push({ offerId: manifest.offerId, version: manifest.version, changed, questions: manifest.counts.questions, packs: manifest.counts.packs, assets: manifest.counts.assets, totalBytes: manifest.counts.totalBytes });
   }
-  const comparable = JSON.stringify(offers);
-  const prevComparable = prev ? JSON.stringify(prev.offers) : null;
+  const comparable = JSON.stringify({ offers, brand: brand?.ref ?? null });
+  const prevComparable = prev ? JSON.stringify({ offers: prev.offers, brand: prev.brand ?? null }) : null;
   const unchanged = prev !== null && comparable === prevComparable;
   const catalogue: StoreCatalogue = unchanged
     ? prev
-    : { format: STORE_FORMAT, type: "store-catalogue", catalogueVersion: (prev?.catalogueVersion ?? 0) + 1, generatedAt: opts.now, offers };
+    : { format: STORE_FORMAT, type: "store-catalogue", catalogueVersion: (prev?.catalogueVersion ?? 0) + 1, generatedAt: opts.now, ...(brand ? { brand: brand.ref } : {}), offers };
   const payload = JSON.stringify(catalogue);
   const envelope = opts.signing ? signPayload(payload, opts.signing.keyId, opts.signing.secretKey) : unsignedEnvelope(payload);
   const out = join(opts.outDir, CATALOGUE_PATH);
@@ -346,6 +404,20 @@ export function verifyStore(opts: VerifyOptions): VerifyResult {
     res.objects++;
     return b;
   };
+  if (catalogue.brand) {
+    const bb = readObject(catalogue.brand.object, "brand registry");
+    if (bb) {
+      const parsed = validateBrandDocument(JSON.parse(bb.toString("utf8")), { registryVersion: catalogue.brand.version });
+      if (!parsed.ok || !parsed.value) errors.push(`brand registry invalid: ${parsed.errors.slice(0, 3).join("; ")}`);
+      else {
+        for (const logo of parsed.value.logos) {
+          const lb = readObject(logo.object, `brand logo ${logo.key}`);
+          if (lb && logo.object.ext === "svg") { const bad = svgProblem(lb.toString("utf8")); if (bad) errors.push(`brand logo ${logo.key}: ${bad}`); }
+        }
+        errors.push(...validateBrandReferences(parsed.value, catalogue.offers.map((o) => ({ offerId: o.offerId, offerKind: o.offerKind, institutionIds: o.institutionIds, ...(o.publisherId ? { publisherId: o.publisherId } : {}) }))).map((e) => `brand: ${e}`));
+      }
+    }
+  } else if (catalogue.offers.some((o) => o.publisherId)) errors.push("catalogue offers name a publisherId but the catalogue carries no brand registry");
   for (const offer of catalogue.offers) {
     res.offers++;
     if (offer.status !== "available") continue;

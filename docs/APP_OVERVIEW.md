@@ -17,13 +17,13 @@ BD Admission is an offline-first Android app for Bangladesh university (Varsity)
 
 ## Current bundled content
 
-The combined local seed contains **231 entries / 16,407 question rows / 66,793 options**, including **230 Varsity question-pack files / 14,579 university questions** and one separate ASPECT Library publication (1,828 questions / 26 units). The shared question-figure asset index contains 65 local assets; university logos are maintained separately.
+The combined local seed contains **231 entries / 16,407 question rows / 66,793 options**, including **230 Varsity question-pack files / 14,579 university questions** and one separate ASPECT Library publication (1,828 questions / 26 units). The shared question-figure asset index contains 65 local assets. University/publisher identity and artwork are managed by the signed Store brand registry in the sibling content repository.
 
 ### University of Chittagong — A Unit Science
 
 The CU A Unit historical collection is integrated into the Varsity catalogue under institution `cu` / code `CU`: 26 papers, 2,558 questions, 11,397 options and 68 source documents. The source-question content is verified under the owner's prior Muse AI review; answer states remain distinct at 2,185 verified / 373 unverified. The normal practice pool contains 2,185 verified-eligible questions; unverified answers remain Browse-only for CU because every CU paper has a verified pool. The partial 2025–26 rule does not enable an official scored Standard Exam; older paper rules remain unconfigured.
 
-The university's original website PNG logo is bundled in `assets/universities/cu.png` and registered through the existing university logo component.
+University and publisher artwork is managed by the signed Store brand registry in the sibling `bd-admission-content` repository. The app bundle contains no university/publisher logo files; before verified Store artwork is downloaded, the UI uses monograms. App-owned icons remain under `assets/brand`.
 
 ### Rajshahi University — Science
 

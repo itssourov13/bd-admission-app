@@ -1,6 +1,8 @@
 import { Pressable, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Card, Chip, Txt } from "@/components/ui";
+import { Card, Chip, PublisherMark, Txt, UniversityLogo } from "@/components/ui";
+import { universityShortName } from "@/features/catalog/universities";
+import { useBrand } from "@/features/branding/useBrand";
 import { useLang, useNum, useT } from "@/i18n";
 import { useTheme } from "@/settings";
 import { formatBytes, localized, type OfferAction, type OfferView } from "@/features/store/offerModel";
@@ -12,6 +14,29 @@ type IconName = keyof typeof Ionicons.glyphMap;
 const CATEGORY_ICON: Record<OfferView["category"], IconName> = {
   varsity: "school-outline", medical: "medkit-outline", engineering: "construct-outline", books: "library-outline"
 };
+
+/**
+ * Registry-driven identity for an offer: the university logo (varsity collections) or publisher mark (publisher books), resolved from the
+ * brand registry by the offer's institution/publisher id. Anything the registry does not know (medical/engineering collections, a new university
+ * whose logo is missing or broken) keeps the neutral category icon / monogram, so a missing logo never affects Store usage.
+ */
+export function OfferMark({ view, size = 48 }: { view: OfferView; size?: number }) {
+  const { colors } = useTheme();
+  const brand = useBrand(); // re-render when the registry changes after a Store sync
+  const title = localized(view.title, "en");
+  if (view.category === "books" && view.publisherId && brand.publisher(view.publisherId)) {
+    return <PublisherMark name={title} publisherId={view.publisherId} size={size} />;
+  }
+  const instId = view.category === "varsity" ? view.institutionIds[0] : undefined;
+  if (instId && brand.institution(instId)) {
+    return <UniversityLogo universityKey={instId} shortName={universityShortName(instId, brand)} label={title} size={size} />;
+  }
+  return (
+    <View className="rounded-2xl bg-brand-100 items-center justify-center" style={{ width: size, height: size }}>
+      <Ionicons name={CATEGORY_ICON[view.category]} size={Math.round(size / 2)} color={colors.brand700} />
+    </View>
+  );
+}
 
 export function stateTone(state: OfferView["state"]): "neutral" | "brand" | "gold" {
   if (state === "installed" || state === "working" || state === "queued") return "brand";
@@ -64,9 +89,7 @@ export function OfferCard({ view, onOpenDetail, onAction, onDismiss }: { view: O
   return (
     <Card className="p-4 gap-3">
       <Pressable accessibilityRole="button" accessibilityLabel={`${title}. ${stateLabel}`} onPress={onOpenDetail} className="flex-row items-start gap-3 active:opacity-90">
-        <View className="w-12 h-12 rounded-2xl bg-brand-100 items-center justify-center">
-          <Ionicons name={CATEGORY_ICON[view.category]} size={24} color={colors.brand700} />
-        </View>
+        <OfferMark view={view} />
         <View className="flex-1 gap-1">
           <Txt weight="bold" className="text-ink-900 text-base leading-6">{title}</Txt>
           {subtitle ? <Txt className="text-ink-500 text-xs leading-5">{subtitle}</Txt> : null}

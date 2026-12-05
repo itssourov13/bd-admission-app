@@ -23,6 +23,7 @@ import { verifyEnvelope } from "./signature.ts";
 import { compareVersions, manifestPath, objectPath, CATALOGUE_PATH } from "./paths.ts";
 import { payloadQuestionTotal, validateManifest } from "./validators.ts";
 import { overlayRows, validateOverlay, type OverlayDocument } from "./overlay.ts";
+import { syncBrand, type BrandSyncResult } from "./brandSync.ts";
 import { MAX_ARCHIVE_OBJECT_BYTES, MAX_STRUCTURED_OBJECT_BYTES, STREAM_THRESHOLD_BYTES, type CatalogueOffer, type ObjectRef, type StoreManifest, type TrustedKey } from "./types.ts";
 
 export interface ObjectStorage {
@@ -107,7 +108,7 @@ const busy = new Set<string>();
 export const isBusy = (offerId: string): boolean => busy.has(offerId);
 
 // ---- catalogue sync -------------------------------------------------------------------------------------------------------
-export interface SyncResult { ok: boolean; offline: boolean; catalogueVersion: number | null; verified: boolean; error?: string }
+export interface SyncResult { ok: boolean; offline: boolean; catalogueVersion: number | null; verified: boolean; error?: string; /** Registry delivery never changes catalogue success. */ brand?: BrandSyncResult }
 
 /** Fetches, verifies (signature, schema, rollback) and caches the catalogue. On any failure the previously cached catalogue stays in use. */
 export async function syncCatalogue(db: SqlDb, deps: StoreDeps): Promise<SyncResult> {
@@ -121,8 +122,10 @@ export async function syncCatalogue(db: SqlDb, deps: StoreDeps): Promise<SyncRes
     return { ok: false, offline: false, catalogueVersion: cached || null, verified: false, error: res.errors.join("; ") };
   }
   await store.replaceCatalogue(db, res.catalogue, res.verified, nowOf(deps));
-  await store.addEvent(db, { action: "catalogue", ok: true, toVersion: res.catalogue.catalogueVersion }, nowOf(deps));
-  return { ok: true, offline: false, catalogueVersion: res.catalogue.catalogueVersion, verified: res.verified };
+  // A broken/missing brand object never fails catalogue refresh; the current offline registry remains usable.
+  const brand = await syncBrand(db, res.catalogue, deps);
+  await store.addEvent(db, { action: "catalogue", ok: true, toVersion: res.catalogue.catalogueVersion, ...(brand.status !== "none" ? { code: `brand_${brand.status}`, detail: [brand.version !== undefined ? `registry v${brand.version}` : "", brand.logosMissing.length ? `missing logos: ${brand.logosMissing.join(",")}` : "", brand.error ?? ""].filter(Boolean).join("; ").slice(0, 300) } : {}) }, nowOf(deps));
+  return { ok: true, offline: false, catalogueVersion: res.catalogue.catalogueVersion, verified: res.verified, ...(brand.status !== "none" ? { brand } : {}) };
 }
 
 // ---- display status -------------------------------------------------------------------------------------------------------

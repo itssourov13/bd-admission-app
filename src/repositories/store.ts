@@ -229,7 +229,7 @@ export async function listAssetMap(db: SqlDb): Promise<{ key: string; sha256: st
 
 /** Stored files no offer references any more (candidates for file deletion + row removal). */
 export async function listUnreferencedAssets(db: SqlDb): Promise<StoredAsset[]> {
-  return db.getAllAsync<StoredAsset>("SELECT sha256, ext, bytes FROM store_assets WHERE sha256 NOT IN (SELECT DISTINCT sha256 FROM store_install_assets)");
+  return db.getAllAsync<StoredAsset>("SELECT sha256, ext, bytes FROM store_assets WHERE sha256 NOT IN (SELECT DISTINCT sha256 FROM store_install_assets) AND sha256 NOT IN (SELECT sha256 FROM store_brand_logos)");
 }
 
 export async function deleteAssetRows(db: SqlDb, sha256s: readonly string[]): Promise<void> {

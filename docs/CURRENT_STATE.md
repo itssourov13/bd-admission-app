@@ -1,3 +1,14 @@
+## Current checkpoint — 2026-12-05 — Branding and Neon migration
+
+- **Neon:** migration 004 applied to project `bd-admission` (`solitary-field-48581844`), branch `development` (`br-wandering-queen-bidiwu5f`), database `bd_admission`. Checksum: `d546a62439cdd46a07eacc2a2a6f04723437cddaf03609f01ca62c10bda6c7a2`. `content.brand_registries`, `brand_logos`, `brand_identities`, `offers.publisher_id`, and the registration/immutability functions are present. `content.schema_migrations` records 001–004. The new brand tables are intentionally empty pending the next signed registry-bearing catalogue registration. Production was not written.
+- **App branding:** university/publisher logo files and legacy static maps removed from `assets/`; app identity assets under `assets/brand/` are preserved. The offline seed carries identity metadata only. Registry-delivered, hash-verified logos render from app-private storage; monogram/category fallback covers missing/bad files. See `docs/store/BRANDING.md` and ADR-075.
+- **Store navigation:** university Open targets the Varsity tab and selects the parent institution group (ADR-076).
+- **Local release candidate:** content repo built and independently verified a signed **catalogue v2 / 9 offers / 869 objects** tree, with brand registry v1 and six logos. `bdc register` dry-run reports the same 869 objects / 8 release files / registry v1 / 6 logos and performs no writes. The previous local v1 tree was verified before producing v2. This candidate is not uploaded or published; remote development Store v1 remains 862 objects and its metadata brand tables remain empty until a future approved register/upload/publish run.
+- **Host verification (Node 22.23.1 / pnpm 11.10.0):** app typecheck PASS, lint PASS, full suite **748 total / 747 passed / 0 failed / 1 skipped**; Android no-bytecode Metro export PASS (4.4 MiB JS bundle; not an APK/AAB); content suite **23/23 passed**, `bdc validate` **9 offers / 869 objects**, signed catalogue v2 independent verify PASS, register dry-run PASS; both repositories `git diff --check` PASS.
+- Issue 4 Home/Profile performance profiling remains deferred. Physical Android visual/logo rendering QA is not claimed; this host has no ADB/device attached.
+
+---
+
 # Current checkpoint — 2026-12-04 (v0.2.0 EAS preview submitted)
 
 ## Android release and Telegram relay — 2026-12-04

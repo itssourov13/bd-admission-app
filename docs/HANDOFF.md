@@ -1,3 +1,13 @@
+## Handoff checkpoint — 2026-12-05 — Branding migration
+
+Neon migration 004 is applied to the development branch only (`bd-wandering-queen-bidiwu5f`, project `solitary-field-48581844`, database `bd_admission`; checksum `d546a62439cdd46a07eacc2a2a6f04723437cddaf03609f01ca62c10bda6c7a2`). Production was not modified. Brand tables are empty until the next signed registry-bearing release is registered.
+
+App university/publisher logo files and static maps have been removed. App-owned brand assets remain. The app shows monograms until verified Store logo objects have been downloaded; once installed they remain usable offline. Read `docs/store/BRANDING.md` and ADR-075/076. Do not claim logos are already available from the currently published Store v1; no new tree was uploaded or published in this task.
+
+Host verification on Node 22.23.1 / pnpm 11.10.0: app typecheck/lint pass; full app suite 748 total / 747 passed / 0 failed / 1 skipped; Android no-bytecode Metro export pass (not an APK). Content tests 23/23, validation 9 offers / 869 objects, signed local catalogue v2 / 869 objects verification and register dry-run pass. Both diff checks pass. Issue 4 performance profiling is intentionally deferred. Physical Android visual/logo rendering checks remain outstanding. Remote development Store v1 (862 objects) was not changed; candidate v2 is local only. Continue from the current worktree; never push.
+
+---
+
 <!-- STORE:BEGIN -->
 ## Current release handoff — v0.2.0 EAS Preview queued (2026-12-04)
 

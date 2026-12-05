@@ -873,6 +873,29 @@ CREATE TABLE store_asset_overlays (
 ) WITHOUT ROWID;
 CREATE INDEX idx_store_asset_overlays_question ON store_asset_overlays(question_id);
 `
+  },
+  {
+    version: 21,
+    name: "store_brand_registry",
+    sql: `
+-- University/publisher identity and logos delivered by the signed Store catalogue (ADR-075, docs/store/BRANDING.md). ADDITIVE: two new tables.
+-- store_brand_registry: the single verified registry document the device currently holds (id is always 1; a lower registry_version never replaces it).
+-- store_brand_logos: logo key -> content-addressed file in app-private storage. The file itself is recorded in store_assets, so the existing orphan
+-- sweep and integrity audit cover it; nothing here references content or learner tables, so a registry change can never touch questions or history.
+CREATE TABLE store_brand_registry (
+  id INTEGER PRIMARY KEY NOT NULL CHECK (id = 1),
+  registry_version INTEGER NOT NULL,
+  sha256 TEXT NOT NULL,
+  document_json TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE TABLE store_brand_logos (
+  logo_key TEXT PRIMARY KEY NOT NULL,
+  sha256 TEXT NOT NULL,
+  ext TEXT NOT NULL,
+  bytes INTEGER NOT NULL
+) WITHOUT ROWID;
+`
   }
 ];
 

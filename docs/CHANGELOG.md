@@ -1,3 +1,14 @@
+## 2026-12-05 — Content-managed branding and Neon migration
+
+- Moved university/publisher identity artwork out of the app bundle and into the content repository's signed Store brand registry. App offline seed now holds metadata only; monogram/category fallback handles absent logos.
+- Added signed-catalogue registry/object integration, app-private logo persistence, SVG safety recheck and registry-driven Store offer marks.
+- Applied Neon migration 004 to the development branch only; production untouched. The registry metadata will be populated on a later signed catalogue registration.
+- Built and independently verified a local signed catalogue v2 (9 offers / 869 objects, registry v1 / six logos); register dry-run passed without writes. No upload or publication.
+- App host checks: typecheck/lint pass; 748 tests / 747 pass / 1 skip / 0 fail; Android no-bytecode Metro export pass. Content: 23/23 tests, 9 offers / 869 objects validation.
+- Added ADR-075/076 and `docs/store/BRANDING.md`. Issue 4 performance work remains deferred.
+
+---
+
 ## 2026-12-04 — v0.2.0 EAS Preview accepted; Telegram relay live
 
 - Bumped package / brand / Expo version to `0.2.0` and Android `versionCode` to `20`; preserved `com.admissionbd.app`, Expo slug, EAS project and existing Android signing identity.

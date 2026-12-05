@@ -7,27 +7,24 @@ import { useQuery } from "@/hooks/useQuery";
 import { href } from "@/features/navigation/links";
 import { useNum, useT } from "@/i18n";
 import { useTheme } from "@/settings";
-import { countEligible, listInstitutions, listPapers } from "@/repositories/content";
-import type { InstitutionSummary, PaperSummary, QuestionCategory } from "@/types/domain";
+import { countEligible, listPapers } from "@/repositories/content";
+import type { PaperSummary, QuestionCategory } from "@/types/domain";
 
-type Item = { kind: "institution"; data: InstitutionSummary } | { kind: "paper"; data: PaperSummary };
+type Item = { kind: "paper"; data: PaperSummary };
 
-/** Varsity lists institutions (then papers); Medical lists papers directly. Both are built from SQLite content only. */
-export function CategoryScreen({ category }: { category: Extract<QuestionCategory, "varsity" | "medical"> }) {
+/** Medical lists papers directly, built from SQLite content only. Varsity has its own screen (VarsityScreen). */
+export function CategoryScreen({ category }: { category: Extract<QuestionCategory, "medical"> }) {
   const { colors } = useTheme();
   const t = useT();
   const num = useNum();
   const router = useRouter();
   const q = useQuery(async (db): Promise<{ items: Item[]; eligible: number }> => {
     const eligible = await countEligible(db, { category });
-    if (category === "varsity") {
-      return { eligible, items: (await listInstitutions(db, category)).map((data) => ({ kind: "institution" as const, data })) };
-    }
     return { eligible, items: (await listPapers(db, { category })).map((data) => ({ kind: "paper" as const, data })) };
   }, [category]);
 
-  const title = category === "varsity" ? t("catalog.varsityTitle") : t("catalog.medicalTitle");
-  const subtitle = category === "varsity" ? t("catalog.varsitySubtitle") : t("catalog.medicalSubtitle");
+  const title = t("catalog.medicalTitle");
+  const subtitle = t("catalog.medicalSubtitle");
 
   const header = (
     <View className="px-1 pt-6 pb-4">
@@ -55,25 +52,6 @@ export function CategoryScreen({ category }: { category: Extract<QuestionCategor
         contentContainerStyle={{ paddingBottom: 28 }}
         ItemSeparatorComponent={() => <View className="h-3" />}
         renderItem={({ item }) => {
-          if (item.kind === "institution") {
-            const i = item.data;
-            return (
-              <Pressable accessibilityRole="button" accessibilityLabel={i.name} onPress={() => router.push(href(`/institution/${encodeURIComponent(i.id)}`, { category }))} className="active:opacity-90">
-                <Card className="p-4 flex-row items-center gap-3">
-                  <View className="w-12 h-12 rounded-2xl bg-brand-100 items-center justify-center">
-                    <Txt weight="bold" className="text-brand-700 text-sm">{i.code}</Txt>
-                  </View>
-                  <View className="flex-1">
-                    <Txt weight="bold" className="text-ink-900 text-base leading-6">{i.name}</Txt>
-                    <Txt className="text-ink-500 text-xs leading-5 mt-1">{i.eligibleCount === 0 && i.reviewCandidateCount > 0
-                      ? t("catalog.provisionalInstitutionMeta", { papers: i.paperCount, questions: i.questionCount, candidates: i.reviewCandidateCount })
-                      : t("catalog.institutionMeta", { papers: i.paperCount, questions: i.questionCount, eligible: i.eligibleCount })}</Txt>
-                  </View>
-                  <Ionicons name="chevron-forward" size={19} color={colors.ink400} />
-                </Card>
-              </Pressable>
-            );
-          }
           const p = item.data;
           return (
             <Pressable accessibilityRole="button" onPress={() => router.push(href(`/paper/${encodeURIComponent(p.id)}`))} className="active:opacity-90">
