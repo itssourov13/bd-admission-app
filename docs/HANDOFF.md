@@ -1,3 +1,11 @@
+## Handoff checkpoint — 2026-12-06 — Premium UI/UX upgrade
+
+Branch `feat/runtime-benchmark-issue-fixes` (base 4260442) carries the four-tab navigation and shared UI kit as one local commit; nothing is pushed. Verification: Node 22.23.1 / pnpm 11.10.0: `pnpm typecheck` exit 0; `pnpm lint` exit 0 (no errors or warnings; the 4 `react-hooks/immutability` errors in AppTabBar/Tappable are resolved); full `pnpm test` **751 total / 750 passed / 0 failed / 1 skipped / 0 cancelled, exit 0**; `git diff --check` clean. Not performed: Android build, physical-device or emulator visual QA (no ADB on this host).
+
+Run all gates with Node 22.23.1 (`export PATH="$HOME/.nvm/versions/node/v22.23.1/bin:$PATH"`); the system Node 24.19.0 cannot load `.ts` tests. New animated code must use `shared.get()`/`shared.set()`, not `.value =`. Next: visual QA on a device/emulator in light/dark and bn/en, and the deferred Home/Profile performance profiling.
+
+---
+
 ## Handoff checkpoint — 2026-12-05 — Branding migration
 
 Neon migration 004 is applied to the development branch only (`bd-wandering-queen-bidiwu5f`, project `solitary-field-48581844`, database `bd_admission`; checksum `d546a62439cdd46a07eacc2a2a6f04723437cddaf03609f01ca62c10bda6c7a2`). Production was not modified. Brand tables are empty until the next signed registry-bearing release is registered.

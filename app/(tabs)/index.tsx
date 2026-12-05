@@ -1,9 +1,10 @@
 import { BRAND } from "@/brand";
-import { ScrollView, View, Pressable } from "react-native";
+import { ScrollView, View } from "react-native";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { Screen, Txt, Card, Logo, Chip } from "@/components/ui";
+import { Screen, Txt, Card, Logo, Chip, IconTile, Tappable, type IconTone } from "@/components/ui";
+import { SectionHeader } from "@/components/ui/ListRow";
 import { HomeHero } from "@/components/home/HomeHero";
 import { EmptyView, ErrorView, LoadingView } from "@/components/common/StateViews";
 import { useDbState, useMarkHomeScreenReady } from "@/db/provider";
@@ -48,19 +49,30 @@ export default function HomeScreen() {
   const { totals, active, profile } = q.data!;
   const empty = totals.questions === 0;
 
-  const shortcut = (icon: keyof typeof Ionicons.glyphMap, tint: string, bgClass: string, title: string, subtitle: string, to: string) => (
-    <Pressable accessibilityRole="button" accessibilityLabel={title} onPress={() => router.push(href(to))} className="mb-3 active:opacity-90">
-      <Card className="p-4 flex-row items-center gap-3">
-        <View className={`w-12 h-12 rounded-2xl ${bgClass} items-center justify-center`}>
-          <Ionicons name={icon} size={25} color={tint} />
+  // Large category card (Varsity / Medical) and compact destination tile (Library / Store).
+  const categoryCard = (icon: keyof typeof Ionicons.glyphMap, tone: IconTone, title: string, subtitle: string, to: string) => (
+    <Tappable accessibilityLabel={title} onPress={() => router.push(href(to))} className="flex-1" pressedScale={0.97}>
+      <Card className="p-4 gap-3 min-h-[150px]">
+        <IconTile icon={icon} tone={tone} solid size={48} />
+        <View className="flex-1">
+          <Txt weight="bold" className="text-ink-900 text-base leading-6">{title}</Txt>
+          <Txt className="text-ink-500 text-xs leading-5 mt-1">{subtitle}</Txt>
         </View>
+        <Ionicons name="arrow-forward" size={18} color={colors.brand700} />
+      </Card>
+    </Tappable>
+  );
+  const destinationTile = (icon: keyof typeof Ionicons.glyphMap, tone: IconTone, title: string, subtitle: string, to: string) => (
+    <Tappable accessibilityLabel={title} onPress={() => router.push(href(to))} className="mb-3" pressedScale={0.98}>
+      <Card className="p-3.5 flex-row items-center gap-3">
+        <IconTile icon={icon} tone={tone} size={44} />
         <View className="flex-1">
           <Txt weight="bold" className="text-ink-900 text-base">{title}</Txt>
-          <Txt className="text-ink-500 text-sm mt-1">{subtitle}</Txt>
+          <Txt className="text-ink-500 text-xs leading-5 mt-0.5">{subtitle}</Txt>
         </View>
         <Ionicons name="chevron-forward" size={19} color={colors.ink400} />
       </Card>
-    </Pressable>
+    </Tappable>
   );
 
   return (
@@ -69,7 +81,7 @@ export default function HomeScreen() {
           <View className="flex-row items-center gap-3 mb-5">
             <Logo size={46} />
             <View className="flex-1">
-              <Txt weight="bold" className="text-ink-900 text-lg">{profile.displayName || BRAND.name}</Txt>
+              <Txt weight="bold" className="text-ink-900 text-lg">{profile.displayName ? t("home.greeting", { name: profile.displayName }) : BRAND.name}</Txt>
               <Txt className="text-ink-500 text-xs">{BRAND.tagline[lang]}</Txt>
             </View>
             <Chip label={t("common.offline")} tone="brand" />
@@ -102,10 +114,8 @@ export default function HomeScreen() {
           ) : null}
 
 
-          <View className="mt-6 mb-3">
-            <Txt font="display" weight="bold" className="text-ink-900 text-xl">{t("home.browseTitle")}</Txt>
-            <Txt className="text-ink-500 text-sm mt-1">{t("home.sectionSubtitle")}</Txt>
-          </View>
+          <SectionHeader title={t("home.browseTitle")} className="mt-7" />
+          <Txt className="text-ink-500 text-sm mt-1 mb-3">{t("home.sectionSubtitle")}</Txt>
 
           {empty ? (
             <Card className="mb-3"><EmptyView title={t("store.home.emptyTitle")} body={t("store.home.emptyBody")} icon="storefront-outline" actionLabel={t("store.home.openStore")} onAction={() => router.push(href("/(tabs)/store"))} /></Card>
@@ -113,35 +123,39 @@ export default function HomeScreen() {
             <Txt className="text-ink-500 text-xs mb-3">{t("home.stats", { eligible: totals.eligible, total: totals.questions })}</Txt>
           )}
 
-          {shortcut("storefront-outline", colors.gold700, "bg-gold-100", t("store.home.title"), t("store.home.subtitle"), "/(tabs)/store")}
-          {shortcut("school-outline", colors.brand700, "bg-brand-100", t("home.varsityTitle"), t("home.varsitySubtitle"), "/(tabs)/varsity")}
-          {shortcut("medkit-outline", colors.gold700, "bg-gold-100", t("home.medicalTitle"), t("home.medicalSubtitle"), "/(tabs)/medical")}
-          {shortcut("library-outline", colors.brand700, "bg-brand-100", t("home.libraryTitle"), t("home.librarySubtitle"), "/library")}
+          <View className="flex-row gap-3 mb-5">
+            {categoryCard("school-outline", "brand", t("home.varsityTitle"), t("home.varsitySubtitle"), "/(tabs)/varsity")}
+            {categoryCard("medkit-outline", "gold", t("home.medicalTitle"), t("home.medicalSubtitle"), "/(tabs)/medical")}
+          </View>
+
+          <SectionHeader title={t("home.explore")} className="mb-3" />
+          {destinationTile("library-outline", "brand", t("home.libraryTitle"), t("home.librarySubtitle"), "/library")}
+          {destinationTile("storefront-outline", "gold", t("store.home.title"), t("store.home.subtitle"), "/(tabs)/store")}
 
           {active ? (
             <>
-              <Txt font="display" weight="bold" className="text-ink-900 text-xl mt-4 mb-3">{t("home.quickTitle")}</Txt>
-          <View className="flex-row gap-3">
-            <Pressable accessibilityRole="button" accessibilityLabel={t("home.flashTitle")} className="flex-1 active:opacity-90" onPress={() => router.push(href("/flash/setup"))}>
-              <Card className="p-4 min-h-[128px]">
-                <Ionicons name="flash-outline" size={23} color={colors.brand700} />
-                <Txt weight="bold" className="text-ink-900 mt-2">{t("home.flashTitle")}</Txt>
-                <Txt className="text-ink-500 text-xs leading-5 mt-1">{t("home.flashSubtitle")}</Txt>
-              </Card>
-            </Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel={t("home.examTitle")} className="flex-1 active:opacity-90" onPress={() => router.push(href("/exam/setup"))}>
-              <Card className="p-4 min-h-[128px]">
-                <Ionicons name="clipboard-outline" size={23} color={colors.gold700} />
-                <Txt weight="bold" className="text-ink-900 mt-2">{t("home.examTitle")}</Txt>
-                <Txt className="text-ink-500 text-xs leading-5 mt-1">{t("home.examSubtitle")}</Txt>
-              </Card>
-            </Pressable>
-          </View>
+              <SectionHeader title={t("home.quickTitle")} className="mt-2 mb-3" />
+              <View className="flex-row gap-3">
+                <Tappable accessibilityLabel={t("home.flashTitle")} className="flex-1" onPress={() => router.push(href("/flash/setup"))}>
+                  <Card className="p-4 min-h-[128px] gap-2">
+                    <IconTile icon="flash-outline" tone="brand" size={40} />
+                    <Txt weight="bold" className="text-ink-900">{t("home.flashTitle")}</Txt>
+                    <Txt className="text-ink-500 text-xs leading-5">{t("home.flashSubtitle")}</Txt>
+                  </Card>
+                </Tappable>
+                <Tappable accessibilityLabel={t("home.examTitle")} className="flex-1" onPress={() => router.push(href("/exam/setup"))}>
+                  <Card className="p-4 min-h-[128px] gap-2">
+                    <IconTile icon="clipboard-outline" tone="gold" size={40} />
+                    <Txt weight="bold" className="text-ink-900">{t("home.examTitle")}</Txt>
+                    <Txt className="text-ink-500 text-xs leading-5">{t("home.examSubtitle")}</Txt>
+                  </Card>
+                </Tappable>
+              </View>
 
             </>
           ) : null}
 
-          <Pressable accessibilityRole="button" accessibilityLabel={t("home.engineeringTitle")} onPress={() => router.push(href("/engineering"))} className="mt-3 active:opacity-90">
+          <Tappable accessibilityLabel={t("home.engineeringTitle")} onPress={() => router.push(href("/engineering"))} className="mt-3" pressedScale={0.98}>
             <Card className="p-4 flex-row items-center gap-2">
               <Ionicons name="construct-outline" size={20} color={colors.ink500} />
               <View className="flex-1">
@@ -150,7 +164,7 @@ export default function HomeScreen() {
               </View>
               <Chip label={t("common.comingSoon")} />
             </Card>
-          </Pressable>
+          </Tappable>
           <Txt className="text-ink-500 text-[11px] mt-5 text-center">{num(totals.institutions) !== "" ? t("profile.localOnly") : ""}</Txt>
       </ScrollView>
     </Screen>

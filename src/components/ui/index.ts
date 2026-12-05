@@ -6,3 +6,6 @@ export { Chip } from "./Chip";
 export { Logo } from "./Logo";
 export { UniversityLogo } from "./UniversityLogo";
 export { PublisherMark } from "./PublisherMark";
+export { Tappable } from "./Tappable";
+export { IconTile } from "./IconTile";
+export type { IconTone } from "./IconTile";

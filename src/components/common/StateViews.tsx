@@ -33,8 +33,10 @@ export function EmptyView({ icon = "albums-outline", title, body, actionLabel, o
   const { colors } = useTheme();
   return (
     <View className="items-center px-6 py-10">
-      <View className="w-16 h-16 rounded-full bg-brand-100 items-center justify-center">
-        <Ionicons name={icon} size={30} color={colors.brand700} />
+      <View className="w-24 h-24 rounded-full bg-brand-100/50 items-center justify-center">
+        <View className="w-16 h-16 rounded-full bg-brand-100 items-center justify-center">
+          <Ionicons name={icon} size={30} color={colors.brand700} />
+        </View>
       </View>
       <Txt font="display" weight="bold" className="text-ink-900 text-lg text-center mt-4">{title}</Txt>
       {body ? <Txt className="text-ink-500 text-sm leading-6 text-center mt-2">{body}</Txt> : null}

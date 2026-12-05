@@ -1,3 +1,13 @@
+## Current checkpoint — 2026-12-06 — Premium UI/UX upgrade
+
+- **Navigation:** four root tabs Home · Library · Store · Profile (`ROOT_TABS`); varsity/medical hidden (`href: null`). See ADR-077 and ARCHITECTURE "Navigation and shared UI kit".
+- **UI kit:** shared `Tappable`, `IconTile`, `ListRow`/`RowGroup`/`SectionHeader`, `TabHeader`/`HeaderAction`/`FilterPill`/`SearchField`; Reanimated values use `.get()`/`.set()`.
+- **Host verification (Node 22.23.1 / pnpm 11.10.0: `pnpm typecheck` exit 0; `pnpm lint` exit 0 (no errors or warnings; the 4 `react-hooks/immutability` errors in AppTabBar/Tappable are resolved); full `pnpm test` **751 total / 750 passed / 0 failed / 1 skipped / 0 cancelled, exit 0**; `git diff --check` clean. Not performed: Android build, physical-device or emulator visual QA (no ADB on this host).**
+- **Gate note:** the host's default `/usr/bin/node` (v24.19.0) has no TypeScript support, so `node --test *.ts` fails to load every file. Run gates with the pinned Node 22.23.1 (`.nvmrc`, via nvm).
+- **Not claimed:** on-device/emulator visual QA of the new screens, Android performance.
+
+---
+
 ## Current checkpoint — 2026-12-05 — Branding and Neon migration
 
 - **Neon:** migration 004 applied to bd-admission / development (br-wandering-queen-bidiwu5f) / bd_admission; checksum d546a62439cdd46a07eacc2a2a6f04723437cddaf03609f01ca62c10bda6c7a2. Registry v1 is registered: 5 institutions, 1 publisher, 6 logos and 2 publisher-linked offers. Development Store catalogue v2 is published; 869 content objects and all 8 release files are verified. Production was not written.

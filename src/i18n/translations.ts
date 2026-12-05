@@ -47,6 +47,7 @@ export const translations = {
   "setup.error.hint": { bn: "সমস্যা থাকলে অ্যাপ পুরোপুরি বন্ধ করে আবার খুলুন, অথবা ডিভাইসে কিছু জায়গা খালি করুন।", en: "If this keeps happening, fully close and reopen the app, or free up some storage space." },
 
   "tab.home": { bn: "হোম", en: "Home" },
+  "tab.library": { bn: "লাইব্রেরি", en: "Library" },
   "tab.varsity": { bn: "ভার্সিটি", en: "Varsity" },
   "tab.medical": { bn: "মেডিকেল", en: "Medical" },
   "tab.profile": { bn: "প্রোফাইল", en: "Profile" },
@@ -921,7 +922,23 @@ export const translations = {
   "store.home.updates": { bn: "{n}টি আপডেট আছে", en: "{n} updates available" },
   "store.cta.getContent": { bn: "স্টোর থেকে কনটেন্ট নিন", en: "Get content from the Store" },
   "store.cta.library": { bn: "স্টোরে আরও বই", en: "More books in the Store" },
-  "store.cta.libraryBody": { bn: "প্রকাশকের বই ও প্রশ্নব্যাংক স্টোর থেকেও ডাউনলোড করা যায়।", en: "Publisher books and question banks can also be downloaded from the Store." }
+  "store.cta.libraryBody": { bn: "প্রকাশকের বই ও প্রশ্নব্যাংক স্টোর থেকেও ডাউনলোড করা যায়।", en: "Publisher books and question banks can also be downloaded from the Store." },
+  "common.clearSearch": { bn: "সার্চ মুছুন", en: "Clear search" },
+  "home.explore": { bn: "অন্বেষণ করুন", en: "Explore" },
+  "home.greeting": { bn: "হ্যালো, {name}", en: "Hello, {name}" },
+  "profile.guest": { bn: "শিক্ষার্থী", en: "Learner" },
+  "profile.deviceBadge": { bn: "এই ডিভাইসে সংরক্ষিত", en: "Saved on this device" },
+  "profile.targetNone": { bn: "এখনো লক্ষ্য বিভাগ বাছাই করা হয়নি", en: "No target category yet" },
+  "profile.targetLabel": { bn: "{c}-এর প্রস্তুতি নিচ্ছেন", en: "Preparing for {c}" },
+  "profile.targetHint": { bn: "লক্ষ্য বাছাই করলে সঠিক কনটেন্ট দ্রুত খুঁজে পাবেন।", en: "Pick a goal to find the right content faster." },
+  "profile.group.study": { bn: "অধ্যয়ন", en: "Study" },
+  "profile.group.tools": { bn: "টুলস ও পছন্দ", en: "Tools & preferences" },
+  "profile.bookmarksHint": { bn: "পরে দেখার জন্য সংরক্ষিত প্রশ্ন", en: "Questions you saved for later" },
+  "profile.historyHint": { bn: "আগের অনুশীলন ও পরীক্ষা দেখুন", en: "Review past practice and exams" },
+  "profile.markingHint": { bn: "পরীক্ষায় ব্যবহৃত নম্বর নিয়ম", en: "Scoring rules used in exams" },
+  "profile.reportsHint": { bn: "প্রশ্ন নিয়ে আপনার পাঠানো মতামত", en: "Feedback you sent about questions" },
+  "store.summary.title": { bn: "আপনার অফলাইন শেলফ", en: "Your offline shelf" },
+  "store.summary.empty": { bn: "এখনো কিছু ডাউনলোড করা হয়নি। নিচের তালিকা থেকে শুরু করুন।", en: "Nothing downloaded yet. Start with the list below." },
 } as const;
 
 export type TranslationKey = keyof typeof translations;

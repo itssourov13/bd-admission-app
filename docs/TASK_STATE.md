@@ -1,3 +1,14 @@
+## 2026-12-06 — Premium UI/UX upgrade checkpoint
+
+- [x] Four-tab navigation, `AppTabBar`, Library into tabs, Profile/Home/Store redesign, shared UI components, navigation/store tests.
+- [x] Fix 4 `react-hooks/immutability` lint errors (`.get()`/`.set()`); hide decorative `IconTile` from assistive tech.
+- [x] Typecheck, lint, full suite (751 / 750 pass / 0 fail / 1 skip) and `git diff --check` pass on Node 22.23.1.
+- [x] Docs updated (CHANGELOG, CURRENT_STATE, DECISIONS ADR-077, TASK_STATE, HANDOFF, ARCHITECTURE); local commit, not pushed.
+- [ ] Emulator/device visual QA of light/dark and Bengali/English layouts; reduced-motion check on a real device.
+- [ ] `scripts/bench-store-afterchange.ts` is a pre-existing untracked file; deliberately left uncommitted.
+
+---
+
 ## 2026-12-05 — Branding and migration checkpoint
 
 - [x] Neon migration 004 applied on bd-admission / development only; registry v1 registered with 5 institutions, 1 publisher, 6 logos and 2 publisher-linked offers.

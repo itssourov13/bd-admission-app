@@ -1,3 +1,14 @@
+## 2026-12-06 — Premium UI/UX upgrade: four-tab navigation and shared UI kit
+
+- Bottom navigation is now Home → Library → Store → Profile via a custom animated `AppTabBar` (brand pill, haptic tick, safe-area aware). Library moved into the tab group (`app/library/index.tsx` → `app/(tabs)/library.tsx`); `/library` and all Library sub-routes are unchanged. Varsity/Medical stay routable but hidden.
+- Redesigned Profile (gradient hero, goal picker, stats, grouped rows), upgraded Home (category cards, destination tiles) and Store (offline-shelf stats, category filters, shared search/header, sectioned `OfferCard`s).
+- New shared components: `Tappable`, `IconTile`, `SectionHeader`, `ListRow`/`RowGroup`, `TabHeader`, `HeaderAction`, `FilterPill`, `SearchField`. New en/bn strings for all added copy.
+- Lint fix: Reanimated shared values now use `.get()`/`.set()` instead of `.value =` (React Compiler `react-hooks/immutability`); spring and reduced-motion behaviour unchanged. `IconTile` hidden from assistive tech (decorative).
+- Verification (Node 22.23.1 / pnpm 11.10.0): `pnpm typecheck` exit 0; `pnpm lint` exit 0 (no errors or warnings; the 4 `react-hooks/immutability` errors in AppTabBar/Tappable are resolved); full `pnpm test` **751 total / 750 passed / 0 failed / 1 skipped / 0 cancelled, exit 0**; `git diff --check` clean. Not performed: Android build, physical-device or emulator visual QA (no ADB on this host).
+- `scripts/bench-store-afterchange.ts` remains untracked and is not part of this change.
+
+---
+
 ## 2026-12-05 — Content-managed branding and Neon migration
 
 - Moved university/publisher identity artwork out of the app bundle and into the content repository's signed Store brand registry. App offline seed now holds metadata only; monogram/category fallback handles absent logos.
