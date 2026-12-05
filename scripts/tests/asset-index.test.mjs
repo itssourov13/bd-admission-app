@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkOverlays, checkRefs, collectPackRefs, renderIndex, renderOverlayModule, scanAssets } from "../lib/asset-index.mjs";
+import { checkOverlays, checkRefs, collectPackRefs, scanAssets } from "../lib/asset-index.mjs";
 
 function fixture(setup) {
   const root = mkdtempSync(join(tmpdir(), "asset-index-"));
@@ -23,9 +23,6 @@ test("scan indexes every namespace folder and every supported extension", () => 
     const { keys, problems } = scanAssets(root);
     assert.deepEqual(keys, ["assets/ns-a/one.png", "assets/ns-b/three.webp", "assets/ns-b/two.jpg"]);
     assert.deepEqual(problems, []);
-    const text = renderIndex(keys);
-    assert.match(text, /require\("\.\.\/\.\.\/data\/question-packs\/assets\/ns-a\/one\.png"\)/);
-    assert.match(text, /QUESTION_ASSET_COUNT = 3/);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
@@ -91,9 +88,6 @@ test("overlay references count as references; held overlay assets are accounted 
     assert.deepEqual(result.warnings, []);
     assert.equal(result.heldCount, 1);
     assert.deepEqual(result.overlay, { questions: 1, stem: 1, option: 1, explanation: 1, held: 1, assets: 4 });
-    const module = renderOverlayModule(root);
-    assert.match(module, /"Q1": \{"assetPaths":\["assets\/ns-a\/stem\.png"\]/);
-    assert.equal(module.includes("held.png"), false, "held assets never reach the runtime module");
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 

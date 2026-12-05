@@ -190,7 +190,6 @@ export default function FlashPlay() {
           />
           {fb ? (
             <View className="mt-5 gap-2.5">
-              {fb.correctKeys.length > 0 && !c.reviewUnverified ? <Txt className="text-ink-700 text-sm">{t("flash.correctAnswer", { key: fb.correctKeys.join(", ").toUpperCase() })}</Txt> : null}
               <Button label={t("flash.next")} icon={<Ionicons name="arrow-forward" size={18} color={colors.white} />} onPress={() => run(c.next())} />
             </View>
           ) : (

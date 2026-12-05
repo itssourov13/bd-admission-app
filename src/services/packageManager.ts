@@ -1,5 +1,5 @@
 import type { SqlDb } from "../db/types.ts";
-import { installBookPackage, purgeBookContent, type BookPackageManifest, type BookPackageInstallReport, type PackageReader, type PurgeReport, type Sha256 } from "./bookPackage.ts";
+import { installBookPackage, purgeBookContent, type BookPackageExpectation, type BookPackageManifest, type BookPackageInstallReport, type PackageReader, type PurgeReport, type Sha256 } from "./bookPackage.ts";
 import { openZip, ZipFormatError, type Inflate } from "./packageArchive.ts";
 
 /**
@@ -131,6 +131,10 @@ export interface InstallOptions {
   /** Expected archive SHA-256 (catalogue downloads); a mismatch refuses the archive before it is opened. */
   expectedArchiveSha256?: string;
   onProgress?: (p: PackageProgress) => void;
+  /** Store delivery: import a NEW book hidden (catalogue_only) so the caller can promote it in the commit that finalises its offer. An already-available book keeps its state. */
+  stage?: boolean;
+  /** Identity/count promised by an outer contract (the Store manifest); a disagreement is refused before anything is written. */
+  expect?: BookPackageExpectation;
   /** Do not keep an offline copy (used when reinstalling from the stored copy itself). */
   skipStore?: boolean;
   /** Event action override (reinstall from the stored copy). */
@@ -197,7 +201,7 @@ export async function installArchive(db: SqlDb, bytes: Uint8Array, deps: Package
         return text;
       }
     };
-    const report = await installBookPackage(db, counted, deps.sha256, { minDbVersion: deps.dbVersion, now: now() });
+    const report = await installBookPackage(db, counted, deps.sha256, { minDbVersion: deps.dbVersion, now: now(), ...(opts.stage ? { stage: true } : {}), ...(opts.expect ? { expect: opts.expect } : {}) });
     out.report = report;
     if (!report.ok) throw classify(new Error(report.errors[0] ?? "Installation failed."));
     emit({ phase: "finishing", done: 1, total: 1 });

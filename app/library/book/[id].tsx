@@ -11,9 +11,9 @@ import { useQuery } from "@/hooks/useQuery";
 import { href, scopeParams } from "@/features/navigation/links";
 import { bookPracticeState, isBookAvailable, localizedName, rightsNeedsAttention } from "@/features/library/model";
 import { universityKeyForBook } from "@/features/library/presentation";
-import { publisherLogoFor } from "@/features/library/publisherLogos";
+import { useBrand } from "@/features/branding/useBrand";
 import { groupUnitsByRoot, hasSessionHierarchy, type UnitGroup } from "@/features/library/sessions";
-import { KNOWN_UNIVERSITIES } from "@/features/catalog/universities";
+import { universityMetas } from "@/features/catalog/universities";
 import type { UnitRow } from "@/types/domain";
 import { useLang, useNum, useT } from "@/i18n";
 import { useTheme } from "@/settings";
@@ -42,6 +42,7 @@ export default function BookScreen() {
   }, [id]);
   const [tocOpen, setTocOpen] = useState(false);
   const [open, setOpen] = useState<Record<string, boolean>>({});
+  const brandRegistry = useBrand();
 
   if (q.loading) return <Screen edges={["top"]}><ScreenHeader title="" /><LoadingView /></Screen>;
   if (q.error && !q.data) return <Screen edges={["top"]}><ScreenHeader title="" /><ErrorView onRetry={q.reload} /></Screen>;
@@ -61,10 +62,11 @@ export default function BookScreen() {
   const drawers = !structured && hasSessionHierarchy(groups);
   const resumeUnit = resume?.valid ? units.find((u) => u.id === resume.unitId) ?? null : null;
   const readParams = (unitId?: string, qid?: string | null) => ({ ...(unitId ? { unit: unitId } : {}), ...(qid ? { q: qid } : {}) });
-  const uniKey = universityKeyForBook(book.examRelevance, KNOWN_UNIVERSITIES);
-  const uni = uniKey ? KNOWN_UNIVERSITIES.find((u) => u.key === uniKey) ?? null : null;
+  const metas = universityMetas(brandRegistry);
+  const uniKey = universityKeyForBook(book.examRelevance, metas);
+  const uni = uniKey ? metas.find((u) => u.key === uniKey) ?? null : null;
   const logo = uni ? { key: uni.key, shortName: uni.shortName } : null;
-  const brand = book.collection && publisherLogoFor(null, book.collection.trim().toLowerCase()) ? book.collection : null;
+  const brand = book.collection && brandRegistry.publisher(book.collection) ? book.collection : null;
 
   return (
     <Screen edges={["top", "bottom"]}>

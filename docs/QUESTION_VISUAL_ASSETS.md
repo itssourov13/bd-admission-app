@@ -3,6 +3,14 @@
 Date: 2026-11-23
 Status: Generated and integrated; static validation and automated tests passed. Physical Android device screenshot QA remains a final visual check.
 
+## 2026-12-03 — Learner-view figure-description fallback
+
+- QuestionCard now separates written lower-case [image: ...] descriptions from ordinary stem, option and explanation text. If the marker names a file, it is removed from text and the normal assetPaths renderer remains responsible for showing the bundled file. If it is a prose description without a mapped file, an accessible labelled Figure description card is shown.
+- This fallback does not create, redraw or imply the presence of the missing diagram. It tells the learner that the source figure is not included in this copy. Latest scanner: 16 description fields / 5 questions are handled this way.
+- This is distinct from the earlier 43-image reconstruction campaign recorded above; the older CU five-artwork mapping remains intact. The q024/q052 redraws remain separately held pending technical and subject review.
+- Host asset validation passes: 737 assets / 730 refs / 729 unique / 6 held; 668 overlay records checksum-verified. No image bytes, asset manifest or pack asset mapping was changed in this formatting remediation.
+- Physical Android visual QA for the description card and combining vector/overline font behaviour remains pending.
+
 ## Outcome
 
 A source-reviewed diagram-only artwork set was generated and integrated into the offline question bank.
@@ -54,3 +62,24 @@ The RU-V Library pack's 20 old image-bearing records changed only assetPaths: 17
 ## Remaining manual QA
 
 Install the next APK/device build and visually inspect representative examples from each type (logic gates, resistor/capacitor networks, graphs, electrostatics and organic structures) at normal phone width. This is a display QA step; it does not block the completed static integration or existing automated checks.
+
+---
+
+## 2026-12-03 — Initial University figure remediation boundary (historical audit plan; later pipeline status follows)
+
+The new issue intake and the two rendering screenshots are reviewed in `docs/audits/UNIVERSITY_QUESTION_QUALITY_AND_ASSET_RENDERING_AUDIT_2026-12-03.md`.
+
+- The initial audit separated two symptoms: shared image-frame width/shrink constraints and diagrams whose source artboard contains excessive blank space. Shared renderer constraints were subsequently implemented in commit a717e93; RU q024/q052 redraws were subsequently authored and remain held for review.
+- Future RU/CU/JU/HSTU figures are to be authored independently from the source question (editable SVG/vector master + mobile export) and mapped by stable question ID, explicit placement and option key. Do not reuse earlier screenshot/camera crops.
+- The 668 ASPECT Master QB generated assets and their current overlay are outside this regeneration scope. Do not rerun their reconstruction/export or change their file bytes, hashes, placements, or held status. They receive only future shared-renderer regression coverage.
+- Existing figures from the 2026-11-23 reconstruction campaign are not silently promoted as the new standard; each submitted replacement candidate must be reviewed against its source and the new identity/geometry manifest before placement.
+- This paragraph records the initial audit plan only. Current implementation and approval status are recorded in the later “RU q024/q052 original redraw and manifest pipeline checkpoint” section.
+
+
+## 2026-12-03 — RU q024/q052 original redraw and manifest pipeline checkpoint
+
+- RU Physics q024: independently redrawn series circuit, editable vector master, 1292×424 output, canvas occupancy 0.789.
+- RU Chemistry q052: independently redrawn pent-1-yn-3-one structure, editable vector master, 866×513 output, occupancy 0.8275.
+- Both figure records are held; technical and subject reviews remain pending. Their two-edit ledger exists only under data/question-edits/pending/, and dry-run passed its identity checks. No question pack references either new WebP. Original source PNGs remain preserved as superseded inputs.
+- Build/sync determinism is covered by 8 Python unit tests. Do not promote the figures without technical and subject approval.
+- Existing 668 ASPECT visuals and mappings remain unchanged.

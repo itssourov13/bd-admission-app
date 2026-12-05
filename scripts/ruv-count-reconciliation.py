@@ -5,7 +5,8 @@ old  = git 005c157 packs (earlier import: 1,815 q / 1,720 answered / 95 unknown)
 new  = git 2b7cb52^ packs (= verified-pack-archive: 1,828 q)
 stage = ruv-aspect-staging/answer-verification.json (53 needs_review)
 
-Run from the app repo. Writes <staging>/count-reconciliation.json only.
+HISTORICAL one-off (2026-11): reads git history of the app repo from before the 2026-12-04 content cutover (pre-cutover revisions still
+contain data/question-packs). Run from the app repo; not part of the active content workflow. Writes <staging>/count-reconciliation.json only.
 """
 import json, os, re, subprocess, collections
 

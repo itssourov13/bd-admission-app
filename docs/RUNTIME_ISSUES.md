@@ -2,6 +2,14 @@
 
 This is the canonical log for owner-observed runtime behavior that needs follow-up. Distinguish a reproducible defect from a perceived delay; do not change app code based on an unisolated observation alone.
 
+## Full project deep-audit cross-reference — 2026-12-04
+
+The source/configuration findings from the read-only audit are recorded in [docs/audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md](audits/FULL_PROJECT_DEEP_AUDIT_2026-12-04.md). They are not all owner-observed runtime incidents and are intentionally not duplicated as RUNTIME IDs here. **RUNTIME-002 remains deferred by owner** and its status/content is unchanged. Telegram delivery is still pre-deployment; no live relay behavior was tested.
+
+## Audit remediation cross-reference — 2026-12-04
+
+Fixes and deferrals are in [docs/audits/AUDIT_REMEDIATION_2026-12-04.md](audits/AUDIT_REMEDIATION_2026-12-04.md). RUNTIME-002 remains owner-deferred and untouched. AUD-03 residual: updating an already-installed Store book is visible before offer finalisation (atomic and count-guarded; learner data unaffected; retry idempotent). AUD-07/10/13 need physical-device confirmation.
+
 ## Open items
 
 ### RUNTIME-001 — Delay while WhatsApp prepares a shared question-report export
@@ -25,6 +33,20 @@ This is the canonical log for owner-observed runtime behavior that needs follow-
 
 **Current decision:** no source, dependency, data, schema or UI change requested or made for this observation. Keep the report flow intact while measuring.
 
+### RUNTIME-002 — Library answer summary can expose a keyed answer with an answer-critical exception
+
+- **First confirmed:** 2026-12-03, during source-level verification of `cd46cd1` (`feat(question): show automatic answer summary before explanations`).
+- **Area:** Library Browse and Library Reader, especially ASPECT Master QB 2026. Both enable `showSourceKey` for unverified source answers.
+- **Observed behavior:** `src/services/answerSummary.ts` shows an amber source-answer cue whenever `answerStatus === "unverified"`, one or more `options[].isCorrect` keys exist, and the surface permits source keys. It does not inspect the question's answer-exception metadata.
+- **Root cause:** the Master QB converter preserves a mapped source key for some answer-unverified records and records the reason in `provenance.extra.statusExceptions.answer` (and source flags). `libraryImporter.ts` persists provenance in `question_provenance.extra_json` and flags in `question_flags`, but `loadQuestions()` / `QuestionView` do not currently load that answer-exception metadata for the shared renderer. The pure summary function therefore cannot distinguish a valid unverified source key from a conflicting/ambiguous one.
+- **Confirmed source impact:** the external Master QB source re-analysis found **24 conflicting-key record IDs across 10 duplicate-key groups**; **23 have a mapped key** and currently derive to an amber source cue in a Library surface with `showSourceKey`. One has no key and remains silent. Actual examples reproduced include `ASP-PHY2-C04-P156-SUST-01-T02` (source key A, exception `conflicting_key`) and `ASP-CHEM2-C02-P384-CU-05` (source key C, exception `conflicting_key`).
+- **Broader classification still required:** other keyed answer-exception categories also exist in the Master QB mapping, including `badge_explanation_mismatch`, `multiple_correct_options`, `possible_badge_error`, `badge_obscured`, `possible_book_error`, `explanation_result_conflicts_key` and `answer_ambiguous`. Their per-question reason counts overlap and must not be added as if they were unique records. A future correction must decide which source-answer states are safe to display rather than blanket-hiding every unverified key.
+- **RU comparison:** the two current RU Library `source_conflict` rows have empty `correctOptionIds`, so they do not expose an option letter through the current summary logic. This does not resolve the separate Master QB metadata issue.
+- **Test gap:** `tests/answer-summary.test.ts` passes 12/12, but its test named “unknown, missing or conflicting keys” uses unknown status and empty keys; it does not pass a real `conflicting_key` exception into the summary logic. The passing unit suite therefore does not cover this case.
+- **Status:** **Deferred by owner on 2026-12-03.** This is a known limitation intentionally left for a later focused task. The current amber cue is not proof that the source answer is correct; do not describe this edge case as fixed.
+- **Suggested follow-up:** expose the persisted answer-exception classification to the shared QuestionView/rendering path (or an equivalent safe derived state), define explicit show/hide treatment for answer-critical flags, and add regression fixtures from the actual Master QB conflict groups plus legitimate unverified source keys. Preserve amber display for source keys that remain acceptable to show.
+- **No correction was made in this documentation task.** The existing implementation commit `cd46cd1` remains unchanged.
+
 ## Resolved / closed
 
 ### UI-002 — Gap under the Issue Report bottom sheet (resolved; owner-verified 2026-11-29)
@@ -35,4 +57,21 @@ This is the canonical log for owner-observed runtime behavior that needs follow-
 
 ---
 
-Last updated: 2026-11-29.
+## Related documented limitations (reviewed 2026-12-04)
+
+These are tracked in their owning documents rather than duplicated as new runtime defects:
+
+- **Telegram direct-send deployment/real-delivery QA:** locally implemented and host-tested, but not deployed. No Neon project/migration, bot token/permissions, actual community delivery or physical-device send test has been completed. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md` (deployment/remaining setup).
+- **Latest question UI device QA:** the automatic answer summary (`cd46cd1`) and the 2026-12-03 Browse/Contents UX change have host verification only. Their updated UI has not yet been checked in a newly built APK on the owner's phone. The current v0.1.15 owner-reported smoke pass predates these later source commits. See `docs/QA_CHECKLIST.md`.
+- **Library package media delivery:** Book Package Format 2 still accepts structured question/book payloads but no package-contained `assets/**` binaries. After the 2026-12-04 content migration, ASPECT figures are delivered as independent Store objects and resolved through SQLite overlay rows; they are no longer part of a static Metro image registry. That dedicated ASPECT delivery path does not provide a generic per-book asset directory for arbitrary local Format-2 ZIPs. Future generic per-book asset delivery and user-state sync compatibility remain unresolved. See `docs/library/BOOK_PACKAGE_FORMAT.md` and `docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md` (historical baseline).
+- **Native package download verification:** host tests do not prove Android/iOS pause/resume, Files picker permissions, Hermes File API behavior, disk pressure or process-recreation behavior. iOS safely restarts when genuine native resume data is unavailable; an OS kill can occur before the JavaScript AppState checkpoint. See `docs/library/PACKAGE_MANAGEMENT.md`.
+- **Production release:** the latest APK is an internal preview, not a production AAB or Play Store release. Production identity/listing, policy/data-safety material, final AAB and rollout remain open in `docs/ANDROID_RELEASE.md`.
+- **ASPECT visual completion:** the 499 extracted original page crops remain intentionally excluded under ADR-043; 668 independently regenerated WebP assets are delivered as separate Store content objects and mapped through the SQLite overlay. Held/unresolved mappings and visual-dependent practice gates remain distinct from answer verification. Remaining original app-native visual recreation/placement review is a separate content phase, not an answer-summary defect. See the ASPECT figure-recreation and visual-integration audits.
+- **Expo SDK patch-alignment note:** later package-management/current-state snapshots record eight pre-existing Expo patch-version mismatches, while an older handoff snapshot records an install-check pass. This is a documentation snapshot inconsistency, not a confirmed runtime defect. Re-run expo install --check against the current SDK before the next release; no dependency change was made here.
+- **Historical ASPECT Library UX/runtime audit:** `docs/audits/ASPECT_LIBRARY_UX_RUNTIME_AUDIT_2026-11-17.md` is a historical audit, not a list of current unimplemented tasks. Publisher/brand presentation, session drawers, timed Custom Practice and the major query optimisations were implemented on 2026-11-18 (see `docs/CURRENT_STATE.md`, section “ASPECT Library UX, verification and performance — implemented 2026-11-18”). Its original device-level visual/TalkBack/light-dark coverage was not exhaustive. The current answer-summary conflict limitation is separately tracked as RUNTIME-002.
+
+## Pending verification — Telegram direct send (2026-12-03)
+
+No runtime observation yet: the feature has not run against a deployed relay, a real bot or a physical device. When tested, record: whether the community is a group or channel, bot permission result, document arrival, behavior on airplane mode, timeouts, and bulk send of more than 20 reports.
+
+Last updated: 2026-12-04.

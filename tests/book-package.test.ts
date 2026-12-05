@@ -4,7 +4,9 @@ import { test } from "node:test";
 import { freshDb } from "./helpers.ts";
 import { sha256Hex } from "../src/services/sha256.ts";
 import { installBookPackage, purgeBookContent, type PackageReader } from "../src/services/bookPackage.ts";
-import { installLibraryPack } from "../src/services/libraryImporter.ts";
+import { installLibraryPack, installLibraryPackStreamed, LibraryValidationError } from "../src/services/libraryImporter.ts";
+import { createLibraryValidator } from "../src/services/libraryPackValidator.ts";
+import type { LibraryPackQuestion } from "../src/types/library-pack.ts";
 
 const node = (s: string): string => createHash("sha256").update(s, "utf8").digest("hex");
 
@@ -150,4 +152,130 @@ test("manifest rights must agree with book.json and with the licence state", asy
   assert.equal(await count(db, "SELECT COUNT(*) AS n FROM questions WHERE batch_id = 'lib-test-pk-book'"), 0);
   const honest = makePackage(1, { rights: { licenseStatus: "permission_pending", distributable: false } });
   assert.equal((await installBookPackage(db, honest.reader, sha256Hex)).ok, true);
+});
+
+test("question parts are streamed: each part is written before the next one is read", async () => {
+  const db = await freshDb();
+  const { all } = makePackage();
+  const seenAtRead: Record<string, number> = {};
+  // The reader runs inside the importer's open transaction, so progress is observed synchronously on the same connection:
+  // a query through `db` itself would queue behind that transaction and never return.
+  const written = (): number => Number((db.raw.prepare("SELECT COUNT(*) AS n FROM questions WHERE batch_id = 'lib-test-pk-book'").get() as { n: number }).n);
+  const reader: PackageReader = {
+    readText: async (p) => {
+      if (p.startsWith("questions/")) seenAtRead[p] = written();
+      return all[p]!;
+    }
+  };
+  const r = await installBookPackage(db, reader, sha256Hex);
+  assert.equal(r.ok, true, r.errors.join("; "));
+  assert.equal(seenAtRead["questions/part-0001.json"], 0);
+  assert.equal(seenAtRead["questions/part-0002.json"], 3, "part 1 is already in the database when part 2 is read (no whole-book array)");
+});
+
+test("a failure or cancellation while reading a later part rolls everything back and keeps the original error", async () => {
+  const db = await freshDb();
+  const { all } = makePackage();
+  class Stop extends Error {}
+  const stop = new Stop("cancelled");
+  const reader: PackageReader = { readText: async (p) => { if (p === "questions/part-0002.json") throw stop; return all[p]!; } };
+  const r = await installBookPackage(db, reader, sha256Hex);
+  assert.equal(r.ok, false);
+  assert.match(r.errors.join(" "), /Cannot read questions\/part-0002\.json/);
+  assert.equal((r.cause as Error).cause, stop);
+  assert.equal(await count(db, "SELECT COUNT(*) AS n FROM questions WHERE batch_id = 'lib-test-pk-book'"), 0);
+  assert.equal(await count(db, "SELECT COUNT(*) AS n FROM content_books"), 0);
+  assert.equal(await count(db, "SELECT COUNT(*) AS n FROM book_installations"), 0);
+});
+
+test("a corrupted later part is refused after the first part was written, with the database unchanged", async () => {
+  const db = await freshDb();
+  const { all } = makePackage();
+  const bad = { ...all, "questions/part-0002.json": all["questions/part-0002.json"]!.replace("প্রশ্ন", "ভুল") };
+  const r = await installBookPackage(db, { readText: async (p) => bad[p]! }, sha256Hex);
+  assert.equal(r.ok, false);
+  assert.match(r.errors.join(" "), /Checksum mismatch for questions\/part-0002\.json/);
+  assert.equal(await count(db, "SELECT COUNT(*) AS n FROM questions WHERE batch_id = 'lib-test-pk-book'"), 0);
+});
+
+// ---- chunk-safe validation (question parts are validated as they stream in) -------------------------------------------------
+function repack(all: Record<string, string>, patch: Record<string, string>): PackageReader {
+  const next = { ...all, ...patch };
+  const manifest = JSON.parse(next["manifest.json"]!);
+  for (const f of manifest.files) { f.bytes = next[f.path]!.length; f.sha256 = node(next[f.path]!); }
+  next["manifest.json"] = JSON.stringify(manifest);
+  return { readText: async (p) => { if (!(p in next)) throw new Error(`missing ${p}`); return next[p]!; } };
+}
+const partOf = (all: Record<string, string>, name: string): Record<string, unknown>[] => JSON.parse(all[name]!).questions;
+
+test("a question in a later part that repeats an id from an earlier part is refused and everything rolls back", async () => {
+  const db = await freshDb();
+  const { all } = makePackage();
+  const two = partOf(all, "questions/part-0002.json");
+  two[1] = { ...two[1], id: "test-pk-q1" };
+  const r = await installBookPackage(db, repack(all, { "questions/part-0002.json": JSON.stringify({ questions: two }) }), sha256Hex);
+  assert.equal(r.ok, false);
+  assert.match(r.errors.join(" "), /Duplicate question id test-pk-q1/);
+  assert.ok(r.cause instanceof LibraryValidationError, "the typed validation error survives");
+  assert.equal(await count(db, "SELECT COUNT(*) AS n FROM questions WHERE batch_id = 'lib-test-pk-book'"), 0);
+  assert.equal(await count(db, "SELECT COUNT(*) AS n FROM content_unit_questions WHERE book_id = 'test-pk-book'"), 0);
+});
+
+test("a later part with a missing unit, a bad option or a non-array body is refused with the database unchanged", async () => {
+  const { all } = makePackage();
+  const two = partOf(all, "questions/part-0002.json");
+  const cases: [string, string, RegExp][] = [
+    ["missing unit", JSON.stringify({ questions: [{ ...two[0], unitIds: ["nope"] }, two[1]] }), /missing unit nope/],
+    ["bad correct option", JSON.stringify({ questions: [{ ...two[0], correctOptionIds: ["z"] }, two[1]] }), /correct option that does not exist/],
+    ["questions not an array", JSON.stringify({ questions: { a: 1 } }), /questions must be an array/]
+  ];
+  for (const [label, body, pattern] of cases) {
+    const db = await freshDb();
+    const r = await installBookPackage(db, repack(all, { "questions/part-0002.json": body }), sha256Hex);
+    assert.equal(r.ok, false, label);
+    assert.match(r.errors.join(" "), pattern, label);
+    assert.equal(await count(db, "SELECT COUNT(*) AS n FROM questions WHERE batch_id = 'lib-test-pk-book'"), 0, label);
+    assert.equal(await count(db, "SELECT COUNT(*) AS n FROM content_books"), 0, label);
+  }
+});
+
+test("validation state survives chunk boundaries: the verdict is identical however the questions are chunked", () => {
+  const { all } = makePackage();
+  const qs = [...partOf(all, "questions/part-0001.json"), ...partOf(all, "questions/part-0002.json")];
+  const bad = qs.map((q) => ({ ...q }));
+  bad[4] = { ...bad[4], id: "test-pk-q1" };           // duplicate of an id in another chunk
+  bad[2] = { ...bad[2], unitIds: ["ghost"] };          // unknown unit
+  const head = { ...JSON.parse(all["book.json"]!), units: JSON.parse(all["units.json"]!).units };
+  const verdict = (sizes: number[], items: unknown[]): string => {
+    const v = createLibraryValidator(head);
+    let at = 0;
+    for (const n of sizes) { v.addQuestions(items.slice(at, at + n)); at += n; }
+    const r = v.finish();
+    return JSON.stringify([r.valid, r.errors.slice().sort(), r.warnings.slice().sort()]);
+  };
+  for (const items of [qs, bad]) {
+    const whole = verdict([5], items);
+    for (const sizes of [[1, 1, 1, 1, 1], [2, 3], [3, 2], [4, 1], [1, 4]]) assert.equal(verdict(sizes, items), whole, JSON.stringify(sizes));
+  }
+  assert.equal(JSON.parse(verdict([5], qs))[0], true);
+  assert.equal(JSON.parse(verdict([5], bad))[0], false);
+  assert.match(verdict([2, 3], bad), /Duplicate question id test-pk-q1/);
+});
+
+test("a source that promises more or fewer questions than it delivers is refused and rolled back", async () => {
+  const { all } = makePackage();
+  const head = { ...JSON.parse(all["book.json"]!), units: JSON.parse(all["units.json"]!).units };
+  const chunks = [partOf(all, "questions/part-0001.json"), partOf(all, "questions/part-0002.json")] as unknown as LibraryPackQuestion[][];
+  for (const promised of [4, 6, 0]) {
+    const db = await freshDb();
+    const r = await installLibraryPackStreamed(db, head, { count: promised, chunks: async function* () { for (const c of chunks) yield c; } });
+    assert.equal(r.ok, false, `promised ${promised}`);
+    assert.match(r.errors.join(" "), /counts do not match/);
+    assert.equal(await count(db, "SELECT COUNT(*) AS n FROM questions WHERE batch_id = 'lib-test-pk-book'"), 0, `promised ${promised}`);
+    assert.equal(await count(db, "SELECT COUNT(*) AS n FROM content_books"), 0, `promised ${promised}`);
+  }
+  const db = await freshDb();
+  const ok = await installLibraryPackStreamed(db, head, { count: 5, chunks: async function* () { for (const c of chunks) yield c; } });
+  assert.equal(ok.ok, true, ok.errors.join("; "));
+  assert.equal(await count(db, "SELECT COUNT(*) AS n FROM questions WHERE batch_id = 'lib-test-pk-book'"), 5);
 });

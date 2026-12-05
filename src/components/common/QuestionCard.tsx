@@ -5,8 +5,10 @@ import { MathText, useSpokenMath } from "@/components/common/MathText";
 import { useT, useNum } from "@/i18n";
 import { useHaptics, useTheme } from "@/settings";
 import type { OptionView, QuestionView } from "../../types/domain";
-import { QuestionFigures } from "@/components/common/QuestionFigures";
+import { FigureDescriptions, QuestionFigures } from "@/components/common/QuestionFigures";
+import { splitFigureText } from "../../features/questions/figurePlaceholders";
 import { reviewSelection, selectionModeOf } from "../../services/answerSelection";
+import { answerSummaryLabel, deriveAnswerSummary, formatAnswerKeys } from "../../services/answerSummary";
 
 export function optionLabel(o: OptionView): string {
   return o.key.length <= 3 ? o.key.toUpperCase() : String(o.order);
@@ -41,6 +43,11 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
   const t = useT();
   const num = useNum();
   const spoken = useSpokenMath();
+  // `[IMAGE:..]` capture markers are provenance, not text: the figure is drawn from assetPaths below. A written
+  // `[image: ...]` description (no bundled file) is lifted out and shown as a labelled figure-description card instead.
+  const stem = splitFigureText(question.text);
+  const stemText = stem.text;
+  const explanationParts = splitFigureText(question.explanation ?? "");
   // The answer-key status and transcription/content status are separate; preserve a verified key's
   // existing behavior even when the question text or figure still needs review.
   const verified = question.answerStatus === "verified";
@@ -52,12 +59,26 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
   const review = showKey ? reviewSelection(sourceKey, selected, optionKeys) : null;
   // Per-option attempt labels need a real selection; Browse (no selection) shows only the correct key.
   const annotate = review && selected.length > 0 ? review : null;
-  const keyList = (keys: string[]) => (keys.length ? keys.map((k) => k.toUpperCase()).join(", ") : "—");
+  const keyList = (keys: string[]) => (keys.length ? formatAnswerKeys(keys) : "—");
+  // One shared answer cue (ADR-053): derived from canonical option keys + answer status, shown before the explanation.
+  const summary = deriveAnswerSummary(question, { reveal, provisionalScoring, showSourceKey });
+  const summaryLabel = summary ? answerSummaryLabel(summary, "keys" in summary ? formatAnswerKeys(summary.keys) : "") : null;
+  const hasExplanation = Boolean(explanationParts.text.trim()) || explanationParts.descriptions.length > 0 || question.explanationAssetPaths.length > 0;
+  const describedFigure = (desc: string, role: "question" | "option" | "explanation", label?: string) =>
+    `${role === "option" ? t("question.optionFigure", { option: label ?? "", n: num(1) }) : role === "explanation" ? t("question.explanationFigure", { n: num(1) }) : t("question.figure", { n: num(1) })}. ${t("question.figureDescribed")}: ${spoken(desc)}`;
+  // Answer key strip (ADR-053, presentation revised 2026-12-05): deliberately NOT a second green option. The correct
+  // option keeps its green fill + border + check circle; the summary is a flat neutral strip with a left accent bar,
+  // a key icon and primary-ink text, so the two never read as the same element. Unverified/source keys keep amber.
+  const summaryTone = summary?.kind === "verified"
+    ? { bg: colors.sand100, bar: colors.brand500, icon: colors.brand700, name: "key" as const }
+    : summary?.kind === "source"
+      ? { bg: colors.gold100, bar: colors.gold500, icon: colors.gold700, name: "help-circle" as const }
+      : { bg: colors.sand100, bar: colors.outline, icon: colors.ink500, name: "information-circle" as const };
 
   return (
-    <View>
+    <View style={{ minWidth: 0, maxWidth: "100%" }}>
       <View className="flex-row items-start gap-2">
-        <MathText weight="semibold" size={17} lineHeight={28} className="flex-1 text-ink-900">{question.text}</MathText>
+        {stemText !== "" ? <MathText weight="semibold" size={17} lineHeight={28} className="flex-1 text-ink-900">{stemText}</MathText> : <View className="flex-1" />}
         {onToggleBookmark || onReport ? (
           // Fixed-width (44px) vertical action stack: the question text keeps exactly the width it had with a lone
           // bookmark button, and the options below are outside this row so their columns are never affected.
@@ -91,6 +112,7 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
       </View>
 
       <QuestionFigures paths={question.assetPaths} role="question" idPrefix={`${question.id}-q`} />
+      <FigureDescriptions items={stem.descriptions} role="question" hasAssets={question.assetPaths.length > 0} />
 
       {!verified ? (
         <View className="flex-row mt-2"><Chip label={provisionalScoring ? t("question.answerProvisional") : t("question.answerUnverified")} tone="gold" /></View>
@@ -98,13 +120,12 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
       {question.contentStatus !== "verified" ? (
         <View className="flex-row mt-2"><Chip label={t("question.contentUnverified")} tone="neutral" /></View>
       ) : null}
-      {reveal && !verified && ((provisionalScoring && sourceKey.length === 1) || (showSourceKey && sourceKey.length > 0)) ? (
-        <Txt className="text-ink-700 text-sm mt-2">{t("question.sourceAnswerCandidate", { key: sourceKey.map((k) => k.toUpperCase()).join(", ") })}</Txt>
-      ) : null}
       {multiple ? <Txt className="text-ink-500 text-xs mt-2">{t("question.multipleSelect")}</Txt> : null}
 
       <View className="mt-4 gap-2.5" accessibilityRole={multiple ? undefined : "radiogroup"}>
         {question.options.map((o) => {
+          const optionParts = splitFigureText(o.text);
+          const optionDescribed = optionParts.descriptions.length > 0 && o.assetPaths.length === 0;
           const isSelected = selected.includes(o.key);
           const isCorrect = showKey && o.isCorrect;
           const isWrong = showKey && isSelected && !o.isCorrect;
@@ -115,11 +136,11 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
             <Pressable
               key={o.key}
               accessibilityRole={multiple ? "checkbox" : "radio"}
-              accessibilityLabel={`${optionLabel(o)}. ${spoken(o.text)}${annotate ? ". " + (annotate.matched.includes(o.key) ? t("question.optionMatched") : annotate.missing.includes(o.key) ? t("question.optionMissed") : annotate.extra.includes(o.key) ? t("question.optionExtra") : "") : ""}`}
+              accessibilityLabel={`${optionLabel(o)}. ${spoken(optionParts.text)}${optionDescribed ? ". " + optionParts.descriptions.map((d) => describedFigure(d, "option", optionLabel(o))).join(". ") : ""}${annotate ? ". " + (annotate.matched.includes(o.key) ? t("question.optionMatched") : annotate.missing.includes(o.key) ? t("question.optionMissed") : annotate.extra.includes(o.key) ? t("question.optionExtra") : "") : ""}`}
               accessibilityState={multiple ? { checked: isSelected, disabled } : { selected: isSelected, disabled }}
               disabled={disabled || !onSelect}
               onPress={() => { haptics.select(); onSelect?.(o.key); }}
-              style={{ borderColor: border, backgroundColor: bg, borderWidth: isSelected || isCorrect || isWrong ? 2 : 1, minHeight: 52 }}
+              style={{ borderColor: border, backgroundColor: bg, borderWidth: isSelected || isCorrect || isWrong ? 2 : 1, minHeight: 52, maxWidth: "100%", minWidth: 0 }}
               className="flex-row items-center gap-3 rounded-2xl px-3.5 py-3 active:opacity-80"
             >
               <View
@@ -131,9 +152,11 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
                   : isWrong ? <Ionicons name="close" size={18} color={colors.white} />
                   : <Txt weight="bold" className={`text-sm ${isSelected ? "text-white" : "text-ink-700"}`}>{optionLabel(o)}</Txt>}
               </View>
-              <View className="flex-1">
-                {o.text.trim() !== "" ? <MathText size={16} lineHeight={24} className="text-ink-900">{o.text}</MathText> : null}
+              {/* minWidth 0 + flexShrink: the option column must shrink to the row so a wide figure cannot size the card. */}
+              <View className="flex-1" style={{ minWidth: 0, flexShrink: 1 }}>
+                {optionParts.text.trim() !== "" ? <MathText size={16} lineHeight={24} className="text-ink-900">{optionParts.text}</MathText> : null}
                 <QuestionFigures paths={o.assetPaths} role="option" optionLabel={optionLabel(o)} idPrefix={`${question.id}-o-${o.key}`} />
+                <FigureDescriptions items={optionParts.descriptions} role="option" optionLabel={optionLabel(o)} hasAssets={o.assetPaths.length > 0} />
                 {annotate && multiple && (annotate.missing.includes(o.key) || annotate.extra.includes(o.key) || annotate.matched.includes(o.key)) ? (
                   <Txt className="text-ink-500 text-xs mt-1">{annotate.matched.includes(o.key) ? t("question.optionMatched") : annotate.missing.includes(o.key) ? t("question.optionMissed") : t("question.optionExtra")}</Txt>
                 ) : null}
@@ -143,20 +166,35 @@ export function QuestionCard({ question, selected = [], onSelect, reveal = false
         })}
       </View>
 
-      {review && multiple ? (
+      {/* Attempt detail only: the correct-key list itself lives in the shared answer summary below. */}
+      {annotate && multiple ? (
         <View className="mt-3 rounded-2xl bg-sand-100 p-3.5 gap-0.5">
-          <Txt className="text-ink-900 text-sm">{t("question.correctSet", { keys: keyList(sourceKey) })}</Txt>
-          {annotate ? <Txt className="text-ink-700 text-sm">{t("question.yourSet", { keys: keyList(selected) })}</Txt> : null}
-          {annotate && review.missing.length > 0 ? <Txt className="text-ink-700 text-sm">{t("question.missingSet", { keys: keyList(review.missing) })}</Txt> : null}
-          {annotate && review.extra.length > 0 ? <Txt className="text-ink-700 text-sm">{t("question.extraSet", { keys: keyList(review.extra) })}</Txt> : null}
+          <Txt className="text-ink-700 text-sm">{t("question.yourSet", { keys: keyList(selected) })}</Txt>
+          {annotate.missing.length > 0 ? <Txt className="text-ink-700 text-sm">{t("question.missingSet", { keys: keyList(annotate.missing) })}</Txt> : null}
+          {annotate.extra.length > 0 ? <Txt className="text-ink-700 text-sm">{t("question.extraSet", { keys: keyList(annotate.extra) })}</Txt> : null}
         </View>
       ) : null}
 
-      {reveal && (question.explanation || question.explanationAssetPaths.length > 0) ? (
-        <View className="mt-4 rounded-2xl bg-sand-100 p-3.5">
+      {summary && summaryLabel ? (
+        <View
+          accessible
+          accessibilityRole="summary"
+          accessibilityLabel={t(summaryLabel.key, summaryLabel.params)}
+          testID="answer-summary"
+          className="mt-4 flex-row items-center gap-2.5 rounded-lg py-2.5 pr-3.5 overflow-hidden"
+          style={{ backgroundColor: summaryTone.bg, borderLeftColor: summaryTone.bar, borderLeftWidth: 4, paddingLeft: 12 }}
+        >
+          <Ionicons name={summaryTone.name} size={20} color={summaryTone.icon} />
+          <Txt weight="semibold" className="flex-1 text-sm text-ink-900">{t(summaryLabel.key, summaryLabel.params)}</Txt>
+        </View>
+      ) : null}
+
+      {reveal && hasExplanation ? (
+        <View className={`${summary ? "mt-3" : "mt-4"} rounded-2xl bg-sand-100 p-3.5`} style={{ minWidth: 0, maxWidth: "100%", overflow: "hidden" }}>
           <Txt weight="semibold" className="text-ink-900 text-sm">{t("question.explanation")}</Txt>
-          {question.explanation ? <MathText size={14} lineHeight={24} className="text-ink-700 mt-1">{question.explanation}</MathText> : null}
+          {explanationParts.text ? <MathText size={14} lineHeight={24} className="text-ink-700 mt-1">{explanationParts.text}</MathText> : null}
           <QuestionFigures paths={question.explanationAssetPaths} role="explanation" idPrefix={question.id + "-e"} />
+          <FigureDescriptions items={explanationParts.descriptions} role="explanation" hasAssets={question.explanationAssetPaths.length > 0} />
         </View>
       ) : null}
 

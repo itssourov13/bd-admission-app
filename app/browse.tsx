@@ -15,6 +15,7 @@ import { countQuestionsBySubject, listPaperQuestionIds, loadQuestions } from "@/
 import { listBookQuestionIds } from "@/repositories/library";
 import { bookmarkedIds, toggleBookmark } from "@/repositories/userData";
 import { normalizeSearch, SEARCH_MAX_CHARS } from "@/repositories/search";
+import { isFilterChange } from "@/services/filterSelection";
 import { createRequestGate } from "@/services/requestGate";
 import { buildSubjectOptions, SUBJECT_LABEL_KEYS, type SubjectOption } from "@/services/subjects";
 import type { QuestionView } from "@/types/domain";
@@ -116,6 +117,9 @@ export default function BrowseScreen() {
   };
 
   const changeSubject = (value: string | undefined) => {
+    // Re-selecting the active chip (including "All") must not enter loading: the same-value setSubject would not re-run
+    // the first-page effect, leaving the screen stuck on the loading view (BRW-01).
+    if (!isFilterChange(subject, value)) return;
     setState("loading");
     setSubject(value);
   };

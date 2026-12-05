@@ -16,15 +16,57 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Pinned bd-admission-content revision (AUD-01). Content-dependent tests and checks run against exactly this commit, never a moving branch.
+  # Bump deliberately, together with any app change that needs newer content (docs/store/CONTENT_ROOT.md).
+  CONTENT_REPO: itssourov13/bd-admission-content
+  CONTENT_REF: 163fa0d9dda3b3d88d2e1f8439bd49dfe1fe57e9
+
 jobs:
   verify:
     name: Tests, types, lint and Android bundle
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # The app and the content repository are sibling checkouts under the workspace; tooling resolves content through CONTENT_ROOT.
+      CONTENT_ROOT: ${{ github.workspace }}/bd-admission-content
+    defaults:
+      run:
+        working-directory: bd-admission-app
 
     steps:
-      - name: Checkout
+      - name: Require the content-repository token
+        # Read-only token for the private content repository (repository secret CONTENT_REPO_TOKEN). Fail fast instead of testing without content.
+        env:
+          CONTENT_REPO_TOKEN: ${{ secrets.CONTENT_REPO_TOKEN }}
+        working-directory: .
+        run: |
+          if [ -z "$CONTENT_REPO_TOKEN" ]; then
+            echo "::error::CONTENT_REPO_TOKEN is not available. Add a read-only token for ${CONTENT_REPO} as a repository secret (pull requests from forks cannot read secrets)."
+            exit 1
+          fi
+
+      - name: Checkout app
         uses: actions/checkout@v7.0.1
+        with:
+          path: bd-admission-app
+
+      - name: Checkout pinned content repository
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: ${{ env.CONTENT_REPO }}
+          ref: ${{ env.CONTENT_REF }}
+          token: ${{ secrets.CONTENT_REPO_TOKEN }}
+          path: bd-admission-content
+          persist-credentials: false
+
+      - name: Verify the content root
+        working-directory: .
+        run: |
+          test -d "$CONTENT_ROOT/data/question-packs" || { echo "::error::CONTENT_ROOT has no data/question-packs"; exit 1; }
+          actual="$(git -C "$CONTENT_ROOT" rev-parse HEAD)"
+          test "$actual" = "$CONTENT_REF" || { echo "::error::content revision $actual is not the pinned $CONTENT_REF"; exit 1; }
+          echo "Content root: $CONTENT_ROOT @ $actual"
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v6.1.0
@@ -34,8 +76,9 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7.1.0
         with:
-          node-version-file: .nvmrc
+          node-version-file: bd-admission-app/.nvmrc
           cache: pnpm
+          cache-dependency-path: bd-admission-app/pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile

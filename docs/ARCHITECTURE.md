@@ -1,10 +1,111 @@
+## Content ownership and delivery — current architecture (2026-12-04)
+
+**Canonical content source:** the sibling repository `bd-admission-content` (branch `main`, local commits only; GitHub currently reports it *public* — the owner must make it private before any push). The app repository contains **no production question packs, books, figures, overlays or Store collections**; only code, the publisher/validators, and small synthetic fixtures (`tests/fixtures/`, temporary per-test fixtures).
+
+**Delivery path:** `bdc validate → build --sign → verify → register → upload → publish → reconcile` (content repo) reuses the app's S7 publisher via `APP_ROOT` and publishes a signed Ed25519 catalogue, versioned manifests and SHA-256 content-addressed objects to an S3-compatible bucket with Postgres release metadata. The app downloads through the signed Store, verifies catalogue signature, manifest hashes and object SHA-256 before install, and writes questions, books and overlay placements to local SQLite and figures to app-private storage. After installation the app works **offline, including after restart**; the Store is optional and never required at startup.
+
+**Neon development Store v1 (published, development branch only):** catalogue v1, key id `bd-admission-dev-2026`, 9 offers, 862 content objects / 870 files under `v1/`, region `aws-ap-southeast-1`. Signature verified; deep reconciliation clean (870/870, all discrepancy counts 0). No production project, bucket or catalogue exists or is approved.
+
+**ASPECT Master QB 2026:** delivered as Format-2 book parts + overlay document + 668 independent figure objects (662 placed / 6 held); RU-V is a separate offer. The static `require()` image registry and generated overlay modules were removed; placements load from SQLite overlay rows. Answer/content verification, practice gates and rights status are unchanged and independent of figure presence.
+
+**Content-root resolution for tooling:** `--content-root`, then `CONTENT_ROOT`, then the sibling `../bd-admission-content` (see `docs/store/CONTENT_ROOT.md`). Normal app build, lint, typecheck and runtime do not read the deleted `data/` directory.
+
+Flow: `bd-admission-content/data` → `bdc validate/build/sign/verify` (app publisher via `APP_ROOT`) → bucket + Postgres release metadata → signed `v1/catalogue.json` → app Store (signature, manifest and SHA-256 verification) → SQLite rows + app-private figure files → offline reading/practice.
+
+> The sections below are the earlier architecture record. Historical record — written before the 2026-12-04 content-repository migration; paths such as `data/question-packs/` refer to the old app layout (now `<CONTENT_ROOT>/data/...` in `bd-admission-content`). Figure resolution is now Store-installed app-private files only (no static Metro assets).
+
+## Online/Offline Store — S0–S7 architecture (2026-12-03)
+
+The complete Store path consists of a signed static publisher, a pure catalogue/manifest installer, metadata-only adoption for existing installs, Expo SDK 57 device adapters, a module-level job controller and a bilingual Store UI. SQLite remains the on-device source of truth for question content and learner state. Network access is optional and is initiated when the student opens the Store or requests a download; app startup and existing offline journeys do not depend on a remote service.
+
+**Publishing and trust:** store:build emits a signed Ed25519 catalogue, versioned manifests and immutable SHA-256 content-addressed objects. The catalogue pins each manifest hash; manifests pin QuestionPack, LibraryPack/archive, figure and JU legacy-remap objects. store:verify independently validates the tree. The app receives only the public endpoint and public keys through build-time configuration; production requires HTTPS and a trusted key. The private signing key remains in the publisher/CI secret store.
+
+**Device storage and install lifecycle:** the runtime stores verified objects below the app-private document directory at store/objects/<aa>/<sha256>.<ext>. Writes use a temporary file, expected-size check and final move. The installer verifies SHA-256 before parsing/consuming downloaded or staged objects. One FIFO controller keeps install/remove operations alive across route changes; up to four independent object downloads run concurrently inside the active install. Cancellation leaves a resumable operation. Existing local content is adopted through the generated legacy map without rewriting question or learner-owned rows.
+
+**Figures (historical; current behaviour: Store-installed app-private files only, see ADR-072):** resolution order was static Metro assets (668 independent ASPECT overlay visuals) then Store-installed file URIs resolved through SQLite ownership links. Failed/missing figures display the existing placeholder. React Native Image currently renders WebP, PNG and JPG; SVG objects are not rendered by this path. Shared objects stay present while any installed offer owns them.
+
+**Post-install integrity (ADR-069):** delayed housekeeping performs a rotating SHA-256 audit of at most 8 MiB / 40 objects per run, rechecking verified objects after 30 days and stopping between objects when a Store job is active. Corrupt files are deleted without deleting ownership rows; the normal asset-completeness and installer repair path marks every owner incomplete and re-downloads the shared object. Unreadable files are skipped. This is eventual detection, not a per-render or immediate integrity guarantee.
+
+**Navigation/UI:** tabs are Home · Store · Profile. Varsity/Medical remain routable hidden destinations; Home and Library link to the Store. Offer status/actions are derived by the pure offer model, with install state changes owned by the shared job controller. Store-open refresh is throttled; cached offers and installed content remain visible offline.
+
+**Host verification:** S7 full suite 683 / 682 pass / 0 fail / 1 expected skip; typecheck/lint, pack/content/asset checks pass; the signed development publisher tree was independently checked across all 160 objects with no orphan or hash mismatch; Android no-bytecode Expo export succeeds. These are host checks only. No physical-device lifecycle QA or production host/deployment is claimed. See docs/store/RUNTIME.md, docs/store/BACKEND.md, docs/store/PUBLISHING.md, ADR-053–069 and docs/TASK_STATE.md.
+
+---
+
+## Learner-visible question formatting pipeline — remediation baseline (2026-12-03)
+
+- QuestionCard splits source-capture figure markers from text using splitFigureText for the stem, each option and the explanation. File markers are omitted from learner text; written descriptions without an app asset are rendered by FigureDescriptions as an accessible labelled fallback. This is a description, not a reconstructed figure.
+- MathText continues to use parseMathLayout for structured expressions and formatMathText for inline display. plainNotation.ts provides conservative presentation-only normalization for clear chemical formulas and scientific exponents. Stored question-pack/SQLite strings are not rewritten by these services.
+- questionDisplay.ts exposes the learner-view transformation and classifies scanner output into confirmed display defects, review candidates and fallback information. scripts/scan-question-formatting.mjs scans all 182 university packs plus the separate RU-V Library pack and reports field and unique-question counts.
+- Latest scan (2026-12-03): 17,123 questions / 183 packs; zero confirmed display defects. Candidates remain: spaced chemical formula 57 university fields / 48 questions and 20 RU-V fields / 20 questions; Bangla caret 5 university fields / 5 questions and 15 RU-V fields / 14 questions; six truncated math-fragment fields. The UI figure fallback handles 16 described-figure fields across five questions.
+- Regression coverage: tests/plain-notation.test.ts, tests/question-display.test.ts, expanded tests/figure-placeholders.test.ts, and expanded tests/math-text.test.ts. Detailed verification and evidence boundary: docs/audits/QUESTION_FORMATTING_REMEDIATION_BASELINE_2026-12-03.md.
+- Implementation commit: 1cad5d2. Android-specific font and layout behaviour is not certified until device QA. No runtime network fetch is involved.
+
+---
+
+## University figure and question-edit pipeline — 2026-12-03
+
+- Authoring: data/asset-masters/university/ stores editable masters/specs; tools/figure-masters/build_figure.py produces deterministic SVG/WebP outputs; sync_manifest.py derives manifest metrics/hashes and resets review when the source master changes.
+- Manifest: data/asset-manifests/university-figures.json holds stable asset identity, SHA-256, dimensions, placement metadata and independent technical/subject review status. shared-assets.json contains one exact shared-use exception.
+- Validation: scripts/lib/figure-manifest.mjs checks source/export/master integrity, stale hashes and dimensions, collisions, orphan records, invalid held/placed states and shared-use allow-list consistency. question-assets:check invokes the integrity checks.
+- Pack mutation: scripts/lib/question-edits.mjs + scripts/apply-question-edits.mjs apply explicit before/after edit ledgers with dry-run, idempotency and identity guards. Pending ledgers are not part of the default active set.
+- RU Physics q024 and RU Chemistry q052 are held, technically and academically unapproved; the pending ledger dry-run changes nothing.
+- All runtime rendering remains offline. Math/scientific notation formatting is display-only; never rewrite pack/SQLite strings merely to normalize presentation.
+- Full evidence and current candidate queues: docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md.
+
+- The 2026-12-03 issue intake contains 58 unique reports: RU Varsity 54, JU 1, DU 1, ASPECT Master QB Library 1, RU-V Library 1. The university source scan covers 182 packs / 15,295 questions / 154 candidate findings (130 at review severity or higher); these are review candidates, not confirmed defects.
+- Shared renderer hardening is implemented and committed in the existing baseline a717e93: measured image fit/shrink constraints for stem, option and explanation figures; display-only capture-marker removal; display-only LaTeX/math symbol fixes. These improve rendering but do not correct all source question formatting/content.
+- The committed university figure pipeline (`3b2a3fa`) includes manifest validation, deterministic SVG/master-to-WebP build, guarded edit ledgers, collision checks, and read-only quality triage. RU Physics q024 and RU Chemistry q052 redraws remain held with technical + subject review pending; their pending ledger is dry-run only and neither WebP is referenced by a question pack.
+- Source evidence: no original RU/JU/CU/HSTU paper PDFs/page images were found locally. ASPECT Master QB is a secondary transcription only. Cross-check of 125 candidates: 11 duplicate-option candidates corroborated as identical in ASPECT; 8 differed under same-university/subject matching (low-confidence candidates); 99 had no qualifying match. No source pack question, option, answer key, explanation, ID, provenance, verification status or practice gate was changed. See docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md.
+- Pipeline tests: 52 JS tests passed; Python figure-manifest tests: 8 passed. Figure build output is byte-deterministic; manifest sync is byte-idempotent; pending q024/q052 ledger dry-run passes its two identity-guarded edits without writing.
+- Full verification on Node 22.23.1 / pnpm 11.10.0: pnpm test = 555 total / 554 passed / 0 failed / 1 skipped (expected: optional RU-V staging pack not present); typecheck, lint, packs:validate, question-assets:index, question-assets:check, and git diff --check pass. Pack validator: 182 packs / 15,295 questions / 0 errors / 709 warnings. Asset check: 737 assets / 730 refs (729 unique) / 6 held; 668 ASPECT records checksum-verified; 2 university figure manifest records, 0 placed, both held.
+- pnpm content:build and pnpm content:check pass: 183 packs / 17,123 questions / 42.14 MiB local SQLite seed; check reports up to date. Non-fatal Node warnings: experimental SQLite API and module-type reparse for src/services/libraryPackValidator.ts.
+- Not performed: Android export/build or physical-device visual QA. No remote push/deploy. Current uncommitted work must be reviewed before commit.
+
+---
+
+## Shared question-image sizing and future asset delivery — audit direction (2026-12-03; not implemented)
+
+- Question stem, option and explanation figures already use the same `QuestionFigures` component. The image uses `resizeMode="contain"`, but the image wrapper and flexible option-row parent do not yet declare a sufficiently strong measured-width/shrink contract. The reported right-edge overflow needs an explicit available-width fit and Android device verification.
+- Keep aspect ratio and compute both dimensions from the measured inner width and role-specific maximum height. The wrapper and option text column must be shrinkable (`minWidth: 0`, bounded max width, shrink enabled); the frame must not let intrinsic image width expand its parent. Do not use `cover` to hide overflow.
+- Keep rendering and source-canvas QA separate. A correctly constrained renderer cannot remove excessive blank margins inside a source image. Newly authored university diagrams need tight viewBoxes, original editable masters, content-bound metadata and subject review.
+- For RU/CU/JU/HSTU use native question-pack placement fields (`assetPaths`, `options[].assetPaths`, `explanationAssetPaths`). Keep the ASPECT Library ID-keyed overlay mechanism; its current merge appends paths, so it must not be used as an unqualified replacement for existing native assets.
+- Before adding multiple overlay JSON manifests, add cross-file global duplicate question/asset identity checks; the current generator merges by question ID and current duplicate validation is scoped to each file.
+- Future online extension: stable `assetId`/question/placement identities, versioned pack manifest, immutable SHA-256-addressed Object Storage binary, verified download before activation, durable app-private local copy and offline resolver. Rendering must never fetch an asset on demand. This is compatible with the proposed Neon direction; it is not provisioned.
+- Existing ASPECT Master QB visuals are immutable in this task: 668 files, 662 placed, 6 held, 543 question IDs. The intended change is renderer/layout only, not asset regeneration.
+
+Detailed evidence and sequence: `docs/audits/UNIVERSITY_QUESTION_QUALITY_AND_ASSET_RENDERING_AUDIT_2026-12-03.md`. External technical references: https://reactnative.dev/docs/image and https://reactnative.dev/docs/layout-props.
+
+---
+
+## Answer summary at reveal time — ADR-053 (2026-12-03)
+
+`QuestionCard` renders one answer summary between the options/attempt detail and the Explanation block. `src/services/answerSummary.ts` (pure, React-free) maps `answerStatus` + `options[].isCorrect` + the surface flags (`reveal`, `provisionalScoring`, `showSourceKey`) to `verified | none_correct | source | null` and to a translation key. University and Library questions share this path because both load the same `QuestionView`. Only answer verification is consulted; explanation text/figures and content status do not change the cue. Flash and the multi-select panel no longer render their own correct-key lines. **Known deferred limitation RUNTIME-002:** persisted Library answer-exception metadata (for example Master QB `conflicting_key`) is not loaded into `QuestionView`; a mapped key on an unverified record may therefore still appear as an amber source cue on `showSourceKey` surfaces. Exception-aware filtering is deferred by the owner; see `docs/RUNTIME_ISSUES.md`.
+
+## Shared Library Browse and Contents behavior — resolved (2026-12-03)
+
+- **Browse (BRW-01)**: `app/browse.tsx` `changeSubject` now returns early unless `isFilterChange(subject, value)` (`src/services/filterSelection.ts`). Re-pressing the active subject chip or All is a no-op, so the screen can never enter `loading` without a dependency change that re-runs the first-page effect. The request gate, debounce, pagination and bookmark logic are untouched; book/unit and paper scopes share the fix.
+- **Contents (TOC-01)**: `TocPanel` follows one pure rule (`tocBodyAction`): rows with nested content expand/collapse on body tap and expose an explicit labelled **Open** button; leaf rows open on tap. `visibleTocRows` now also returns `childCount`; `toggleExpanded` and `tocIndentLevel` are pure helpers. Nothing depends on a book ID, publisher, or level names, so bundled, imported and future online-delivered publications (all of which land in the same local SQLite unit hierarchy) behave identically. Details: `docs/library/BOOK_READER.md`.
+
+---
+
+## Shared Library Browse and Contents behavior — audit findings (2026-12-03, historical)
+
+`app/browse.tsx` serves both book/unit browsing (`listBookQuestionIds`) and paper browsing (`listPaperQuestionIds`). Subject chips and the first-page request effect are shared. The audit confirmed that re-pressing the active subject enters loading without changing the subject dependency that would retrigger the loader. The finding is in shared screen state handling, not publication package data.
+
+`src/components/library/TocPanel.tsx` is used by both `app/library/book/[id].tsx` and `app/library/read/[id].tsx`. For a row with children, its chevron press target toggles expansion; its separate title/metadata press target calls the unit-selection callback and closes/navigates away from Contents. The generic TOC derives hierarchy from unit IDs/parent relationships and supports publication-specific labels/depths. The audit confirmed an affordance/action ambiguity in this shared component, not an ASPECT-specific hierarchy defect.
+
+Both paths currently use local SQLite content/repository data. Existing optional package/catalogue acquisition does not make either interaction dependent on a remote service. No online account-sync behavior was changed or validated. Full audit evidence: `docs/audits/ASPECT_PUBLICATION_BROWSE_AND_CONTENTS_UX_AUDIT_2026-12-03.md`.
+
+---
+
 ## Bundled question visual overlays — 2026-11-30
 
 ASPECT Master QB v3 keeps its JSON question package unchanged and stores generated runtime WebP files under `data/question-packs/assets/aspect-master-qb-2026/`. Placement metadata lives in `data/asset-overlays/aspect-master-qb-2026.json`. `scripts/build-question-assets.mjs` validates both normal pack refs and overlay refs, including asset checksums, placement role, option ID, duplicates and held entries, then generates the static Metro asset registry and the question overlay module. `src/services/assetOverlay.ts` applies the overlay to `QuestionView` objects in `src/repositories/content.ts` `loadQuestions`. Option placement is keyed by option ID. This layer modifies only asset path arrays; eligibility/status rules remain in the existing repository/practice services. Held files are still bundled/indexed but are not attached to question locations. The owner later installed v0.1.15 and reported an overall app smoke pass; per-placement visual and dedicated airplane-mode coverage are not exhaustively recorded. Evidence: `docs/audits/ASPECT_MASTER_QB_VISUAL_INTEGRATION_2026-11-30.md`.
 
-## Current book-package and visual-asset boundary — 2026-12-01
+## Current book-package and visual-asset boundary — updated 2026-12-04
 
-The generic Library local import route accepts a valid Format 2 book package without requiring a prior catalogue entry. Format 2's current payload allowlist contains `book.json`, `units.json` and `questions/part-NNNN.json`; it does not include package-contained media binaries. Question asset-path metadata is validated separately from the package file payload. ASPECT Master QB's 668 WebP visuals are currently APK-bundled through the generated static Metro `require()` registry and applied through a question-ID keyed overlay; they are not included in the ASPECT v3 book ZIP. The Library has optional remote catalogue refresh and HTTPS package download support, but the current repository has no corresponding per-book remote image-asset synchronization path. Compatibility with a future online account/sync and future dynamic book-asset model has not been verified. Full source-level limitations: `docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`.
+The generic Library local import route accepts a valid Format 2 book package without requiring a prior catalogue entry. Format 2's payload allowlist contains `book.json`, `units.json` and `questions/part-NNNN.json`; it does not include package-contained media binaries. Question asset-path metadata is validated separately from the package file payload. After the content-repository migration, ASPECT Master QB's 668 WebP visuals are delivered as independent signed Store content objects and connected through SQLite overlay rows; they are not included in the ASPECT v3 book ZIP and are no longer part of an APK-bundled static Metro `require()` registry. This dedicated Store/overlay delivery is not a generic per-book asset directory for arbitrary local Format-2 ZIPs. The Library has optional remote catalogue refresh and HTTPS package download support, but no corresponding generic per-book remote image-asset synchronization path. Compatibility with future learner-state sync and a generic dynamic book-asset model has not been verified. Full source-level history and limits: `docs/audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`.
 
 ---
 
@@ -38,7 +139,7 @@ The final downloaded bytes must match catalogue size and SHA-256 before preview/
 - The existing schema-v1 university pack contract and `data/question-packs/*.json` content-build pipeline ingest CU. The 26 CU A Unit packs are flat files under institution `cu` / `CU`, category `varsity`; they are not LibraryPacks and do not touch the ASPECT/Library tree.
 - `scripts/build-content.mjs` regenerated the tracked `src/content/bundledManifest.ts` and local ignored SQLite seed. The app's existing seed sync/importer, schema v12, question eligibility predicates and scoring/practice services are unchanged.
 - CU's normal verified pool is 2,185; 373 answer-unverified questions remain browsable with hidden key. Every paper has at least one verified-eligible item, so the existing provisional-only fallback is not activated for this institution. The partial CU 2025–26 marking data does not form a complete Standard Exam rule.
-- `assets/universities/cu.png` is the original 429×581 PNG served in the University's official website header. It is registered through the existing static university logo map; `UniversityLogo`/`BrandLogo` handles the rendering. No generated/dynamic asset path or new UI logic was introduced.
+- Historical source note: the original CU 429×581 PNG was previously bundled and served through a static registry. That app-bundled path was retired on 2026-12-05 by ADR-075; artwork/provenance now live in the content repository brand registry and are delivered by the signed Store.
 
 ---
 
@@ -80,7 +181,7 @@ The two RU datasets are externalized separately and absent from the active app s
 
 Migration v11 adds nullable retired_at tombstones to exam_papers and question_batches. Existing RU/RU-V rows are marked retired; active catalogue, paper browsing, eligible/provisional pools, review counts, exam patterns and batch lists exclude retired content. Historical by-ID question loading, source/provenance resolution, bookmarks, saved answer arrays, active/completed sessions and immutable result/rule snapshots remain available. Seed-sync upserts do not write retired_at, so repeated sync does not reactivate existing retired rows.
 
-Both external archives pass their dedicated verifier and SHA-256 checks (Lokkho 90/90; RU-V 36/36). The active university catalogue contains 158 non-RU packs / 7,772 questions. Separately, one RU-V LibraryPack is bundled under ASPECT (26 units / 1,828 questions / 20 figures); it does not recreate RU/RU-V university papers or batches. `assets/universities/ru.svg` is retained. Lokkho remains unverified and outside ASPECT.
+Both external archives pass their dedicated verifier and SHA-256 checks (Lokkho 90/90; RU-V 36/36). The active university catalogue contains 158 non-RU packs / 7,772 questions. Separately, one RU-V LibraryPack is bundled under ASPECT (26 units / 1,828 questions / 20 figures); it does not recreate RU/RU-V university papers or batches. The RU logo was retained in the app at this historical checkpoint; university/publisher logos were later moved to the content-only Store registry by ADR-075. Lokkho remains unverified and outside ASPECT.
 
 ## Current implementation
 Standalone Expo SDK 57 / React Native app using TypeScript, Expo Router and NativeWind. It borrows selected UI primitives and design tokens from the separate ScholarHub mobile client, but has its own branding, app identifiers, localization keys and Git history.
@@ -184,7 +285,7 @@ This is intentionally separate from `data/question-packs/`: external validation 
 
 ### Roadmap Phase 2 architecture (2026-11-13)
 
-`src/features/catalog/universities.ts` (pure grouping/naming), `VarsityScreen` (filter bar, merged papers via `listPapersByInstitutions`), `UniversityLogo` + `universityLogos.ts` registry, `PoolFilter.institutionIds` handled in `filterClauses`/`resolveRuleForQuestions` and route parsing in `links.ts`.
+`src/features/catalog/universities.ts` (pure grouping/naming), `VarsityScreen` (filter bar, merged papers via `listPapersByInstitutions`), `UniversityLogo` + the content-backed `useBrand` / `brandState` resolver (ADR-075), `PoolFilter.institutionIds` handled in `filterClauses`/`resolveRuleForQuestions` and route parsing in `links.ts`.
 
 ### Roadmap Phase 3 architecture (2026-11-13)
 
@@ -205,7 +306,7 @@ Exam review helpers are pure (`examReview.ts`): palette state, progress, time le
 
 ## Brand assets and library (Phase 8)
 
-Static SVGs are compiled to react-native-svg components by react-native-svg-transformer (metro.config.js, .svgrrc.js keeps viewBox). BrandLogo renders a LogoAsset (svg | raster) unchanged on a white tile; registries (features/catalog/universityLogos.ts, features/library/publisherLogos.ts) use static imports. Library data lives in migration v8 tables; SQL stays in src/repositories/library.ts; book/unit scope travels in PoolFilter and the persisted session filter.
+University/publisher logos are no longer compiled as static Metro assets. The signed Store registry delivers hash-verified image/SVG objects; `BrandLogo` renders app-private files and shows a monogram when an object is absent or fails validation (ADR-075). `StoredSvg` rechecks SVG safety before `SvgXml`. Library data lives in migration v8 tables; SQL stays in src/repositories/library.ts; book/unit scope travels in PoolFilter and the persisted session filter.
 
 ## Optional content management (Phase 9)
 
@@ -228,7 +329,17 @@ The current app is still SQLite-first: bundled seed sync populates local questio
 
 The 2026-11-29 ASPECT Master QB re-audit found the current seed database packaged twice in v0.1.14 APK; this remains an unimplemented packaging finding pending fresh-build measurement. Direct-SQL size rehearsals and the preliminary PostgreSQL feasibility assessment are recorded in `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_CHECKPOINT_2026-11-29.md`.
 
-An online roadmap should distinguish the server-side canonical publishing/catalogue system from the mobile offline store. PostgreSQL may serve the future server/API/CMS layer, but it does not replace on-device SQLite where offline books, practice and local progress are required. Do not treat the SQL abstraction as database-dialect portability: a PostgreSQL backend would need an explicit repository/query dialect and API/security design. This is an audit observation, not an approved migration or a completed implementation.
+An online roadmap should distinguish the server-side canonical publishing/catalogue system from the mobile offline store. PostgreSQL may serve the future server/API/CMS layer, but it does not replace on-device SQLite where offline books, practice and local progress are required. Do not treat the SQL abstraction as database-dialect portability: a PostgreSQL backend would need an explicit repository/query dialect and API/security design.
+
+## Future cloud backend direction — Neon preferred (audit 2026-12-02)
+
+The Neon-vs-Supabase audit recommends Neon PostgreSQL as the primary future cloud backend for this app, paired with Neon Functions, Managed Better Auth and Neon Object Storage. This is a proposed direction, not a provisioned service or an implemented migration. Supabase remains a credible alternative if mature integrated Realtime and a more turnkey mobile BaaS become more important than PostgreSQL-first portability and Neon branching.
+
+Preserve the existing mobile SQLite database as the local operational source for offline practice, learner state and installed books. Use cloud PostgreSQL for account-linked cross-device state, sync metadata, catalogue/publication records and backend operations. Store package ZIPs/assets in object storage. Do not move the bundled question seed or core practice queries behind a mandatory network API.
+
+The future sync protocol must be explicit: local outbox, stable IDs, incremental cursor, tombstones, idempotent retries and entity-specific conflict rules. Neon Realtime is Beta as of the audit and must not be required for sync correctness. Consider a pull/push API first and evaluate PowerSync later; PowerSync lists Neon as a supported Postgres provider, but adoption would need a compatibility proof against the existing Expo SQLite v17 data layer.
+
+Neon Functions + Managed Better Auth + Object Storage are now available, but their Expo SDK 57 integration, staging behavior, usage quotas, restore process and real Dhaka-network latency must be validated before production use. Details and current provider comparisons are in `docs/audits/NEON_VS_SUPABASE_FUTURE_BACKEND_AUDIT_2026-12-02.md`.
 
 
 ## ASPECT Master QB — original app-native figure pipeline (owner decision ADR-043, 2026-11-29)
@@ -248,3 +359,16 @@ Host checks at this checkpoint: TypeScript, lint, content:check and diff check p
 **Current native verification boundary (2026-11-29):** the SDK 57.0.7 pause/error semantics are handled by `src/services/downloadResume.ts` and covered by host regression tests. Android and iOS physical-device resume/background/process-recreation QA remains pending; see `docs/library/PACKAGE_MANAGEMENT.md` for platform-specific behavior and limitations.
 
 **Data-verification caveat:** The ASPECT Master QB converter hard-coded all answer/content statuses to `unverified`, despite Muse's extraction README documenting triple-checking the answer badges. This is a conversion defect, not a verified Muse verdict. The source JSONL has per-question confidence/flags but no explicit verification field. See the new answer-status reconciliation audit; do not treat `practiceGate=open` as answer verification.
+
+## Telegram report relay (additive, optional)
+
+App → (HTTPS, only on user tap) → Neon Function `backend/telegram-reports` → Telegram Bot API `sendDocument`. Neon Postgres holds delivery metadata and idempotency only (key: installation id + report id + revision); report content is not stored. SQLite keeps report content and local delivery state (`telegram_report_deliveries`, `telegram_report_meta`, migration v18). Pure logic (`state.ts`, `client.ts`, `deliveryService.ts`, `telegramLabels.ts`) has no React Native imports and is tested with node:sqlite and a mocked relay. The core offline journeys never depend on it. Details: `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.
+
+
+## Online/Offline Store device runtime — S5 (2026-12-03)
+
+S5 adds the device boundary around the pure Store contracts and installer. The single runtime in `src/services/store/runtime.ts` is attached after the local database is ready. It adapts Expo SDK 57 document-directory files, native SHA-256 (with JS fallback), global fetch, disk-space reporting and the existing archive installer. Public build-time configuration is parsed from `EXPO_PUBLIC_STORE_BASE_URL` and `EXPO_PUBLIC_STORE_PUBLIC_KEYS`; production requires HTTPS plus a trusted key, while an unset base URL leaves the Store unconfigured. Startup does not contact the catalogue host.
+
+Offer jobs are managed by one module-level FIFO controller. It runs one operation at a time, while the device installer downloads up to four independent objects concurrently. Active network operations can be cancelled and resumed; staged objects are retained. The catalogue refresh operation is single-flight and age-throttled, but the UI must invoke it when the Store opens (S6).
+
+Question figure lookup is static Metro registry first, then the SQLite-indexed content-addressed file URI under app-private document storage. Dynamic file dimensions are measured on demand. Failed/missing Store files are marked broken and show the existing visible placeholder. Current React Native Image support in this path is WebP/PNG/JPG; SVG files are not renderable. Startup rebuilds the figure index, then performs delayed local integrity/orphan cleanup while protecting resumable staged objects. No cloud service or production host is provisioned. See `docs/store/RUNTIME.md`, `docs/store/BACKEND.md`, ADR-065–067 and the S5 section in `docs/TASK_STATE.md`.

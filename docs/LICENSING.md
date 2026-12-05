@@ -1,3 +1,9 @@
+## 2026-12-05 — Branding provenance location
+
+University and publisher logo files are no longer distributed from the app repository. Their source, licence and permission metadata and canonical artwork files are retained in `bd-admission-content/data/branding/registry.json` and `data/branding/logos/`, outside the app source bundle. The Apache-2.0 app licence does not relicense those third-party marks. Refer to the content repository's `docs/BRANDING.md` before changing or publishing a logo.
+
+---
+
 # Licensing
 
 Last updated: 2026-11-18

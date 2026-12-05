@@ -17,6 +17,9 @@
  * exponents (`PV^γ-1`, `3^bx`), decimal exponents, and nested powers.
  */
 
+import { EXTRA_SYMBOLS, SYMBOLS } from "./latexSymbols.ts";
+import { collapseMathRegionSpaces, needsPlainNotation, normalizePlainNotation } from "./plainNotation.ts";
+
 export type MathSegment =
   | { kind: "text"; source: string; display: string }
   | { kind: "sup"; source: string; display: string; content: string; charge?: boolean; leading?: boolean }
@@ -67,14 +70,157 @@ function matching(s: string, open: number, o: string, c: string): number {
   return -1;
 }
 
+const BLACKBOARD: Record<string, string> = { R: "ℝ", N: "ℕ", Z: "ℤ", Q: "ℚ", C: "ℂ", P: "ℙ" };
+/** Combining marks for accent commands. `overline`/`underline` are applied to every character so the bar is continuous. */
+const ACCENT: Record<string, string> = {
+  vec: "\u20D7", overrightarrow: "\u20D7", bar: "\u0304", tilde: "\u0303", widetilde: "\u0303", hat: "\u0302", widehat: "\u0302",
+  dot: "\u0307", ddot: "\u0308", check: "\u030C", overline: "\u0305", underline: "\u0332"
+};
+const PER_CHAR = new Set(["overline", "underline"]);
+const ESC = "\uE000"; // protects a command that was deliberately left as written from being matched again
+
+/**
+ * Content of a `{...}` script group at `at`, rendered with the same display rules (so `e^{x+e^{x}}` and
+ * `E_{Zn^{2+}/Zn}` read as `e^(x+eˣ)` / `E_(Zn²⁺/Zn)`), plus its raw length. Null when braces or commands remain.
+ */
+function braceGroup(s: string, at: number): { text: string; length: number } | null {
+  if (s[at] !== "{") return null;
+  const end = matching(s, at, "{", "}");
+  if (end < 0) return null;
+  const raw = s.slice(at + 1, end);
+  if (raw.includes("\\")) return null;
+  const text = (/[{^_]/.test(raw) ? parseMathText(raw).map((x) => x.display).join("") : raw).trim();
+  if (/[{}]/.test(text)) return null;
+  return { text, length: raw.length };
+}
+
+/** Argument of an accent/overset command: `{...}`, a following command (`\imath`), or one character. */
+function readArg(s: string, at: number): { content: string; end: number } | null {
+  let i = at;
+  while (s[i] === " ") i++;
+  if (s[i] === "{") {
+    const e = matching(s, i, "{", "}");
+    return e < 0 ? null : { content: s.slice(i + 1, e), end: e + 1 };
+  }
+  if (s[i] === "\\") {
+    const m = /^\\[A-Za-z]+/.exec(s.slice(i));
+    return m ? { content: m[0], end: i + m[0].length } : null;
+  }
+  return i < s.length ? { content: s[i]!, end: i + 1 } : null;
+}
+
+/** `\vec{F}` `\hat{i}` `\overline{A+B}` `\bar{x}` `\tilde{x}` -> base + combining marks. Unresolvable arguments stay as written. */
+function applyAccents(s: string): string {
+  const re = /\\(vec|overrightarrow|bar|tilde|widetilde|hat|widehat|dot|ddot|check|overline|underline)(?![A-Za-z])/;
+  for (let guard = 0; guard < 60; guard++) {
+    const m = re.exec(s);
+    if (!m) break;
+    const arg = readArg(s, m.index + m[0].length);
+    if (!arg) { s = s.slice(0, m.index) + ESC + s.slice(m.index + 1); continue; }
+    const inner = applyAccents(arg.content).trim();
+    // `V_{R}` / `F_1`: the mark belongs on the base letter and the scripts follow it.
+    const scripted = /^([^\\{}_^\s])((?:[_^]\{[^{}\\]*\}|[_^][A-Za-z0-9])*)$/u.exec(inner);
+    if (inner === "" || (!scripted && /[\\{}]/.test(inner.replace(new RegExp(ESC, "g"), "")))) { s = s.slice(0, m.index) + ESC + s.slice(m.index + 1); continue; }
+    const mark = ACCENT[m[1]!]!;
+    const perChar = PER_CHAR.has(m[1]!) || (m[1] === "bar" && [...inner].length > 1 && !scripted);
+    const shown = perChar ? [...inner].map((c) => (/\s/.test(c) ? c : c + mark)).join("") : scripted ? scripted[1]! + mark + scripted[2]! : inner + mark;
+    s = s.slice(0, m.index) + shown.normalize("NFC") + s.slice(arg.end);
+  }
+  return s.replace(new RegExp(ESC, "g"), "\\");
+}
+
+/** Reaction-arrow decorations: `\xrightarrow[u]{o}`, `\overset{o}{→}`, `\stackrel{o}{→}`, `\underset{u}{→}` -> `—[o / u]→`. */
+const ARROWS = /^[→⇌↔⟶⟵⇒⟹]$/;
+function stackBase(base: string, over: string, under: string): string {
+  const composed = /^—\[(.*)\]([→⇌↔⟶⟵⇒⟹])$/.exec(base);
+  const arrow = composed ? composed[2]! : ARROWS.test(base) ? base : null;
+  if (arrow === null) {
+    const o = over.trim();
+    const u = under.trim();
+    return base + (o ? (/^[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+$/.test(o) ? o : `(${o})`) : "") + (u ? `(${u})` : "");
+  }
+  const labels = [over.trim(), composed ? composed[1]! : "", under.trim()].filter((x) => x !== "");
+  return labels.length ? `—[${labels.join(" / ")}]${arrow}` : arrow;
+}
+function reduceStacked(input: string): string {
+  let s = input;
+  for (let guard = 0; guard < 60; guard++) {
+    const m = /\\(xrightarrow|xleftarrow|overset|stackrel|underset)(?![A-Za-z])/.exec(s);
+    if (!m) break;
+    let p = m.index + m[0].length;
+    let underOpt = "";
+    if (m[1]!.startsWith("x") && s[p] === "[") {
+      const close = s.indexOf("]", p);
+      if (close < 0) { s = s.slice(0, m.index) + ESC + s.slice(m.index + 1); continue; }
+      underOpt = s.slice(p + 1, close);
+      p = close + 1;
+    }
+    const a = readArg(s, p);
+    if (!a || s[p] !== "{") { s = s.slice(0, m.index) + ESC + s.slice(m.index + 1); continue; }
+    let replacement: string;
+    let end = a.end;
+    if (m[1]!.startsWith("x")) {
+      replacement = stackBase(m[1] === "xleftarrow" ? "⟵" : "→", reduceStacked(a.content), reduceStacked(underOpt));
+    } else {
+      const b = readArg(s, a.end);
+      if (!b || s[a.end] !== "{") { s = s.slice(0, m.index) + ESC + s.slice(m.index + 1); continue; }
+      const top = reduceStacked(a.content);
+      const base = reduceStacked(b.content).trim();
+      replacement = m[1] === "underset" ? stackBase(base, "", top) : stackBase(base, top, "");
+      end = b.end;
+    }
+    s = s.slice(0, m.index) + replacement + s.slice(end);
+  }
+  return s.replace(new RegExp(ESC, "g"), "\\");
+}
+
+/** Known command, or a known command glued to one capital letter (`\equivC` -> `≡C`). */
+function symbolFor(name: string): string | undefined {
+  const exact = SYMBOLS[name] ?? EXTRA_SYMBOLS[name];
+  if (exact !== undefined) return exact;
+  const m = /^([a-z]{3,})([A-Z])$/.exec(name);
+  if (m) {
+    const head = SYMBOLS[m[1]!] ?? EXTRA_SYMBOLS[m[1]!];
+    if (head !== undefined && head.length === 1) return head + m[2];
+  }
+  return undefined;
+}
+
 /** Explicit LaTeX remnants only. Anything else is left exactly as written. */
 function normalizeLatex(input: string): string {
   if (!input.includes("\\")) return input;
-  let s = input.replace(/\\\(|\\\)/g, "").replace(/\\left|\\right/g, "");
+  // Whitespace inside a math region is not significant in TeX: close up letter-spaced formulas first.
+  let s = input.replace(/\\\(([\s\S]*?)\\\)/g, (_m, inner: string) => `\\(${collapseMathRegionSpaces(inner)}\\)`);
+  s = s.replace(/\\\(|\\\)/g, "").replace(/\\left(?![A-Za-z])|\\right(?![A-Za-z])/g, "");
+  s = s.replace(/\\cfrac(?![A-Za-z])/g, "\\frac");
+  s = s.replace(/(?<!\\)\\[ ;]/g, " ").replace(/(?<!\\)\\[,!]/g, "");
+  s = s.replace(/\\(?:rm|bf|it|mathit|mathsf)(?![A-Za-z])[ \t]*/g, "");
+  s = s.replace(/\\mathbb\s*\{([A-Za-z])\}/g, (_m, c: string) => BLACKBOARD[c] ?? c);
   s = s.replace(/\\mathrm\{([^{}]*)\}/g, (_m, inner: string) => inner.replace(/~/g, ""));
-  s = s.replace(/\\hat\{([A-Za-z])\}/g, (_m, c: string) => (c + "\u0302").normalize("NFC"));
   s = s.replace(/\\times(?![A-Za-z])/g, "×").replace(/\\cdot(?![A-Za-z])/g, "·");
   s = s.replace(/\^\{\\circ\}|\^\\circ(?![A-Za-z])/g, "°").replace(/\\circ(?![A-Za-z])/g, "°");
+  // Explicit symbol words only (Greek letters, relations, arrows). Unknown commands stay as written.
+  s = s.replace(/\\([A-Za-z]+)(?![A-Za-z])/g, (m, name: string) => symbolFor(name) ?? m);
+  // Text-style wrappers: the braces only delimit upright text, so the content is shown as written (\text{29} -> 29).
+  s = s.replace(/\\(?:text|textrm|textbf|mathbf|operatorname)\s*\{([^{}]*)\}/g, (_m, inner: string) => inner);
+  s = s.replace(/\\imath(?![A-Za-z])/g, "ı").replace(/\\jmath(?![A-Za-z])/g, "ȷ");
+  s = applyAccents(s);
+  s = s.replace(/\\(?:q?quad)(?![A-Za-z])/g, " ");
+  s = reduceStacked(s);
+  // Isotope written subscript-first (`_{29}^{68}Cu`): show it as mass number then atomic number, like `^{68}_{29}Cu`.
+  s = s.replace(/_\{(\d+)\}\^\{(\d+)\}(?=[A-Z])/g, "^{$2}_{$1}");
+  // Empty script groups carry nothing (`H_{}`).
+  s = s.replace(/[_^]\{\s*\}/g, "");
+  // `\sqrt{x}` / `\sqrt[n]{x}` outside a laid-out expression (e.g. inside an exponent) -> `√x`, `√(x+1)`, `n√(x)`
+  for (let guard = 0; guard < 8; guard++) {
+    const m = /\\sqrt\s*(?:\[([^\[\]]*)\])?\s*\{/.exec(s);
+    if (!m) break;
+    const open = m.index + m[0].length - 1;
+    const end = matching(s, open, "{", "}");
+    if (end < 0) break;
+    const body = s.slice(open + 1, end).trim();
+    s = s.slice(0, m.index) + (m[1] !== undefined ? `${m[1]}√` : "√") + (/^[A-Za-z0-9.π]+$/.test(body) ? body : `(${body})`) + s.slice(end + 1);
+  }
   for (let guard = 0; guard < 8; guard++) {
     const at = s.indexOf("\\frac{");
     if (at < 0) break;
@@ -100,7 +246,8 @@ function parseExponent(s: string, p: number, before: string, leading: boolean): 
   if (c === "{") {
     const end = matching(s, p, "{", "}");
     if (end < 0) return null;
-    const content = s.slice(p + 1, end).trim();
+    let content = s.slice(p + 1, end).trim();
+    if (/^\d*\s*[+\-−]$/.test(content)) content = content.replace(/\s+/g, "");
     if (content.includes("^") || /\s/.test(content)) return null;
     const display = mapAll(content, SUP);
     return display ? { content, display, length: end - p + 1 } : null;
@@ -198,13 +345,21 @@ function isUnitVectorHat(s: string, caret: number): boolean {
   return !(isAlnum(n) || isBangla(n) || n === "{" || n === "(");
 }
 
+/** `{/}` is a stray grouping of one separator; `cos^{3}{x}` / `ln{y}` group a function argument. Sets like `{0}` are untouched. */
+function unwrapBareGroups(s: string): string {
+  if (!s.includes("{")) return s;
+  return s
+    .replace(/(?<![\^_])\{([/,|])\}/g, "$1")
+    .replace(/\b(sin|cos|tan|cot|sec|csc|ln|log|exp)((?:\^\{?[-−]?\d+\}?|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?)\{([^{}\s\\]{1,6})\}/g, "$1$2 $3");
+}
+
 export function hasMathMarkup(input: string): boolean {
-  return input.includes("^") || input.includes("\\") || input.includes("_");
+  return input.includes("^") || input.includes("\\") || input.includes("_") || needsPlainNotation(input);
 }
 
 export function parseMathText(input: string): MathSegment[] {
   if (!hasMathMarkup(input)) return [{ kind: "text", source: input, display: input }];
-  const s = normalizeLatex(input);
+  const s = unwrapBareGroups(normalizePlainNotation(normalizeLatex(input)));
   const out: MathSegment[] = [];
   let buf = "";
   const flush = () => { if (buf) { out.push({ kind: "text", source: buf, display: buf }); buf = ""; } };
@@ -215,7 +370,7 @@ export function parseMathText(input: string): MathSegment[] {
     if (ch === "^") {
       const prev = s[i - 1];
       const leading = prev === undefined || /[\s(\[=,:;"'“‘>]/.test(prev);
-      if (isBangla(prev)) { buf += ch; continue; }
+      if (isBangla(prev) && !/^(?:[-−+]?\d|\{)/.test(s.slice(i + 1))) { buf += ch; continue; }
       // Unit-vector hat: i^, j^, k^ standing alone as a symbol.
       if (isUnitVectorHat(s, i)) {
         buf = buf.slice(0, -1);
@@ -231,17 +386,30 @@ export function parseMathText(input: string): MathSegment[] {
         i += e.length;
         continue;
       }
+      const group = braceGroup(s, i + 1);
+      if (group !== null) {
+        buf += group.text === "" ? "" : /^[°′″.·]$/.test(group.text) ? group.text : `^(${group.text})`;
+        i += group.length + 2;
+        continue;
+      }
       buf += ch;
       continue;
     }
     if (ch === "_") {
       const prev = s[i - 1];
-      const baseOk = prev !== undefined && (isAlnum(prev) || /[}\])∫∑∏Σ]/.test(prev));
+      const baseOk = prev !== undefined && (isAlnum(prev) || /[}\])∫∑∏Σ\u0300-\u036F\u20D0-\u20FF]/.test(prev));
       const e = baseOk || /\^/.test(s[i - 1] ?? "") ? parseSubscript(s, i + 1) : null;
       if (e) {
         flush();
         out.push({ kind: "sub", source: s.slice(i, i + 1 + e.length), display: e.display, content: e.content });
         i += e.length;
+        continue;
+      }
+      const group = braceGroup(s, i + 1);
+      if (group !== null) {
+        const limLike = /(?:lim|limsup|liminf|max|min|sup|inf)$/.test(buf);
+        buf += group.text === "" ? "" : limLike ? `(${group.text})` : group.text.length === 1 ? `_${group.text}` : `_(${group.text})`;
+        i += group.length + 2;
         continue;
       }
     }

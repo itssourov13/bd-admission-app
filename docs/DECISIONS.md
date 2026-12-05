@@ -1,3 +1,79 @@
+## ADR-055 — Evidence-gated formatting findings and learner-view normalization (2026-12-03)
+
+**Status:** Accepted; renderer/UI implementation and host verification complete. Source-content candidates remain open pending evidence.
+
+**Decision:**
+- Normalize clearly identifiable mathematical/scientific notation at display time; do not rewrite canonical question-pack or SQLite strings merely to improve visual formatting.
+- Show a written source figure description through an accessible, explicitly labelled fallback when no real bundled figure is available. Never infer or draw a missing figure from its caption.
+- Treat scanner output as triage, not proof. Confirmed learner-visible renderer defects may be fixed in the shared renderer/UI. Ambiguous chemical-formula spacing, Bangla OCR/caret signals and truncated source math remain review candidates.
+- Promote a candidate to a source-content correction only when the exact affected field is supported by the original paper/page or another evidence source explicitly accepted for that field. Keep the raw finding and evidence reference in the audit record until then.
+- Preserve question IDs, option IDs/order, answer keys, provenance, verification statuses and practice gates. Use the guarded question-edit ledger for any evidenced content change.
+- Technical and subject approval remain separate for held university figures; q024/q052 must not be placed while either review remains pending.
+
+**Implementation commit:** 1cad5d2. **Verification:** 570 test cases / 569 passed / 0 failed / 1 skipped; typecheck and lint pass; pack and asset validation pass; content build/check pass. Full details and candidate queue: docs/audits/QUESTION_FORMATTING_REMEDIATION_BASELINE_2026-12-03.md.
+
+---
+
+## ADR-054 — University question remediation evidence and formatting boundary (2026-12-03)
+
+Status: Accepted workflow constraint; implementation/pack remediation remains in progress.
+
+- Presentation-only math/notation fixes belong in the renderer, not in source question-pack or SQLite text. Existing renderer work covers selected math symbols, wrappers and image layout; it does not establish that every question-formatting defect has been fixed. Do not edit stored strings solely to normalize presentation.
+- Semantic/transcription corrections require the original paper/source page or another evidence source explicitly approved by the owner for the exact field. A derived copy of the current capture is not independent evidence. ASPECT Master QB may corroborate a candidate but is not an original university paper.
+- Unknown keys remain unknown. Duplicate options, source-page markers, OCR notes, and suspicious text are candidates, not proof of errors.
+- Figures must be original, question-mapped and review-gated. The technical and subject reviews are separate. A changed master resets review; a held figure cannot be placed or referenced by a pack.
+- All pack edits go through the explicit guarded edit ledger; identities, option order, keys, source provenance, verification statuses and practice gates must remain unchanged unless a separately evidenced and explicitly approved correction requires a particular field change.
+
+Evidence and counts: docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md.
+
+- The 2026-12-03 issue intake contains 58 unique reports: RU Varsity 54, JU 1, DU 1, ASPECT Master QB Library 1, RU-V Library 1. The university source scan covers 182 packs / 15,295 questions / 154 candidate findings (130 at review severity or higher); these are review candidates, not confirmed defects.
+- Shared renderer hardening is implemented and committed in the existing baseline a717e93: measured image fit/shrink constraints for stem, option and explanation figures; display-only capture-marker removal; display-only LaTeX/math symbol fixes. These improve rendering but do not correct all source question formatting/content.
+- The committed university figure pipeline (`3b2a3fa`) includes manifest validation, deterministic SVG/master-to-WebP build, guarded edit ledgers, collision checks, and read-only quality triage. RU Physics q024 and RU Chemistry q052 redraws remain held with technical + subject review pending; their pending ledger is dry-run only and neither WebP is referenced by a question pack.
+- Source evidence: no original RU/JU/CU/HSTU paper PDFs/page images were found locally. ASPECT Master QB is a secondary transcription only. Cross-check of 125 candidates: 11 duplicate-option candidates corroborated as identical in ASPECT; 8 differed under same-university/subject matching (low-confidence candidates); 99 had no qualifying match. No source pack question, option, answer key, explanation, ID, provenance, verification status or practice gate was changed. See docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md.
+- Pipeline tests: 52 JS tests passed; Python figure-manifest tests: 8 passed. Figure build output is byte-deterministic; manifest sync is byte-idempotent; pending q024/q052 ledger dry-run passes its two identity-guarded edits without writing.
+- Full verification on Node 22.23.1 / pnpm 11.10.0: pnpm test = 555 total / 554 passed / 0 failed / 1 skipped (expected: optional RU-V staging pack not present); typecheck, lint, packs:validate, question-assets:index, question-assets:check, and git diff --check pass. Pack validator: 182 packs / 15,295 questions / 0 errors / 709 warnings. Asset check: 737 assets / 730 refs (729 unique) / 6 held; 668 ASPECT records checksum-verified; 2 university figure manifest records, 0 placed, both held.
+- pnpm content:build and pnpm content:check pass: 183 packs / 17,123 questions / 42.14 MiB local SQLite seed; check reports up to date. Non-fatal Node warnings: experimental SQLite API and module-type reparse for src/services/libraryPackValidator.ts.
+- Not performed: Android export/build or physical-device visual QA. No remote push/deploy. Current uncommitted work must be reviewed before commit.
+
+---
+
+## ADR-053 — Derive answer-key headers at reveal time
+
+**Status:** Accepted; implemented locally 2026-12-03 (device QA pending).
+
+**Decision:** One generic, localised Answer Summary in the shared question renderer. At reveal time the cue is derived from the question's canonical correct-option rows and `answerStatus`; stored explanation text is never edited or prefixed. The summary sits after the options/attempt detail and immediately before the Explanation heading/body, and applies to university Browse, Bookmarks, Flash feedback, Exam result review, issue-report snapshots, Library Browse and Library Reader (RU Question Bank, ASPECT Master QB 2026 and any compatible future pack).
+
+**Implementation boundary:** the decision logic is a pure, React-free module, `src/services/answerSummary.ts` (`deriveAnswerSummary`, `formatAnswerKeys`, `answerSummaryLabel`), rendered by `QuestionCard`. Answer verification is the only axis consulted; content status, explanation text and figures never alter the cue.
+
+**Presentation rules (as implemented):**
+- Verified single key: "Correct answer: C" / "সঠিক উত্তর: C" (green, check icon). Verified multiple keys (or a multiple-choice question): "Correct answers: A, C" / "সঠিক উত্তরসমূহ: A, C", in option order.
+- Verified record with no correct option (the validator's explicit no-correct disposition): neutral "No listed option is correct" / "কোনো বিকল্প সঠিক নয়"; no letter.
+- Unverified source key: amber "Unverified source answer: B" / "উৎসে দেওয়া উত্তর (যাচাই হয়নি): B", only where the existing flags allow it (`showSourceKey`, or `provisionalScoring` with exactly one key), and only when `answerStatus` is `unverified`. Never styled or worded as verified.
+- `unknown` status and missing keys with no correct-option mapping: no cue and no placeholder, even if an unknown-status option row carries a flag.
+- **Deferred exception — RUNTIME-002:** a mapped key on an `unverified` record is currently eligible for the amber source cue when `showSourceKey` is enabled, even if the persisted Library/Master QB answer-exception metadata includes `conflicting_key` or another answer-critical reason. The renderer does not yet receive that metadata. This does not mean the source answer is safe or correct. The owner deferred exception-aware filtering to a later task; see `docs/RUNTIME_ISSUES.md`.
+- The cue is shown when explanation text/figures are absent; no explanation is fabricated. The Library Reader keeps its "source has no explanation" note.
+- Generic and publisher-neutral.
+
+**Consolidation:** the multiple-choice panel no longer repeats the correct-key list (it keeps Your/Missing/Incorrect-extras attempt detail); the former above-options source-key line moved into the summary; Flash's separate "Correct answer" line and the `flash.correctAnswer`/`question.correctSet` strings were removed. Per-option green/red feedback is unchanged.
+
+**Consequences:** future imports gain the behaviour automatically from normal answer metadata. No explanation edits, package rewrites, SQLite migration, dependency, version, scoring or practice-gate change.
+
+## ADR-052 — Neon is the preferred future cloud backend; SQLite remains the offline store (2026-12-02)
+
+**Status:** Proposed architecture direction from the 2026-12-02 provider audit; no Neon project or migration has been provisioned. Full comparison: `docs/audits/NEON_VS_SUPABASE_FUTURE_BACKEND_AUDIT_2026-12-02.md`.
+
+**Recommendation:** Use Neon PostgreSQL + Neon Node.js Functions + Managed Better Auth + Neon Object Storage as the preferred BD Admission cloud backend. Do not create a parallel Supabase backend for the same core application data unless future requirements materially favour Supabase's mature integrated Realtime/BaaS capabilities.
+
+**Local/offline boundary:** keep the current Expo SQLite v17 database as the mobile operational store for question practice, installed content, learner state and downloaded books. Cloud PostgreSQL is for cross-device/account-linked state, catalogue/publication metadata, sync cursors and server-side operations. Keep large book archives and media in object storage, not PostgreSQL rows. Existing local ZIP validation, checksum, import and offline retention remain the device content path.
+
+**Online boundary:** use server-side Neon Functions for API/domain operations and Telegram delivery; keep database-owner credentials and Telegram secrets off-device. Use Managed Better Auth when login is introduced, after proving the Expo SDK 57 integration. Add an explicit sync protocol (outbox, cursor, stable IDs, tombstones, idempotency and entity-specific conflict rules) rather than assuming a remote database automatically syncs SQLite.
+
+**Trade-off:** Supabase remains stronger today for an integrated Expo/BaaS experience and mature built-in Realtime. Neon Realtime is currently Beta. Do not depend on Neon Realtime for sync correctness; evaluate pull/push APIs first and PowerSync later if live SQLite sync becomes valuable. Recheck current provider quotas and service maturity before production launch.
+
+**No implementation implied:** this recommendation does not enable sign-in, migrate SQLite, create a Neon project, deploy Functions or provision object storage. The Direct Telegram implementation should use the selected Neon direction if/when that implementation begins.
+
+---
+
 ## ADR-051 — ASPECT Master QB visuals are bundled as a status-independent overlay (2026-11-30)
 
 **Decision:** Keep the installed JSON question records and their answer/content/explanation verification fields unchanged. Store generated WebP files in the shared offline asset tree and attach mapped references through a question-ID keyed overlay when question views load. Browse visibility is independent of practice eligibility; existing practice/exam gates remain the eligibility authority.
@@ -423,3 +499,96 @@ Source text uses Unicode digits (H₂SO₄) while learners type ASCII. `unicode6
 
 ## ADR-050 - Test templates are presets over the existing practice pool
 A template never holds its own question list. Cards deep-link to the shared exam setup with book/subject scope, so blocked questions, provisional labelling and verification rules cannot be bypassed. Stored question counts/durations are not yet applied by setup (learner chooses).
+
+## 2026-12-03 — Telegram reports go through a server-side relay on Neon, not from the app
+
+- The bot token must not ship in the APK, and the destination must not be chosen by clients, so a Neon Function relays `sendDocument`. Neon Postgres stores only delivery metadata for idempotency; the full report JSON is forwarded, not stored.
+- Idempotency unit is a report revision (`updatedAt`); editing a delivered report creates a new revision sent as an update. Local Telegram state is separate from `exportedAt` (share-sheet hand-off only).
+- Uncertain delivery: plain retry is safe when the relay deduplicates; only relay-declared ambiguous results (`telegram_ambiguous`, `lease_expired`, `earlier_uncertain`) require the person's explicit "Send anyway", and bulk send never includes them.
+- First send requires a persisted privacy confirmation. This relay is an optional backend, not a core-journey cloud requirement; it does not mix with the future question-pack storage work. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.
+
+
+## ADR-053 - Store content is a signed, content-addressed static tree (not a ZIP-with-assets and not a bespoke server)
+Context: the Library ZIP format forbids payload binaries and caps entries at 200, while 737 figures exist; a server-side API would add operations the project cannot run yet. Decision: offers are published as `catalogue.json` → per-offer manifests → immutable objects named by SHA-256 (gzipped QuestionPack JSON, Format-2 book ZIP, figure files). Any static HTTPS host (Neon Object Storage, S3/R2, CDN) serves it. Objects are verified individually, so interrupted installs resume at object granularity and unchanged objects are shared between versions. Consequences: no server code is needed for correctness; entitlement later = presigned URLs behind a thin API (ADR-054); the existing Format-2 installer is reused for books unchanged. Status: accepted (2026-12-03).
+
+## ADR-054 - Auth, entitlement and learner-data sync are deferred; v1 content is public
+Context: the audit separates content acquisition from account sync. The repo has no auth and AGENTS.md forbids cloud-database requirements for core journeys. Decision: Store v1 serves `access: "public"` offers; the manifest/catalogue carry an `access` field and the client exposes an optional request-header hook so a bearer/presigned flow can be added without a format change. No learner data leaves the device. Status: accepted; revisit when a sign-in provider is chosen.
+
+## ADR-055 - University collections install through QuestionPack + the existing importer, with hide-then-reveal atomic visibility
+Context: converting QuestionPacks to Library packs loses papers, exam rules, appearances and provenance; `db.withTransactionAsync` cannot nest, so one outer transaction around many pack imports is impossible. Decision: keep `importQuestionPack`; add an optional in-transaction hook. During a *fresh* install the hook hides newly created papers/batches (`retired_at`, recorded in `store_hidden` so the Store only reveals what it hid); finalize reveals them in one small transaction after counts match the manifest. Updates do not hide (the installed version stays usable). Removal hides papers no other installed offer uses and purges only question rows no learner record references. Legacy-retired papers (RU/JU cutovers) are never un-retired because the Store only reveals rows listed in `store_hidden`. Status: accepted.
+
+## ADR-056 - New builds bundle no question collections/books; existing content is adopted by fingerprint
+Decision: `build-content --bundle none` is the default for app builds (`--bundle all` stays for development and historical tests). The generated `legacyBundleMap` records offers already present in a user's database as `origin='legacy_bundle'` installs; an exact published content fingerprint marks a matching snapshot, while partial/different content follows the normal update path. Adoption writes Store bookkeeping only and does not rewrite question rows or learner data. Old bundle figures that are no longer in the APK produce `assets_incomplete` until downloaded. The static registry retains the 668 ASPECT overlay-owned visuals; Store-delivered figures are excluded from the APK. Detailed policy: `docs/store/ADOPTION_AND_BUNDLE_POLICY.md`. Status: accepted; implementation completed in S4.
+
+## ADR-057 - Downloaded figures use a content-addressed file store and a dynamic resolver
+Decision: figure objects live at `store/objects/<aa>/<sha256>.<ext>`; `store_assets`/`store_install_assets` map question asset path keys to hashes; `resolveQuestionAssets()` consults the static registry first and then the dynamic map. Shared objects are reference-counted across installed offers and garbage-collected on removal. A required figure that is missing remains a visible placeholder and keeps the offer in `assets_incomplete`. Status: accepted.
+
+## ADR-058 - Navigation: Store tab replaces Varsity and Medical tabs; their routes stay as hidden stack destinations
+Decision: tabs are Home / Store / Profile. `app/(tabs)/varsity.tsx` and `medical.tsx` remain routable (`href: null`) so existing deep links, Home shortcuts and "Open" actions keep working; Home and the Store show installed state and route empty states to the Store. Status: accepted.
+
+## ADR-059 - Catalogue authenticity uses Ed25519 detached signatures (tweetnacl)
+Context: SHA-256 proves bytes match a hash, not who published the hash (audit §7). Decision: the catalogue envelope is signed with Ed25519; the app verifies with `tweetnacl` (pure JS, no native module) against a build-time public key; manifests and objects are bound by hashes inside the signed catalogue/manifest chain. Key rotation: the catalogue carries a `keyId`; the app may embed several public keys. Dev builds without a key accept unsigned catalogues and mark them unverified. Status: accepted.
+
+## ADR-060 - Publisher books may ship as a LibraryPack JSON; publisher scope excludes retired ru- packs (2026-12-03)
+Context: no ASPECT Master QB Format-2 ZIP exists in the repository, but a validated RU-V ASPECT LibraryPack JSON does, and `installLibraryPack` (src/services/libraryImporter.ts) already installs it transactionally with the same book/unit/question model as Format 2. Building a ZIP only to unzip it would add a lossy hop. Decision: the manifest carries `libraryPack` (bookId, contentVersion, questionCount, object) as an alternative to `archive`; a publisher_book has exactly one of them. Validators, fingerprint and `store:verify` cover it; the installer (S3) dispatches to `installLibraryPack` or `installArchive`. Publishing scope: only non-retired packs (JU, CU, DU, HSTU verified, HSTU unverified) plus the RU-V book; `ru-` packs stay excluded and every pack file must be explicitly assigned, so a new pack can never be silently unpublished. Old expected counts (182 packs / 15,295 q) are replaced by the evidenced 136 packs / 11,046 q (+1,828 book q). Rejected: forcing a Format-2 ZIP. The initial preference against a manifest remap was superseded by ADR-062: once production builds stopped bundling packs/remaps, the JU replacement mapping had to travel with the signed Store offer. Status: accepted, with the remap detail superseded by ADR-062.
+
+## ADR-061 - Installer consistency model: per-pack transactions, signature-driven resume, release-after-finalise (2026-12-03)
+Context: `db.withTransactionAsync` cannot nest, so a multi-pack offer cannot be one transaction; the first draft also trusted cached objects by size and tracked finished packs only in Store tables. Decision: (1) every object is hash-verified when consumed (download, resume and read); (2) a pack is "done" when `question_batches.pack_signature` (written by the importer in the pack's own transaction) equals the signed manifest signature, which drives resume, update diff and later adoption without re-downloading; (3) papers a pack creates are hidden inside its import transaction, finalisation reveals them in one transaction together with counts verification, asset linking and the install row; (4) an update keeps `state=installed` at the old version and records the failed attempt, a fresh install becomes a resumable `failed`; (5) pack/library/archive objects are deleted after finalisation, only figures persist; (6) removal and dropped-batch handling never hide papers owned by another offer. Consequence: during an update, packs imported so far already show new content (each pack is internally atomic); the state row says which version is complete.
+
+## ADR-062 - JU legacy replacement is atomic with Store offer activation (2026-12-03)
+Context: production builds now use an empty question/book seed (`--bundle none`), so the old seed-driven JU cutover cannot perform the migration on a fresh Store install. The first Store draft applied the cutover in a separate transaction before final install activation; a process kill in between could remove the old collection while replacement papers remained hidden.
+Decision: the JU offer manifest carries a content-addressed `legacyRemap` object covered by the signed catalogue → manifest → object hash chain. The installer resolves the remap ID against a cutover specification supported by the app, fetches the object only when the obsolete collection is actually present, and validates its ID, row count and `legacyRemapSignature`. It then calls `runLegacyCutoverInTransaction` inside the same finalisation transaction that reveals the new papers and writes the installed offer record/event. Any precondition or finalisation failure rolls back the remap and activation together; the old collection stays usable and the installation remains retryable. The existing seed-driven cutover remains for old/all-bundle compatibility and shares the remap-set ledger, so a completed set is not applied twice. Status: accepted and implemented in S4.
+
+## ADR-063 - Legacy bundle adoption is metadata-only and respects Store removal decisions (2026-12-03)
+Context: new installations must start empty, while existing v0.1.15-era users already have question and book rows in local SQLite. Reimporting or rewriting those rows risks learner references and can duplicate content; silently re-adopting a removed offer would also reverse a student decision.
+Decision: generate `src/content/legacyBundleMap.ts` from the publisher's offer inventory, including prior batch signatures, book metadata and the offer fingerprint. Startup maintenance runs interrupted-operation recovery and adoption after seed sync and before catalogue sync. Adoption only writes Store install/batch/event bookkeeping and never modifies content or learner-owned tables. It skips every offer with an existing Store install row, skips JU while its legacy cutover is pending, records an exact fingerprint only when the local content matches the mapped snapshot, and leaves partial/different content for the normal update path. Figure-bearing adopted content is `assets_incomplete` when those figures are no longer bundled. Per-offer errors are surfaced to startup metrics and retried on later launches; recovery and adoption are isolated so a failure does not prevent the other step or block already-usable content from opening. Status: accepted and implemented in S4.
+
+## ADR-064 - Empty content bundle keeps independent ASPECT overlay visuals (2026-12-03)
+Context: `--bundle none` must remove question collections and publisher book data from fresh APK installs, but the 668 ASPECT Master QB overlay visuals are attached to Library questions and are not owned by any university Store offer. Removing every static asset would break those Library views; bundling all 737 figures would defeat on-demand Store delivery.
+Decision: content seed and Metro question-asset registry use the `none` policy for production. The seed validates all source packs but includes zero university packs and zero publisher books. The static Metro registry keeps only overlay-owned ASPECT visuals; Store-owned university/LibraryPack figures are excluded from the registry and delivered as content-addressed offer objects for app-private dynamic resolution in S5. The excluded 499 original source crops remain excluded. `--bundle all` is explicit for legacy/dev/test scenarios. Status: accepted and implemented in S4.
+
+
+## ADR-065 — Store runtime configuration is public, build-time and fail-closed in production (2026-12-03)
+Context: the Store is optional and the app must remain usable offline when no publisher endpoint has been configured. Catalogue authenticity depends on the Ed25519 keys pinned by the signed publishing chain (ADR-059).
+Decision: configure the client only through EXPO_PUBLIC_STORE_BASE_URL and EXPO_PUBLIC_STORE_PUBLIC_KEYS. Production accepts HTTPS only and must refuse a configured Store when no usable trusted public key is present. Development may use HTTP and may accept an unsigned catalogue only when no trusted key is configured; such catalogues remain marked unverified. An unset base URL means unconfigured. The runtime performs no catalogue request during app startup; the Store UI initiates catalogue refresh.
+Consequences: no private signing material or service credential ships in the app. A missing endpoint or failed network must not block locally installed content or offline question/practice journeys. The owner must provide a real host URL and public key before production Store publishing can be enabled. See docs/store/BACKEND.md and docs/store/RUNTIME.md. Status: accepted and implemented in S5.
+
+## ADR-066 — Store operations use one module-level FIFO job controller (2026-12-03)
+Context: navigation must not abandon downloads, multiple screens need the same progress state, and SQLite installation/finalisation must remain serialized. A large offer may contain hundreds of small independent figure objects, so strictly sequential network fetches are unnecessarily slow.
+Decision: one module-level storeJobs controller owns offer operations across navigation. It runs one install/remove operation at a time in FIFO order; the device runtime opts into up to four concurrent object downloads inside the active install (the pure installer default remains one and the maximum is capped at eight). Active transfers propagate cancellation via AbortSignal and remain resumable; queued jobs can be removed. Catalogue refresh is single-flight and can be throttled by minimum age. The Store screen is responsible for triggering refresh when opened.
+Consequences: progress/outcomes are shared through subscriptions and operation completion refreshes the dynamic asset index before notifying screens. The runtime does not poll or fetch the catalogue at app startup. Current HTTP progress is object-completion based because each response is buffered as one ArrayBuffer, not streamed. Status: accepted and implemented in S5.
+
+## ADR-067 — Installed figures resolve from app-private content-addressed storage after bundled assets (2026-12-03; bundled-asset step superseded by ADR-072)
+Context: S4 removed Store-owned question figures from the static Metro asset bundle while retaining the independent 668 ASPECT overlay visuals. Questions continue to reference stable asset path keys and must render downloaded figures offline after restart.
+Decision: persist objects under the app-private document directory at store/objects/<aa>/<sha256>.<ext>, using the existing object-store abstraction's temporary write, size check and final move. Rebuild the dynamic asset index from SQLite installed-offer links and files on disk. Resolve figures from the static Metro registry first, then the dynamic hash-to-file-URI map. A missing/unreadable file is treated as unresolved and uses the visible figure placeholder; a successful re-download/index rebuild repairs it. The current React Native Image resolver supports WebP, PNG and JPG, not SVG.
+Consequences: already-installed content and figures remain available without a network request while their app-private files remain intact. Shared objects are retained while any installed offer still references them; startup housekeeping reclaims partial/orphan files but protects resumable staged objects. Physical-device filesystem durability and offline image rendering remain owner-QA items. Status: accepted and implemented in S5; refines ADR-057.
+
+## ADR-068 — Store UI is a thin view over the pure offer model and the shared job controller (2026-12-03)
+Decision: screens never duplicate installer state logic. `offerModel.ts` derives every offer state/action from SQLite rows plus live controller state; `useOfferActions` maps actions to `storeJobs.install/cancel/remove`; the Store tab refreshes the catalogue on focus through `refreshPolicy.ts` (5-minute minimum age, 30-second retry gap, never when unconfigured/syncing). Home and Library only link to the Store and do not read store tables, so startup cost is unchanged. Varsity/Medical keep their `(tabs)` route files with `href: null` (refines ADR-058). Status: accepted.
+
+## ADR-069 — Installed-figure integrity is audited by a bounded, rotating SHA-256 pass, not on the hot path (2026-12-03)
+Context: S5 verifies SHA-256 while staging/consuming objects, but `uriOf()/has()/checkAssets()` compare file size only, so same-size post-install corruption was invisible. Hashing every figure at every launch or render would cost startup time, battery and memory. Decision: `auditObjects()` runs in the delayed housekeeping pass (after the orphan sweep, before `checkAssets`), reads at most 8 MiB / 40 objects per run, goes least-recently-verified first, skips objects verified within 30 days (`audit:<sha256>` meta rows) and stops while a Store job is active. A mismatching file is deleted; asset rows and offer links are kept so shared figures keep all owners, `checkAssets` then marks owners `assets_incomplete` and the normal "Download figures" path repairs it. Unreadable files are skipped, never deleted. Consequences: detection is eventual (not instant) and relies on the app being opened; no schema change; no redesign of storage. Alternatives rejected: hash on every launch (cost), hash on render (jank), store mtimes (no portable FileOps support). Status: accepted and implemented in S7. Tests: `tests/store-runtime.test.ts` (same-size corruption + repair, shared ownership, budget/rotation/stop/read-failure).
+
+
+## ADR-070 — `bd-admission-content` is the canonical content source; the app holds no production content (2026-12-04)
+Question packs, books, figures, overlays, provenance and Store collections live in `bd-admission-content`. The app keeps code, the publisher/validators and synthetic fixtures only. Older documents that call app-local `data/` canonical are historical. Full source history in the old app repository still contains the previously committed content; history cleanup is an owner decision before any public publication.
+
+## ADR-071 — Publisher core stays in the app, driven through a content root (2026-12-04)
+The Store format contract (validators, signatures, object paths) is owned by the runtime, so `scripts/store/*` is reused by the content repo's `bdc` CLI via `APP_ROOT` instead of being copied. Tooling resolves content as `--content-root`, `CONTENT_ROOT`, then the sibling checkout. `bdc` owns operator workflow, signing-key handling, S3 upload, registration, publication gates and reconciliation.
+
+## ADR-072 — ASPECT visuals are Store-delivered; the static registry is removed (2026-12-04)
+ASPECT Master QB ships as Format-2 book parts, an overlay document persisted as SQLite overlay rows, and 668 content-addressed figure objects resolved from app-private storage. Placement, held status, answer/content verification and practice gates are preserved and independent. Supersedes the bundled-asset step of ADR-067 and the 668-asset static-bundle statements in earlier documents.
+
+## ADR-073 — Development-only Neon publication; secrets stay out of the app and Git (2026-12-04)
+Publication targets the Neon `development` branch and matching bucket; remote `bdc` commands refuse any other identity. The signing secret lives in `~/.secrets`, credentials in the content repo's ignored `.env.local`. The app needs only public `EXPO_PUBLIC_STORE_*` build variables; the symlink to the secrets file was removed from the app workspace. No production target is approved.
+
+## ADR-074 — Authoring tools live with the content (2026-12-04)
+`figure-masters` and `quality-triage` operate on `data/**` and moved to `bd-admission-content/tools/authoring/`. The app retains runtime and publisher code plus its own validators/tests.
+
+## ADR-075 — University and publisher logos are Store-delivered content (2026-12-05)
+
+Context: static Metro-imported university/publisher logos increased the app bundle and made new identities or logo updates require app-code changes. A content repository and signed, content-addressed Store already exist. Decision: `bd-admission-content/data/branding/registry.json` is the canonical source for institution/publisher identity and artwork; the publisher pins the registry document and logo objects from the signed catalogue. The app keeps an offline metadata seed only, downloads and hash-verifies artwork through the existing Store object system, persists references in SQLite schema v21, and displays monogram/category fallbacks when artwork is absent or invalid. SVG is rechecked before rendering. Remove the app-bundled university/publisher logo files and their static registry; retain app-owned assets under `assets/brand`. Neon migration 004 stores immutable identity/provenance/hash metadata only on development; binary logo objects remain in content-addressed Object Storage. Consequences: a new university/publisher or logo change is a content publication, not an app release; after download, files work offline; before the first brand-bearing catalogue refresh, monograms are expected. Status: implemented and host-verified; physical Android rendering remains an owner QA item.
+
+## ADR-076 — Store university Open deep-links to the Varsity tab (2026-12-05)
+
+Context: the removed `/institution/[id]` screen duplicated the university-scoped Varsity experience and could show a redundant destination after Store installation. Decision: opening an installed university collection navigates directly to `/(tabs)/varsity` with its stored institution id. The Varsity screen resolves that id to the parent identity group, preserving internal `-U` / `-V` variants, then consumes the parameter. The redundant intermediate route stays removed. Status: implemented; regression tests cover the destination and variant grouping, while physical UI navigation remains owner QA.

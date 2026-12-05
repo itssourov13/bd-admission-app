@@ -1,3 +1,16 @@
+## Automatic Answer-Key presentation — source commit cd46cd1 (2026-12-03; device QA pending)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Shared answer summary implementation | [x] Host-verified | `QuestionCard` uses `src/services/answerSummary.ts`; Bangla/English verified single/multiple/no-correct-option and permitted source-key labels. |
+| Focused answer-summary tests | [x] Pass | 12/12 independently rerun on Node 22.23.1. Wider related group 96/96 is Claude-reported; not rerun during this review. |
+| TypeScript / ESLint | [x] Pass | Independently rerun on Node 22.23.1; both exit 0. |
+| Full root suite | [ ] Not run | Claude kept this task to focused checks; no full-suite result is claimed for commit `cd46cd1`. |
+| Android export / APK containing this commit | [ ] Not run | Existing v0.1.15 APK predates this answer-summary commit and the later Browse/Contents source changes. |
+| Physical-device answer-summary UI | [ ] Pending | Check Browse, Bookmarks, Flash feedback, Exam result, RU and ASPECT Library Reader; Bangla/English; light/dark; narrow width; long multi-key label. |
+| Conflicting answer-key source filtering | [ ] Deferred — RUNTIME-002 | 23 mapped ASPECT Master QB conflicting-key records can currently appear as amber unverified source cues on `showSourceKey` surfaces. Owner deferred this correction; see `docs/RUNTIME_ISSUES.md`. |
+| Production AAB / Play Store | [ ] Not run | Separate release gate; no production AAB or Play submission. |
+
 ## Android preview v0.1.15 — built, installed and owner-checked — 2026-12-01
 
 | Check | Result | Evidence |
@@ -582,3 +595,12 @@ Audit files are in `/home/kali/gpt-workspace/bd-admission-app-data/ru/science-un
 | Device/emulator visual QA, dark theme, narrow widths, TalkBack, restart/offline on device | [ ] NOT RUN | No device in this session. `MathBlock` is untested visually. |
 | Question Browse / Flash / Exam / Custom / Result screens with matrices | [ ] NOT RUN | Same limitation; `QuestionCard` uses `MathText` for stem, options and explanation, so all paths share the renderer. |
 
+
+
+## 2026-12-05 — Store-delivered branding acceptance
+
+- [x] University/publisher image files and static logo registry removed from the app bundle; app-owned `assets/brand` preserved.
+- [x] Offline seed metadata continues to resolve names, order, aliases and variants without artwork.
+- [x] Missing/unavailable logo falls back to monogram/category mark; a delivered file is hash-pinned and checked before rendering.
+- [x] SVG content is checked before `SvgXml`.
+- [ ] Install a future signed brand-bearing catalogue on a physical Android device; verify each downloaded logo and restart/airplane-mode behavior.

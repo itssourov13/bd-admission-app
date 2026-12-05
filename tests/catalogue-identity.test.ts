@@ -1,11 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { openMemoryDb } from "./helpers.ts";
 import { LATEST_VERSION, MIGRATIONS, migrate } from "../src/db/schema.ts";
+import { contentData } from "./contentRoot.ts";
 
-const dataDir = new URL("../data/question-packs/", import.meta.url);
+const dataDir = pathToFileURL(contentData("question-packs") + "/");
 const readPack = (name: string) => JSON.parse(readFileSync(new URL(name, dataDir), "utf8"));
 
 const hstuPairs = [

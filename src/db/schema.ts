@@ -718,6 +718,184 @@ CREATE TABLE catalogue_entries (
   fetched_at INTEGER NOT NULL
 );
 `
+  },
+  {
+    version: 18,
+    name: "telegram_report_delivery",
+    sql: `
+-- Direct Telegram delivery of question issue reports (docs/backend/TELEGRAM_REPORT_DELIVERY.md). Additive only: question_issue_reports
+-- is untouched, and so is its exported_at (which only means "the share sheet was opened"). Reports stay local; this table only
+-- records what happened when the person chose to send one to the community.
+--   revision: the report's updated_at when the latest attempt was made (the relay's idempotency unit with the install id)
+--   status: sending | sent | failed | uncertain (sent = the relay confirmed Telegram accepted the document)
+--   sent_revision / sent_at / telegram_message_id: the last revision confirmed delivered; kept when a newer revision is attempted
+--   error_code: short machine-readable reason for failed / uncertain, never a message with secrets
+-- One row per report, removed with the report (ON DELETE CASCADE).
+CREATE TABLE telegram_report_deliveries (
+  report_id TEXT PRIMARY KEY NOT NULL REFERENCES question_issue_reports(id) ON DELETE CASCADE,
+  revision INTEGER NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('sending','sent','failed','uncertain')),
+  attempts INTEGER NOT NULL DEFAULT 0,
+  last_attempt_at INTEGER NOT NULL,
+  error_code TEXT,
+  sent_revision INTEGER,
+  sent_at INTEGER,
+  telegram_message_id INTEGER,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX idx_telegram_report_deliveries_status ON telegram_report_deliveries(status);
+-- Small key/value store for this feature: the random installation id sent to the relay (abuse limits, idempotency scope) and the
+-- time the first-send privacy confirmation was accepted. Not a user account and not linked to the profile.
+CREATE TABLE telegram_report_meta (
+  key TEXT PRIMARY KEY NOT NULL,
+  value TEXT NOT NULL
+);
+`
+  },
+  {
+    version: 19,
+    name: "content_store",
+    sql: `
+-- Online/offline Store (docs/store/ARCHITECTURE.md, ADR-053..059). Additive only. None of these tables references the content or
+-- learner tables, so a Store install, update, removal or reinstall can never cascade into questions, attempts, bookmarks or profile.
+-- store_offers: the cached, signature-verified catalogue so the Store can be browsed offline.
+CREATE TABLE store_offers (
+  offer_id TEXT PRIMARY KEY NOT NULL,
+  offer_kind TEXT NOT NULL CHECK (offer_kind IN ('university_collection','publisher_book')),
+  status TEXT NOT NULL CHECK (status IN ('available','coming_soon','unavailable')),
+  category TEXT NOT NULL,
+  version INTEGER NOT NULL,
+  manifest_sha256 TEXT,
+  total_bytes INTEGER NOT NULL DEFAULT 0,
+  question_count INTEGER NOT NULL DEFAULT 0,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  entry_json TEXT NOT NULL,
+  catalogue_version INTEGER NOT NULL,
+  fetched_at INTEGER NOT NULL
+);
+-- store_installs: one row per offer this device has (or had) installed. state 'installing' that survives a restart is recovered to
+-- 'failed' (resumable). origin 'legacy_bundle' marks content that was already in the database from a pre-Store APK.
+CREATE TABLE store_installs (
+  offer_id TEXT PRIMARY KEY NOT NULL,
+  offer_kind TEXT NOT NULL CHECK (offer_kind IN ('university_collection','publisher_book')),
+  state TEXT NOT NULL CHECK (state IN ('installing','installed','failed','removed')),
+  origin TEXT NOT NULL CHECK (origin IN ('store','legacy_bundle','import')),
+  version INTEGER,
+  fingerprint TEXT,
+  manifest_sha256 TEXT,
+  manifest_json TEXT,
+  target_version INTEGER,
+  assets_state TEXT NOT NULL DEFAULT 'none' CHECK (assets_state IN ('none','complete','incomplete')),
+  question_count INTEGER NOT NULL DEFAULT 0,
+  bytes INTEGER NOT NULL DEFAULT 0,
+  stage TEXT,
+  error_code TEXT,
+  error_detail TEXT,
+  installed_at INTEGER,
+  updated_at INTEGER NOT NULL
+);
+-- store_install_batches: which question batches / papers an installed university offer owns (drives hide, reveal, update diff, remove).
+CREATE TABLE store_install_batches (
+  offer_id TEXT NOT NULL,
+  batch_id TEXT NOT NULL,
+  pack_signature TEXT NOT NULL,
+  paper_ids_json TEXT NOT NULL DEFAULT '[]',
+  question_count INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (offer_id, batch_id)
+) WITHOUT ROWID;
+CREATE INDEX idx_store_install_batches_batch ON store_install_batches(batch_id);
+-- store_hidden: papers the Store itself hid (exam_papers.retired_at, v11) while an install is incomplete or after a removal.
+-- The Store only ever reveals what it hid, so it can never un-retire content retired by another mechanism (e.g. the JU cutover).
+CREATE TABLE store_hidden (
+  offer_id TEXT NOT NULL,
+  paper_id TEXT NOT NULL,
+  hidden_at INTEGER NOT NULL,
+  PRIMARY KEY (offer_id, paper_id)
+) WITHOUT ROWID;
+-- store_assets: content-addressed files kept in app-private storage (figures). store_install_assets maps an asset key to the file for an offer.
+CREATE TABLE store_assets (
+  sha256 TEXT PRIMARY KEY NOT NULL,
+  ext TEXT NOT NULL,
+  bytes INTEGER NOT NULL,
+  stored_at INTEGER NOT NULL
+);
+CREATE TABLE store_install_assets (
+  offer_id TEXT NOT NULL,
+  asset_key TEXT NOT NULL,
+  sha256 TEXT NOT NULL,
+  PRIMARY KEY (offer_id, asset_key)
+) WITHOUT ROWID;
+CREATE INDEX idx_store_install_assets_key ON store_install_assets(asset_key);
+CREATE INDEX idx_store_install_assets_sha ON store_install_assets(sha256);
+-- store_events: append-only install history (what happened, never question content).
+CREATE TABLE store_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  offer_id TEXT,
+  action TEXT NOT NULL CHECK (action IN ('catalogue','install','update','remove','reinstall','recover','adopt','refused')),
+  from_version INTEGER,
+  to_version INTEGER,
+  ok INTEGER NOT NULL,
+  code TEXT,
+  detail TEXT,
+  at INTEGER NOT NULL
+);
+CREATE INDEX idx_store_events_recent ON store_events(at DESC);
+CREATE TABLE store_meta (
+  key TEXT PRIMARY KEY NOT NULL,
+  value TEXT NOT NULL
+);
+`
+  },
+  {
+    version: 20,
+    name: "store_asset_overlays",
+    sql: `
+-- Dynamic figure placements delivered by the Store (services/store/overlay.ts). ADDITIVE: two new tables, nothing else changes.
+-- store_overlays: one row per installed offer that carries an overlay (what was installed, for repair and diagnostics).
+-- store_asset_overlays: one row per question with its stem/option/explanation placement lists (asset keys resolve through store_install_assets).
+-- Both are deleted with the offer, so removing a book removes its placements and nothing else.
+CREATE TABLE store_overlays (
+  offer_id TEXT PRIMARY KEY NOT NULL,
+  overlay_id TEXT NOT NULL,
+  book_id TEXT NOT NULL,
+  content_version INTEGER NOT NULL,
+  sha256 TEXT NOT NULL,
+  asset_count INTEGER NOT NULL,
+  placed_count INTEGER NOT NULL,
+  held_count INTEGER NOT NULL,
+  question_count INTEGER NOT NULL
+) WITHOUT ROWID;
+CREATE TABLE store_asset_overlays (
+  offer_id TEXT NOT NULL,
+  question_id TEXT NOT NULL,
+  placements_json TEXT NOT NULL,
+  PRIMARY KEY (offer_id, question_id)
+) WITHOUT ROWID;
+CREATE INDEX idx_store_asset_overlays_question ON store_asset_overlays(question_id);
+`
+  },
+  {
+    version: 21,
+    name: "store_brand_registry",
+    sql: `
+-- University/publisher identity and logos delivered by the signed Store catalogue (ADR-075, docs/store/BRANDING.md). ADDITIVE: two new tables.
+-- store_brand_registry: the single verified registry document the device currently holds (id is always 1; a lower registry_version never replaces it).
+-- store_brand_logos: logo key -> content-addressed file in app-private storage. The file itself is recorded in store_assets, so the existing orphan
+-- sweep and integrity audit cover it; nothing here references content or learner tables, so a registry change can never touch questions or history.
+CREATE TABLE store_brand_registry (
+  id INTEGER PRIMARY KEY NOT NULL CHECK (id = 1),
+  registry_version INTEGER NOT NULL,
+  sha256 TEXT NOT NULL,
+  document_json TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE TABLE store_brand_logos (
+  logo_key TEXT PRIMARY KEY NOT NULL,
+  sha256 TEXT NOT NULL,
+  ext TEXT NOT NULL,
+  bytes INTEGER NOT NULL
+) WITHOUT ROWID;
+`
   }
 ];
 

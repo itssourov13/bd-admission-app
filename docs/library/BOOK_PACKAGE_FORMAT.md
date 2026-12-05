@@ -9,9 +9,9 @@ reports/                 conversion reports (not installed)
 ```
 Allowed paths are only `book.json`, `units.json`, `questions/part-NNNN.json`. The installer reads through a `PackageReader`, so a bundled folder, an archive or a future download share one implementation. Built by `scripts/build-book-package.mjs` with `scripts/aspect-master-qb-rules.json`; a real-package check lives in `scripts/dev/install-package-check.ts`.
 
-## Current visual-asset boundary (reviewed 2026-12-01)
+## Current visual-asset boundary (updated 2026-12-04)
 
-Format 2's allowed payload paths do not include package-contained image/media files. Although current question records and the validator understand asset-path metadata, the ZIP contract does not deliver the referenced binaries or provide a per-book asset directory. ASPECT Master QB v3 therefore ships structured question data in its ZIP while its 668 WebP visuals are separately included in the APK's static Metro asset registry and connected through a question-ID overlay. Generic local import does not make a different publisher's new image binaries available to that registry. The exact current behavior and the unverified online-compatibility boundary are recorded in [`../audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`](../audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md).
+Format 2's allowed payload paths do not include package-contained image/media files. Although question records and the validator understand asset-path metadata, the ZIP contract does not deliver the referenced binaries or provide a generic per-book asset directory. After the 2026-12-04 content-repository migration, ASPECT Master QB v3 keeps structured question data in its ZIP while its 668 WebP visuals are delivered as independent signed Store content objects and connected through SQLite overlay rows. They are no longer APK-bundled through a static Metro registry, and they are not included in the book ZIP. This ASPECT-specific Store/overlay path does not make arbitrary local Format-2 ZIP images installable. Generic per-book remote asset delivery and compatibility with future learner-state/cloud sync remain unverified. The original 2026-12-01 investigation and migration addendum are recorded in [`../audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md`](../audits/LIBRARY_PACKAGE_ASSET_LIMITATIONS_2026-12-01.md).
 
 ## Verification and lifecycle semantics
 
@@ -30,4 +30,4 @@ For the app's catalogue, local archive storage, download/install/update/remove/r
 - Muse-derived answer status: 14,165 verified / 399 answer exceptions; content status: 14,104 verified / 460 content exceptions; practice gate: 13,230 open / 1,334 blocked.
 - Explanation metadata is independent: 10,418 verified / 223 unverified / 3,923 absent.
 - Exception reason counts overlap. They are detailed in the package's `reports/conversion-report.json` and the ASPECT reconciliation audit.
-- v1/v2 archives remain preserved; v3 is the current bundled catalogue target. The ZIP is text/structured content; no figure crops are included. The 499 source crops remain paused.
+- v1/v2 archives remain preserved; v3 is the current Format-2 package version recorded in this publication snapshot. The ZIP is text/structured content; no figure crops are included. The 499 source crops remain paused. The app's post-migration Store delivery path for ASPECT's independent figure objects is documented above.

@@ -8,16 +8,21 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { freshDb } from "./helpers.ts";
 import { applyAssetOverlay, applyAssetOverlays } from "../src/services/assetOverlay.ts";
-import { QUESTION_ASSET_OVERLAYS, QUESTION_ASSET_OVERLAY_COUNT } from "../src/content/questionAssetOverlays.ts";
+import { replaceOverlay } from "../src/repositories/store.ts";
 import { installBookPackage } from "../src/services/bookPackage.ts";
 import { sha256Hex } from "../src/services/sha256.ts";
 import { countEligible, loadQuestions, practiceQuestionIds } from "../src/repositories/content.ts";
 import { finalizeStandardExam, loadExam, persistSelection, startStandardExam } from "../src/services/practiceService.ts";
 import type { QuestionView } from "../src/types/domain.ts";
+import { contentData } from "./contentRoot.ts";
 
 const ROOT = join(import.meta.dirname, "..");
-const OVERLAY = JSON.parse(readFileSync(join(ROOT, "data/asset-overlays/aspect-master-qb-2026.json"), "utf8"));
-const ASSET_DIR = join(ROOT, "data/question-packs/assets/aspect-master-qb-2026");
+const OVERLAY = JSON.parse(readFileSync(contentData("asset-overlays", "aspect-master-qb-2026.json"), "utf8"));
+
+/** Placed references per question, exactly what the publisher ships as the offer overlay document (held assets never appear). */
+const QUESTION_ASSET_OVERLAYS: Record<string, { assetPaths?: string[]; optionAssetPaths?: Record<string, string[]>; explanationAssetPaths?: string[] }> = Object.fromEntries(
+  Object.entries((OVERLAY as { questions: Record<string, Record<string, unknown>> }).questions).map(([id, e]) => [id, Object.fromEntries(Object.entries(e).filter(([k]) => k !== "sourceRecordSha256"))]));
+const ASSET_DIR = contentData("question-packs", "assets", "aspect-master-qb-2026");
 const PKG = process.env.BD_MASTER_QB_PACKAGE ?? "/home/kali/gpt-workspace/bd-admission-app-data/aspect-master-qb-2026/package-v3/aspect-master-qb-2026";
 const BOOK_ID = "aspect-varsity-solution-master-qb-science-2026";
 const RU09 = "ASP-CHEM2-C02-P379-RU-09";
@@ -63,7 +68,7 @@ test("bundled collection: 668 WebP files match the overlay checksums; 662 placed
   const assets = OVERLAY.assets as Record<string, { sha256: string; status: string; placement: string; questionId: string; optionId: string | null }>;
   assert.equal(Object.keys(assets).length, 668);
   for (const [path, meta] of Object.entries(assets)) {
-    const buf = readFileSync(join(ROOT, "data/question-packs", path));
+    const buf = readFileSync(contentData("question-packs", path));
     assert.equal(createHash("sha256").update(buf).digest("hex"), meta.sha256, path);
     assert.equal(buf.subarray(0, 4).toString("ascii"), "RIFF", path);
     assert.equal(buf.subarray(8, 12).toString("ascii"), "WEBP", path);
@@ -77,16 +82,16 @@ test("bundled collection: 668 WebP files match the overlay checksums; 662 placed
   assert.deepEqual(OVERLAY.counts, { assets: 668, placed: 662, held: 6, stem: 297, option: 128, explanation: 237, questionsWithPlacements: 543, questionsInCollection: 544 });
 
   // The generated runtime module carries exactly the placed references, and held ones never.
-  assert.equal(QUESTION_ASSET_OVERLAY_COUNT, 543);
+  assert.equal(Object.keys(QUESTION_ASSET_OVERLAYS).length, 543);
   const emitted = Object.values(QUESTION_ASSET_OVERLAYS).flatMap((e) => [...(e.assetPaths ?? []), ...(e.explanationAssetPaths ?? []), ...Object.values(e.optionAssetPaths ?? {}).flat()]);
   assert.equal(emitted.length, 662);
   assert.equal(new Set(emitted).size, 662);
   for (const p of held) assert.equal(emitted.includes(p), false, p);
   assert.equal(QUESTION_ASSET_OVERLAYS[RU09], undefined);
   assert.deepEqual(Object.keys(QUESTION_ASSET_OVERLAYS[COU01]?.optionAssetPaths ?? {}).sort(), ["b", "c"]);
-  // Every emitted path is in the Metro registry (static require) — the offline resolver can find it.
-  const registry = readFileSync(join(ROOT, "src/content/questionAssets.ts"), "utf8");
-  for (const p of emitted) assert.ok(registry.includes(`${JSON.stringify(p)}: require(${JSON.stringify("../../data/question-packs/" + p)})`), p);
+  // No static registry exists any more: placements reach the app only through the Store overlay document (tests/store-overlay.test.ts).
+  assert.equal(existsSync(join(ROOT, "src/content/questionAssets.ts")), false);
+  assert.equal(existsSync(join(ROOT, "src/content/questionAssetOverlays.ts")), false);
 });
 
 const pkgPresent = existsSync(join(PKG, "manifest.json"));
@@ -101,6 +106,9 @@ test("real Master QB v3 install: visuals reach Browse views for every state; sta
   // Source package records stay asset-free; visuals come from the bundled overlay at read time.
   assert.equal(await n("SELECT COUNT(*) AS n FROM questions WHERE asset_paths IS NOT NULL OR explanation_asset_paths IS NOT NULL"), 0);
   const ids = Object.keys(OVERLAY.questions).concat(RU09).sort();
+  // The Store installs the overlay as SQLite rows (store_asset_overlays); the read path below resolves them dynamically.
+  await replaceOverlay(db, { offerId: "aspect-master-qb-2026", overlayId: "aspect-master-qb-2026-overlay", bookId: BOOK_ID, contentVersion: 3, sha256: "0".repeat(64), assetCount: 668, placedCount: 662, heldCount: 6, questionCount: 543 },
+    Object.keys(QUESTION_ASSET_OVERLAYS).sort().map((questionId) => ({ questionId, json: JSON.stringify(QUESTION_ASSET_OVERLAYS[questionId]) })));
   const views = new Map((await loadQuestions(db, ids)).map((v) => [v.id, v]));
   assert.equal(views.size, 544);
 

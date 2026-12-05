@@ -10,6 +10,9 @@ coverage/
 assets/content/*.db
 assets/content/*.db.tmp*
 
+# Canonical content lives in the bd-admission-content repository (CONTENT_ROOT); never track a local copy here
+/data/
+
 # Environment and secrets
 .env
 .env.*
@@ -43,3 +46,7 @@ yarn-error.*
 
 expo-env.d.ts
 # @end expo-cli
+
+# Python audit/figure tooling caches
+__pycache__/
+*.py[cod]

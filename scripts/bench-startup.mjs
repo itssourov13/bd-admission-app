@@ -5,6 +5,7 @@
 //
 //   node scripts/bench-startup.mjs [--legacy-packs=25]
 import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { contentDataPath } from "./lib/content-root.mjs";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,7 +17,7 @@ import { createStartupMetrics } from "../src/services/perf.ts";
 import { openNodeDb } from "./lib/node-sqlite-db.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const packDir = resolve(here, "../data/question-packs");
+const packDir = contentDataPath("question-packs");
 const seedFile = resolve(here, "../assets/content/content_seed.db");
 const arg = (name, fallback) => {
   const hit = process.argv.find((a) => a.startsWith(`--${name}=`));

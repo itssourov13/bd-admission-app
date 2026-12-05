@@ -58,7 +58,7 @@ test("vectors: unit-vector hats and LaTeX hats", () => {
   assert.equal(f("7i^ -6i^ +5k^)"), "7î -6î +5k\u0302)");
   assert.equal(f("\\hat{i} - 3"), "î - 3");
   assert.equal(f("i^2"), "i²", "a digit after i^ is a power, not a hat");
-  assert.equal(f("\\vec{P}"), "\\vec{P}", "unsupported vector arrows are left as written");
+  assert.equal(f("\\vec{P}"), "P\u20D7", "vector arrows become a combining arrow");
 });
 
 test("permutation, combination and nuclide notation", () => {
@@ -88,7 +88,7 @@ test("ambiguous or unsupported patterns degrade to the original text", () => {
   assert.equal(f("PV^γ-1 = ধ্রুব"), "PV^γ-1 = ধ্রুব");
   assert.equal(f("∫ 3^bx dx"), "∫ 3^bx dx");
   assert.equal(f("P^ka=4.8"), "P^ka=4.8");
-  assert.equal(f("(x)^{2/3}"), "(x)^{2/3}");
+  assert.equal(f("(x)^{2/3}"), "(x)^(2/3)", "exponents that cannot use Unicode scripts are shown in parentheses, never as raw braces");
   assert.equal(f("∫_0^√3 dx"), "∫₀^√3 dx");
   assert.equal(f("x^2.5"), "x²" + ".5", "digits only: the decimal point is ordinary text");
   assert.equal(f("e^(x^2)"), "e^(x²)", "a nested power is not flattened into one exponent; the outer caret stays visible");
@@ -126,4 +126,26 @@ test("display text never loses information: segments reassemble to the normalise
     const rejoined = parseMathText(sample).map((x) => x.source).join("");
     assert.equal(rejoined, sample);
   }
+});
+
+test("text wrappers and explicit symbol words render without backslash remnants (RU 2025-26 reports)", () => {
+  assert.equal(f("\\(_{\\text{29}}^{\\text{68}}\\text{Cu}\\)").includes("\\"), false);
+  assert.equal(f("\\(\\text{H}_2\\text{SO}_4\\)"), "H₂SO₄");
+  assert.equal(f("\\( \\text{CH}_3\\text{C}\\equiv\\text{CCH}_3 \\)"), " CH₃C≡CCH₃ ");
+  assert.equal(f("5\\( \\Omega \\)"), "5 Ω ");
+  assert.equal(f("\\(\\alpha=\\sqrt{x}\\)").includes("α"), true);
+  assert.equal(f("\\( x \\text { ও } y \\)"), " x  ও  y ");
+  assert.equal(f("\\(\\text{AgCl(s)} + \\text{e}^- \\rightleftharpoons \\text{Ag(s)}\\)"), "AgCl(s) + e⁻ ⇌ Ag(s)");
+  assert.equal(f("\\(A \\oplus B\\)"), "A ⊕ B");
+  assert.equal(f("\\unknownword"), "\\unknownword");
+});
+
+test("nested scripts, grouped exponents, vectors with subscripts, and roots remain readable", () => {
+  assert.equal(f("e^{e^{x}}"), "e^(eˣ)");
+  assert.equal(f("\\vec{V_{R}}"), "V⃗_R");
+  assert.equal(f("e^{\\sqrt{x}}"), "e^(√x)");
+  assert.equal(f("x^{\\frac{1}{2}}"), "x^(1/2)");
+  assert.equal(f("\\lim_{x \\to \\frac{\\pi}{2}}"), "lim(x → (π)/2)");
+  assert.equal(f("মোল^-1"), "মোল⁻¹");
+  assert.equal(f("অবাত শ^সন"), "অবাত শ^সন");
 });

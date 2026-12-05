@@ -8,6 +8,8 @@ import type { UnitRow } from "../../types/domain.ts";
 export interface TocRow {
   unit: UnitRow;
   hasChildren: boolean;
+  /** Number of direct child units (0 for a leaf); lets the UI say "N sections" without naming the hierarchy level. */
+  childCount: number;
   expanded: boolean;
   /** True when a filter matched this unit directly (not only because a descendant did). */
   matched: boolean;
@@ -60,7 +62,8 @@ export function initialExpanded(units: readonly UnitRow[], currentUnitId?: strin
 export function visibleTocRows(units: readonly UnitRow[], expanded: ReadonlySet<string>, filter?: string): TocRow[] {
   const needle = norm(filter);
   const kids = childrenIndex(units);
-  const hasKids = (id: string) => (kids.get(id)?.length ?? 0) > 0;
+  const kidCount = (id: string) => kids.get(id)?.length ?? 0;
+  const base = (u: UnitRow) => ({ unit: u, hasChildren: kidCount(u.id) > 0, childCount: kidCount(u.id) });
   if (!needle) {
     const out: TocRow[] = [];
     const hidden = new Set<string>();
@@ -68,7 +71,7 @@ export function visibleTocRows(units: readonly UnitRow[], expanded: ReadonlySet<
     for (const u of units) {
       if (u.parentId && hidden.has(u.parentId)) { hidden.add(u.id); continue; }
       if (u.parentId && known.has(u.parentId) && !expanded.has(u.parentId)) { hidden.add(u.id); continue; }
-      out.push({ unit: u, hasChildren: hasKids(u.id), expanded: expanded.has(u.id), matched: false });
+      out.push({ ...base(u), expanded: expanded.has(u.id), matched: false });
     }
     return out;
   }
@@ -84,7 +87,31 @@ export function visibleTocRows(units: readonly UnitRow[], expanded: ReadonlySet<
   }
   const forced = new Set<string>();
   for (const id of matched) for (const a of ancestorIds(units, id)) forced.add(a);
-  return units.filter((u) => show.has(u.id)).map((u) => ({ unit: u, hasChildren: hasKids(u.id), expanded: forced.has(u.id) || expanded.has(u.id), matched: matched.has(u.id) }));
+  return units.filter((u) => show.has(u.id)).map((u) => ({ ...base(u), expanded: forced.has(u.id) || expanded.has(u.id), matched: matched.has(u.id) }));
+}
+
+/** Immutable expand/collapse toggle: returns a new set so React state updates are never in-place mutations. */
+export function toggleExpanded(expanded: ReadonlySet<string>, id: string): Set<string> {
+  const next = new Set(expanded);
+  if (next.has(id)) next.delete(id); else next.add(id);
+  return next;
+}
+
+/** Deepest indentation step; deeper levels keep the last indent so long hierarchies never squeeze titles off-screen. */
+export const TOC_MAX_INDENT_LEVEL = 4;
+
+/** Indentation level (0-based) for a unit depth, clamped to [0, TOC_MAX_INDENT_LEVEL]; tolerates bad depth data. */
+export function tocIndentLevel(depth: number): number {
+  return Number.isFinite(depth) ? Math.min(Math.max(Math.trunc(depth), 0), TOC_MAX_INDENT_LEVEL) : 0;
+}
+
+/**
+ * What a tap on the row body does. A row with nested content only expands/collapses (a separate explicit Open control
+ * navigates); a leaf row has nothing to expand, so its whole body opens it. Keeping this rule in one pure place keeps
+ * the two actions from ever being conflated again, for any hierarchy depth or vocabulary.
+ */
+export function tocBodyAction(row: Pick<TocRow, "hasChildren">): "toggle" | "open" {
+  return row.hasChildren ? "toggle" : "open";
 }
 
 /** Leaf units (no children) in reading order: the sequence previous/next chapter navigation walks. */

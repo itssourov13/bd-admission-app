@@ -14,8 +14,9 @@ import {
   practiceQuestionIds
 } from "../src/repositories/content.ts";
 import type { QuestionPack } from "../src/types/question-pack.ts";
+import { contentData } from "./contentRoot.ts";
 
-const packDirectory = resolve("data/question-packs");
+const packDirectory = contentData("question-packs");
 
 function loadAllPacks(): { filename: string; pack: QuestionPack }[] {
   return readdirSync(packDirectory)

@@ -1,6 +1,6 @@
 {
   "name": "bd-admission-app",
-  "version": "0.1.15",
+  "version": "0.2.0",
   "private": true,
   "packageManager": "pnpm@11.10.0",
   "engines": {
@@ -17,14 +17,17 @@
     "test": "node --test tests/*.test.ts scripts/tests/*.test.mjs",
     "test:import": "node --test tests/importer.test.ts scripts/tests/*.test.mjs",
     "packs:validate": "node scripts/validate-question-pack.mjs",
-    "question-assets:index": "node scripts/build-question-assets.mjs",
     "question-assets:check": "node scripts/build-question-assets.mjs --check",
-    "audit:questions": "node scripts/audit-question-quality.mjs --dir data/question-packs --min review --md docs/QUESTION_QUALITY_AUDIT.md",
+    "audit:questions": "node scripts/audit-question-quality.mjs --min review --md docs/QUESTION_QUALITY_AUDIT.md",
     "content:build": "node scripts/build-content.mjs",
     "content:ensure": "node scripts/build-content.mjs --ensure",
     "content:check": "node scripts/build-content.mjs --check",
     "bench:startup": "node scripts/bench-startup.mjs",
-    "eas-build-pre-install": "node scripts/build-content.mjs --ensure"
+    "eas-build-pre-install": "node scripts/build-content.mjs --ensure",
+    "store:keygen": "node scripts/store/keygen.ts",
+    "store:build": "node scripts/store/build.ts",
+    "store:verify": "node scripts/store/verify.ts",
+    "store:serve": "node scripts/store/serve.ts"
   },
   "dependencies": {
     "@expo-google-fonts/fraunces": "^0.4.1",
@@ -59,7 +62,8 @@
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.0",
     "react-native-svg": "15.15.4",
-    "react-native-worklets": "0.10.1"
+    "react-native-worklets": "0.10.1",
+    "tweetnacl": "1.0.3"
   },
   "devDependencies": {
     "@babel/core": "^7.25.0",

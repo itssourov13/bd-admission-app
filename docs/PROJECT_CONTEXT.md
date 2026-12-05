@@ -1,3 +1,51 @@
+## 2026-12-05 — Dynamic branding registry and Neon development migration
+
+University/publisher identity is now content-managed through `bd-admission-content/data/branding/registry.json`; university/publisher image assets and static logo maps have been removed from the app bundle. App-owned icons and `assets/brand/*` remain. The app keeps offline identity metadata and uses a monogram/category fallback until signed Store logo objects are present locally. See `docs/store/BRANDING.md` and ADR-075.
+
+Neon migration 004 (`d546a62439cdd46a07eacc2a2a6f04723437cddaf03609f01ca62c10bda6c7a2`) is applied to `bd-admission` / `development` (`br-wandering-queen-bidiwu5f`) / `bd_admission`. Registry tables are empty until a subsequent signed catalogue is registered; no content catalogue or logo objects were published in this task. Production was not modified. Store → Varsity navigation is documented by ADR-076. Issue 4 performance work is explicitly deferred.
+
+Post-cleanup verification and commits are recorded in `docs/CURRENT_STATE.md` and the task handoff.
+
+---
+
+## 2026-12-03 — Online/Offline Store S0–S7 implementation completed (host verified)
+
+> **Current (2026-12-04):** production content is owned by the sibling `bd-admission-content` repository and delivered through the signed Store into local SQLite (offline after restart). See `docs/CURRENT_STATE.md` and `docs/store/ARCHITECTURE.md`. Statements below that place content in app-local `data/` or bundle ASPECT assets statically are historical.
+
+
+The Store implementation is complete through S7 and committed locally. The app remains offline-first: the Store does not require a network connection for startup, already-installed content or offline practice. A signed static catalogue can be configured at build time, but no production endpoint, bucket, signing key or catalogue is provisioned in this repository.
+
+- S0–S7 commits: dce9e45, b768064, d656b8a, f2fdd7c, ac243b0, 0a97e31, e33bfc4 and e457699.
+- Full suite: 683 total / 682 passed / 0 failed / 1 skipped. The only skip is the optional external RU-V ASPECT staging-pack test.
+- Typecheck, lint (0 errors / 0 warnings), pack validation (182 packs / 15,295 questions / 0 errors / 709 warnings), content check (183 source packs validated / 0 bundled), and asset checks (737 assets / 730 refs / 729 unique / 6 held / 668 overlay records verified) pass.
+- Temporary development publisher validation: signed tree with 8 offers, 6 manifests and 160 objects; deterministic rebuild, normal verifier pass, wrong-key rejection, independent Ed25519/tamper verification and 160/160 object hash matches with zero orphans.
+- Android Expo export: successful no-bytecode export to /tmp/expo-export (750 assets, 4.9 MiB Android JS bundle, ≈27 MiB output). This is not an APK/AAB build.
+- S7 adds bounded same-size corruption detection (ADR-069). Physical-device QA, live hosting, production key provisioning and deployment remain outstanding.
+- Guides: docs/store/RUNTIME.md, docs/store/BACKEND.md and docs/store/PUBLISHING.md.
+
+---
+
+## 2026-12-03 — University remediation checkpoint (pipeline implemented; content held)
+
+BD Admission is still offline-first. Current work is university question quality and visual formatting remediation. Renderer hardening and safe figure-pipeline tooling are in place, but many question-level candidates remain uncorrected pending evidence. The 58 reported issues have been inventoried; the full read-only source-evidence ledger and test results are in docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md.
+
+- The 2026-12-03 issue intake contains 58 unique reports: RU Varsity 54, JU 1, DU 1, ASPECT Master QB Library 1, RU-V Library 1. The university source scan covers 182 packs / 15,295 questions / 154 candidate findings (130 at review severity or higher); these are review candidates, not confirmed defects.
+- Shared renderer hardening is implemented and committed in the existing baseline a717e93: measured image fit/shrink constraints for stem, option and explanation figures; display-only capture-marker removal; display-only LaTeX/math symbol fixes. These improve rendering but do not correct all source question formatting/content.
+- The committed university figure pipeline (commit `3b2a3fa`) includes manifest validation, deterministic SVG/master-to-WebP build, guarded edit ledgers, collision checks, and read-only quality triage. RU Physics q024 and RU Chemistry q052 redraws remain held with technical + subject review pending; their pending ledger is dry-run only and neither WebP is referenced by a question pack.
+- Source evidence: no original RU/JU/CU/HSTU paper PDFs/page images were found locally. ASPECT Master QB is a secondary transcription only. Cross-check of 125 candidates: 11 duplicate-option candidates corroborated as identical in ASPECT; 8 differed under same-university/subject matching (low-confidence candidates); 99 had no qualifying match. No source pack question, option, answer key, explanation, ID, provenance, verification status or practice gate was changed. See docs/audits/UNIVERSITY_SOURCE_EVIDENCE_LEDGER_2026-12-03.md.
+- Pipeline tests: 52 JS tests passed; Python figure-manifest tests: 8 passed. Figure build output is byte-deterministic; manifest sync is byte-idempotent; pending q024/q052 ledger dry-run passes its two identity-guarded edits without writing.
+- Full verification on Node 22.23.1 / pnpm 11.10.0: pnpm test = 555 total / 554 passed / 0 failed / 1 skipped (expected: optional RU-V staging pack not present); typecheck, lint, packs:validate, question-assets:index, question-assets:check, and git diff --check pass. Pack validator: 182 packs / 15,295 questions / 0 errors / 709 warnings. Asset check: 737 assets / 730 refs (729 unique) / 6 held; 668 ASPECT records checksum-verified; 2 university figure manifest records, 0 placed, both held.
+- pnpm content:build and pnpm content:check pass: 183 packs / 17,123 questions / 42.14 MiB local SQLite seed; check reports up to date. Non-fatal Node warnings: experimental SQLite API and module-type reparse for src/services/libraryPackValidator.ts.
+- Not performed: Android export/build or physical-device visual QA. No remote push/deploy. The current remediation work is committed locally in `3b2a3fa`; review later formatting fixes separately before any additional commit.
+
+---
+
+## 2026-12-02 — Recommended future cloud backend direction
+
+A read-only comparison of the current app roadmap and official Neon/Supabase documentation recommends **Neon PostgreSQL + Neon Functions + Managed Better Auth + Neon Object Storage** as BD Admission's preferred future cloud backend. This is an architecture recommendation, not a provisioned project or an online migration. Keep the existing Expo SQLite database as the offline operational store for question practice, learner state and installed books. Use Neon PostgreSQL for account-linked cloud state, sync metadata and catalogue/publication metadata, Functions for API/Telegram operations, and Object Storage for versioned ZIP packages and assets. Supabase remains a strong alternative if mature integrated Realtime/turnkey BaaS becomes more important; Neon Realtime is currently Beta. See `docs/audits/NEON_VS_SUPABASE_FUTURE_BACKEND_AUDIT_2026-12-02.md` and proposed ADR-052.
+
+---
+
 ## Current release context — v0.1.15 Android preview built, installed and owner-checked (2026-12-01)
 
 The source release is committed at app/package/brand `0.1.15`, Android `versionCode 15` (commits `4d02468` and `8079a3f`). EAS accepted Android `preview` / `INTERNAL` build `367d7ea0-2553-4edf-b4c5-1c8275484294`; the initial `build:view` snapshot confirmed `IN_PROGRESS` at 2026-12-01 11:30:10 Asia/Dhaka. The owner subsequently confirmed that the v0.1.15 APK was built and installed and that the app checks performed are working. Record this as an overall owner-reported manual device smoke PASS. No later `build:view` payload or APK artifact URL, handset details or exhaustive test matrix were captured. The 49.1 MB archive uploaded in 1m 56s; existing keystore retained; no billing or credential changes. No production AAB or Play submission. See `docs/ANDROID_BUILD_GUIDE.md`, `docs/ANDROID_RELEASE.md`, `docs/HANDOFF.md` and `docs/QA_CHECKLIST.md`.
@@ -195,3 +243,12 @@ Verification on Node 22.23.1: 334 tests / 333 pass / 0 fail / 1 skipped; typeche
 The independent re-audit (2026-11-29) concluded NOT IMPORT-READY. Since then: the owner confirmed distribution permission (package `licensed`, `distributable: true`, no named rights holder invented), and the v2 package format/importer retains provenance, flags and gate metadata (real-package round trip tested). Still open: all answer keys are unverified (provisional practice only), visual-dependent questions await reconstruction (the 499 supplied crops are PAUSED), and the source PDF is unavailable. See `docs/audits/ASPECT_MASTER_QB_2026_REAUDIT_FINAL_2026-11-29.md`.
 
 Owner decision ADR-043: do not import the 499 supplied extracted figure PNGs into the app or downloadable package. Recreate only required visuals independently from the educational concepts and explicit facts, particularly the explanation diagrams. Prefer original vector/app-native diagrams, use explicit stem/option/explanation placement, review all unknown roles, and do not fabricate source-dependent geometry or labels. This does not clear the separate rights status of question text, explanations or the book itself. Policy: `docs/audits/ASPECT_MASTER_QB_2026_FIGURE_RECREATION_POLICY_2026-11-29.md`.
+
+## Telegram report delivery
+
+Students can send saved question reports directly to the BD Admission Telegram community in addition to manual JSON share. Optional online feature via a Neon Function relay; the app stays offline-first. See `docs/backend/TELEGRAM_REPORT_DELIVERY.md`.
+
+
+## 2026-12-03 — Store / online-offline architecture audit (read-only)
+
+The audit confirms that the current app still auto-installs bundled university QuestionPacks from the generated SQLite seed, while the existing ZIP package manager is book-only. University QuestionPacks carry institution/paper/appearance/exam-rule semantics not represented by the existing LibraryPack format. Package-contained assets are unsupported by Book Package Format 2 and the renderer uses a static Metro asset registry; 737 current image files also exceed the ZIP reader's 200-entry limit when laid out one entry per asset. No general Neon content backend or learner account sync exists. Full severity matrix, data inventory, official provider research and implementation-agent acceptance gates: `docs/audits/STORE_ONLINE_OFFLINE_ARCHITECTURE_AUDIT_2026-12-03.md`. Audit-only: no app code, schema, data, seed, Neon project or build changed.

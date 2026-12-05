@@ -19,6 +19,18 @@ Status: implemented on branch `feat/ju-final-import-readiness-2026-11-29` (commi
 ## Contents (TOC)
 `src/features/library/toc.ts` is pure and hierarchy-agnostic: `visibleTocRows` (expand/collapse, filter with auto-expanded ancestors, Bangla/English/code matching), `initialExpanded` (path to the current unit, else first root), `leafSequence`, `adjacentLeaves`, `breadcrumb`, `pageRangeLabel`, `resolveResume`. `TocPanel` renders it (full-screen modal, per-unit question count, printed page range, read progress).
 
+### Contents interaction model (2026-12-03)
+One rule for every row, for any hierarchy depth or vocabulary (`tocBodyAction` in `toc.ts`):
+
+| Row | Body tap | Right side |
+|---|---|---|
+| Has nested content | Expands / collapses (never navigates) | Labelled **Open →** button opens it in the reader |
+| Leaf | Opens it in the reader | Arrow icon |
+
+A chevron always means *expand*; an arrow always means *go to the reader*. Branch rows show a filled disclosure circle with a right/down chevron, a "N sections" count (`TocRow.childCount`, direct children, vocabulary-neutral), a tinted background while expanded, and `accessibilityState.expanded` for screen readers. The current unit keeps its green tint plus a left accent bar, so "current" is never confused with "expanded". Indentation is `tocIndentLevel(depth)` (clamped, bad depth data tolerated). A one-line legend under the filter explains the two actions while the panel has expandable rows. Touch targets are >= 44dp (row body 56dp, Open button 40dp + hitSlop). Colours come from theme tokens only (light and dark).
+
+Known limitation: while a filter is active, ancestors of matches are force-expanded, so tapping their body is a no-op until the filter is cleared (unchanged behaviour).
+
 ## Progress and resume
 - `book_reading_progress` (v15): last unit/question/printed page, one row per book. Saved 700 ms after the first >=60% visible question changes.
 - `book_question_seen` (**schema v16 `book_reader_activity`**): one row per opened question (first/last seen, view count). Drives per-unit and book progress (`getUnitProgress`, `getBookOverview`) and "recently read".

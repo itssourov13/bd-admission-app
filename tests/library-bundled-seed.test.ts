@@ -4,14 +4,17 @@ import { test } from "node:test";
 import { freshDb } from "./helpers.ts";
 import { syncFromSeed } from "../src/services/seedSync.ts";
 import { installLibraryPack } from "../src/services/libraryImporter.ts";
-import { BUNDLED_MANIFEST } from "../src/content/bundledManifest.ts";
+import { fullSeed } from "./fullSeed.ts";
 import { getBook, listAllBooks, listBookQuestionIds, listUnits } from "../src/repositories/library.ts";
 import { loadQuestions } from "../src/repositories/content.ts";
 import type { LibraryPack } from "../src/types/library-pack.ts";
+import { contentData } from "./contentRoot.ts";
 
-// Real generated seed + real bundled manifest -> fresh user database. Skips when the (gitignored) seed is not built.
-const SEED = new URL("../assets/content/content_seed.db", import.meta.url).pathname;
-const PACK = new URL("../data/library-packs/ruv-aspect-library-pack.json", import.meta.url).pathname;
+// Real generated `--bundle all` seed + manifest (built into a temp dir; production builds bundle nothing) -> fresh user database.
+const FULL = await fullSeed();
+const SEED = FULL.seedPath;
+const BUNDLED_MANIFEST = FULL.manifest;
+const PACK = contentData("library-packs", "ruv-aspect-library-pack.json");
 const BOOK = "aspect-ru-question-bank-verified-sets";
 const present = existsSync(SEED) && existsSync(PACK);
 
@@ -47,14 +50,14 @@ test("bundled RU-V ASPECT book syncs from the seed into a fresh database, idempo
   assert.equal((await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM questions WHERE id LIKE 'ru-vq-%' OR id LIKE 'ru-c-%'"))?.n, 0);
 
   // every figure is a real file and is registered in the Metro asset index (the index uses require(), so it is read as text here)
-  const index = readFileSync(new URL("../src/content/questionAssets.ts", import.meta.url), "utf8");
   let figures = 0;
   for (const q of pack.questions) for (const a of q.assetPaths ?? []) {
     figures++;
-    assert.ok(existsSync(new URL(`../data/question-packs/${a}`, import.meta.url)), `missing file ${a}`);
-    assert.ok(index.includes(`"${a}":`), `not indexed ${a}`);
+    assert.ok(existsSync(contentData("question-packs", a)), `missing file ${a}`);
   }
   assert.equal(figures, 17);
+  // Figures are Store-delivered only: there is no static registry in the APK (they resolve through the dynamic Store resolver).
+  assert.equal(existsSync(new URL("../src/content/questionAssets.ts", import.meta.url)), false);
   const noFigureIds = [
     "aspect-ru-vq-2022-2023-c-all-p044-q003-p055-n0127",
     "aspect-ru-vq-2020-2021-c-all-p089-q013-p089-n0012",

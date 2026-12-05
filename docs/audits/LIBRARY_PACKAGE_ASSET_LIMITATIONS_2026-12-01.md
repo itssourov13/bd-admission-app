@@ -38,3 +38,10 @@ The owner reports that the v0.1.15 APK was built, installed and the app checks p
 ## Source locations checked
 
 `app/library/packages.tsx`; `app/library/install/[id].tsx`; `src/services/packageJobs.ts`; `src/services/bookPackage.ts`; `src/services/libraryPackValidator.ts`; `src/services/packageManager.ts`; `src/services/catalogueRefresh.ts`; `src/content/questionAssets.ts`; `src/content/questionAssetOverlays.ts`; `src/services/assetOverlay.ts`; `src/components/common/QuestionFigures.tsx`; `docs/library/BOOK_PACKAGE_FORMAT.md`; `docs/library/PACKAGE_MANAGEMENT.md`.
+
+
+## Migration addendum — 2026-12-04
+
+The 2026-12-01 source findings above describe the pre-migration implementation. The app/content split changed ASPECT Master QB's figure delivery: its 668 WebP assets now arrive as independent signed Store content objects, while placement metadata is written to SQLite overlay rows and resolved from app-private installed files. They are no longer shipped through a static Metro registry inside the APK. The generic Format-2 ZIP allowlist remains unchanged and still does not accept arbitrary package-contained assets. Therefore, the generic per-book media limitation remains valid, but the earlier description of ASPECT's current static-bundle delivery is historical and superseded.
+
+Current architecture: `docs/ARCHITECTURE.md` (2026-12-04 update) and `docs/library/BOOK_PACKAGE_FORMAT.md`. The content migration checkpoint is in `docs/CURRENT_STATE.md`.
