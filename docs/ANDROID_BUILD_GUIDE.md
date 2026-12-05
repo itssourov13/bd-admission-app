@@ -2,15 +2,22 @@
 
 This is the canonical, repeatable procedure for preparing and submitting Android builds from this repository. It captures the host-specific EAS upload issue found on 2026-11-22 and the pseudo-terminal workflow that resolved it.
 
-## Latest EAS submission and device status
+## Latest EAS submission and device status — 2026-12-06 (v0.2.1; accepted, building)
 
-- Current workspace metadata for the submitted source: package / brand / Expo version `0.2.0`; Android `versionCode 20`; application ID `com.admissionbd.app`; Expo slug `bd-admission-app`; EAS project `16ba69b8-96d7-4856-a197-77acddebe1ec`.
-- EAS accepted build `3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4`. Verified with `build:view --json`: `IN_QUEUE`, Android / `preview` / `INTERNAL` / `com.admissionbd.app` / version `0.2.0` / build version `20`. [Open EAS build](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4).
-- `IN_QUEUE` means EAS accepted the submission; the APK is not yet available and cloud build completion is not claimed. Per the guide, stop monitoring after EAS acceptance; device QA remains pending.
-- Existing EAS-managed Android Keystore `Build Credentials 594v98UCsW` was reused. The production profile remains a separate AAB / Play workflow.
-- Telegram production relay deployment #2 is live; `/health` returned `{"ok":true,"configured":true}`. Read-only bot preflight passed for `@BDAdmissionReportBot` in `@BDAdmissionCommunity`; no public test report was sent. EAS Preview includes `EXPO_PUBLIC_TELEGRAM_REPORT_URL` plus the development Store URL/key.
-- The submission was accepted after 1m 24s archive upload. That initial command did not use this guide's pseudo-TTY wrapper or `--no-wait`; no duplicate retry was made. Future builds must use the canonical `script -q -f -e -c ... --no-wait` command below and verify the returned ID with `build:view`.
-- No test suite was rerun for this release, per owner request. The previously recorded 739 / 738 passed / 0 failed / 1 skipped full-suite baseline and 99/99 focused regression run remain historical verification; they are not a new run for this release. `git diff --check` passed before the submission.
+- Current release metadata: package / brand / Expo version `0.2.1`; Android `versionCode 21`; application ID `com.admissionbd.app`; Expo slug `bd-admission-app`; EAS project `16ba69b8-96d7-4856-a197-77acddebe1ec`.
+- EAS accepted Android preview build `7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36`. Fresh `build:view --json` verified `IN_PROGRESS`, Android / `preview` / `INTERNAL` / `com.admissionbd.app` / app version `0.2.1` / build version `21`. [Open EAS build](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36).
+- EAS acceptance is confirmed. The 31.5 MB archive uploaded successfully in 1m 25s using the canonical pseudo-TTY wrapper and `--no-wait`; the command exited 0. APK artifact is not yet available in the accepted build record.
+- Existing EAS-managed Android Keystore `Build Credentials 594v98UCsW` was reused. Preview environment loaded `EXPO_PUBLIC_STORE_BASE_URL`, `EXPO_PUBLIC_STORE_PUBLIC_KEYS` and `EXPO_PUBLIC_TELEGRAM_REPORT_URL`; values were not exposed in terminal output or documentation.
+- Host preflight on Node `22.23.1` / pnpm `11.10.0` / EAS CLI `27.11.0`: version tuple assertion, `expo config --type public`, `content:check` (183 packs), typecheck, lint, frozen-lockfile install and `git diff --check` passed. Full test suite was not rerun for this metadata-only release bump.
+- Per the release guide, monitoring stopped after the exact build ID and accepted `IN_PROGRESS` status/metadata were verified. Cloud build completion, APK download/install and physical-device QA remain pending. This is an internal preview APK submission, not a production AAB or Google Play submission.
+
+---
+
+## Previous EAS submission — v0.2.0 (finished)
+
+- EAS build `3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4` is `FINISHED` (live EAS build list rechecked during v0.2.1 preflight). APK: [Download v0.2.0 preview APK](https://expo.dev/artifacts/eas/Fzk4iD9VDHdF49cVIEuxyWsQTi1wBuF2O32QbUuILyw.apk) · [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4).
+- Android / `preview` / `INTERNAL` / `com.admissionbd.app`, app version `0.2.0`, build version `20`; completed 2026-12-04 13:05:46 UTC.
+- The previous build's completion/artifact information is independently present in EAS build history. The old queued-only note is superseded.
 
 ## Previous source and device status — v0.1.15
 

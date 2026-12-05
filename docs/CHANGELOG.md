@@ -1,3 +1,12 @@
+## 2026-12-06 — Android preview v0.2.1 submitted to EAS
+
+- Updated package/brand/Expo version to `0.2.1` and Android `versionCode` to `21`; kept package ID, Expo slug, EAS project and existing signing identity unchanged.
+- EAS accepted Android `preview` / `INTERNAL` APK build `7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36`; `build:view` verified `IN_PROGRESS` with version `0.2.1` / build `21`. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36).
+- 31.5 MB archive uploaded in 1m 25s using the canonical pseudo-TTY submission command. Existing EAS-managed Keystore reused. APK artifact is pending; this entry does not claim cloud build completion or device QA.
+- Preflight passed on Node 22.23.1 / pnpm 11.10.0: config/version assertion, Expo config, content check (183 packs), typecheck, lint, frozen install and diff check. Full suite not rerun for the release metadata-only change.
+
+---
+
 ## 2026-12-06 — Runtime performance, pool index and incremental Store asset refresh
 
 - Added content-epoch invalidation and bounded in-memory memoization for catalogue aggregates. User-owned writes do not evict the catalogue cache; content writes and content transactions do.

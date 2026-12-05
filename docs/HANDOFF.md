@@ -1,3 +1,18 @@
+## Handoff checkpoint — Android preview v0.2.1 accepted — 2026-12-06
+
+Branch: `feat/runtime-benchmark-issue-fixes`; starting implementation commit: `6072070742d2fe81108e931e17fd93a686fc8c01`. Release metadata is updated locally to app/package/brand `0.2.1` and Android `versionCode 21`.
+
+- EAS Android `preview` / `INTERNAL` APK submission accepted: `7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36`. [Open EAS build](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36).
+- Fresh `build:view --json` verified `IN_PROGRESS`, platform `ANDROID`, profile `preview`, distribution `INTERNAL`, app ID `com.admissionbd.app`, app version `0.2.1`, build version `21`. This confirms EAS acceptance; it does not mean cloud build finished. The artifact list was empty at the verification point.
+- 31.5 MB archive uploaded in 1m 25s using the repository guide's pseudo-TTY wrapper and `--no-wait`; EAS CLI exit 0. Existing EAS-managed Android Keystore `Build Credentials 594v98UCsW` was reused.
+- Preflight (Node 22.23.1 / pnpm 11.10.0 / EAS CLI 27.11.0): frozen install, version tuple check, Expo public config, content check (183 packs), typecheck, lint and `git diff --check` passed. Full tests were not rerun for the metadata-only version change.
+- APK download, device install/update and physical-device QA are still pending. No production AAB/Play Store submission, push or merge.
+- Docs updated: Android build/release guide, release history, QA checklist, README, changelog, current state and task state.
+
+Next owner handoff: check the EAS build page for `FINISHED` and the APK artifact, then install/update the existing app and run the device checklist. Do not start a duplicate build; no new upload is needed for the already accepted job.
+
+---
+
 ## Handoff checkpoint — Runtime performance and Store asset index — 2026-12-06
 
 Branch: feat/runtime-benchmark-issue-fixes. The runtime performance work, regression tests, benchmarks and documentation are committed in local HEAD; nothing was pushed or merged. Baseline was f182bb1.

@@ -1,3 +1,14 @@
+## Current release checkpoint — 2026-12-06 — Android preview v0.2.1
+
+- Release metadata is aligned: package/brand/Expo `0.2.1`, Android `versionCode 21`; application ID `com.admissionbd.app`, slug `bd-admission-app`, EAS project ID and existing signing identity retained.
+- EAS accepted Android `preview` / `INTERNAL` APK build `7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36`; live `build:view` verified `IN_PROGRESS` and exact version/package tuple. [Build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36).
+- 31.5 MB source archive uploaded in 1m 25s with the documented pseudo-TTY wrapper. Existing remote Android Keystore reused. Preview environment loaded Store and Telegram public runtime configuration.
+- Node 22.23.1 / pnpm 11.10.0 preflight: frozen install, version assertion, Expo public config, content check (183 packs), TypeScript, lint and `git diff --check` passed. Full suite not rerun for this version-only release prep.
+- EAS acceptance is complete; APK artifact/build completion and physical-device install QA remain pending. No production AAB/Play submission, push or merge.
+- Release record: `docs/ANDROID_RELEASE.md`; build procedure: `docs/ANDROID_BUILD_GUIDE.md`; release verification matrix: `docs/QA_CHECKLIST.md`.
+
+---
+
 ## Current checkpoint — 2026-12-06 — Runtime performance and Store asset-index optimization
 
 - **Runtime cache:** added a per-connection content epoch and bounded in-memory query memoization. Catalogue writes invalidate derived aggregates; user-owned writes do not.

@@ -1,3 +1,19 @@
+## 2026-12-06 — Android preview v0.2.1 submission
+
+- [x] Bump package and brand version to `0.2.1`; set Expo Android `versionCode` to `21`.
+- [x] Confirm no existing EAS Android build had already used version code `21`; preserve app ID, slug, project ID and remote signing identity.
+- [x] Review and follow `docs/ANDROID_BUILD_GUIDE.md`: Node 22.23.1, pnpm 11.10.0, EAS CLI 27.11.0, pseudo-TTY `script` wrapper, `--no-wait`.
+- [x] Run frozen install, version assertion, Expo config, content check (183 packs), typecheck, lint and `git diff --check`.
+- [x] Submit Android `preview` / `INTERNAL` APK to EAS; 31.5 MB archive uploaded successfully.
+- [x] Verify accepted build `7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36` with `build:view --json`: `IN_PROGRESS`, ANDROID / preview / INTERNAL / `com.admissionbd.app` / `0.2.1` / code `21`.
+- [ ] EAS cloud build completion and APK artifact availability.
+- [ ] Install/update and physical-device QA after APK is available.
+- [x] Local documentation commit created after final diff review; no push.
+
+Full test suite was not rerun for the metadata-only version change. This submission is an internal preview APK, not a production AAB or Google Play submission.
+
+---
+
 ## 2026-12-06 — Runtime performance completion checkpoint
 
 - [x] Add content-epoch invalidation and bounded aggregate memoization; preserve non-content user writes without catalogue invalidation.
