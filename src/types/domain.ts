@@ -138,6 +138,8 @@ export interface ProfileRow {
   language: "bn" | "en";
   targetCategory: QuestionCategory | null;
   flashSeconds: number;
+  /** Path of the local profile photo relative to the app-private document directory, or null when there is none. */
+  photoPath: string | null;
 }
 
 // ---- Publications library (Phase 8) -------------------------------------------------------------------------------

@@ -7,32 +7,23 @@ import { resolveRule, UNCONFIGURED_RULE, type ScoringRule } from "../services/sc
 import { groupExamPatterns, patternScope, type ExamPatternOption, type PatternPaper } from "../services/exam.ts";
 import { applyAssetOverlays } from "../services/assetOverlay.ts";
 import { loadInstalledOverlays } from "../services/store/overlayRuntime.ts";
+import { memoByContent } from "../db/queryMemo.ts";
+import { ELIGIBLE_SQL, REVIEW_CANDIDATE_SQL } from "./poolSql.ts";
+import {
+  countCandidatesInScope, countInScope, indexSupports, institutionCounts, isNarrowScope, loadPoolIndex, matchScope, paperCounts,
+  poolBySubject, poolIndexIfReady, poolPaperIds, type PoolIndex
+} from "./poolIndex.ts";
 
 /**
- * Scored-practice questions require verified content and key, 2+ options and a correct-option count that matches the
- * type: exactly one for single_choice, two or more for multiple_choice. Verified no-correct-option records (zero correct
- * options) are a separate disposition and never enter scored pools.
+ * Read-only aggregate cached until catalogue content next changes (src/db/queryMemo.ts). `bypass` is for scopes that also depend on user
+ * data (a retry session reads that session's answers), which must always be computed fresh.
  */
-export const ELIGIBLE_SQL = `q.answer_status = 'verified' AND q.content_status = 'verified' AND q.practice_gate = 'open'
-  AND (SELECT COUNT(*) FROM question_options o WHERE o.question_id = q.id) >= 2
-  AND (
-    (q.type = 'single_choice' AND (SELECT COUNT(*) FROM question_options o WHERE o.question_id = q.id AND o.is_correct = 1) = 1)
-    OR (q.type = 'multiple_choice' AND (SELECT COUNT(*) FROM question_options o WHERE o.question_id = q.id AND o.is_correct = 1) >= 2)
-  )
-  AND NOT EXISTS (
-    SELECT 1 FROM question_options oc JOIN question_options od ON od.question_id = oc.question_id AND od.option_key <> oc.option_key
-    WHERE oc.question_id = q.id AND oc.is_correct = 1 AND trim(oc.text) <> '' AND trim(oc.text) = trim(od.text)
-  )`;
+function cachedFirst<T>(db: SqlDb, sql: string, params: SqlParam[], bypass = false): Promise<T | null> {
+  if (bypass) return db.getFirstAsync<T>(sql, params);
+  return memoByContent(db, `first\u0000${sql}\u0000${JSON.stringify(params)}`, () => db.getFirstAsync<T>(sql, params));
+}
 
-/** Source-key candidates remain unverified. Exclude ambiguous or structurally unsupported options. */
-export const REVIEW_CANDIDATE_SQL = `(q.answer_status <> 'verified' OR q.content_status <> 'verified') AND q.type = 'single_choice' AND q.practice_gate = 'open'
-  AND (SELECT COUNT(*) FROM question_options o WHERE o.question_id = q.id) >= 2
-  AND (SELECT COUNT(*) FROM question_options o WHERE o.question_id = q.id AND o.is_correct = 1) = 1
-  AND NOT EXISTS (
-    SELECT 1 FROM question_options oa JOIN question_options ob
-      ON oa.question_id = ob.question_id AND oa.option_key < ob.option_key
-    WHERE oa.question_id = q.id AND lower(trim(oa.text)) = lower(trim(ob.text))
-  )`;
+export { ELIGIBLE_SQL, REVIEW_CANDIDATE_SQL };
 
 function chunk<T>(items: T[], size = 400): T[][] {
   const out: T[][] = [];
@@ -100,6 +91,19 @@ function filterClauses(filter: PoolFilter): { joins: string; where: string; para
   return { joins, where: where.length ? " AND " + where.join(" AND ") : "", params: [...joinParams, ...params] };
 }
 
+/**
+ * The pool index (poolIndex.ts) and this filter's scope inside it, or null when the scope must use its SQL path: book/retry scopes depend on
+ * data the index does not hold, and a connection without a memo store (test doubles, transaction handles) cannot share one. A narrow scope
+ * (one paper / one pattern) is cheap in SQL, so it uses the index only when it is already built; broad scopes build it once for everyone.
+ */
+async function scoped(db: SqlDb, filter: PoolFilter): Promise<{ ix: PoolIndex; mask: Uint8Array } | null> {
+  if (!indexSupports(filter)) return null;
+  const pending = poolIndexIfReady(db) ?? (isNarrowScope(filter) ? null : loadPoolIndex(db));
+  if (!pending) return null;
+  const ix = await pending;
+  return { ix, mask: matchScope(ix, filter) };
+}
+
 export async function eligibleQuestionIds(db: SqlDb, filter: PoolFilter): Promise<string[]> {
   const c = filterClauses(filter);
   const rows = await db.getAllAsync<{ id: string }>(
@@ -111,10 +115,13 @@ export async function eligibleQuestionIds(db: SqlDb, filter: PoolFilter): Promis
 
 /** Count candidates that may be used only with an explicit provisional-answer warning. */
 export async function countReviewCandidates(db: SqlDb, filter: PoolFilter): Promise<number> {
+  const hit = await scoped(db, filter);
+  if (hit) return countCandidatesInScope(hit.ix, hit.mask);
   const c = filterClauses(filter);
-  const row = await db.getFirstAsync<{ n: number }>(
+  const row = await cachedFirst<{ n: number }>(
+    db,
     `SELECT COUNT(DISTINCT q.id) AS n FROM questions q${c.joins} WHERE (${REVIEW_CANDIDATE_SQL})${c.where}`,
-    c.params
+    c.params, !!filter.retrySessionId
   );
   return Number(row?.n ?? 0);
 }
@@ -134,53 +141,119 @@ export async function practiceQuestionIds(db: SqlDb, filter: PoolFilter, include
 }
 
 export async function countEligible(db: SqlDb, filter: PoolFilter): Promise<number> {
+  const hit = await scoped(db, filter);
+  if (hit) return countInScope(hit.ix, hit.mask);
   const c = filterClauses(filter);
-  const row = await db.getFirstAsync<{ n: number }>(
+  const row = await cachedFirst<{ n: number }>(
+    db,
     `SELECT COUNT(DISTINCT q.id) AS n FROM questions q${c.joins} WHERE ${ELIGIBLE_SQL}${c.where}`,
-    c.params
+    c.params, !!filter.retrySessionId
   );
   return Number(row?.n ?? 0);
 }
 
-export async function contentTotals(db: SqlDb): Promise<{ questions: number; eligible: number; institutions: number }> {
+/**
+ * Cheap catalogue size for first paint (Home): active questions and institutions with an active paper. It never runs the eligibility
+ * predicate, so it costs milliseconds even on a fully installed Store; `contentTotals` adds the eligible count that needs the full pass.
+ */
+export async function catalogueSize(db: SqlDb): Promise<{ questions: number; institutions: number }> {
+  const ready = poolIndexIfReady(db);
+  const institutions = await cachedFirst<{ n: number }>(db, "SELECT COUNT(DISTINCT institution_id) AS n FROM exam_papers WHERE retired_at IS NULL", []);
+  if (ready) return { questions: (await ready).size, institutions: Number(institutions?.n ?? 0) };
   const active = filterClauses({});
-  const q = await db.getFirstAsync<{ n: number }>(`SELECT COUNT(*) AS n FROM questions q WHERE 1 = 1${active.where}`);
-  const e = await db.getFirstAsync<{ n: number }>(`SELECT COUNT(*) AS n FROM questions q WHERE ${ELIGIBLE_SQL}${active.where}`);
-  // Institutions with at least one active (non-retired) paper, not every institution row ever imported.
-  const i = await db.getFirstAsync<{ n: number }>("SELECT COUNT(DISTINCT institution_id) AS n FROM exam_papers WHERE retired_at IS NULL");
-  return { questions: Number(q?.n ?? 0), eligible: Number(e?.n ?? 0), institutions: Number(i?.n ?? 0) };
+  const total = await cachedFirst<{ n: number }>(db, `SELECT COUNT(*) AS n FROM questions q WHERE 1 = 1${active.where}`, active.params);
+  return { questions: Number(total?.n ?? 0), institutions: Number(institutions?.n ?? 0) };
 }
 
-export async function listInstitutions(db: SqlDb, category: QuestionCategory): Promise<InstitutionSummary[]> {
+/**
+ * Eligible questions in the whole catalogue. Home shows `catalogueSize` immediately and fills this in afterwards: it needs the full pool
+ * index (or, without a memo store, one eligibility pass), which is the expensive part of a cold start.
+ */
+export async function eligibleTotal(db: SqlDb): Promise<number> {
+  const pending = loadPoolIndex(db);
+  if (pending) {
+    const ix = await pending;
+    return countInScope(ix, matchScope(ix, {}));
+  }
+  const active = filterClauses({});
+  const row = await cachedFirst<{ n: number }>(db, `SELECT COUNT(*) AS n FROM questions q WHERE ${ELIGIBLE_SQL}${active.where}`, active.params);
+  return Number(row?.n ?? 0);
+}
+
+export async function contentTotals(db: SqlDb): Promise<{ questions: number; eligible: number; institutions: number }> {
+  const pending = loadPoolIndex(db);
+  if (pending) {
+    const ix = await pending;
+    const { institutions } = await catalogueSize(db);
+    return { questions: ix.size, eligible: countInScope(ix, matchScope(ix, {})), institutions };
+  }
+  const active = filterClauses({});
+  // One pass over the active questions. Institutions: those with at least one active (non-retired) paper, not every institution row ever imported.
+  const row = await cachedFirst<{ total: number; eligible: number | null; institutions: number }>(
+    db,
+    `SELECT COUNT(*) AS total, SUM(CASE WHEN (${ELIGIBLE_SQL}) THEN 1 ELSE 0 END) AS eligible,
+       (SELECT COUNT(DISTINCT institution_id) FROM exam_papers WHERE retired_at IS NULL) AS institutions
+     FROM questions q WHERE 1 = 1${active.where}`,
+    active.params
+  );
+  return { questions: Number(row?.total ?? 0), eligible: Number(row?.eligible ?? 0), institutions: Number(row?.institutions ?? 0) };
+}
+
+/**
+ * University cards for a category. The per-institution counts used to cost three statements PER institution (each scanning the catalogue
+ * with the eligibility predicate); they are now three grouped statements for ALL institutions, and the whole result is cached until content
+ * changes. Semantics are unchanged: eligible/candidate counts are distinct questions of that category with an appearance on any active
+ * paper of the institution; the question total counts distinct questions on active papers of this category.
+ */
+export function listInstitutions(db: SqlDb, category: QuestionCategory): Promise<InstitutionSummary[]> {
+  return memoByContent(db, `institutions\u0000${category}`, () => loadInstitutions(db, category));
+}
+
+async function loadInstitutions(db: SqlDb, category: QuestionCategory): Promise<InstitutionSummary[]> {
   const rows = await db.getAllAsync<{ id: string; code: string; name: string; paper_count: number }>(
     `SELECT i.id, i.code, i.name, COUNT(DISTINCT p.id) AS paper_count
      FROM institutions i JOIN exam_papers p ON p.institution_id = i.id AND p.category = ? AND p.retired_at IS NULL
      GROUP BY i.id ORDER BY i.code`,
     [category]
   );
-  const out: InstitutionSummary[] = [];
-  for (const r of rows) {
-    const total = await db.getFirstAsync<{ n: number }>(
-      `SELECT COUNT(DISTINCT a.question_id) AS n FROM question_appearances a JOIN exam_papers p ON p.id = a.paper_id
-       WHERE p.institution_id = ? AND p.category = ? AND p.retired_at IS NULL`,
-      [r.id, category]
-    );
-    const eligible = await countEligible(db, { category, institutionId: r.id });
-    const reviewCandidateCount = await countReviewCandidates(db, { category, institutionId: r.id });
-    out.push({
-      id: r.id, code: r.code, name: r.name, paperCount: Number(r.paper_count),
-      questionCount: Number(total?.n ?? 0), eligibleCount: eligible, reviewCandidateCount
+  if (rows.length === 0) return [];
+  const pending = loadPoolIndex(db);
+  if (pending) {
+    const counts = institutionCounts(await pending, category);
+    return rows.map((r) => {
+      const c = counts.get(r.id);
+      return { id: r.id, code: r.code, name: r.name, paperCount: Number(r.paper_count), questionCount: c?.total ?? 0, eligibleCount: c?.eligible ?? 0, reviewCandidateCount: c?.review ?? 0 };
     });
   }
-  return out;
+  const totals = new Map((await db.getAllAsync<{ id: string; n: number }>(
+    `SELECT p.institution_id AS id, COUNT(DISTINCT a.question_id) AS n FROM question_appearances a JOIN exam_papers p ON p.id = a.paper_id
+     WHERE p.category = ? AND p.retired_at IS NULL GROUP BY p.institution_id`,
+    [category]
+  )).map((r) => [r.id, Number(r.n)] as const));
+  const pools = new Map((await db.getAllAsync<{ id: string; eligible: number; review: number }>(
+    `SELECT p.institution_id AS id,
+       COUNT(DISTINCT CASE WHEN (${ELIGIBLE_SQL}) THEN q.id END) AS eligible,
+       COUNT(DISTINCT CASE WHEN (${REVIEW_CANDIDATE_SQL}) THEN q.id END) AS review
+     FROM questions q JOIN question_appearances a ON a.question_id = q.id JOIN exam_papers p ON p.id = a.paper_id AND p.retired_at IS NULL
+     WHERE q.category = ? GROUP BY p.institution_id`,
+    [category]
+  )).map((r) => [r.id, { eligible: Number(r.eligible), review: Number(r.review) }] as const));
+  return rows.map((r) => ({
+    id: r.id, code: r.code, name: r.name, paperCount: Number(r.paper_count),
+    questionCount: totals.get(r.id) ?? 0, eligibleCount: pools.get(r.id)?.eligible ?? 0, reviewCandidateCount: pools.get(r.id)?.review ?? 0
+  }));
 }
 
 /**
  * Papers of several institutions with all per-paper counts computed in three grouped queries (instead of two queries
  * per paper), so a whole university - or every university - can be listed without an N+1 cost.
  */
-export async function listPapersByInstitutions(db: SqlDb, opts: { institutionIds: string[]; category?: QuestionCategory }): Promise<PaperSummary[]> {
-  if (opts.institutionIds.length === 0) return [];
+export function listPapersByInstitutions(db: SqlDb, opts: { institutionIds: string[]; category?: QuestionCategory }): Promise<PaperSummary[]> {
+  if (opts.institutionIds.length === 0) return Promise.resolve([]);
+  return memoByContent(db, `papersByInstitutions\u0000${JSON.stringify([[...opts.institutionIds].sort(), opts.category ?? null])}`, () => loadPapersByInstitutions(db, opts));
+}
+
+async function loadPapersByInstitutions(db: SqlDb, opts: { institutionIds: string[]; category?: QuestionCategory }): Promise<PaperSummary[]> {
   const ph = opts.institutionIds.map(() => "?").join(",");
   const params: SqlParam[] = [...opts.institutionIds];
   let categoryClause = "";
@@ -193,6 +266,15 @@ export async function listPapersByInstitutions(db: SqlDb, opts: { institutionIds
      WHERE p.institution_id IN (${ph})${categoryClause} AND p.retired_at IS NULL ORDER BY p.year DESC, p.unit, p.id`,
     params
   );
+  const pending = poolIndexIfReady(db) ?? loadPoolIndex(db);
+  if (pending) {
+    const counts = paperCounts(await pending, opts.institutionIds, opts.category);
+    return rows.map((r) => ({
+      id: r.id, institutionId: r.institution_id, institutionCode: r.code, institutionName: r.iname, category: r.category,
+      year: Number(r.year), academicSession: r.academic_session, unit: r.unit, title: r.title,
+      questionCount: Number(r.qn), eligibleCount: counts.get(r.id)?.eligible ?? 0, reviewCandidateCount: counts.get(r.id)?.review ?? 0, ruleStatus: r.rule_status
+    }));
+  }
   const grouped = async (predicate: string): Promise<Map<string, number>> => {
     const counts = await db.getAllAsync<{ paper_id: string; n: number }>(
       `SELECT a.paper_id AS paper_id, COUNT(DISTINCT q.id) AS n FROM questions q
@@ -323,6 +405,8 @@ export async function countFlashPool(
 export async function countPoolBySubject(
   db: SqlDb, filter: PoolFilter, includeUnverified = false
 ): Promise<{ total: number; bySubject: Record<string, number> }> {
+  const hit = await scoped(db, { ...filter, subject: undefined, subjects: undefined });
+  if (hit) return poolBySubject(hit.ix, hit.mask, includeUnverified);
   const c = filterClauses({ ...filter, subject: undefined, subjects: undefined });
   const cond = includeUnverified ? `((${ELIGIBLE_SQL}) OR (${REVIEW_CANDIDATE_SQL}))` : `(${ELIGIBLE_SQL})`;
   const rows = await db.getAllAsync<{ subject: string | null; n: number }>(
@@ -439,16 +523,34 @@ export async function resolveRuleForQuestions(db: SqlDb, questionIds: string[], 
     );
     rows.forEach((r) => paperIds.add(r.paper_id));
   }
-  const rules: (ScoringRule | null)[] = [];
-  for (const paperId of paperIds) {
-    const r = await db.getFirstAsync<RuleRow>("SELECT * FROM exam_rules WHERE paper_id = ? ORDER BY id LIMIT 1", [paperId]);
-    if (!r) { rules.push(null); continue; }
-    rules.push({
+  return ruleForPapers(db, paperIds);
+}
+
+/** The single rule that applies to a set of active papers (mixed or missing rules yield the unconfigured fallback). */
+function ruleForPapers(db: SqlDb, paperIds: Iterable<string>): Promise<ScoringRule> {
+  // The outcome does not depend on paper order (resolveRule requires every rule to equal the first), so the sorted id list is a stable cache
+  // key: the rules are content (exam_rules), cached until content next changes, and a whole university used to cost one query PER PAPER.
+  const ids = [...new Set(paperIds)].sort();
+  return memoByContent(db, `rule\u0000${ids.join(",")}`, () => loadRuleForPapers(db, ids));
+}
+
+async function loadRuleForPapers(db: SqlDb, ids: readonly string[]): Promise<ScoringRule> {
+  // The lowest rule id of each paper, as the per-paper `ORDER BY id LIMIT 1` query returned it.
+  const first = new Map<string, RuleRow>();
+  for (const part of chunk([...ids])) {
+    const rows = await db.getAllAsync<RuleRow>(
+      `SELECT * FROM exam_rules WHERE paper_id IN (${part.map(() => "?").join(",")}) ORDER BY paper_id, id`, part
+    );
+    for (const r of rows) if (!first.has(r.paper_id)) first.set(r.paper_id, r);
+  }
+  const rules: (ScoringRule | null)[] = ids.map((paperId) => {
+    const r = first.get(paperId);
+    return r ? {
       correctMarks: r.correct_marks, incorrectPenalty: r.incorrect_penalty, unansweredMarks: r.unanswered_marks,
       status: r.verification_status, totalQuestions: r.total_questions, durationSeconds: r.duration_seconds,
       totalMarks: r.total_marks, selectionConfig: r.selection_config ? JSON.parse(r.selection_config) : null
-    });
-  }
+    } : null;
+  });
   return resolveRule(rules);
 }
 
@@ -491,6 +593,11 @@ export async function scopeRule(db: SqlDb, filter: PoolFilter, includeUnverified
   // A publisher book never has a source-backed rule (resolveRuleForQuestions returns UNCONFIGURED_RULE for it), so do not
   // materialise the whole practice pool just to learn that.
   if (filter.bookId) return UNCONFIGURED_RULE;
+  const hit = await scoped(db, filter);
+  if (hit) {
+    const papers = poolPaperIds(hit.ix, filter, hit.mask, includeUnverified);
+    return papers.length === 0 ? UNCONFIGURED_RULE : ruleForPapers(db, papers);
+  }
   return resolveRuleForQuestions(db, await practiceQuestionIds(db, filter, includeUnverified), filter);
 }
 
@@ -524,8 +631,10 @@ export async function listExamPatterns(db: SqlDb, institutionIds: string[], incl
   const options = groupExamPatterns(papers);
   const out: ExamPatternChoice[] = [];
   for (const option of options) {
-    const pool = await practiceQuestionIds(db, { institutionIds, ...patternScope(option) }, includeUnverified);
-    out.push({ ...option, eligible: pool.length });
+    // Only the SIZE of each pattern's pool is needed here (never the ids): counted from the pool index when it is ready, else in SQL.
+    const scope = { institutionIds, ...patternScope(option) };
+    const hit = await scoped(db, scope);
+    out.push({ ...option, eligible: hit ? countInScope(hit.ix, hit.mask, includeUnverified) : (await practiceQuestionIds(db, scope, includeUnverified)).length });
   }
   return out;
 }

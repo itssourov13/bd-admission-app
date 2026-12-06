@@ -279,6 +279,10 @@ async function stageObjects(db: SqlDb, deps: StoreDeps, offerId: string, objects
   const total = missing.length;
   const bytesTotal = missing.reduce((a, o) => a + o.bytes, 0);
   let done = 0; let bytesDone = 0;
+  // Bytes of objects that are mid-transfer, by index. The reported counter is finished + sum(in flight), so with several workers it only ever
+  // grows, and a resumed object counts the bytes its part file already holds from the first report (onBytes is cumulative per object).
+  const inFlight = new Map<number, number>();
+  const report = () => { let live = 0; for (const n of inFlight.values()) live += n; deps.onProgress?.({ phase: "downloading", done, total, offerId, bytesDone: bytesDone + live, bytesTotal }); };
   // A small worker pool (opt-in via deps.downloadConcurrency; 1 = strictly sequential). The first failure stops every worker and is rethrown.
   const workers = Math.max(1, Math.min(deps.downloadConcurrency ?? 1, 8, missing.length || 1));
   let next = 0; let failure: unknown = null;
@@ -288,9 +292,13 @@ async function stageObjects(db: SqlDb, deps: StoreDeps, offerId: string, objects
       if (i >= missing.length) return;
       try {
         check(deps);
-        await download(deps, missing[i]!, (n) => deps.onProgress?.({ phase: "downloading", done, total, offerId, bytesDone: bytesDone + n, bytesTotal }));
-        done++; bytesDone += missing[i]!.bytes;
-        deps.onProgress?.({ phase: "downloading", done, total, offerId, bytesDone, bytesTotal });
+        const o = missing[i]!;
+        inFlight.set(i, isLarge(o) ? Math.min(o.bytes, deps.storage.partBytes?.(o) ?? 0) : 0);
+        report();
+        await download(deps, o, (n) => { inFlight.set(i, Math.min(o.bytes, Math.max(n, inFlight.get(i) ?? 0))); report(); });
+        inFlight.delete(i);
+        done++; bytesDone += o.bytes;
+        report();
       } catch (e) { if (failure === null) failure = e; return; }
     }
   };
@@ -613,11 +621,50 @@ export async function recoverInterrupted(db: SqlDb, now: number = Date.now()): P
  * Compares the files on disk with what installed offers need (the OS may clear caches, the user may free space). Offers missing
  * figures become `assets_incomplete`; offers whose figures are all present again are restored. Returns the affected offer ids.
  */
-export async function checkAssets(db: SqlDb, deps: Pick<StoreDeps, "storage" | "now">): Promise<string[]> {
+export interface CheckAssetsOptions {
+  /**
+   * Examine only these installed offers (default: all). After an install/remove the caller passes the operated offer plus every offer that
+   * shares a figure with it (`store.offersSharingAssets`), which is exactly the set whose completeness the operation can change.
+   */
+  offerIds?: readonly string[];
+}
+
+export interface AssetInspection {
+  /** Offers whose `assetsState` flipped (complete <-> incomplete). A STATUS transition only. */
+  changed: string[];
+  /**
+   * SHA-256 of every figure file that was looked for and is absent or short on disk. This is an INTEGRITY finding and is independent of
+   * `changed`: an offer that is already `incomplete` can lose another figure without any status flip, and the resolver index must still
+   * stop serving that file. Callers that keep an index must treat a non-empty list as "rebuild with fresh file checks".
+   */
+  missing: string[];
+}
+
+/** Status transitions only (the long-standing contract, used by startup, tests and the Store screens). */
+export async function checkAssets(db: SqlDb, deps: Pick<StoreDeps, "storage" | "now">, opts: CheckAssetsOptions = {}): Promise<string[]> {
+  return (await inspectAssets(db, deps, opts)).changed;
+}
+
+/** Same check as `checkAssets`, but also reports which figure files were found missing, whether or not any offer's status changed. */
+export async function inspectAssets(db: SqlDb, deps: Pick<StoreDeps, "storage" | "now">, opts: CheckAssetsOptions = {}): Promise<AssetInspection> {
   const changed: string[] = [];
   const t = (deps.now ?? Date.now)();
   const sizes = new Map((await store.listAllAssets(db)).map((a) => [a.sha256, a] as const));
+  const scope = opts.offerIds ? new Set(opts.offerIds) : null;
+  // A figure shared by several offers is ONE file: it is checked once per call, whichever offer meets it first.
+  const present = new Map<string, boolean>();
+  // Each has() is a synchronous native file call on a device: yield to the UI regularly so a large figure set never freezes a frame.
+  let sinceYield = 0;
+  const hasFile = async (a: Pick<ObjectRef, "sha256" | "ext" | "bytes">): Promise<boolean> => {
+    const known = present.get(a.sha256);
+    if (known !== undefined) return known;
+    const ok = await deps.storage.has(a);
+    present.set(a.sha256, ok);
+    if (++sinceYield >= FILE_CHECK_SLICE) { sinceYield = 0; await yieldToUi(); }
+    return ok;
+  };
   for (const i of await store.listInstalls(db)) {
+    if (scope && !scope.has(i.offerId)) continue;
     if (i.state !== "installed" || i.assetsState === "none") continue;
     let missing = false;
     const links = await store.listOfferAssets(db, i.offerId);
@@ -625,7 +672,7 @@ export async function checkAssets(db: SqlDb, deps: Pick<StoreDeps, "storage" | "
     if (links.length === 0) continue;
     for (const l of links) {
       const a = sizes.get(l.sha256);
-      if (!a || !(await deps.storage.has(a))) { missing = true; break; }
+      if (!a || !(await hasFile(a))) { missing = true; break; }
     }
     if (!missing) {
       // The overlay rows live in SQLite, but a partially restored/edited database must never leave a book without its placements.
@@ -637,8 +684,13 @@ export async function checkAssets(db: SqlDb, deps: Pick<StoreDeps, "storage" | "
     const next = missing ? "incomplete" : "complete";
     if (next !== i.assetsState) { await store.upsertInstall(db, i.offerId, { assetsState: next }, t); changed.push(i.offerId); }
   }
-  return changed;
+  const missing = [...present].filter(([, ok]) => !ok).map(([sha]) => sha);
+  return { changed, missing };
 }
+
+/** File checks between two yields to the event loop (about one frame of native stat calls on a phone). */
+const FILE_CHECK_SLICE = 48;
+const yieldToUi = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
 
 export interface StorageUsage { offers: { offerId: string; bytes: number; questionCount: number }[]; assetBytes: number; assetFiles: number }
 

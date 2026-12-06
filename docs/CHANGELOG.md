@@ -1,3 +1,92 @@
+## 2026-12-06 — Profile identity and README showcase refresh
+
+- Moved display-name editing into the Profile identity header and removed the separate Name card.
+- Added optional gallery-selected profile photos with square processing, app-private persistent files and additive SQLite migration v22 (`user_profile.photo_path`). The photo reference is local-only and excluded from reports/exports/network flows.
+- Replaced the old README showcase with five branded panels, including the current Home screen sourced from `showcase-09.jpg`; refreshed the README banner and reconciled visual/branding documentation.
+- Added focused migration, photo lifecycle, failure recovery, privacy-boundary and permission-configuration tests. Verification: focused 45/45; full suite 840 total / 839 passed / 0 failed / 1 skipped; typecheck, lint, frozen install, content check, question-assets check and diff check passed. Pack validation passed with 0 errors (709 warnings). See `docs/CURRENT_STATE.md` and `docs/HANDOFF.md` for details.
+
+---
+
+## 2026-12-06 — RUNTIME-003 Store navigation stutter: host-verified correction (device check pending)
+
+- Likely cause (inferred from source and host call counting, not device-measured): the Store's `StorageCard` disk measurement (twice on first focus) and the delayed startup orphan sweep walked `store/objects` in one uninterrupted loop of synchronous native file calls, holding the JS thread.
+- Fix: `scan()` is async and yields every 32 steps; `sweepOrphans` re-reads protected sets after the walk, yields while removing and aborts if a Store job starts; `storeDiskUsage()` is single-flight per data revision. Store job controller, Store screen and navigation are unchanged.
+- Host measurement (2,000 objects, fake FS): longest run without yielding 4,258 → 62 calls (usage scan), 8,258 → 95 (sweep). Wall time on host rose; device effect unmeasured.
+- Rejected: offer-model rebuild on progress (0.02–0.15 ms per rebuild at up to 500 offers).
+- New `tests/store-scan-yield.test.ts` (6 tests).
+- Verification (Node 22.23.1 / pnpm 11.10.0, host only): typecheck PASS; lint PASS; full suite 820 total / 819 passed / 0 failed / 1 skipped (the RU-V ASPECT staging dry-run); content:check PASS (183 packs, bundle=none); `git diff --check` PASS. No Android device, release APK, profiler or logcat was available: no physical-device verification.
+
+---
+
+## 2026-12-06 — Android preview v0.2.2 built, installed and owner-checked
+
+- Package / brand / Expo version 0.2.2 and Android versionCode 22; app ID, Expo slug, EAS project and signing identity unchanged.
+- EAS Android preview / INTERNAL build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63 was accepted and subsequently confirmed built by the owner. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63).
+- Owner confirms APK installed and previously raised issues passed device QA. This is owner-reported manual smoke QA; exact device details and per-case matrix were not supplied. Direct APK artifact URL was not captured.
+- Preflight passed (frozen install, Expo config, 183-pack content check, TypeScript, ESLint and diff check). Full suite on implementation commit: 814 total / 813 passed / 0 failed / 1 expected skip; not rerun for the version-only release bump.
+- Internal preview only; no production AAB / Play release or push. Version commit: 7bd644b.
+
+---
+
+## 2026-12-06 — UI/UX audit remediation (committed locally; unreleased)
+
+- Home card pairs: added fill-aware card layout so paired cards share the row height while their text retains intrinsic height.
+- Store: added a visible localized Refresh action and busy state; fixed transparent-logo fallback bleed with an explicit logo lifecycle.
+- Profile: reordered Study, Question feedback and Tools & preferences; App settings is now its own final group.
+- Store progress: made the overall-install, current-stage and download-only measures explicit. Download byte progress now aggregates completed and in-flight objects and accounts for bytes already staged by a resumed ranged download.
+- Branding: added a white-led open-book + spark identity family, light/dark in-app marks, launcher/adaptive/monochrome assets, dual splash artwork and a deterministic Pillow-based generator.
+- Regression coverage: logo lifecycle, progress presentation, concurrent/resumed transfer progress, UI wiring, Profile ordering and pixel-level branding checks.
+- Verification (Node 22.23.1 / pnpm 11.10.0): TypeScript PASS; ESLint PASS; full suite **814 / 813 passed / 0 failed / 1 skipped**; `git diff --check` PASS. The one skip is the optional RU-V ASPECT staging dry-run (staging pack absent).
+- Local Android export failed because this `aarch64` host attempted to execute the installed x86-64 Hermes compiler (SIGILL/132); this is an environment/toolchain mismatch, not an app-code failure. EAS cloud build and device QA are pending.
+- Implementation commit: `86f35ac` (local only, not pushed). The work remains unreleased pending EAS build and device verification.
+
+---
+
+## 2026-12-06 — UI/UX screenshot audit (documentation only)
+
+- Added `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md` after reviewing eight owner-supplied screenshots and cross-checking the affected Home, Store, Profile, progress and branding source.
+- Confirmed Home card-height inconsistency, icon-only visible Store refresh, current Profile order and the transparent offer-logo/fallback layering risk.
+- Clarified that the Store percent represents weighted overall install progress, while the MB counter represents download-only progress; arithmetic miscount was not demonstrated.
+- Recorded the in-app logo's fixed cross-theme asset use and the owner's premium/white-led direction as a design option.
+- Audit-only: no source code, test, content, asset, dependency, app version or build metadata changes. No tests/build/device QA run.
+
+---
+
+## 2026-12-06 — Android preview v0.2.1 submitted to EAS
+
+- Updated package/brand/Expo version to `0.2.1` and Android `versionCode` to `21`; kept package ID, Expo slug, EAS project and existing signing identity unchanged.
+- EAS accepted Android `preview` / `INTERNAL` APK build `7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36`; `build:view` verified `IN_PROGRESS` with version `0.2.1` / build `21`. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36).
+- 31.5 MB archive uploaded in 1m 25s using the canonical pseudo-TTY submission command. Existing EAS-managed Keystore reused. APK artifact is pending; this entry does not claim cloud build completion or device QA.
+- Preflight passed on Node 22.23.1 / pnpm 11.10.0: config/version assertion, Expo config, content check (183 packs), typecheck, lint, frozen install and diff check. Full suite not rerun for the release metadata-only change.
+
+---
+
+## 2026-12-06 — Runtime performance, pool index and incremental Store asset refresh
+
+- Added content-epoch invalidation and bounded in-memory memoization for catalogue aggregates. User-owned writes do not evict the catalogue cache; content writes and content transactions do.
+- Added a one-pass in-memory pool index that shares the eligibility and provisional-candidate SQL definitions with the fallback path. Book/retry and narrow paper scopes preserve SQL behaviour.
+- Reduced Home first-paint work to lightweight catalogue size + active exam + profile; eligibility loads after interactions. Added an idle-aware, debounced catalogue warm-up after startup and Store changes.
+- Avoided redundant useQuery state updates when refreshed JSON-like data is unchanged.
+- Replaced Store's all-offer after-change file scan with a scoped completeness check and incremental resolver index refresh. Catalogue-only sync skips file work; shared figures are checked once.
+- Fixed a reproduced stale-URI case: missing figure files are now reported independently from offer status transitions, so another missing file in an already-incomplete offer forces a fresh resolver rebuild.
+- Added sequential journey and Store after-change benchmarks, SQL-equivalence/performance tests, and Store integrity regression tests. The Store benchmark compares twin DBs against the original baseline commit and measures file-operation counts.
+- Verification (Node 22.23.1 / pnpm 11.10.0): full suite **787 / 786 passed / 0 failed / 1 skipped**; typecheck, lint, content build/check, asset integrity, Expo config, Android no-bytecode export and diff check passed. One RU-V ASPECT staging dry-run is skipped because its external staging pack is absent.
+- Host-only results: sequential cold journey 1,660.6 → 293.3 ms; warmed 52.1 ms; revisit 14.6 ms. No Android timing is claimed. Full details: docs/audits/RUNTIME_PERFORMANCE_AUDIT_2026-12-06.md.
+- Deferred findings: Exam Setup has a per-paper rule lookup for multi-paper scopes; production setTimeout(0) yield mode increases some host benchmark wall times; scoped Store operations do not scan unrelated offers on every operation. No broad refactor or question-content change was made.
+
+---
+
+## 2026-12-06 — Premium UI/UX upgrade: four-tab navigation and shared UI kit
+
+- Bottom navigation is now Home → Library → Store → Profile via a custom animated `AppTabBar` (brand pill, haptic tick, safe-area aware). Library moved into the tab group (`app/library/index.tsx` → `app/(tabs)/library.tsx`); `/library` and all Library sub-routes are unchanged. Varsity/Medical stay routable but hidden.
+- Redesigned Profile (gradient hero, goal picker, stats, grouped rows), upgraded Home (category cards, destination tiles) and Store (offline-shelf stats, category filters, shared search/header, sectioned `OfferCard`s).
+- New shared components: `Tappable`, `IconTile`, `SectionHeader`, `ListRow`/`RowGroup`, `TabHeader`, `HeaderAction`, `FilterPill`, `SearchField`. New en/bn strings for all added copy.
+- Lint fix: Reanimated shared values now use `.get()`/`.set()` instead of `.value =` (React Compiler `react-hooks/immutability`); spring and reduced-motion behaviour unchanged. `IconTile` hidden from assistive tech (decorative).
+- Verification (Node 22.23.1 / pnpm 11.10.0): `pnpm typecheck` exit 0; `pnpm lint` exit 0 (no errors or warnings; the 4 `react-hooks/immutability` errors in AppTabBar/Tappable are resolved); full `pnpm test` **751 total / 750 passed / 0 failed / 1 skipped / 0 cancelled, exit 0**; `git diff --check` clean. Not performed: Android build, physical-device or emulator visual QA (no ADB on this host).
+- `scripts/bench-store-afterchange.ts` remains untracked and is not part of this change.
+
+---
+
 ## 2026-12-05 — Content-managed branding and Neon migration
 
 - Moved university/publisher identity artwork out of the app bundle and into the content repository's signed Store brand registry. App offline seed now holds metadata only; monogram/category fallback handles absent logos.

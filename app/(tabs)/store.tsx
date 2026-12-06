@@ -1,10 +1,12 @@
 import { useCallback, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
+import { ActivityIndicator, ScrollView, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
+import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
-import { Card, Chip, Screen, Txt } from "@/components/ui";
+import { Card, Screen, Txt } from "@/components/ui";
+import { SectionHeader } from "@/components/ui/ListRow";
+import { FilterPill, HeaderTextAction, SearchField, TabHeader } from "@/components/common/TabHeader";
 import { EmptyView, ErrorView, LoadingView } from "@/components/common/StateViews";
-import { TextField } from "@/components/common/TextField";
 import { OfferCard } from "@/components/store/OfferCard";
 import { StorageCard } from "@/components/store/StorageCard";
 import { useOfferActions } from "@/hooks/useOfferActions";
@@ -15,22 +17,29 @@ import { CATEGORY_LABEL, SECTION_LABEL } from "@/features/store/labels";
 import { autoRefreshDecision, catalogueBanner } from "@/features/store/refreshPolicy";
 import type { OfferCategory } from "@/services/store/types";
 import { useNum, useT } from "@/i18n";
-import { useTheme } from "@/settings";
+import { useHaptics, useTheme } from "@/settings";
+import { HERO } from "@/settings/palettes";
 
-function FilterChip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
+const CATEGORY_ICON: Record<OfferCategory, keyof typeof Ionicons.glyphMap> = {
+  varsity: "school-outline", medical: "medkit-outline", engineering: "construct-outline", books: "library-outline"
+};
+
+function ShelfStat({ label, value }: { label: string; value: string }) {
   return (
-    <Pressable accessibilityRole="button" accessibilityState={{ selected }} accessibilityLabel={label} onPress={onPress} hitSlop={6}>
-      <Chip label={label} tone={selected ? "brand" : "neutral"} />
-    </Pressable>
+    <View style={{ flex: 1, borderRadius: 16, backgroundColor: "rgba(255,255,255,0.12)", paddingVertical: 10, alignItems: "center" }}>
+      <Txt weight="bold" className="text-white text-xl" style={{ color: HERO.title }}>{value}</Txt>
+      <Txt className="text-white text-[11px] text-center mt-0.5" style={{ color: HERO.body }}>{label}</Txt>
+    </View>
   );
 }
 
 /** Store tab: browse, download, update and manage content. Works from the cached catalogue and installed content when offline. */
 export default function StoreScreen() {
-  const { colors } = useTheme();
+  const { colors, shadow } = useTheme();
   const t = useT();
   const num = useNum();
   const router = useRouter();
+  const haptics = useHaptics();
   const { views, query, state, jobs, configured } = useStoreOffers();
   const act = useOfferActions();
   const [text, setText] = useState("");
@@ -49,29 +58,31 @@ export default function StoreScreen() {
   const categories = useMemo(() => categoriesOf(all), [all]);
   const shown = useMemo(() => filterOfferViews(all, { text, category }), [all, text, category]);
   const groups = useMemo(() => groupOfferViews(shown), [shown]);
+  const shelf = useMemo(() => ({
+    installed: all.filter((v) => v.usableOffline).length,
+    updates: all.filter((v) => v.state === "update_available").length,
+    available: all.filter((v) => v.section === "available").length
+  }), [all]);
   const banner = catalogueBanner(state.catalogue);
   const syncing = state.catalogue.status === "syncing";
   const filtering = text.trim() !== "" || category !== "all";
   const openDetail = (v: OfferView) => router.push(href(`/store/${encodeURIComponent(v.offerId)}`));
 
   const refresh = () => {
+    haptics.select();
     lastAttemptAt.current = Date.now();
     void jobs.refreshCatalogue();
   };
 
   const header = (
-    <View className="px-1 pt-4 pb-3 gap-3">
-      <View className="flex-row items-start gap-2">
-        <View className="flex-1">
-          <Txt font="display" weight="bold" className="text-ink-900 text-3xl leading-10">{t("store.title")}</Txt>
-          <Txt className="text-ink-500 text-sm leading-6 mt-1">{t("store.subtitle")}</Txt>
-        </View>
-        {configured ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={t("store.refresh")} disabled={syncing} onPress={refresh} hitSlop={8} className="w-11 h-11 rounded-full items-center justify-center active:bg-sand-100">
-            {syncing ? <ActivityIndicator size="small" color={colors.brand600} /> : <Ionicons name="refresh" size={22} color={colors.ink900} />}
-          </Pressable>
-        ) : null}
-      </View>
+    <View className="gap-4 pb-3">
+      <TabHeader
+        title={t("store.title")}
+        subtitle={t("store.subtitle")}
+        right={configured ? (
+          <HeaderTextAction icon="refresh" label={t("store.refreshShort")} busyLabel={t("store.refreshing")} busy={syncing} onPress={refresh} />
+        ) : undefined}
+      />
 
       {banner === "unconfigured" ? (
         <Card className="p-4 gap-1.5">
@@ -89,18 +100,32 @@ export default function StoreScreen() {
         </View>
       ) : null}
       {banner === "offline" || banner === "rejected" || banner === "unsigned" ? (
-        <Card className="p-3">
-          <Txt className="text-ink-700 text-xs leading-5">{t(banner === "offline" ? "store.status.offline" : banner === "rejected" ? "store.status.rejected" : "store.status.unsigned")}</Txt>
+        <Card className="p-3 flex-row items-center gap-2">
+          <Ionicons name="information-circle-outline" size={18} color={colors.gold700} />
+          <Txt className="text-ink-700 text-xs leading-5 flex-1">{t(banner === "offline" ? "store.status.offline" : banner === "rejected" ? "store.status.rejected" : "store.status.unsigned")}</Txt>
         </Card>
       ) : null}
 
       {all.length > 0 ? (
         <>
-          <TextField value={text} onChangeText={setText} placeholder={t("store.searchPlaceholder")} accessibilityLabel={t("store.searchLabel")} returnKeyType="search" autoCorrect={false} />
+          <LinearGradient colors={HERO.stops} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[shadow.brand, { borderRadius: 24, padding: 18 }]}>
+            <View className="flex-row items-center gap-2">
+              <Ionicons name="cloud-done-outline" size={18} color={HERO.context} />
+              <Txt weight="bold" className="text-white text-base flex-1" style={{ color: HERO.title }}>{t("store.summary.title")}</Txt>
+            </View>
+            <Txt className="text-white text-xs leading-5 mt-1" style={{ color: HERO.body }}>{shelf.installed > 0 ? t("store.detail.offlineNote") : t("store.summary.empty")}</Txt>
+            <View className="flex-row gap-2.5 mt-3.5">
+              <ShelfStat label={t("store.section.installed")} value={num(shelf.installed)} />
+              <ShelfStat label={t("store.section.updates")} value={num(shelf.updates)} />
+              <ShelfStat label={t("store.section.available")} value={num(shelf.available)} />
+            </View>
+          </LinearGradient>
+
+          <SearchField value={text} onChangeText={setText} placeholder={t("store.searchPlaceholder")} accessibilityLabel={t("store.searchLabel")} clearLabel={t("common.clearSearch")} />
           {categories.length > 1 ? (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-              <FilterChip label={t("common.all")} selected={category === "all"} onPress={() => setCategory("all")} />
-              {categories.map((c) => <FilterChip key={c} label={t(CATEGORY_LABEL[c])} selected={category === c} onPress={() => setCategory(category === c ? "all" : c)} />)}
+              <FilterPill label={t("common.all")} selected={category === "all"} onPress={() => setCategory("all")} />
+              {categories.map((c) => <FilterPill key={c} icon={CATEGORY_ICON[c]} label={t(CATEGORY_LABEL[c])} selected={category === c} onPress={() => setCategory(category === c ? "all" : c)} />)}
             </ScrollView>
           ) : null}
         </>
@@ -117,10 +142,10 @@ export default function StoreScreen() {
     body = <EmptyView icon="search-outline" title={t("store.noResults.title")} body={t("store.noResults.body")} actionLabel={filtering ? t("library.clearFilters") : undefined} onAction={() => { setText(""); setCategory("all"); }} />;
   } else {
     body = (
-      <View className="gap-5">
+      <View className="gap-6">
         {groups.map((g) => (
           <View key={g.section} className="gap-3">
-            <Txt weight="bold" className="text-ink-900 text-base">{`${t(SECTION_LABEL[g.section])} (${num(g.offers.length)})`}</Txt>
+            <SectionHeader title={t(SECTION_LABEL[g.section])} count={num(g.offers.length)} />
             {g.offers.map((v) => (
               <OfferCard key={v.offerId} view={v} onOpenDetail={() => openDetail(v)} onAction={(a) => act(v, a)} onDismiss={() => jobs.dismiss(v.offerId)} />
             ))}

@@ -1,6 +1,6 @@
 import { Pressable, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Card, Chip, PublisherMark, Txt, UniversityLogo } from "@/components/ui";
+import { Card, Chip, PublisherMark, Tappable, Txt, UniversityLogo } from "@/components/ui";
 import { universityShortName } from "@/features/catalog/universities";
 import { useBrand } from "@/features/branding/useBrand";
 import { useLang, useNum, useT } from "@/i18n";
@@ -77,8 +77,16 @@ export function offerMetaLine(view: OfferView, t: ReturnType<typeof useT>, num: 
   return parts.join(" · ");
 }
 
-export function OfferCard({ view, onOpenDetail, onAction, onDismiss }: { view: OfferView; onOpenDetail: () => void; onAction: (action: OfferAction) => void; onDismiss: () => void }) {
+/** Trailing glyph that says at a glance whether the offer is on the device, has an update, or needs attention; a chevron otherwise. */
+function StatusGlyph({ state }: { state: OfferView["state"] }) {
   const { colors } = useTheme();
+  if (state === "installed") return <Ionicons name="checkmark-circle" size={22} color={colors.brand600} />;
+  if (state === "update_available") return <Ionicons name="arrow-up-circle" size={22} color={colors.gold700} />;
+  if (state === "failed" || state === "assets_incomplete" || state === "paused") return <Ionicons name="alert-circle" size={22} color={colors.gold700} />;
+  return <Ionicons name="chevron-forward" size={19} color={colors.ink400} />;
+}
+
+export function OfferCard({ view, onOpenDetail, onAction, onDismiss }: { view: OfferView; onOpenDetail: () => void; onAction: (action: OfferAction) => void; onDismiss: () => void }) {
   const t = useT();
   const num = useNum();
   const { lang } = useLang();
@@ -88,19 +96,21 @@ export function OfferCard({ view, onOpenDetail, onAction, onDismiss }: { view: O
   const stateLabel = view.state === "working" && view.progress?.op === "remove" ? t("store.phase.removing") : t(STATE_LABEL[view.state]);
   return (
     <Card className="p-4 gap-3">
-      <Pressable accessibilityRole="button" accessibilityLabel={`${title}. ${stateLabel}`} onPress={onOpenDetail} className="flex-row items-start gap-3 active:opacity-90">
-        <OfferMark view={view} />
-        <View className="flex-1 gap-1">
-          <Txt weight="bold" className="text-ink-900 text-base leading-6">{title}</Txt>
-          {subtitle ? <Txt className="text-ink-500 text-xs leading-5">{subtitle}</Txt> : null}
-          <View className="flex-row flex-wrap gap-2 mt-1">
-            <Chip label={stateLabel} tone={stateTone(view.state)} />
-            <Chip label={t(KIND_LABEL[view.kind])} />
+      <Tappable accessibilityLabel={`${title}. ${stateLabel}`} onPress={onOpenDetail} pressedScale={0.985}>
+        <View className="flex-row items-start gap-3.5">
+          <OfferMark view={view} size={56} />
+          <View className="flex-1 gap-1">
+            <Txt weight="bold" className="text-ink-900 text-base leading-6">{title}</Txt>
+            {subtitle ? <Txt className="text-ink-500 text-xs leading-5">{subtitle}</Txt> : null}
+            <View className="flex-row flex-wrap gap-2 mt-1">
+              <Chip label={stateLabel} tone={stateTone(view.state)} />
+              <Chip label={t(KIND_LABEL[view.kind])} />
+            </View>
+            {meta ? <Txt className="text-ink-500 text-xs leading-5 mt-1">{meta}</Txt> : null}
           </View>
-          {meta ? <Txt className="text-ink-500 text-xs leading-5 mt-1">{meta}</Txt> : null}
+          <StatusGlyph state={view.state} />
         </View>
-        <Ionicons name="chevron-forward" size={19} color={colors.ink400} />
-      </Pressable>
+      </Tappable>
       <OfferProgress view={view} />
       <OfferNotice view={view} onDismiss={onDismiss} />
       <OfferActionButtons view={view} onAction={onAction} compact />

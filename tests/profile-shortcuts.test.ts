@@ -5,15 +5,17 @@ import { readFileSync } from "node:fs";
 const profile = readFileSync(new URL("../app/(tabs)/profile.tsx", import.meta.url), "utf8");
 const cardSource = readFileSync(new URL("../src/components/common/QuestionCard.tsx", import.meta.url), "utf8");
 
-test("Profile shortcuts are ordered Bookmarks, History, Marking rules, Settings, with their original destinations", () => {
+test("Profile order: Bookmarks, History, Question feedback, Marking rules, then Settings last, with their destinations", () => {
   const routes = [...profile.matchAll(/router\.push\(href\("(\/[a-z-]+)"\)\)/g)].map((m) => m[1]);
-  assert.deepEqual(routes.slice(0, 4), ["/bookmarks", "/history", "/marking-profiles", "/settings"]);
+  assert.deepEqual(routes.slice(0, 5), ["/bookmarks", "/history", "/reports", "/marking-profiles", "/settings"]);
 });
 
-test("Reported questions is a separate entry after the four shortcuts", () => {
-  const routes = [...profile.matchAll(/router\.push\(href\("(\/[a-z-]+)"\)\)/g)].map((m) => m[1]);
-  assert.equal(routes[4], "/reports");
+test("Reported questions is its own group between the study shortcuts and Tools, and Settings is a separate final group", () => {
   assert.match(profile, /alert-circle-outline/);
+  const feedback = profile.indexOf('t("profile.reportsSection")');
+  const tools = profile.indexOf('t("profile.group.tools")');
+  const settings = profile.indexOf('t("profile.group.settings")');
+  assert.ok(feedback > 0 && tools > feedback && settings > tools);
 });
 
 /** The action stack: the fixed-width column inside the question-text row, located by its structure rather than by string position. */

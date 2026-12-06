@@ -12,7 +12,23 @@ Fixes and deferrals are in [docs/audits/AUDIT_REMEDIATION_2026-12-04.md](audits/
 
 ## Open items
 
+### RUNTIME-003 — 1–2 second pause when navigating away from Store
+
+- **First reported:** 2026-12-06, owner observation after the v0.2.2 APK build/install checkpoint.
+- **Area:** Store bottom tab / Store screen → another tab, section or route; includes Store-origin offer-detail and installed-offer Open navigation.
+- **Owner observation:** leaving Store, or using the Store navbar shortcut and then changing to another section/route, can make the app appear stuck for approximately 1–2 seconds. Exact tap sequence and affected destination are not yet isolated.
+- **Status:** Open — host-verified correction implemented (2026-12-06); awaiting release-device confirmation. Closure requires the owner's device before/after check.
+- **Likely cause (inferred, not device-measured):** synchronous native file walk of `store/objects` (StorageCard on Store focus, twice on first focus; startup sweep) held the JS thread. Offer-model rebuild on progress rejected (0.02–0.15 ms host). **Correction:** yielding `scan()`, abort-safe `sweepOrphans`, single-flight `storeDiskUsage()`; host longest-run 4,258 → 62 and 8,258 → 95 native calls at 2,000 objects. Regression: `tests/store-scan-yield.test.ts`. Full suite 820/819/0/1 skip; typecheck, lint, content:check, diff check pass. No device evidence.
+- **Priority:** Medium / focused performance investigation.
+- **Evidence limits:** no profiler trace, JS/UI frame-rate capture, Android logcat, device model/OS, catalogue/object counts, exact build artifact record or reproducible case matrix was supplied. The audit host has no ADB/attached Android device. Existing navigation tests assert route structure, not transition performance.
+- **Scope correction:** the Store download-percentage issue is already fixed and is explicitly out of scope for this incident. No issue screenshots were used in the source audit.
+
+**Source audit:** [docs/audits/STORE_NAVIGATION_STUTTER_AUDIT_2026-12-06.md](audits/STORE_NAVIGATION_STUTTER_AUDIT_2026-12-06.md) records the current route/source trace, workload candidates and verification gaps. The tab-bar callback itself has no obvious long synchronous operation. Areas requiring measurement include the Store's eager offer-card rendering, global job-state subscriptions during progress, focus-triggered catalogue refresh, delayed warm-up/housekeeping, filesystem enumeration, and destination focus queries. These are candidates only, not confirmed causes or a prescribed implementation plan.
+
+**Next action:** give the audit and Claude prompt to Claude Code. Claude should independently establish a release-device reproduction, measure the precise slow stage, form its own plan and implement only an evidence-supported correction. It must not infer a fix from the source audit alone. Record actual tests and device results; do not claim device verification without a device run.
+
 ### RUNTIME-001 — Delay while WhatsApp prepares a shared question-report export
+
 
 - **First reported:** 2026-11-22, during owner testing of Android preview v0.1.12 / versionCode 12.
 - **Area:** Profile → Reported questions → JSON share → Android Sharesheet → WhatsApp.
@@ -74,4 +90,4 @@ These are tracked in their owning documents rather than duplicated as new runtim
 
 No runtime observation yet: the feature has not run against a deployed relay, a real bot or a physical device. When tested, record: whether the community is a group or channel, bot permission result, document arrival, behavior on airplane mode, timeouts, and bulk send of more than 20 reports.
 
-Last updated: 2026-12-04.
+Last updated: 2026-12-06.

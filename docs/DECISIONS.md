@@ -1,3 +1,20 @@
+## ADR-080 — Store progress separates overall installation from download transfer (2026-12-06)
+
+**Status:** Implemented and committed locally (`86f35ac`); host regression tests pass. EAS build and device verification remain pending.
+
+**Decision:**
+- Keep the existing weighted `overallFraction` as the progress measure for the complete installation lifecycle (manifest, download, verification, import and finishing).
+- Treat transferred bytes and their percentage as download-only measurements. The UI must label them separately from the overall installation percentage.
+- Present the current stage independently, with within-stage progress where the runtime exposes a meaningful total.
+- For concurrent object downloads, report completed bytes plus the cumulative in-flight byte count per object. A resumed ranged object includes the bytes already present in its part file from the first progress report.
+- Clamp per-object progress to the expected object size and avoid reporting a completed object as both in-flight and completed.
+
+**Implementation:** `src/features/store/progressView.ts` maps the job snapshot to explicit overall/stage/download presentation. `src/services/store/installer.ts` aggregates completed and in-flight transfer bytes; the Store UI labels each measure. The implementation is covered by `tests/store-progress-view.test.ts` and the resumed-transfer test in `tests/store-package-delivery.test.ts`.
+
+**Consequences:** no SQLite schema change or new dependency. The byte counter remains download-only; the weighted percentage remains whole-install progress. Host regression tests pass. Local Android export is unavailable on the current ARM64 host because the installed Hermes compiler is x86-64; EAS cloud build and device verification remain pending.
+
+---
+
 ## ADR-055 — Evidence-gated formatting findings and learner-view normalization (2026-12-03)
 
 **Status:** Accepted; renderer/UI implementation and host verification complete. Source-content candidates remain open pending evidence.
@@ -592,3 +609,45 @@ Context: static Metro-imported university/publisher logos increased the app bund
 ## ADR-076 — Store university Open deep-links to the Varsity tab (2026-12-05)
 
 Context: the removed `/institution/[id]` screen duplicated the university-scoped Varsity experience and could show a redundant destination after Store installation. Decision: opening an installed university collection navigates directly to `/(tabs)/varsity` with its stored institution id. The Varsity screen resolves that id to the parent identity group, preserving internal `-U` / `-V` variants, then consumes the parameter. The redundant intermediate route stays removed. Status: implemented; regression tests cover the destination and variant grouping, while physical UI navigation remains owner QA.
+
+## ADR-079 — Scoped Store asset checks with integrity-triggered full resolver rebuilds (2026-12-06)
+
+**Status:** Accepted; implementation and host regression tests complete.
+
+**Decision:**
+- After an install/remove, inspect only the operated offer and offers sharing at least one of its content-addressed figures. Shared files are checked once per inspection.
+- Rebuild the resolver index incrementally by reusing previously verified figure files. Add/remove keys according to the current installed-offer asset map.
+- A catalogue metadata sync does not inspect files or rebuild the figure index.
+- Keep status transitions (changed) separate from integrity findings (missing). Any missing file, completeness transition or failed inspection forces a full fresh index rebuild. This covers an offer that was already incomplete when another figure disappeared.
+- Startup still performs a full resolver rebuild; delayed startup housekeeping performs whole-catalogue completeness inspection and bounded SHA-256 integrity audit.
+
+**Trade-offs and boundaries:**
+- Scoped operations do not stat unrelated offers on every operation. Unrelated missing files are discovered by startup-wide inspection/integrity housekeeping rather than every install/remove.
+- Integrity-triggered full rebuilds remain the expensive path. Benchmark evidence is host-only; no device timing is claimed.
+- Tests cover shared figures, removal, incremental additions, missing files on already-incomplete offers, full rebuild triggers and resolver index equality.
+
+**Verification:** Store after-change regression suite is included in the full suite; full app suite 787 / 786 pass / 0 fail / 1 skip. See docs/audits/RUNTIME_PERFORMANCE_AUDIT_2026-12-06.md.
+
+---
+
+## ADR-078 — In-memory content-epoch pool index and deferred catalogue warm-up (2026-12-06)
+
+**Status:** Accepted; implementation and SQL-equivalence tests complete.
+
+**Decision:**
+- Keep catalogue aggregates and the eligibility/provisional pool classification in a per-connection, in-memory cache keyed by a content epoch.
+- Increment the epoch around writes to catalogue-defining tables and at content transaction boundaries. Do not invalidate for user-owned writes such as bookmarks, profile fields, session answers or history.
+- Share in-flight aggregate/index loads, drop rejected loads, and bound memo storage. Preserve SQL fallback paths for book/retry scopes, test doubles and narrow paper scopes.
+- Build one pool snapshot with the existing ELIGIBLE_SQL and REVIEW_CANDIDATE_SQL definitions; retain SQL as the correctness oracle and fallback.
+- Do not persist derived eligibility classifications in SQLite. Rebuilding in memory after launch/content changes avoids durable derived-state drift across importer, Store, retirement and migration paths.
+- Move Home's expensive eligibility pass out of first paint and schedule an idle-aware warm-up after startup/Store changes.
+
+**Trade-offs:** cold index construction remains a one-time cost after launch/content writes. Host sequential benchmark: original 1,660.6 ms cold journey; current 293.3 ms cold, 52.1 ms warmed, 14.6 ms revisit. These are not Android timings.
+
+**Verification:** SQL/index equivalence and invalidation regressions are included in the full suite (787 total / 786 pass / 1 skip). See docs/audits/RUNTIME_PERFORMANCE_AUDIT_2026-12-06.md.
+
+---
+
+## ADR-077 — Four-tab root navigation and compiler-safe shared values (2026-12-06)
+
+Context: Library was a pushed screen while the bar held Home, Store and Profile, and ad-hoc press/animation code was repeated per screen. Decision: the root bar is Home · Library · Store · Profile, rendered by a custom `AppTabBar` driven by `ROOT_TABS`; Varsity and Medical stay routable tab-group screens with `href: null`, and the Library route moved to `app/(tabs)/library.tsx` with the `/library` URL and sub-routes unchanged. Shared presentation lives in `Tappable`, `IconTile`, `ListRow` and `TabHeader` components. Reanimated shared values are read/written with `.get()`/`.set()` because the React Compiler rule `react-hooks/immutability` rejects `.value =`; motion is skipped under reduced motion. Consequences: new tab screens reuse the shared header/search/filter components; gates must run on Node 22.23.1.

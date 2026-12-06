@@ -1,3 +1,108 @@
+## Handoff — Profile identity and README showcase refresh — 2026-12-06
+
+- Profile name editing is integrated into the identity header; the old standalone Name card is removed. Optional profile photos are selected through the device gallery, processed to a square JPEG and stored under the app-private document directory. SQLite migration v22 adds nullable `user_profile.photo_path` containing a relative managed path only.
+- Photo replacement verifies the durable file and database reference before removing the old file. Failed replacement preserves the current photo; remove and reconciliation paths are covered by service tests. Profile photos are not read by issue reports, exports or network modules.
+- README/banner showcase has five branded composites. The Home panel uses the latest supplied `showcase-09.jpg`; the other selected captures are Store, ASPECT publications, Flash Questions and Standard Exam. The old four showcase JPEGs were deleted. `docs/README_VISUALS.md` maps final source captures and output dimensions.
+- Production content stays `bundle=none`; the source build validated 183 packs and regenerated the schema-v22 seed without bundling question rows. The sibling content repository was not modified.
+- Verification (Node 22.23.1 / pnpm 11.10.0): focused Profile/photo/migration suite **45/45**; full suite **840 total / 839 passed / 0 failed / 1 skipped** (optional RU-V ASPECT staging dry-run; external staging pack absent); frozen install, typecheck, lint, content check, question-assets check and `git diff --check` all PASS. `packs:validate`: 182 packs / 15,295 questions / 0 errors / 709 warnings. `content:check`: 183 source packs validated, bundle=none, 0 bundled questions; rebuilt seed schema v22 and SQLite quick_check=ok.
+- Showcase generator was rerun and all five 900×1800 panels plus the 1600×560 banner matched their prior SHA-256 hashes. README local link/image audit: 55 references / 0 missing. The previous four showcase panels were deleted.
+- Permission review: resolved Expo config disables the image-picker camera/microphone usage and blocks CAMERA/RECORD_AUDIO; the repository Android manifest source has neither permission. READ/WRITE_EXTERNAL_STORAGE remain limited to SDK 32. No new EAS/Gradle release APK or merged device manifest was generated.
+- Host has no ADB/device, so physical photo-picker/crop, replace/remove, restart persistence and name editor/keyboard QA remain owner-side checks.
+
+---
+
+## Handoff checkpoint — RUNTIME-003 correction (host verified; device check pending) — 2026-12-06
+
+Branch `feat/runtime-benchmark-issue-fixes`, on top of `f58a2f1`; local only, not pushed.
+
+- Cause (inferred, host-measured call counts only): synchronous native file walk of `store/objects` run by StorageCard on Store focus (twice on first focus) and by the 4 s startup sweep held the JS thread. Fixed in `objectStorage.ts`, `housekeeping.ts`, `runtime.ts`; details and rejected hypotheses in the audit file.
+- Job continuity unchanged: the job controller was not modified; the sweep now aborts rather than deleting when a job becomes active.
+- Verification (Node 22.23.1 / pnpm 11.10.0, host only): typecheck PASS; lint PASS; full suite 820 total / 819 passed / 0 failed / 1 skipped (the RU-V ASPECT staging dry-run); content:check PASS (183 packs, bundle=none); `git diff --check` PASS. No Android device, release APK, profiler or logcat was available: no physical-device verification.
+- Next: owner/device check on the release APK with the same route sequence before and after (see audit “Remaining / owner device check”). Do not close RUNTIME-003 until then. The fixed download-percentage issue was not touched.
+
+---
+
+## Handoff checkpoint — Android preview v0.2.2 built, installed and owner-checked — 2026-12-06
+
+Branch: feat/runtime-benchmark-issue-fixes; version commit 7bd644b; implementation commit 86f35ac.
+
+- EAS accepted Android preview / INTERNAL APK build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63. Submission-time build:view verified Android, package com.admissionbd.app, app version 0.2.2 and build version 22. The owner subsequently confirmed the cloud build finished and APK was available. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63).
+- Owner confirms APK installation and manual device QA PASS for previously reported issues. Exact device details and test matrix were not supplied; direct APK artifact URL is not recorded.
+- Node 22.23.1 / pnpm 11.10.0 / EAS CLI 27.11.0 preflight passed: frozen install, Expo config tuple, content check (183 packs), typecheck, lint, diff check. Full implementation suite: 814 total / 813 passed / 0 failed / 1 skipped.
+- Release metadata and documentation commits are local; no push. Internal preview only, not a production AAB/Play release.
+- Focused source audit is recorded in docs/audits/STORE_NAVIGATION_STUTTER_AUDIT_2026-12-06.md and tracked as RUNTIME-003. The issue remains open pending release-device profiling; no root cause is confirmed. Claude should own independent planning and evidence-led implementation. The fixed download-percentage issue is out of scope.
+
+---
+
+## Handoff checkpoint — UI/UX remediation committed; EAS/device QA pending — 2026-12-06
+
+Branch: `feat/runtime-benchmark-issue-fixes`; implementation commit `86f35ac` on top of docs checkpoint `58783a8`. Changes are committed locally and not pushed.
+
+- Implementation covers Home card pairs, Store refresh visibility, Store logo lifecycle, Profile grouping, progress presentation/aggregation and the new branding family. See the implementation record in `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md`.
+- Host verification: Node 22.23.1 / pnpm 11.10.0; TypeScript PASS; ESLint PASS; full suite **814 total / 813 passed / 0 failed / 1 skipped / 0 cancelled**; diff check PASS. The one skip is RU-V ASPECT staging dry-run because its external staging pack is absent.
+- Brand generator reproduced all nine image/SVG outputs exactly; its contact sheet was reviewed at the authored display sizes and Android mask shapes.
+- Local Android export to `/tmp/uiux/android-export` failed after Metro bundled 2,120 modules: the host is `aarch64`, while `hermes-compiler/hermesc/linux64-bin/hermesc` is an x86-64 ELF binary and exits with SIGILL/132. Confirmed local environment/toolchain mismatch; no successful local export artifact was produced. Use EAS cloud build for Android.
+- No EAS build of this source tree and no physical-device/emulator QA. The accepted v0.2.1 EAS build predates these changes.
+- Implementation is committed locally as `86f35ac`. Next: run an EAS cloud Android preview build from this commit, inspect the resulting APK, and complete light/dark + Bangla/English device QA. No further source change is implied by the local Hermes host mismatch.
+
+---
+
+## Handoff checkpoint — UI/UX screenshot audit complete — 2026-12-06
+
+Branch: `feat/runtime-benchmark-issue-fixes`; audit baseline `f3db1f3`. Report: `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md`.
+
+- Eight screenshots were reviewed and cross-checked with current Home, Store, Profile, progress and branding source.
+- Confirmed: unequal Home card pairs; Store refresh is visibly icon-only because `HeaderAction.label` is accessibility-only; Profile currently places Settings under Tools & preferences and Question feedback after it.
+- Confirmed code-level risk: `BrandLogo` leaves the fallback tile underneath the actual image/SVG, which can show through transparent artwork.
+- Important distinction: 58% is weighted overall installation progress; 28 MB / 35 MB is download-only progress. The screenshot does not prove a bad percentage calculation, but the UI does not make the two scopes sufficiently obvious.
+- The in-app mark is a single fixed transparent PNG for all themes. Light-surface contrast needs physical visual QA; the requested premium/white-led brand change is a design preference, not an approved specification.
+- No implementation was performed; app code, content, tests, assets and dependencies remain unchanged. No full test suite, APK build or device QA was run for this audit.
+- Profile order is captured as a working interpretation: Study → Question feedback → Tools & preferences → separate Settings group last.
+- Next: give the report to Claude for independent implementation planning. Claude should decide the appropriate solution, validate both themes and languages, and update this audit with implementation/test/device evidence. Do not treat this audit as a component-level implementation specification.
+
+---
+
+## Handoff checkpoint — Android preview v0.2.1 accepted — 2026-12-06
+
+Branch: `feat/runtime-benchmark-issue-fixes`; starting implementation commit: `6072070742d2fe81108e931e17fd93a686fc8c01`. Release metadata is updated locally to app/package/brand `0.2.1` and Android `versionCode 21`.
+
+- EAS Android `preview` / `INTERNAL` APK submission accepted: `7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36`. [Open EAS build](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36).
+- Fresh `build:view --json` verified `IN_PROGRESS`, platform `ANDROID`, profile `preview`, distribution `INTERNAL`, app ID `com.admissionbd.app`, app version `0.2.1`, build version `21`. This confirms EAS acceptance; it does not mean cloud build finished. The artifact list was empty at the verification point.
+- 31.5 MB archive uploaded in 1m 25s using the repository guide's pseudo-TTY wrapper and `--no-wait`; EAS CLI exit 0. Existing EAS-managed Android Keystore `Build Credentials 594v98UCsW` was reused.
+- Preflight (Node 22.23.1 / pnpm 11.10.0 / EAS CLI 27.11.0): frozen install, version tuple check, Expo public config, content check (183 packs), typecheck, lint and `git diff --check` passed. Full tests were not rerun for the metadata-only version change.
+- APK download, device install/update and physical-device QA are still pending. No production AAB/Play Store submission, push or merge.
+- Docs updated: Android build/release guide, release history, QA checklist, README, changelog, current state and task state.
+
+Next owner handoff: check the EAS build page for `FINISHED` and the APK artifact, then install/update the existing app and run the device checklist. Do not start a duplicate build; no new upload is needed for the already accepted job.
+
+---
+
+## Handoff checkpoint — Runtime performance and Store asset index — 2026-12-06
+
+Branch: feat/runtime-benchmark-issue-fixes. The runtime performance work, regression tests, benchmarks and documentation are committed in local HEAD; nothing was pushed or merged. Baseline was f182bb1.
+
+- Catalogue reads now use a per-connection content epoch, bounded in-memory memoization and a shared pool index. User-owned writes do not invalidate catalogue data; derived classifications are not persisted in SQLite.
+- Home uses lightweight catalogue size for first paint; eligibility is deferred and the index is warmed after interactions.
+- Store post-change work is scoped to the operated offer and offers sharing its figures. Missing-file findings are independent of assetsState transitions and force a full resolver rebuild. Catalogue-only sync skips file checks.
+- Full app test suite: 787 total / 786 passed / 0 failed / 1 skipped / 0 cancelled. The skip is the RU-V ASPECT staging dry-run because the external staging pack is not present.
+- Local CI-equivalent gates all passed: content build/check, generated manifest, question assets, full tests, TypeScript, ESLint, Expo public config, Android no-bytecode export (4.4 MiB JS bundle) and git diff check. This is not an APK/AAB build.
+- GitHub-hosted Actions was not dispatched against this exact tree: changes were local and unpushed, and the available GitHub integration did not expose workflow dispatch. The remote branch still points at baseline f182bb1. Do not claim a hosted run.
+- Performance numbers are host-only: sequential journey 1,660.6 ms baseline → 293.3 ms cold / 52.1 ms warmed / 14.6 ms revisit. No Android device timings or visual QA are claimed.
+- Deferred finding: Exam Setup resolves rules for multi-paper scopes with one getPaperRule query per paper. Keep this separate from the completed performance task unless a dedicated batching change is requested.
+- Other documented limitations: per-operation Store checks do not scan unrelated offers; full integrity rebuilds remain expensive; setTimeout(0) host timings differ from benchmark-only immediate-yield measurements.
+
+Full report: docs/audits/RUNTIME_PERFORMANCE_AUDIT_2026-12-06.md. Continue with device/emulator profiling when one is available; avoid changing question/answer content or persisting derived pool state without a separate decision.
+
+---
+
+## Handoff checkpoint — 2026-12-06 — Premium UI/UX upgrade
+
+Branch `feat/runtime-benchmark-issue-fixes` (base 4260442) carries the four-tab navigation and shared UI kit as one local commit; nothing is pushed. Verification: Node 22.23.1 / pnpm 11.10.0: `pnpm typecheck` exit 0; `pnpm lint` exit 0 (no errors or warnings; the 4 `react-hooks/immutability` errors in AppTabBar/Tappable are resolved); full `pnpm test` **751 total / 750 passed / 0 failed / 1 skipped / 0 cancelled, exit 0**; `git diff --check` clean. Not performed: Android build, physical-device or emulator visual QA (no ADB on this host).
+
+Run all gates with Node 22.23.1 (`export PATH="$HOME/.nvm/versions/node/v22.23.1/bin:$PATH"`); the system Node 24.19.0 cannot load `.ts` tests. New animated code must use `shared.get()`/`shared.set()`, not `.value =`. Next: visual QA on a device/emulator in light/dark and bn/en, and the deferred Home/Profile performance profiling.
+
+---
+
 ## Handoff checkpoint — 2026-12-05 — Branding migration
 
 Neon migration 004 is applied to the development branch only (`bd-wandering-queen-bidiwu5f`, project `solitary-field-48581844`, database `bd_admission`; checksum `d546a62439cdd46a07eacc2a2a6f04723437cddaf03609f01ca62c10bda6c7a2`). Production was not modified. Brand tables are empty until the next signed registry-bearing release is registered.
