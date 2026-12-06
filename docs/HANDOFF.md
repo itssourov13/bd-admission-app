@@ -6,7 +6,7 @@ Branch: feat/runtime-benchmark-issue-fixes; version commit 7bd644b; implementati
 - Owner confirms APK installation and manual device QA PASS for previously reported issues. Exact device details and test matrix were not supplied; direct APK artifact URL is not recorded.
 - Node 22.23.1 / pnpm 11.10.0 / EAS CLI 27.11.0 preflight passed: frozen install, Expo config tuple, content check (183 packs), typecheck, lint, diff check. Full implementation suite: 814 total / 813 passed / 0 failed / 1 skipped.
 - Release metadata and documentation commits are local; no push. Internal preview only, not a production AAB/Play release.
-- Next focused runtime task: audit the 1–2 second UI/navigation stall when leaving Store or using the Store navbar shortcut to navigate to another section/route. Treat this as investigation-first; Claude owns solution design and implementation decisions. Do not conflate it with the now-fixed download-percentage issue.
+- Focused source audit is recorded in docs/audits/STORE_NAVIGATION_STUTTER_AUDIT_2026-12-06.md and tracked as RUNTIME-003. The issue remains open pending release-device profiling; no root cause is confirmed. Claude should own independent planning and evidence-led implementation. The fixed download-percentage issue is out of scope.
 
 ---
 
