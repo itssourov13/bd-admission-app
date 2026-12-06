@@ -1,6 +1,6 @@
 ## ADR-080 — Store progress separates overall installation from download transfer (2026-12-06)
 
-**Status:** Implemented in the current working tree; host regression tests pass. Android export/device verification remains pending.
+**Status:** Implemented and committed locally (`86f35ac`); host regression tests pass. EAS build and device verification remain pending.
 
 **Decision:**
 - Keep the existing weighted `overallFraction` as the progress measure for the complete installation lifecycle (manifest, download, verification, import and finishing).
@@ -11,7 +11,7 @@
 
 **Implementation:** `src/features/store/progressView.ts` maps the job snapshot to explicit overall/stage/download presentation. `src/services/store/installer.ts` aggregates completed and in-flight transfer bytes; the Store UI labels each measure. The implementation is covered by `tests/store-progress-view.test.ts` and the resumed-transfer test in `tests/store-package-delivery.test.ts`.
 
-**Consequences:** no SQLite schema change or new dependency. The byte counter remains download-only; the weighted percentage remains whole-install progress. Android export currently fails at local Hermes bytecode generation with SIGILL, so this decision is host-tested but not yet device/build-verified.
+**Consequences:** no SQLite schema change or new dependency. The byte counter remains download-only; the weighted percentage remains whole-install progress. Host regression tests pass. Local Android export is unavailable on the current ARM64 host because the installed Hermes compiler is x86-64; EAS cloud build and device verification remain pending.
 
 ---
 

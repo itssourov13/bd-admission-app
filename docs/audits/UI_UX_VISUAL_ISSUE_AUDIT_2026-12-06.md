@@ -312,7 +312,7 @@ The following implementation is present in the current working tree. This is a s
 - `git diff --check`: exit 0.
 - The generated branding preview/contact sheet was inspected. Generator output comparison reported identical image bytes/SVG text for every generated asset.
 
-### Android export blocker and remaining verification
+### Local Android export environment mismatch and remaining verification
 
 An Android export was attempted into `/tmp/uiux/android-export`, outside the repository. Metro bundled 2,120 modules, then bytecode generation failed:
 
@@ -323,6 +323,6 @@ Android Bundling failed ... (2120 modules)
 Process exit: 1
 ```
 
-The host reports ARM64. The precise Hermes compiler/host cause has not been isolated. No successful Android export artifact was produced, no EAS build of this working tree was submitted, and no physical-device/emulator QA was performed. The earlier v0.2.1 preview predates these changes.
+The host reports aarch64; file identifies the installed hermesc as an x86-64 ELF executable, and direct hermesc --version exits with SIGILL/132. This confirms a local host/toolchain architecture mismatch, not a project-code defect. No successful local export artifact was produced. An EAS cloud build of this tree and physical-device/emulator QA have not yet been performed; the earlier v0.2.1 preview predates these changes.
 
-**Repository state:** application/source implementation and tests remain uncommitted in the working tree. Only documentation was updated in this checkpoint. Do not describe the UI work as build-verified or release-ready until a current-tree Android export/build succeeds and device visual QA is recorded.
+**Repository state:** application/source implementation, tests and branding assets are committed locally as 86f35ac; no push. Host verification is complete, but the project has not yet been built with EAS and no device visual QA is recorded. Do not describe the work as release-verified until the EAS APK is inspected and device QA is complete.

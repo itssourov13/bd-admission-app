@@ -1,13 +1,13 @@
-## Handoff checkpoint — UI/UX remediation host-verified; Android export blocked — 2026-12-06
+## Handoff checkpoint — UI/UX remediation committed; EAS/device QA pending — 2026-12-06
 
-Branch: `feat/runtime-benchmark-issue-fixes`. The UI/UX implementation is present in the working tree on top of `5ffd837`; application/source changes remain uncommitted.
+Branch: `feat/runtime-benchmark-issue-fixes`; implementation commit `86f35ac` on top of docs checkpoint `58783a8`. Changes are committed locally and not pushed.
 
 - Implementation covers Home card pairs, Store refresh visibility, Store logo lifecycle, Profile grouping, progress presentation/aggregation and the new branding family. See the implementation record in `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md`.
 - Host verification: Node 22.23.1 / pnpm 11.10.0; TypeScript PASS; ESLint PASS; full suite **814 total / 813 passed / 0 failed / 1 skipped / 0 cancelled**; diff check PASS. The one skip is RU-V ASPECT staging dry-run because its external staging pack is absent.
 - Brand generator reproduced all nine image/SVG outputs exactly; its contact sheet was reviewed at the authored display sizes and Android mask shapes.
-- Android export to `/tmp/uiux/android-export` failed after Metro bundled 2,120 modules: `hermes-compiler/hermesc/linux64-bin/hermesc` exited with SIGILL. Host architecture is ARM64. No successful export artifact was produced; exact compiler/host root cause is not isolated.
+- Local Android export to `/tmp/uiux/android-export` failed after Metro bundled 2,120 modules: the host is `aarch64`, while `hermes-compiler/hermesc/linux64-bin/hermesc` is an x86-64 ELF binary and exits with SIGILL/132. Confirmed local environment/toolchain mismatch; no successful local export artifact was produced. Use EAS cloud build for Android.
 - No EAS build of this source tree and no physical-device/emulator QA. The accepted v0.2.1 EAS build predates these changes.
-- Do not commit the application/source changes yet. Next handoff is to resolve/reproduce the local Hermes bytecode export issue on a compatible toolchain, produce a current-tree Android artifact, then complete visual/device QA. Only after that should the implementation be committed.
+- Implementation is committed locally as `86f35ac`. Next: run an EAS cloud Android preview build from this commit, inspect the resulting APK, and complete light/dark + Bangla/English device QA. No further source change is implied by the local Hermes host mismatch.
 
 ---
 

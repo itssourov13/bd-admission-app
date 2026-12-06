@@ -11,12 +11,12 @@
 - [x] Node 22.23.1 / pnpm 11.10.0 TypeScript check and ESLint pass.
 - [x] Full suite: **814 total / 813 passed / 0 failed / 1 skipped / 0 cancelled**. The only skip is the RU-V ASPECT staging dry-run (external staging pack absent).
 - [x] `git diff --check` pass.
-- [ ] Android JS export: attempted but **blocked** — Hermes `hermesc/linux64-bin/hermesc` exited with SIGILL after Metro bundled 2,120 modules. No export artifact. Do not mark Android export as passed.
-- [ ] Run an Android export/build on a compatible toolchain and verify the resulting artifact.
+- [x] Identified local Android export failure as host/toolchain mismatch: the host is `aarch64`, while the installed `hermesc` is an x86-64 ELF binary and exits with SIGILL/132. This is not a project-code failure; no local export artifact was produced.
+- [ ] Run the EAS cloud Android preview build for this committed tree and verify the APK artifact.
 - [ ] EAS build and physical-device/emulator QA of this exact tree (light/dark, Bangla/English, card wrapping, Store progress/logo states, launcher/adaptive/splash).
-- [ ] Commit the application implementation after the Android export/build verification is resolved.
+- [x] Commit application implementation locally as `86f35ac`; no push.
 
-The current application/source changes are intentionally left uncommitted. Detailed findings and the exact export error are recorded in `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md`.
+Host verification is complete. EAS cloud build and physical-device/emulator visual QA remain pending. Detailed results and the confirmed local architecture mismatch are recorded in `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md`.
 
 ---
 

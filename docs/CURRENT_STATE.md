@@ -1,15 +1,15 @@
-## 2026-12-06 — UI/UX audit remediation checkpoint (host verified; Android export blocked)
+## 2026-12-06 — UI/UX audit remediation committed (host verified; EAS/device QA pending)
 
-- Implementation work for the six screenshot-audit findings is present in the working tree on `feat/runtime-benchmark-issue-fixes`, based on audit commit `5ffd837`. Application/source changes remain **uncommitted**.
+- Implementation for all six screenshot-audit findings is committed locally as `86f35ac` on `feat/runtime-benchmark-issue-fixes` (on top of docs checkpoint `58783a8`); no push.
 - Home: paired University/Medical and Flash/Standard cards use the fill-aware tappable wrapper and flexible card/text layout.
 - Store: refresh now has a visible localized label and busy state; the header action keeps its width. Offer-logo rendering uses an explicit loading/ready/failed lifecycle so fallback monograms are not left behind transparent artwork.
 - Profile: Study → Question feedback → Tools & preferences → separate App settings group.
 - Store progress: whole-install weighted progress, current stage and download-only byte progress are separately represented. Installer download reporting aggregates completed + in-flight bytes across workers and includes existing ranged-part bytes at the first resumed report.
 - Branding: new open-book + spark identity family; theme-specific in-app marks, white-led launcher, Android adaptive foreground and monochrome layer, and light/dark splash assets. The generator reproduces all nine image/SVG outputs deterministically.
 - Verification on Node 22.23.1 / pnpm 11.10.0: TypeScript PASS, ESLint PASS, full suite **814 total / 813 passed / 0 failed / 1 skipped**, and `git diff --check` PASS. The sole skip is the optional RU-V ASPECT staging dry-run because the staging pack is absent.
-- Android export was attempted into `/tmp/uiux/android-export`, outside the repository. Metro reached 2,120 modules, then the local Linux64 Hermes compiler exited with **SIGILL**; export exit 1 and no successful Android bundle was produced. The host reports ARM64. The precise compiler/host cause has not been isolated.
+- Local Android export was attempted outside the repository. Metro bundled 2,120 modules, then `hermes-compiler`'s `linux64-bin/hermesc` (ELF x86-64) exited with **SIGILL** on this `aarch64` host (direct `--version` probe also exits 132). This confirms a local host/toolchain architecture mismatch, not an application-code defect. Use the EAS cloud Android build for this tree; it has not yet been run.
 - No EAS build of this working tree and no physical-device/emulator visual QA. EAS preview v0.2.1 predates these changes and is not evidence for them.
-- Full implementation and verification record: `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md`. Do not treat the UI work as release/build verified until Android export is completed and a current-tree device build is checked.
+- Full implementation and verification record: `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md`. Host checks pass; EAS cloud build and physical-device visual QA remain pending.
 
 ---
 
