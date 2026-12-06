@@ -5,7 +5,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import { Card, Screen, Txt } from "@/components/ui";
 import { SectionHeader } from "@/components/ui/ListRow";
-import { FilterPill, HeaderAction, SearchField, TabHeader } from "@/components/common/TabHeader";
+import { FilterPill, HeaderTextAction, SearchField, TabHeader } from "@/components/common/TabHeader";
 import { EmptyView, ErrorView, LoadingView } from "@/components/common/StateViews";
 import { OfferCard } from "@/components/store/OfferCard";
 import { StorageCard } from "@/components/store/StorageCard";
@@ -17,7 +17,7 @@ import { CATEGORY_LABEL, SECTION_LABEL } from "@/features/store/labels";
 import { autoRefreshDecision, catalogueBanner } from "@/features/store/refreshPolicy";
 import type { OfferCategory } from "@/services/store/types";
 import { useNum, useT } from "@/i18n";
-import { useTheme } from "@/settings";
+import { useHaptics, useTheme } from "@/settings";
 import { HERO } from "@/settings/palettes";
 
 const CATEGORY_ICON: Record<OfferCategory, keyof typeof Ionicons.glyphMap> = {
@@ -39,6 +39,7 @@ export default function StoreScreen() {
   const t = useT();
   const num = useNum();
   const router = useRouter();
+  const haptics = useHaptics();
   const { views, query, state, jobs, configured } = useStoreOffers();
   const act = useOfferActions();
   const [text, setText] = useState("");
@@ -68,6 +69,7 @@ export default function StoreScreen() {
   const openDetail = (v: OfferView) => router.push(href(`/store/${encodeURIComponent(v.offerId)}`));
 
   const refresh = () => {
+    haptics.select();
     lastAttemptAt.current = Date.now();
     void jobs.refreshCatalogue();
   };
@@ -78,9 +80,7 @@ export default function StoreScreen() {
         title={t("store.title")}
         subtitle={t("store.subtitle")}
         right={configured ? (
-          <HeaderAction icon="refresh" label={t("store.refresh")} disabled={syncing} onPress={refresh}>
-            {syncing ? <ActivityIndicator size="small" color={colors.brand600} /> : undefined}
-          </HeaderAction>
+          <HeaderTextAction icon="refresh" label={t("store.refreshShort")} busyLabel={t("store.refreshing")} busy={syncing} onPress={refresh} />
         ) : undefined}
       />
 

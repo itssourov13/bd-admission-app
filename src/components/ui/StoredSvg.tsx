@@ -11,8 +11,9 @@ const cache = new Map<string, string>();
  * Draws a Store-delivered SVG logo from app-private storage. The text is re-checked on the device (svgProblem) before it reaches the parser;
  * any read/parse/safety failure marks the logo broken so the caller falls back to the monogram. Never blank, never throws.
  */
-export function StoredSvg({ uri, sha256, size }: { uri: string; sha256: string; size: number }) {
+export function StoredSvg({ uri, sha256, size, onReady }: { uri: string; sha256: string; size: number; /** Called once the verified SVG text is available and is being drawn. */ onReady?: () => void }) {
   const [xml, setXml] = useState<string | null>(cache.get(sha256) ?? null);
+  useEffect(() => { if (xml) onReady?.(); }, [xml, onReady]);
   useEffect(() => {
     if (xml) return;
     let live = true;

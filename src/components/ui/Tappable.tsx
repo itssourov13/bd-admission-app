@@ -3,12 +3,18 @@ import { Pressable, type PressableProps } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 import { useReducedMotion } from "@/settings";
 
+const FILL = { flex: 1 } as const;
 const SPRING = { damping: 18, stiffness: 320, mass: 0.6 } as const;
 
 export interface TappableProps extends Omit<PressableProps, "children" | "style"> {
   children: ReactNode;
   /** Scale reached while pressed. 1 disables the press-in motion. */
   pressedScale?: number;
+  /**
+   * Make the inner animated wrapper fill the Pressable. Needed for cards in an equal-height row: the Pressable is stretched by the row,
+   * but without this its content wrapper keeps its own intrinsic height, so the Card inside never reaches the stretched height.
+   */
+  fill?: boolean;
 }
 
 /**
@@ -16,7 +22,7 @@ export interface TappableProps extends Omit<PressableProps, "children" | "style"
  * props; the scale is applied to an inner Animated.View so no Pressable style callback is needed (NativeWind 4 does not
  * support those). The motion is skipped when the person asked for reduced motion.
  */
-export function Tappable({ children, pressedScale = 0.97, onPressIn, onPressOut, ...props }: TappableProps) {
+export function Tappable({ children, pressedScale = 0.97, fill = false, onPressIn, onPressOut, ...props }: TappableProps) {
   const reduced = useReducedMotion();
   const scale = useSharedValue(1);
   // Shared values are read with .get() and written with .set(): the React Compiler lint rule (react-hooks/immutability)
@@ -35,7 +41,7 @@ export function Tappable({ children, pressedScale = 0.97, onPressIn, onPressOut,
         onPressOut?.(e);
       }}
     >
-      <Animated.View style={animated}>{children}</Animated.View>
+      <Animated.View style={fill ? [FILL, animated] : animated}>{children}</Animated.View>
     </Pressable>
   );
 }

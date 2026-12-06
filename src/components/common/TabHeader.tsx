@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Pressable, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Txt } from "@/components/ui";
 import { useLang } from "@/i18n";
@@ -16,7 +16,7 @@ export function TabHeader({ title, subtitle, right }: { title: string; subtitle?
         <Txt font="display" weight="bold" className="text-ink-900 text-3xl leading-10" accessibilityRole="header">{title}</Txt>
         {subtitle ? <Txt className="text-ink-500 text-sm leading-6 mt-1">{subtitle}</Txt> : null}
       </View>
-      {right ? <View className="flex-row items-center gap-1 pt-1">{right}</View> : null}
+      {right ? <View className="flex-row items-center gap-1 pt-1 shrink-0">{right}</View> : null}
     </View>
   );
 }
@@ -27,6 +27,31 @@ export function HeaderAction({ icon, label, onPress, disabled, children }: { ico
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={disabled} onPress={onPress} hitSlop={6} className="w-11 h-11 rounded-full bg-surface border border-sand-200 items-center justify-center active:bg-sand-100">
       {children ?? <Ionicons name={icon} size={20} color={colors.ink900} />}
+    </Pressable>
+  );
+}
+
+/**
+ * Header action with a VISIBLE text label (icon + word), 44dp tall. Used where an icon alone is not self-explanatory (Store refresh).
+ * `busyLabel` replaces the label while `busy`; both share one minimum width so the header does not jump between states. The visible
+ * text is also the accessible name (label-in-name), and a busy action is disabled and announced as busy.
+ */
+export function HeaderTextAction({ icon, label, busyLabel, busy = false, onPress, minWidth = 132 }: { icon: IconName; label: string; busyLabel: string; busy?: boolean; onPress: () => void; minWidth?: number }) {
+  const { colors } = useTheme();
+  const text = busy ? busyLabel : label;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={text}
+      accessibilityState={{ disabled: busy, busy }}
+      disabled={busy}
+      onPress={onPress}
+      hitSlop={6}
+      className={`h-11 flex-row items-center justify-center gap-2 rounded-full border px-4 ${busy ? "bg-sand-100 border-sand-200" : "bg-surface border-sand-200 active:bg-sand-100"}`}
+      style={{ minWidth }}
+    >
+      {busy ? <ActivityIndicator size="small" color={colors.brand600} /> : <Ionicons name={icon} size={18} color={colors.brand700} />}
+      <Txt weight="semibold" className={`text-sm ${busy ? "text-ink-500" : "text-brand-700"}`} numberOfLines={1}>{text}</Txt>
     </Pressable>
   );
 }

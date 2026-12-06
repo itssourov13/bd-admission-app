@@ -59,10 +59,12 @@ export default function HomeScreen() {
 
   // Large category card (Varsity / Medical) and compact destination tile (Library / Store).
   const categoryCard = (icon: keyof typeof Ionicons.glyphMap, tone: IconTone, title: string, subtitle: string, to: string) => (
-    <Tappable accessibilityLabel={title} onPress={() => router.push(href(to))} className="flex-1" pressedScale={0.97}>
-      <Card className="p-4 gap-3 min-h-[150px]">
+    <Tappable accessibilityLabel={title} onPress={() => router.push(href(to))} className="flex-1" pressedScale={0.97} fill>
+      <Card className="p-4 gap-3 flex-1 min-h-[150px]">
         <IconTile icon={icon} tone={tone} solid size={48} />
-        <View className="flex-1">
+        {/* flexGrow with an auto basis (not flex-1): the text counts toward the card's intrinsic height, so long Bangla/English copy or
+            a larger system font grows BOTH cards of the pair instead of being clipped under the arrow. */}
+        <View style={{ flexGrow: 1 }}>
           <Txt weight="bold" className="text-ink-900 text-base leading-6">{title}</Txt>
           <Txt className="text-ink-500 text-xs leading-5 mt-1">{subtitle}</Txt>
         </View>
@@ -144,15 +146,15 @@ export default function HomeScreen() {
             <>
               <SectionHeader title={t("home.quickTitle")} className="mt-2 mb-3" />
               <View className="flex-row gap-3">
-                <Tappable accessibilityLabel={t("home.flashTitle")} className="flex-1" onPress={() => router.push(href("/flash/setup"))}>
-                  <Card className="p-4 min-h-[128px] gap-2">
+                <Tappable accessibilityLabel={t("home.flashTitle")} className="flex-1" onPress={() => router.push(href("/flash/setup"))} fill>
+                  <Card className="p-4 min-h-[128px] gap-2 flex-1">
                     <IconTile icon="flash-outline" tone="brand" size={40} />
                     <Txt weight="bold" className="text-ink-900">{t("home.flashTitle")}</Txt>
                     <Txt className="text-ink-500 text-xs leading-5">{t("home.flashSubtitle")}</Txt>
                   </Card>
                 </Tappable>
-                <Tappable accessibilityLabel={t("home.examTitle")} className="flex-1" onPress={() => router.push(href("/exam/setup"))}>
-                  <Card className="p-4 min-h-[128px] gap-2">
+                <Tappable accessibilityLabel={t("home.examTitle")} className="flex-1" onPress={() => router.push(href("/exam/setup"))} fill>
+                  <Card className="p-4 min-h-[128px] gap-2 flex-1">
                     <IconTile icon="clipboard-outline" tone="gold" size={40} />
                     <Txt weight="bold" className="text-ink-900">{t("home.examTitle")}</Txt>
                     <Txt className="text-ink-500 text-xs leading-5">{t("home.examSubtitle")}</Txt>

@@ -182,16 +182,20 @@ export default function ProfileScreen() {
           <ListRow icon="time-outline" tone="gold" title={t("profile.openHistory")} subtitle={t("profile.historyHint")} onPress={() => router.push(href("/history"))} />
         </RowGroup>
 
-        <SectionHeader title={t("profile.group.tools")} className="mt-7 mb-3" />
-        <RowGroup>
-          <ListRow icon="calculator-outline" title={t("marking.title")} subtitle={t("profile.markingHint")} onPress={() => router.push(href("/marking-profiles"))} />
-          <ListRow icon="settings-outline" tone="neutral" title={t("settings.open")} subtitle={t("settings.openHint")} onPress={() => router.push(href("/settings"))} />
-        </RowGroup>
-
-        {/* Kept apart from the four shortcuts above so their order stays exact; reporting is a separate feature. */}
+        {/* Information architecture: what you study -> feedback you sent about it -> study tools -> app-wide Settings, always last. */}
         <SectionHeader title={t("profile.reportsSection")} className="mt-7 mb-3" />
         <RowGroup>
           <ListRow icon="alert-circle-outline" tone="gold" title={t("profile.openReports")} subtitle={t("profile.reportsHint")} badge={reports.data !== undefined && reports.data !== null && reports.data > 0 ? num(reports.data) : undefined} onPress={() => router.push(href("/reports"))} />
+        </RowGroup>
+
+        <SectionHeader title={t("profile.group.tools")} className="mt-7 mb-3" />
+        <RowGroup>
+          <ListRow icon="calculator-outline" title={t("marking.title")} subtitle={t("profile.markingHint")} onPress={() => router.push(href("/marking-profiles"))} />
+        </RowGroup>
+
+        <SectionHeader title={t("profile.group.settings")} className="mt-7 mb-3" />
+        <RowGroup>
+          <ListRow icon="settings-outline" tone="neutral" title={t("settings.open")} subtitle={t("settings.openHint")} onPress={() => router.push(href("/settings"))} />
         </RowGroup>
 
         <Card className="p-4 mt-7 flex-row items-center gap-3">

@@ -17,9 +17,11 @@ module.exports = {
     versionCode: 21,
     permissions: [],
     blockedPermissions: ["android.permission.SYSTEM_ALERT_WINDOW"],
+    // White-led identity: a light plate behind the navy/emerald/gold foreground, plus a single-colour layer for Android 13+ themed icons.
     adaptiveIcon: {
       foregroundImage: "./assets/brand/adaptive-icon.png",
-      backgroundColor: brand.colors.navy900
+      monochromeImage: "./assets/brand/adaptive-monochrome.png",
+      backgroundColor: brand.colors.iconPlate
     }
   },
   plugins: [
@@ -30,7 +32,7 @@ module.exports = {
     ["expo-sqlite", { enableFTS: true }],
     "expo-font",
     ["expo-localization", { supportedLocales: { android: ["bn", "en"], ios: ["bn", "en"] } }],
-    ["expo-splash-screen", { image: "./assets/brand/splash-icon.png", imageWidth: 196, backgroundColor: brand.colors.body, dark: { image: "./assets/brand/splash-icon.png", backgroundColor: "#0E1722" } }]
+    ["expo-splash-screen", { image: "./assets/brand/splash-icon.png", imageWidth: 196, backgroundColor: brand.colors.body, dark: { image: "./assets/brand/splash-icon-dark.png", backgroundColor: "#0E1722" } }]
   ],
   experiments: { typedRoutes: true },
   extra: {
