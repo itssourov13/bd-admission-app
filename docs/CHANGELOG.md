@@ -1,3 +1,13 @@
+## 2026-12-06 — UI/UX screenshot audit (documentation only)
+
+- Added `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md` after reviewing eight owner-supplied screenshots and cross-checking the affected Home, Store, Profile, progress and branding source.
+- Confirmed Home card-height inconsistency, icon-only visible Store refresh, current Profile order and the transparent offer-logo/fallback layering risk.
+- Clarified that the Store percent represents weighted overall install progress, while the MB counter represents download-only progress; arithmetic miscount was not demonstrated.
+- Recorded the in-app logo's fixed cross-theme asset use and the owner's premium/white-led direction as a design option.
+- Audit-only: no source code, test, content, asset, dependency, app version or build metadata changes. No tests/build/device QA run.
+
+---
+
 ## 2026-12-06 — Android preview v0.2.1 submitted to EAS
 
 - Updated package/brand/Expo version to `0.2.1` and Android `versionCode` to `21`; kept package ID, Expo slug, EAS project and existing signing identity unchanged.

@@ -1,3 +1,18 @@
+## Handoff checkpoint — UI/UX screenshot audit complete — 2026-12-06
+
+Branch: `feat/runtime-benchmark-issue-fixes`; audit baseline `f3db1f3`. Report: `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md`.
+
+- Eight screenshots were reviewed and cross-checked with current Home, Store, Profile, progress and branding source.
+- Confirmed: unequal Home card pairs; Store refresh is visibly icon-only because `HeaderAction.label` is accessibility-only; Profile currently places Settings under Tools & preferences and Question feedback after it.
+- Confirmed code-level risk: `BrandLogo` leaves the fallback tile underneath the actual image/SVG, which can show through transparent artwork.
+- Important distinction: 58% is weighted overall installation progress; 28 MB / 35 MB is download-only progress. The screenshot does not prove a bad percentage calculation, but the UI does not make the two scopes sufficiently obvious.
+- The in-app mark is a single fixed transparent PNG for all themes. Light-surface contrast needs physical visual QA; the requested premium/white-led brand change is a design preference, not an approved specification.
+- No implementation was performed; app code, content, tests, assets and dependencies remain unchanged. No full test suite, APK build or device QA was run for this audit.
+- Profile order is captured as a working interpretation: Study → Question feedback → Tools & preferences → separate Settings group last.
+- Next: give the report to Claude for independent implementation planning. Claude should decide the appropriate solution, validate both themes and languages, and update this audit with implementation/test/device evidence. Do not treat this audit as a component-level implementation specification.
+
+---
+
 ## Handoff checkpoint — Android preview v0.2.1 accepted — 2026-12-06
 
 Branch: `feat/runtime-benchmark-issue-fixes`; starting implementation commit: `6072070742d2fe81108e931e17fd93a686fc8c01`. Release metadata is updated locally to app/package/brand `0.2.1` and Android `versionCode 21`.

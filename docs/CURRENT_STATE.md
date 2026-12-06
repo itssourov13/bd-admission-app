@@ -1,3 +1,13 @@
+## 2026-12-06 — UI/UX issue audit handoff (read-only)
+
+- Audited eight owner-supplied screenshots against the Home, Store, Profile, progress, branding and shared UI source on `feat/runtime-benchmark-issue-fixes` at `f3db1f3`.
+- Confirmed unequal Home card pairs, icon-only visible Store refresh, current Profile group order and the BrandLogo fallback-under-artwork layering risk. The Profile request is interpreted as Study → Question feedback → Tools & preferences → separate Settings group at the bottom.
+- Store percentage finding is a metric-scope clarity issue, not a proven arithmetic defect: the percent is weighted overall install progress while MB/total is download-only. The existing phase progression test covers monotonic overall progress.
+- App-owned in-app logo uses one fixed mark across themes. Contrast limitation is source-backed; a premium white-led redesign remains an owner design preference, not a settled brand decision.
+- Audit report: `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md`. No app code, content, assets, tests or dependencies changed. Device QA/build/full suite were not run for this read-only audit.
+
+---
+
 ## Current release checkpoint — 2026-12-06 — Android preview v0.2.1
 
 - Release metadata is aligned: package/brand/Expo `0.2.1`, Android `versionCode 21`; application ID `com.admissionbd.app`, slug `bd-admission-app`, EAS project ID and existing signing identity retained.

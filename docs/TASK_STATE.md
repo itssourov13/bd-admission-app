@@ -1,3 +1,16 @@
+## 2026-12-06 — UI/UX screenshot audit
+
+- [x] Inventory and inspect all eight screenshots in `bd-admission-app-data/issues/screenshort/`.
+- [x] Cross-check Home card dimensions, Store refresh action, offer-logo rendering, Profile grouping, Store progress calculation and app-owned brand assets against current source.
+- [x] Record evidence-backed findings, uncertainty, impact, possible recommendations and validation criteria in `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md`.
+- [x] Keep this checkpoint audit-only; no dedicated implementation instructions or app changes.
+- [ ] Next owner step: hand the audit report to Claude for independent solution design and implementation decisions.
+- [ ] After implementation: validate on Android in light/dark and Bangla/English, then update the report/task state with actual test and device evidence.
+
+Audit conclusions: Home card mismatch and icon-only refresh are confirmed; fallback artwork remains under loaded offer logos; Profile currently groups Settings with Tools & preferences; Store percentage is lifecycle-weighted and must be distinguished from download-only byte progress; in-app logo is not theme-aware. Full details and caveats are in the audit report.
+
+---
+
 ## 2026-12-06 — Android preview v0.2.1 submission
 
 - [x] Bump package and brand version to `0.2.1`; set Expo Android `versionCode` to `21`.
