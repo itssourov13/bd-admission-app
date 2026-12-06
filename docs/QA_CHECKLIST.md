@@ -1,19 +1,18 @@
-## Android preview v0.2.1 — EAS accepted; cloud build pending — 2026-12-06
+## Android preview v0.2.2 — EAS accepted; cloud build pending — 2026-12-06
 
 | Check | Result | Evidence |
 |---|---|---|
-| Release metadata | [x] Pass | package / brand / Expo `0.2.1`; Android `versionCode 21`; package `com.admissionbd.app`; slug and EAS project unchanged. |
-| Frozen dependency install | [x] Pass | `pnpm install --frozen-lockfile` under Node 22.23.1 / pnpm 11.10.0. |
-| Expo public config | [x] Pass | `pnpm exec expo config --type public` resolves version `0.2.1`, Android build version `21`, package and EAS project ID. |
-| Content / TypeScript / lint | [x] Pass | `pnpm content:check` (183 packs), `pnpm typecheck`, `pnpm lint` all exit 0. |
-| Diff whitespace | [x] Pass | `git diff --check` exit 0 before EAS submission. |
-| Full automated suite | [ ] Not rerun | Metadata-only release bump; latest complete suite result is documented in the runtime performance audit, not repeated for this release. |
-| EAS preview submission | [x] Accepted | Build `7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36`; archive 31.5 MB uploaded in 1m 25s; command exit 0. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36). |
-| Build status / identity | [x] Verified | `build:view --json`: `IN_PROGRESS`, Android / `preview` / `INTERNAL`, `com.admissionbd.app`, app `0.2.1`, build `21`. |
-| APK artifact | [ ] Pending | Build record had no artifact URL at acceptance verification. |
-| Physical-device install / QA | [ ] Pending | No APK available and no ADB/attached Android device on build host. |
+| Release metadata | [x] Pass | package / brand / Expo 0.2.2; Android versionCode 22; package com.admissionbd.app; slug and EAS project unchanged. |
+| Frozen dependency install | [x] Pass | pnpm install --frozen-lockfile under Node 22.23.1 / pnpm 11.10.0. |
+| Expo public config | [x] Pass | Resolved config reports version 0.2.2, build version 22, package, slug, project ID, adaptive monochrome and theme-specific splash assets. |
+| Content / TypeScript / lint | [x] Pass | pnpm content:check (183 packs), pnpm typecheck, pnpm lint all exit 0. |
+| Diff whitespace | [x] Pass | git diff --check exit 0 before submission. |
+| Full automated suite | [x] Existing implementation verification | 814 total / 813 passed / 0 failed / 1 skipped; optional RU-V ASPECT staging test skipped because its external pack is absent. Not rerun for this version-only release bump. |
+| EAS preview submission | [x] Accepted | Build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63; 31.6 MB archive uploaded in 54s. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63). |
+| Build status / identity | [x] Verified | build:view --json: IN_PROGRESS, Android / preview / INTERNAL, com.admissionbd.app, app 0.2.2, build 22. |
+| APK artifact | [ ] Pending | EAS acceptance record has no artifact yet; cloud build is still running. |
+| Physical-device install / QA | [ ] Pending | Install and verify the APK after EAS marks the build finished. |
 | Production AAB / Play Store | [ ] Not requested | Internal preview APK workflow only. |
-
 ---
 
 ## Automatic Answer-Key presentation — source commit cd46cd1 (2026-12-03; device QA pending)

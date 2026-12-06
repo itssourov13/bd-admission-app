@@ -1,3 +1,13 @@
+## 2026-12-06 — Android preview v0.2.2 submitted and accepted
+
+- Version tuple: package / brand / Expo 0.2.2; Android versionCode 22; package com.admissionbd.app; EAS project and Expo slug retained. Version commit: 7bd644b.
+- EAS accepted Android preview / INTERNAL build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63; build:view independently verified IN_PROGRESS, app version 0.2.2, build version 22. [Build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63).
+- 31.6 MB archive compressed in 12s and uploaded in 54s. Node 22.23.1 / pnpm 11.10.0 / EAS CLI 27.11.0 preflight passed: frozen install, Expo config, content check (183 packs), typecheck, lint and diff check.
+- Implementation is committed in 86f35ac; docs and version commits are local; no push.
+- EAS cloud build completion, APK artifact and physical-device QA remain pending. The previous ARM64 local Hermes SIGILL is host-specific; EAS cloud submission has been accepted.
+
+---
+
 ## 2026-12-06 — UI/UX audit remediation committed (host verified; EAS/device QA pending)
 
 - Implementation for all six screenshot-audit findings is committed locally as `86f35ac` on `feat/runtime-benchmark-issue-fixes` (on top of docs checkpoint `58783a8`); no push.

@@ -1,3 +1,16 @@
+## 2026-12-06 — Android preview v0.2.2 submission
+
+- [x] Bump package / brand / Expo version to 0.2.2 and Android versionCode 22; keep app ID, slug, EAS project and signing identity unchanged.
+- [x] Review and follow docs/ANDROID_BUILD_GUIDE.md: Node 22.23.1, pnpm 11.10.0, pinned EAS CLI 27.11.0, pseudo-TTY wrapper, --no-wait.
+- [x] Run frozen install, Expo config/version assertion, content check (183 packs), TypeScript, ESLint and git diff --check.
+- [x] Submit Android preview / INTERNAL APK build to EAS; 31.6 MB archive uploaded successfully.
+- [x] Verify accepted build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63 with build:view --json: IN_PROGRESS, ANDROID / preview / INTERNAL / com.admissionbd.app / 0.2.2 / code 22.
+- [ ] EAS cloud build completion and APK artifact availability.
+- [ ] Install current APK and complete physical-device visual/functional QA (light/dark, Bangla/English, Home card sizes, Store refresh/progress/logo, Profile order, launcher/splash).
+- [ ] No push performed. Version commit: 7bd644b.
+
+---
+
 ## 2026-12-06 — UI/UX issue implementation and verification checkpoint
 
 - [x] Implement Home card-pair sizing and verify source-level layout wiring for both pairs.

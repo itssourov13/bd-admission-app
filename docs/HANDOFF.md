@@ -1,3 +1,15 @@
+## Handoff checkpoint — Android preview v0.2.2 accepted — 2026-12-06
+
+Branch: feat/runtime-benchmark-issue-fixes; version commit 7bd644b; implementation commit 86f35ac.
+
+- EAS accepted Android preview / INTERNAL APK build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63. Fresh build:view --json verified IN_PROGRESS, Android, package com.admissionbd.app, app version 0.2.2, build version 22. [Open EAS build](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63).
+- 31.6 MB source archive compressed in 12 seconds and uploaded in 54 seconds using the build guide's pseudo-TTY wrapper.
+- Node 22.23.1 / pnpm 11.10.0 / EAS CLI 27.11.0 preflight passed: frozen install, Expo config tuple, content check (183 packs), typecheck, lint, diff check. Latest full implementation suite: 814 total / 813 passed / 0 failed / 1 skipped.
+- No source changes after implementation commit. Release metadata and documentation are committed locally; no push.
+- Next: monitor EAS build to FINISHED, retrieve APK artifact, then install and perform device QA. The accepted status is not a completed build or APK delivery. No production AAB/Play submission.
+
+---
+
 ## Handoff checkpoint — UI/UX remediation committed; EAS/device QA pending — 2026-12-06
 
 Branch: `feat/runtime-benchmark-issue-fixes`; implementation commit `86f35ac` on top of docs checkpoint `58783a8`. Changes are committed locally and not pushed.
