@@ -1,12 +1,12 @@
-## Handoff checkpoint — Android preview v0.2.2 accepted — 2026-12-06
+## Handoff checkpoint — Android preview v0.2.2 built, installed and owner-checked — 2026-12-06
 
 Branch: feat/runtime-benchmark-issue-fixes; version commit 7bd644b; implementation commit 86f35ac.
 
-- EAS accepted Android preview / INTERNAL APK build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63. Fresh build:view --json verified IN_PROGRESS, Android, package com.admissionbd.app, app version 0.2.2, build version 22. [Open EAS build](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63).
-- 31.6 MB source archive compressed in 12 seconds and uploaded in 54 seconds using the build guide's pseudo-TTY wrapper.
-- Node 22.23.1 / pnpm 11.10.0 / EAS CLI 27.11.0 preflight passed: frozen install, Expo config tuple, content check (183 packs), typecheck, lint, diff check. Latest full implementation suite: 814 total / 813 passed / 0 failed / 1 skipped.
-- No source changes after implementation commit. Release metadata and documentation are committed locally; no push.
-- Next: monitor EAS build to FINISHED, retrieve APK artifact, then install and perform device QA. The accepted status is not a completed build or APK delivery. No production AAB/Play submission.
+- EAS accepted Android preview / INTERNAL APK build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63. Submission-time build:view verified Android, package com.admissionbd.app, app version 0.2.2 and build version 22. The owner subsequently confirmed the cloud build finished and APK was available. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63).
+- Owner confirms APK installation and manual device QA PASS for previously reported issues. Exact device details and test matrix were not supplied; direct APK artifact URL is not recorded.
+- Node 22.23.1 / pnpm 11.10.0 / EAS CLI 27.11.0 preflight passed: frozen install, Expo config tuple, content check (183 packs), typecheck, lint, diff check. Full implementation suite: 814 total / 813 passed / 0 failed / 1 skipped.
+- Release metadata and documentation commits are local; no push. Internal preview only, not a production AAB/Play release.
+- Next focused runtime task: audit the 1–2 second UI/navigation stall when leaving Store or using the Store navbar shortcut to navigate to another section/route. Treat this as investigation-first; Claude owns solution design and implementation decisions. Do not conflate it with the now-fixed download-percentage issue.
 
 ---
 

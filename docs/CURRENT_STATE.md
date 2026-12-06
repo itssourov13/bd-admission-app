@@ -1,10 +1,11 @@
-## 2026-12-06 — Android preview v0.2.2 submitted and accepted
+## 2026-12-06 — Android preview v0.2.2 built, installed and owner-checked
 
 - Version tuple: package / brand / Expo 0.2.2; Android versionCode 22; package com.admissionbd.app; EAS project and Expo slug retained. Version commit: 7bd644b.
-- EAS accepted Android preview / INTERNAL build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63; build:view independently verified IN_PROGRESS, app version 0.2.2, build version 22. [Build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63).
-- 31.6 MB archive compressed in 12s and uploaded in 54s. Node 22.23.1 / pnpm 11.10.0 / EAS CLI 27.11.0 preflight passed: frozen install, Expo config, content check (183 packs), typecheck, lint and diff check.
-- Implementation is committed in 86f35ac; docs and version commits are local; no push.
-- EAS cloud build completion, APK artifact and physical-device QA remain pending. The previous ARM64 local Hermes SIGILL is host-specific; EAS cloud submission has been accepted.
+- EAS Android preview / INTERNAL build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63 was accepted; submission-time build:view verified the exact Android/profile/distribution/package/version tuple. The owner subsequently confirmed cloud build completion and APK availability. [Build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63).
+- Owner confirms APK installation and manual device QA PASS for the previously raised issues. Exact handset/Android version and per-case results were not supplied; do not infer exhaustive device coverage. Direct APK artifact URL was not captured here.
+- Preflight passed: Node 22.23.1 / pnpm 11.10.0 / EAS CLI 27.11.0; frozen install, Expo config, content check (183 packs), typecheck, lint and diff check. Full implementation suite: 814 total / 813 passed / 0 failed / 1 skipped; not rerun for version-only change.
+- Implementation commit 86f35ac, version commit 7bd644b and acceptance documentation commit bc553df are local. No push.
+- Internal preview APK only; no production AAB / Play submission.
 
 ---
 

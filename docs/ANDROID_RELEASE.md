@@ -1,11 +1,11 @@
-## Latest Android preview — 2026-12-06 (v0.2.2; EAS accepted, building)
+## Latest Android preview — 2026-12-06 (v0.2.2; built, installed and owner-checked)
 
 - Release metadata: package / brand / Expo version 0.2.2; Android versionCode 22; application ID com.admissionbd.app; Expo slug bd-admission-app; EAS project 16ba69b8-96d7-4856-a197-77acddebe1ec.
-- EAS build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63 was accepted. Fresh build:view --json verified IN_PROGRESS, Android / preview / INTERNAL / com.admissionbd.app / app version 0.2.2 / build version 22. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63).
-- Upload: 31.6 MB archive; compression 12 seconds; EAS upload 54 seconds. Canonical pseudo-TTY submission returned the build ID and exited successfully.
-- Node 22.23.1 / pnpm 11.10.0 / EAS CLI 27.11.0 preflight: frozen install, resolved Expo config/version tuple, content:check (183 packs), typecheck, lint and git diff --check passed. Full suite on the implementation commit: 814 total / 813 passed / 0 failed / 1 expected skip (RU-V staging pack absent); not rerun for the version-only bump.
-- Acceptance snapshot: 2026-12-06T06:45:11.074Z; status IN_PROGRESS; artifacts empty. APK not yet available; cloud build completion and physical-device QA remain pending.
-- Version metadata commit: 7bd644b. Implementation commit: 86f35ac. No push. This is an internal preview APK submission, not a production AAB or Google Play release.
+- EAS Android preview / INTERNAL build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63 was accepted and subsequently confirmed by the owner as built. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63).
+- Submission evidence: 31.6 MB archive; compression 12 seconds; upload 54 seconds. At submission, build:view verified Android / preview / INTERNAL / com.admissionbd.app / app 0.2.2 / build 22 and IN_PROGRESS. The later FINISHED state and APK availability are owner-confirmed; no direct artifact URL was captured in this update.
+- Preflight (Node 22.23.1 / pnpm 11.10.0 / EAS CLI 27.11.0): frozen install, resolved Expo config/version tuple, content:check (183 packs), typecheck, lint and git diff --check passed. Full suite on implementation commit: 814 total / 813 passed / 0 failed / 1 expected skip (external RU-V ASPECT staging pack absent); not rerun for the version-only bump.
+- Device QA: owner-reported PASS. Owner confirms the APK was installed and previously raised issues were checked and verified fixed. Handset model, Android version and individual test matrix were not supplied; record this as manual smoke QA, not exhaustive device/accessibility certification.
+- Version metadata commit: 7bd644b; implementation commit: 86f35ac; EAS acceptance docs commit: bc553df. This is an internal preview APK, not a production AAB or Google Play release. No push is recorded.
 ---
 
 ## Previous Android preview — 2026-12-04 (v0.2.0; now finished)

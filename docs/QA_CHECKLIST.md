@@ -1,4 +1,4 @@
-## Android preview v0.2.2 — EAS accepted; cloud build pending — 2026-12-06
+## Android preview v0.2.2 — built, installed and owner-checked — 2026-12-06
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -8,10 +8,10 @@
 | Content / TypeScript / lint | [x] Pass | pnpm content:check (183 packs), pnpm typecheck, pnpm lint all exit 0. |
 | Diff whitespace | [x] Pass | git diff --check exit 0 before submission. |
 | Full automated suite | [x] Existing implementation verification | 814 total / 813 passed / 0 failed / 1 skipped; optional RU-V ASPECT staging test skipped because its external pack is absent. Not rerun for this version-only release bump. |
-| EAS preview submission | [x] Accepted | Build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63; 31.6 MB archive uploaded in 54s. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63). |
-| Build status / identity | [x] Verified | build:view --json: IN_PROGRESS, Android / preview / INTERNAL, com.admissionbd.app, app 0.2.2, build 22. |
-| APK artifact | [ ] Pending | EAS acceptance record has no artifact yet; cloud build is still running. |
-| Physical-device install / QA | [ ] Pending | Install and verify the APK after EAS marks the build finished. |
+| EAS preview submission | [x] Accepted and owner-confirmed built | Build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63; 31.6 MB archive uploaded in 54s. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63). |
+| Build status / identity | [x] Verified at acceptance | build:view --json at submission: IN_PROGRESS, Android / preview / INTERNAL, com.admissionbd.app, app 0.2.2, build 22. Owner subsequently confirmed build completion. |
+| APK artifact / install | [x] Owner-reported pass | Owner confirms the APK was built and installed. A direct artifact URL was not captured in this update. |
+| Physical-device QA | [x] Owner-reported manual smoke pass | Owner confirms previously raised issues were checked and verified fixed. Handset model, Android version and individual case matrix were not supplied; exhaustive device/accessibility coverage is not claimed. |
 | Production AAB / Play Store | [ ] Not requested | Internal preview APK workflow only. |
 ---
 

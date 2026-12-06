@@ -89,11 +89,11 @@ See [EXAM_RULE_RESEARCH.md](docs/EXAM_RULE_RESEARCH.md), [QUESTION_DATA_SCHEMA.m
 
 ## Android preview releases
 
-Builds are internal EAS **preview APKs** for `com.admissionbd.app`. They are not Google Play releases.
+Builds are internal EAS **preview APKs** for `com.admissionbd.app`. The v0.2.2 APK is built, installed and owner-checked; the owner reports the previously raised issues pass on device. It is not a Google Play release.
 
 | Version | Status | Link |
 |---|---|---|
-| **v0.2.2** (versionCode 22) | EAS accepted; cloud build in progress (APK pending) | [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63) |
+| **v0.2.2** (versionCode 22) | Built, installed and owner-checked | [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63) |
 | **v0.2.1** (versionCode 21) | EAS accepted; build in progress (APK pending) | [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/7e3ebbee-1ef9-45ad-88d8-aa8a4eec0a36) |
 | **v0.2.0** (versionCode 20) | Built; internal APK available | [Download APK](https://expo.dev/artifacts/eas/Fzk4iD9VDHdF49cVIEuxyWsQTi1wBuF2O32QbUuILyw.apk) · [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/3a3d3c48-bf6a-49f7-ab75-8d53092e6ca4) |
 | **v0.1.14** (versionCode 14) | Built, installed and owner-checked | [Download APK](https://expo.dev/artifacts/eas/h88cTwcEB06zeI78bAEoaKCHha8bKBb0_xzFXQn1PnM.apk) · [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/dccfc882-d3f2-4c94-92b6-7685cdfd4508) |

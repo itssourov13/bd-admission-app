@@ -1,10 +1,10 @@
-## 2026-12-06 — Android preview v0.2.2 accepted by EAS
+## 2026-12-06 — Android preview v0.2.2 built, installed and owner-checked
 
-- Bumped package / brand / Expo version to 0.2.2 and Android versionCode 22; app ID, Expo slug, EAS project and signing identity unchanged.
-- EAS accepted Android preview / INTERNAL build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63; build:view verified IN_PROGRESS and the exact app/package/version tuple. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63).
-- 31.6 MB archive compressed in 12s and uploaded in 54s. Preflight passed on Node 22.23.1: frozen install, Expo config, 183-pack content check, TypeScript, ESLint and diff check.
-- APK artifact, cloud build completion and device QA remain pending. Internal preview only; no production AAB/Play release and no push.
-- Version commit: 7bd644b.
+- Package / brand / Expo version 0.2.2 and Android versionCode 22; app ID, Expo slug, EAS project and signing identity unchanged.
+- EAS Android preview / INTERNAL build a05faa81-1bce-4bcb-acc2-67d6c7b6ad63 was accepted and subsequently confirmed built by the owner. [EAS build page](https://expo.dev/accounts/sk_king13/projects/bd-admission-app/builds/a05faa81-1bce-4bcb-acc2-67d6c7b6ad63).
+- Owner confirms APK installed and previously raised issues passed device QA. This is owner-reported manual smoke QA; exact device details and per-case matrix were not supplied. Direct APK artifact URL was not captured.
+- Preflight passed (frozen install, Expo config, 183-pack content check, TypeScript, ESLint and diff check). Full suite on implementation commit: 814 total / 813 passed / 0 failed / 1 expected skip; not rerun for the version-only release bump.
+- Internal preview only; no production AAB / Play release or push. Version commit: 7bd644b.
 
 ---
 
