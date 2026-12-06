@@ -14,7 +14,7 @@ module.exports = {
   ios: { supportsTablet: true, bundleIdentifier: brand.applicationId },
   android: {
     package: brand.applicationId,
-    versionCode: 21,
+    versionCode: 22,
     permissions: [],
     blockedPermissions: ["android.permission.SYSTEM_ALERT_WINDOW"],
     // White-led identity: a light plate behind the navy/emerald/gold foreground, plus a single-colour layer for Android 13+ themed icons.
