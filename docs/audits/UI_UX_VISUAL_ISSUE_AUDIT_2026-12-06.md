@@ -286,3 +286,43 @@ The highest-value design outcomes are a balanced Home grid, a recognizable Store
 - [x] Kept application code, tests, source content, assets and dependencies unchanged.
 - [ ] Physical-device or emulator reproduction — not performed.
 - [ ] Full suite, build or EAS workflow — not run; this was a read-only UI audit.
+
+---
+
+## Implementation and verification record — 2026-12-06
+
+The following implementation is present in the current working tree. This is a source/host-verification checkpoint, **not a release or device-QA sign-off**.
+
+| Finding | Current implementation | Host evidence |
+|---|---|---|
+| Home paired cards | Fill-aware `Tappable` wrapper and flexible Card/text layout for both category and Quick Practice pairs | `tests/ui-visual-fixes.test.ts`; full suite |
+| Store refresh | Visible localized `HeaderTextAction` with a busy label/state and haptic feedback; right-hand header action keeps its width | `tests/ui-visual-fixes.test.ts`; full suite |
+| Offer logo overlap | Explicit loading/ready/failed lifecycle; fallback is removed once artwork is ready; SVG path reports readiness | `tests/logo-phase.test.ts`, `tests/ui-visual-fixes.test.ts`; full suite |
+| Profile order | Study → Question feedback → Tools & preferences → separate App settings group | `tests/profile-shortcuts.test.ts`, `tests/ui-visual-fixes.test.ts`; full suite |
+| Store progress | Overall install, stage and download-only metrics are separately labelled; concurrent/resumed byte aggregation is monotonic | `tests/store-progress-view.test.ts`, resumed case in `tests/store-package-delivery.test.ts`; full suite |
+| Premium branding | White-led open-book + spark family; light/dark in-app marks; launcher, adaptive foreground, monochrome icon layer and theme-specific splash assets | `tests/brand-identity-assets.test.ts`; generator reproduced all nine image/SVG outputs identically |
+
+### Verified host checks
+
+- Node **22.23.1**, pnpm **11.10.0**.
+- `pnpm typecheck`: exit 0.
+- `pnpm lint`: exit 0.
+- `pnpm test`: **814 total / 813 passed / 0 failed / 1 skipped / 0 cancelled**.
+- The one skipped test is `RU-V ASPECT pack: validates and dry-runs into an isolated database`; its external staging pack is not present.
+- `git diff --check`: exit 0.
+- The generated branding preview/contact sheet was inspected. Generator output comparison reported identical image bytes/SVG text for every generated asset.
+
+### Android export blocker and remaining verification
+
+An Android export was attempted into `/tmp/uiux/android-export`, outside the repository. Metro bundled 2,120 modules, then bytecode generation failed:
+
+```text
+Failed to generate Hermes bytecode for: node_modules/expo-router/entry.js
+.../hermes-compiler/hermesc/linux64-bin/hermesc ... exited with signal: SIGILL
+Android Bundling failed ... (2120 modules)
+Process exit: 1
+```
+
+The host reports ARM64. The precise Hermes compiler/host cause has not been isolated. No successful Android export artifact was produced, no EAS build of this working tree was submitted, and no physical-device/emulator QA was performed. The earlier v0.2.1 preview predates these changes.
+
+**Repository state:** application/source implementation and tests remain uncommitted in the working tree. Only documentation was updated in this checkpoint. Do not describe the UI work as build-verified or release-ready until a current-tree Android export/build succeeds and device visual QA is recorded.

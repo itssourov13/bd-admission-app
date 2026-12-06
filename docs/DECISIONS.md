@@ -1,3 +1,20 @@
+## ADR-080 — Store progress separates overall installation from download transfer (2026-12-06)
+
+**Status:** Implemented in the current working tree; host regression tests pass. Android export/device verification remains pending.
+
+**Decision:**
+- Keep the existing weighted `overallFraction` as the progress measure for the complete installation lifecycle (manifest, download, verification, import and finishing).
+- Treat transferred bytes and their percentage as download-only measurements. The UI must label them separately from the overall installation percentage.
+- Present the current stage independently, with within-stage progress where the runtime exposes a meaningful total.
+- For concurrent object downloads, report completed bytes plus the cumulative in-flight byte count per object. A resumed ranged object includes the bytes already present in its part file from the first progress report.
+- Clamp per-object progress to the expected object size and avoid reporting a completed object as both in-flight and completed.
+
+**Implementation:** `src/features/store/progressView.ts` maps the job snapshot to explicit overall/stage/download presentation. `src/services/store/installer.ts` aggregates completed and in-flight transfer bytes; the Store UI labels each measure. The implementation is covered by `tests/store-progress-view.test.ts` and the resumed-transfer test in `tests/store-package-delivery.test.ts`.
+
+**Consequences:** no SQLite schema change or new dependency. The byte counter remains download-only; the weighted percentage remains whole-install progress. Android export currently fails at local Hermes bytecode generation with SIGILL, so this decision is host-tested but not yet device/build-verified.
+
+---
+
 ## ADR-055 — Evidence-gated formatting findings and learner-view normalization (2026-12-03)
 
 **Status:** Accepted; renderer/UI implementation and host verification complete. Source-content candidates remain open pending evidence.

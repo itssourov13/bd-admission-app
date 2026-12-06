@@ -15,6 +15,13 @@
 - Catalogue-only sync does not inspect object files or rebuild the resolver. Startup still performs a full rebuild; delayed startup housekeeping performs whole-catalogue completeness inspection and a bounded SHA-256 audit.
 - Integrity limitation: every operation checks its changed offer and asset-sharing closure, not all unrelated offers. Whole-catalogue checks remain on startup housekeeping. See ADR-079 and the runtime performance audit.
 
+## Store progress reporting — 2026-12-06 (ADR-080)
+
+- `overallFraction` remains a weighted 0..1 value for the whole install lifecycle: manifest 0–3%, download 3–70%, verification 70–78%, import 78–98%, finishing 98–100%.
+- `progressView.ts` converts the job snapshot into distinct whole-install percentage, current stage, download-only bytes/percentage and current-stage percentage. The screen labels these scopes separately; download byte progress is retained through verification/import so the transferred amount does not disappear at the phase transition.
+- `installer.ts` reports `bytesDone` as completed object bytes plus each in-flight object's cumulative transfer offset. For resumable large objects the existing part-file length is included before the first new transfer callback. This keeps the download-only counter monotonic with concurrent workers and resume.
+- Regression coverage: `tests/store-progress-view.test.ts` and the resumed-transfer case in `tests/store-package-delivery.test.ts`. Current host suite passes; Android export is pending because the local Hermes compiler exited with SIGILL (see the UI/UX audit handoff and ADR-080).
+
 ## Navigation and shared UI kit — 2026-12-06 (ADR-077)
 
 - **Bottom bar:** `app/(tabs)/_layout.tsx` renders `src/components/navigation/AppTabBar.tsx` through the Tabs `tabBar` prop. `ROOT_TABS` (`index, library, store, profile`) fixes the visible order and is independent of the Tabs.Screen declaration order; routes outside it (varsity, medical) never get a slot. Bar height and safe-area padding come from `src/features/navigation/tabBarMetrics.ts`, so the system inset is added below the designed content band.

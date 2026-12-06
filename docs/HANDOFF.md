@@ -1,3 +1,16 @@
+## Handoff checkpoint — UI/UX remediation host-verified; Android export blocked — 2026-12-06
+
+Branch: `feat/runtime-benchmark-issue-fixes`. The UI/UX implementation is present in the working tree on top of `5ffd837`; application/source changes remain uncommitted.
+
+- Implementation covers Home card pairs, Store refresh visibility, Store logo lifecycle, Profile grouping, progress presentation/aggregation and the new branding family. See the implementation record in `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md`.
+- Host verification: Node 22.23.1 / pnpm 11.10.0; TypeScript PASS; ESLint PASS; full suite **814 total / 813 passed / 0 failed / 1 skipped / 0 cancelled**; diff check PASS. The one skip is RU-V ASPECT staging dry-run because its external staging pack is absent.
+- Brand generator reproduced all nine image/SVG outputs exactly; its contact sheet was reviewed at the authored display sizes and Android mask shapes.
+- Android export to `/tmp/uiux/android-export` failed after Metro bundled 2,120 modules: `hermes-compiler/hermesc/linux64-bin/hermesc` exited with SIGILL. Host architecture is ARM64. No successful export artifact was produced; exact compiler/host root cause is not isolated.
+- No EAS build of this source tree and no physical-device/emulator QA. The accepted v0.2.1 EAS build predates these changes.
+- Do not commit the application/source changes yet. Next handoff is to resolve/reproduce the local Hermes bytecode export issue on a compatible toolchain, produce a current-tree Android artifact, then complete visual/device QA. Only after that should the implementation be committed.
+
+---
+
 ## Handoff checkpoint — UI/UX screenshot audit complete — 2026-12-06
 
 Branch: `feat/runtime-benchmark-issue-fixes`; audit baseline `f3db1f3`. Report: `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md`.

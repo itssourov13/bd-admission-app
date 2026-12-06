@@ -1,3 +1,25 @@
+## 2026-12-06 — UI/UX issue implementation and verification checkpoint
+
+- [x] Implement Home card-pair sizing and verify source-level layout wiring for both pairs.
+- [x] Implement visible Store refresh action with localized text and busy feedback.
+- [x] Separate Store-logo fallback/loading/ready/failure rendering states.
+- [x] Reorder Profile groups and give App settings its own final section.
+- [x] Separate whole-install progress, download-only progress and current-stage progress.
+- [x] Make concurrent/resumed object-download byte reporting cumulative and monotonic; add a ranged-resume regression test.
+- [x] Generate light/dark in-app, launcher, adaptive/monochrome and splash branding assets; verify generator outputs are pixel-identical to the checked-in assets.
+- [x] Add/update regression tests for logo lifecycle, progress presentation, UI wiring, brand pixels/contrast and profile ordering.
+- [x] Node 22.23.1 / pnpm 11.10.0 TypeScript check and ESLint pass.
+- [x] Full suite: **814 total / 813 passed / 0 failed / 1 skipped / 0 cancelled**. The only skip is the RU-V ASPECT staging dry-run (external staging pack absent).
+- [x] `git diff --check` pass.
+- [ ] Android JS export: attempted but **blocked** — Hermes `hermesc/linux64-bin/hermesc` exited with SIGILL after Metro bundled 2,120 modules. No export artifact. Do not mark Android export as passed.
+- [ ] Run an Android export/build on a compatible toolchain and verify the resulting artifact.
+- [ ] EAS build and physical-device/emulator QA of this exact tree (light/dark, Bangla/English, card wrapping, Store progress/logo states, launcher/adaptive/splash).
+- [ ] Commit the application implementation after the Android export/build verification is resolved.
+
+The current application/source changes are intentionally left uncommitted. Detailed findings and the exact export error are recorded in `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md`.
+
+---
+
 ## 2026-12-06 — UI/UX screenshot audit
 
 - [x] Inventory and inspect all eight screenshots in `bd-admission-app-data/issues/screenshort/`.

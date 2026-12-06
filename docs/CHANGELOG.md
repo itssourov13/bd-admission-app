@@ -1,3 +1,17 @@
+## 2026-12-06 — UI/UX audit remediation (unreleased; verification checkpoint)
+
+- Home card pairs: added fill-aware card layout so paired cards share the row height while their text retains intrinsic height.
+- Store: added a visible localized Refresh action and busy state; fixed transparent-logo fallback bleed with an explicit logo lifecycle.
+- Profile: reordered Study, Question feedback and Tools & preferences; App settings is now its own final group.
+- Store progress: made the overall-install, current-stage and download-only measures explicit. Download byte progress now aggregates completed and in-flight objects and accounts for bytes already staged by a resumed ranged download.
+- Branding: added a white-led open-book + spark identity family, light/dark in-app marks, launcher/adaptive/monochrome assets, dual splash artwork and a deterministic Pillow-based generator.
+- Regression coverage: logo lifecycle, progress presentation, concurrent/resumed transfer progress, UI wiring, Profile ordering and pixel-level branding checks.
+- Verification (Node 22.23.1 / pnpm 11.10.0): TypeScript PASS; ESLint PASS; full suite **814 / 813 passed / 0 failed / 1 skipped**; `git diff --check` PASS. The one skip is the optional RU-V ASPECT staging dry-run (staging pack absent).
+- Build result: current-tree Android export **failed** at Hermes bytecode generation (`hermesc/linux64-bin/hermesc` SIGILL after 2,120 modules). No Android export artifact, EAS build or device QA is claimed.
+- The application implementation remains uncommitted and unreleased pending a successful current-tree Android export/build and device verification.
+
+---
+
 ## 2026-12-06 — UI/UX screenshot audit (documentation only)
 
 - Added `docs/audits/UI_UX_VISUAL_ISSUE_AUDIT_2026-12-06.md` after reviewing eight owner-supplied screenshots and cross-checking the affected Home, Store, Profile, progress and branding source.
