@@ -154,7 +154,9 @@ test("v12 -> v13 upgrade keeps profile, bookmarks, content and adds an empty rep
     (await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM sqlite_master WHERE name = 'question_issue_reports'"))!.n, 0
   );
   await ensureProfile(db);
-  await saveDisplayName(db, "Existing User");
+  // This fixture intentionally represents schema v12. The current repository getter reads the v22 photo_path column,
+  // so seed the historical profile row with SQL before applying the real migration chain.
+  await db.runAsync("UPDATE user_profile SET display_name = ? WHERE id = 1", ["Existing User"]);
   assert.equal((await importQuestionPack(db, syntheticPack({}, 3))).ok, true);
   await toggleBookmark(db, "q-syn-1");
   const questionsBefore = (await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM questions"))!.n;

@@ -1,3 +1,12 @@
+## 2026-12-06 — Profile identity and README showcase refresh
+
+- Moved display-name editing into the Profile identity header and removed the separate Name card.
+- Added optional gallery-selected profile photos with square processing, app-private persistent files and additive SQLite migration v22 (`user_profile.photo_path`). The photo reference is local-only and excluded from reports/exports/network flows.
+- Replaced the old README showcase with five branded panels, including the current Home screen sourced from `showcase-09.jpg`; refreshed the README banner and reconciled visual/branding documentation.
+- Added focused migration, photo lifecycle, failure recovery, privacy-boundary and permission-configuration tests. Verification: focused 45/45; full suite 840 total / 839 passed / 0 failed / 1 skipped; typecheck, lint, frozen install, content check, question-assets check and diff check passed. Pack validation passed with 0 errors (709 warnings). See `docs/CURRENT_STATE.md` and `docs/HANDOFF.md` for details.
+
+---
+
 ## 2026-12-06 — RUNTIME-003 Store navigation stutter: host-verified correction (device check pending)
 
 - Likely cause (inferred from source and host call counting, not device-measured): the Store's `StorageCard` disk measurement (twice on first focus) and the delayed startup orphan sweep walked `store/objects` in one uninterrupted loop of synchronous native file calls, holding the JS thread.

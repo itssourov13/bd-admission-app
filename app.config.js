@@ -16,7 +16,14 @@ module.exports = {
     package: brand.applicationId,
     versionCode: 22,
     permissions: [],
-    blockedPermissions: ["android.permission.SYSTEM_ALERT_WINDOW"],
+    // The profile-photo picker uses the system Photo Picker (no runtime permission). expo-image-picker's library manifest declares CAMERA, which this
+    // gallery-only feature never uses, so it (and RECORD_AUDIO) is removed from the merged manifest. The legacy READ/WRITE_EXTERNAL_STORAGE (<= SDK 32)
+    // entries are already contributed by expo-file-system today, so the picker adds nothing new there and they are intentionally left alone.
+    blockedPermissions: [
+      "android.permission.SYSTEM_ALERT_WINDOW",
+      "android.permission.CAMERA",
+      "android.permission.RECORD_AUDIO"
+    ],
     // White-led identity: a light plate behind the navy/emerald/gold foreground, plus a single-colour layer for Android 13+ themed icons.
     adaptiveIcon: {
       foregroundImage: "./assets/brand/adaptive-icon.png",
@@ -31,6 +38,8 @@ module.exports = {
     "expo-router",
     ["expo-sqlite", { enableFTS: true }],
     "expo-font",
+    // Profile photo: gallery only. Camera and microphone are explicitly disabled (blocked on Android, no usage strings on iOS).
+    ["expo-image-picker", { cameraPermission: false, microphonePermission: false }],
     ["expo-localization", { supportedLocales: { android: ["bn", "en"], ios: ["bn", "en"] } }],
     ["expo-splash-screen", { image: "./assets/brand/splash-icon.png", imageWidth: 196, backgroundColor: brand.colors.body, dark: { image: "./assets/brand/splash-icon-dark.png", backgroundColor: "#0E1722" } }]
   ],

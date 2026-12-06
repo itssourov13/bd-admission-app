@@ -1,3 +1,15 @@
+## 2026-12-06 — Profile upgrade and README showcase refresh
+
+- Profile identity now supports inline display-name editing in the header; the standalone Name card is removed. Existing trimming, 60-character limit, empty-name fallback and SQLite name persistence remain in place.
+- Optional profile photos use the gallery-only picker, square crop/resize and app-private `<documentDirectory>/profile/` storage. SQLite migration v22 adds nullable `user_profile.photo_path`, storing only a validated relative path. Replacement commits the new file/reference before deleting the previous image; remove/reconciliation and orphan cleanup are covered by focused tests. Photos remain local and are not part of report/export/network flows.
+- README showcase now uses five branded composites, including mandatory latest Home capture `showcase-09.jpg`; old four showcase composites were removed. The banner and README visual/branding documentation were refreshed. Store counts are labelled as device-specific where relevant; no fabricated Home/Profile screen is used.
+- Final host verification (Node 22.23.1 / pnpm 11.10.0): frozen install PASS; typecheck PASS; lint PASS; full suite **840 total / 839 passed / 0 failed / 1 skipped** (optional RU-V ASPECT staging dry-run; external staging pack absent); `packs:validate` PASS (182 packs / 15,295 questions / 0 errors / 709 warnings); `content:check` PASS (183 source packs validated / bundle=none / 0 bundled questions; schema v22; SQLite quick_check=ok); question-assets check PASS (737 assets / 730 references / 729 unique / 6 held); `git diff --check` PASS. Focused Profile/photo/migration tests: **45/45**.
+- README local reference audit: 55 local image/document links checked, 0 missing. Showcase generator rerun produced byte-identical outputs: five 900×1800 JPEG panels and one 1600×560 banner. Old four-panel showcase files were removed.
+- Permission review: Expo config disables picker camera/microphone usage and blocks `CAMERA` / `RECORD_AUDIO`; checked Android manifest source has no CAMERA or RECORD_AUDIO permission. Existing READ/WRITE_EXTERNAL_STORAGE entries are capped at SDK 32. No new native build/merged release APK was produced.
+- No Android device/ADB was available; photo-picker/crop, replace/remove, restart persistence and keyboard behavior still require owner-side APK verification.
+
+---
+
 ## 2026-12-06 — RUNTIME-003 correction committed locally (host verified; device check pending)
 
 - Store object-tree walks (`scan`, disk-usage measurement, orphan sweep) now yield to the UI and the sweep aborts when a Store job starts; disk usage is single-flight per revision. See `docs/audits/STORE_NAVIGATION_STUTTER_AUDIT_2026-12-06.md`.

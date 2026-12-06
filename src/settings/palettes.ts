@@ -86,6 +86,8 @@ export const HERO = {
   title: "#FFFFFF",
   body: "#E3EAF2",
   context: "#BFE8D9",
+  /** Inline error text on the hero gradient (≈9:1 on navy900); the theme's danger tokens are too dark for this always-dark surface. */
+  error: "#FFB4AB",
   gold: p.gold400,
   primary: { bg: "#F4F7FA", fg: p.navy900 },
   resume: { bg: p.gold400, fg: p.navy900 },

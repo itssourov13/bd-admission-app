@@ -9,10 +9,22 @@ export async function ensureProfile(db: SqlDb, now = Date.now()): Promise<void> 
 
 export async function getProfile(db: SqlDb): Promise<ProfileRow> {
   await ensureProfile(db);
-  const r = await db.getFirstAsync<{ display_name: string; language: "bn" | "en"; target_category: QuestionCategory | null; flash_seconds: number }>(
-    "SELECT display_name, language, target_category, flash_seconds FROM user_profile WHERE id = 1"
+  const r = await db.getFirstAsync<{ display_name: string; language: "bn" | "en"; target_category: QuestionCategory | null; flash_seconds: number; photo_path: string | null }>(
+    "SELECT display_name, language, target_category, flash_seconds, photo_path FROM user_profile WHERE id = 1"
   );
-  return { displayName: r?.display_name ?? "", language: r?.language ?? "bn", targetCategory: r?.target_category ?? null, flashSeconds: r?.flash_seconds ?? FLASH_DEFAULT_SECONDS };
+  return { displayName: r?.display_name ?? "", language: r?.language ?? "bn", targetCategory: r?.target_category ?? null, flashSeconds: r?.flash_seconds ?? FLASH_DEFAULT_SECONDS, photoPath: r?.photo_path ?? null };
+}
+
+/**
+ * Stores (or clears, with null) the relative path of the local profile photo and reads it back, throwing when the stored value differs so
+ * callers never assume a write succeeded. Deliberately separate from `updateProfile`: photo bookkeeping never rides along with name/language writes.
+ */
+export async function setProfilePhotoPath(db: SqlDb, photoPath: string | null, now = Date.now()): Promise<string | null> {
+  await ensureProfile(db, now);
+  await db.runAsync("UPDATE user_profile SET photo_path = ?, updated_at = ? WHERE id = 1", [photoPath, now]);
+  const persisted = (await getProfile(db)).photoPath;
+  if (persisted !== photoPath) throw new Error("The profile photo reference was not persisted.");
+  return persisted;
 }
 
 export async function updateProfile(db: SqlDb, patch: Partial<Pick<ProfileRow, "displayName" | "language" | "targetCategory" | "flashSeconds">>, now = Date.now()): Promise<void> {

@@ -1,3 +1,16 @@
+## Handoff — Profile identity and README showcase refresh — 2026-12-06
+
+- Profile name editing is integrated into the identity header; the old standalone Name card is removed. Optional profile photos are selected through the device gallery, processed to a square JPEG and stored under the app-private document directory. SQLite migration v22 adds nullable `user_profile.photo_path` containing a relative managed path only.
+- Photo replacement verifies the durable file and database reference before removing the old file. Failed replacement preserves the current photo; remove and reconciliation paths are covered by service tests. Profile photos are not read by issue reports, exports or network modules.
+- README/banner showcase has five branded composites. The Home panel uses the latest supplied `showcase-09.jpg`; the other selected captures are Store, ASPECT publications, Flash Questions and Standard Exam. The old four showcase JPEGs were deleted. `docs/README_VISUALS.md` maps final source captures and output dimensions.
+- Production content stays `bundle=none`; the source build validated 183 packs and regenerated the schema-v22 seed without bundling question rows. The sibling content repository was not modified.
+- Verification (Node 22.23.1 / pnpm 11.10.0): focused Profile/photo/migration suite **45/45**; full suite **840 total / 839 passed / 0 failed / 1 skipped** (optional RU-V ASPECT staging dry-run; external staging pack absent); frozen install, typecheck, lint, content check, question-assets check and `git diff --check` all PASS. `packs:validate`: 182 packs / 15,295 questions / 0 errors / 709 warnings. `content:check`: 183 source packs validated, bundle=none, 0 bundled questions; rebuilt seed schema v22 and SQLite quick_check=ok.
+- Showcase generator was rerun and all five 900×1800 panels plus the 1600×560 banner matched their prior SHA-256 hashes. README local link/image audit: 55 references / 0 missing. The previous four showcase panels were deleted.
+- Permission review: resolved Expo config disables the image-picker camera/microphone usage and blocks CAMERA/RECORD_AUDIO; the repository Android manifest source has neither permission. READ/WRITE_EXTERNAL_STORAGE remain limited to SDK 32. No new EAS/Gradle release APK or merged device manifest was generated.
+- Host has no ADB/device, so physical photo-picker/crop, replace/remove, restart persistence and name editor/keyboard QA remain owner-side checks.
+
+---
+
 ## Handoff checkpoint — RUNTIME-003 correction (host verified; device check pending) — 2026-12-06
 
 Branch `feat/runtime-benchmark-issue-fixes`, on top of `f58a2f1`; local only, not pushed.

@@ -1,3 +1,23 @@
+## 2026-12-06 — Profile upgrade and README/showcase closeout
+
+- [x] Integrate display-name editing into the Profile header and remove the separate Name card.
+- [x] Add optional gallery photo selection, crop/resize, durable local storage, replacement/removal and stale/orphan reconciliation.
+- [x] Add migration v22 with nullable `user_profile.photo_path`; preserve existing profile and learner data.
+- [x] Add focused profile-photo, migration, privacy and Android picker-configuration tests.
+- [x] Replace README showcase/banner; include the latest Home capture `showcase-09.jpg` and remove obsolete showcase composites.
+- [x] Reconcile README, visual guide, branding and product overview.
+- [x] Focused Profile/photo/migration suite: 45/45 passed.
+- [x] Final full suite: **840 total / 839 passed / 0 failed / 1 skipped**; the only skip is the optional RU-V ASPECT staging dry-run because its external staging pack is absent.
+- [x] Frozen install, typecheck, lint, `packs:validate` (182 packs / 15,295 questions / 0 errors / 709 warnings), `content:check` (183 source packs / bundle=none / 0 bundled), question-assets check (737 assets / 730 refs / 729 unique / 6 held) and `git diff --check` passed.
+- [x] SQLite seed rebuilt at schema v22; `PRAGMA quick_check=ok`.
+- [x] README local-link audit: 55 references / 0 missing; showcase regeneration byte-identical; old showcase assets removed.
+- [x] Local Android manifest source has no CAMERA/RECORD_AUDIO entries; existing storage permissions are limited to SDK 32. Expo config blocks camera and microphone.
+- [ ] Owner APK checks: gallery/crop, replace/remove, restart persistence, name keyboard behavior and built APK permission manifest. No ADB/device was available on the host.
+- [x] Final source/documentation review complete; verified task changes committed locally. No push or release.
+- [ ] Owner APK checks: gallery/crop, replace/remove, restart persistence, name keyboard behavior and merged permission manifest. No ADB/device was available on the host.
+
+---
+
 ## 2026-12-06 — RUNTIME-003 investigation and correction
 
 - [x] Independently verify audit claims; reject offer-model rebuild as a 1–2 s cause on host evidence.

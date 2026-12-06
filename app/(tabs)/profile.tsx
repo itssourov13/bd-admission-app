@@ -1,36 +1,30 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Alert, ScrollView, View } from "react-native";
-import { useFocusEffect, useRouter } from "expo-router";
+import { useState } from "react";
+import { ScrollView, TextInput, View } from "react-native";
+import { useRouter } from "expo-router";
 import Constants from "expo-constants";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import { BRAND } from "@/brand";
-import { Button, Card, Logo, Screen, Tappable, Txt } from "@/components/ui";
+import { Card, Logo, Screen, Tappable, Txt } from "@/components/ui";
 import { ListRow, RowGroup, SectionHeader } from "@/components/ui/ListRow";
-import { TextField } from "@/components/common/TextField";
 import { ErrorView, LoadingView } from "@/components/common/StateViews";
 import { useDb } from "@/db/provider";
 import { useQuery } from "@/hooks/useQuery";
 import { href } from "@/features/navigation/links";
-import { useNum, useT } from "@/i18n";
+import { ProfileAvatar } from "@/features/profile/ProfileAvatar";
+import { ProfilePhotoSheet } from "@/features/profile/ProfilePhotoSheet";
+import { NAME_MAX_LENGTH, useProfileName } from "@/features/profile/useProfileName";
+import { useProfilePhoto } from "@/features/profile/useProfilePhoto";
+import { useLang, useNum, useT } from "@/i18n";
 import { useHaptics, useTheme } from "@/settings";
 import { HERO } from "@/settings/palettes";
+import { fonts } from "@/theme";
 import { countIssueReports } from "@/repositories/issueReports";
-import { activitySummary, getProfile, saveDisplayName, updateProfile } from "@/repositories/userData";
-import type { QuestionCategory } from "@/types/domain";
+import { activitySummary, getProfile, updateProfile } from "@/repositories/userData";
+import type { ProfileRow, QuestionCategory } from "@/types/domain";
+import type { ActivitySummary } from "@/repositories/userData";
 
 const GLASS = "rgba(255,255,255,0.12)";
-
-/** Avatar: first letter of the saved name on the brand gold gradient, or a person glyph when no name is set. */
-function Avatar({ name }: { name: string }) {
-  const { gradients, colors } = useTheme();
-  const initial = Array.from(name.trim())[0]?.toUpperCase();
-  return (
-    <LinearGradient colors={gradients.avatar} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ width: 68, height: 68, borderRadius: 24, alignItems: "center", justifyContent: "center" }}>
-      {initial ? <Txt font="display" weight="bold" className="text-navy-900 text-3xl" style={{ color: colors.navy900 }}>{initial}</Txt> : <Ionicons name="person" size={32} color={colors.navy900} />}
-    </LinearGradient>
-  );
-}
 
 function HeroStat({ label, value }: { label: string; value: string }) {
   return (
@@ -47,70 +41,90 @@ const TARGETS: { category: QuestionCategory; key: "tab.varsity" | "tab.medical";
 ];
 
 export default function ProfileScreen() {
-  const { colors, feedback, gradients, shadow } = useTheme();
+  const q = useQuery(async (d) => ({ profile: await getProfile(d), activity: await activitySummary(d) }));
+  if (q.loading) return <Screen edges={["top"]}><LoadingView /></Screen>;
+  if (q.error && !q.data) return <Screen edges={["top"]}><ErrorView onRetry={q.reload} /></Screen>;
+  return <ProfileContent profile={q.data!.profile} activity={q.data!.activity} reload={q.reload} />;
+}
+
+function ProfileContent({ profile, activity, reload }: { profile: ProfileRow; activity: ActivitySummary; reload: () => void }) {
+  const { colors, gradients, shadow } = useTheme();
   const t = useT();
   const num = useNum();
+  const { lang } = useLang();
   const db = useDb();
   const router = useRouter();
   const haptics = useHaptics();
-  const q = useQuery(async (d) => ({ profile: await getProfile(d), activity: await activitySummary(d) }));
   const reports = useQuery((d) => countIssueReports(d));
-  const [typedName, setName] = useState<string | null>(null);
-  const [nameStatus, setNameStatus] = useState<"idle" | "saved" | "error">("idle");
-  const [savingName, setSavingName] = useState(false);
-  // Latest unsaved draft, so a name typed but not yet saved is persisted when the person leaves this screen.
-  const pendingName = useRef<string | null>(null);
-  const savingNameRef = useRef(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
 
-  const save = (patch: Parameters<typeof updateProfile>[1]) => updateProfile(db, patch).then(q.reload, () => Alert.alert(t("error.title"), t("error.saveFailed")));
-  const persistName = async (value: string) => {
-    if (savingNameRef.current) return;
-    savingNameRef.current = true;
-    // Clear the blur/unmount fallback before starting a write, avoiding duplicate concurrent saves.
-    pendingName.current = null;
-    setSavingName(true);
-    try {
-      const persisted = await saveDisplayName(db, value);
-      setName(persisted);
-      setNameStatus("saved");
-      haptics.success();
-      q.reload();
-    } catch {
-      pendingName.current = value;
-      setNameStatus("error");
-      Alert.alert(t("error.title"), t("error.saveFailed"));
-    } finally {
-      savingNameRef.current = false;
-      setSavingName(false);
-    }
-  };
-  useFocusEffect(useCallback(() => () => {
-    const draft = pendingName.current;
-    if (draft !== null) void saveDisplayName(db, draft).then(() => { pendingName.current = null; }, () => undefined);
-  }, [db]));
-  useEffect(() => { if (nameStatus === "saved") { const id = setTimeout(() => setNameStatus("idle"), 3000); return () => clearTimeout(id); } return undefined; }, [nameStatus]);
+  const nameState = useProfileName(db, profile.displayName, reload, { errorTitle: t("error.title"), errorBody: t("error.saveFailed"), saved: t("profile.nameSaved") });
+  const photo = useProfilePhoto(db, profile.photoPath, reload, {
+    errorTitle: t("error.title"), picker: t("profile.photo.error.picker"), invalid: t("profile.photo.error.invalid"), save: t("profile.photo.error.save"), remove: t("profile.photo.error.remove")
+  });
 
-  if (q.loading) return <Screen edges={["top"]}><LoadingView /></Screen>;
-  if (q.error && !q.data) return <Screen edges={["top"]}><ErrorView onRetry={q.reload} /></Screen>;
-  const { profile, activity } = q.data!;
+  const save = (patch: Parameters<typeof updateProfile>[1]) => updateProfile(db, patch).then(reload, () => undefined);
   const target = profile.targetCategory;
-  const name = typedName ?? profile.displayName;
-  const dirty = name.trim().slice(0, 60) !== profile.displayName;
-  const hasActivity = activity.sessions > 0 || activity.bookmarks > 0;
   const savedName = profile.displayName;
+  const hasActivity = activity.sessions > 0 || activity.bookmarks > 0;
   const targetText = target ? t("profile.targetLabel", { c: t(target === "medical" ? "tab.medical" : "tab.varsity") }) : t("profile.targetNone");
+  const displayName = savedName || t("profile.guest");
+  const closeSheet = () => setSheetOpen(false);
 
   return (
     <Screen edges={["top"]}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 32 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <LinearGradient colors={gradients.profile} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[shadow.brand, { borderRadius: 28, padding: 20, overflow: "hidden" }]}>
           <View className="flex-row items-center gap-4">
-            <Avatar name={savedName} />
+            <ProfileAvatar name={savedName} photoUri={photo.photoUri} busy={photo.busy} label={t("profile.photo.edit")} onPress={() => { haptics.select(); setSheetOpen(true); }} />
             <View className="flex-1">
-              <Txt font="display" weight="bold" className="text-white text-2xl leading-8" numberOfLines={2} style={{ color: HERO.title }}>{savedName || t("profile.guest")}</Txt>
-              <Txt className="text-white text-sm leading-5 mt-0.5" style={{ color: HERO.body }}>{targetText}</Txt>
+              {nameState.editing ? (
+                <TextInput
+                  value={nameState.draft}
+                  onChangeText={nameState.changeDraft}
+                  onSubmitEditing={() => void nameState.save()}
+                  editable={!nameState.saving}
+                  autoFocus
+                  selectTextOnFocus
+                  returnKeyType="done"
+                  maxLength={NAME_MAX_LENGTH}
+                  placeholder={t("profile.namePlaceholder")}
+                  placeholderTextColor={HERO.context}
+                  accessibilityLabel={t("profile.name")}
+                  style={{ minHeight: 48, borderRadius: 14, borderWidth: 1, borderColor: nameState.failed ? HERO.error : HERO.secondary.border, backgroundColor: GLASS, paddingHorizontal: 12, color: HERO.title, fontSize: 18, fontFamily: lang === "bn" ? fonts.bengaliSemibold : fonts.bodySemibold }}
+                />
+              ) : (
+                <Tappable accessibilityLabel={`${t("profile.editName")}: ${displayName}`} onPress={nameState.start} pressedScale={0.98} hitSlop={6}>
+                  <View className="flex-row items-center gap-2">
+                    <Txt font="display" weight="bold" className="text-white text-2xl leading-8 shrink" numberOfLines={2} style={{ color: HERO.title }}>{displayName}</Txt>
+                    <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: GLASS, alignItems: "center", justifyContent: "center" }}>
+                      <Ionicons name="pencil" size={14} color={HERO.title} />
+                    </View>
+                  </View>
+                </Tappable>
+              )}
+              {nameState.editing ? null : <Txt className="text-white text-sm leading-5 mt-0.5" style={{ color: HERO.body }}>{targetText}</Txt>}
             </View>
           </View>
+
+          {nameState.editing ? (
+            <View className="mt-3">
+              {nameState.failed ? <Txt accessibilityLiveRegion="polite" className="text-xs mb-2" style={{ color: HERO.error }}>{t("error.saveFailed")}</Txt> : null}
+              <View className="flex-row gap-2.5">
+                <Tappable accessibilityLabel={t("common.cancel")} disabled={nameState.saving} onPress={nameState.cancel} className="flex-1">
+                  <View style={{ minHeight: 44, borderRadius: 22, borderWidth: 1, borderColor: HERO.secondary.border, backgroundColor: GLASS, alignItems: "center", justifyContent: "center", opacity: nameState.saving ? 0.5 : 1 }}>
+                    <Txt weight="semibold" style={{ color: HERO.secondary.fg }}>{t("common.cancel")}</Txt>
+                  </View>
+                </Tappable>
+                <Tappable accessibilityLabel={t("common.save")} accessibilityState={{ busy: nameState.saving }} disabled={nameState.saving} onPress={() => void nameState.save()} className="flex-1">
+                  <View style={{ minHeight: 44, borderRadius: 22, backgroundColor: HERO.primary.bg, alignItems: "center", justifyContent: "center", opacity: nameState.saving ? 0.7 : 1 }}>
+                    <Txt weight="bold" style={{ color: HERO.primary.fg }}>{t("common.save")}</Txt>
+                  </View>
+                </Tappable>
+              </View>
+            </View>
+          ) : null}
+
           <View className="flex-row items-center gap-1.5 mt-4">
             <Ionicons name="phone-portrait-outline" size={14} color={HERO.context} />
             <Txt weight="medium" className="text-white text-xs flex-1" style={{ color: HERO.context }}>{t("profile.deviceBadge")}</Txt>
@@ -127,29 +141,6 @@ export default function ProfileScreen() {
             </View>
           )}
         </LinearGradient>
-
-        <Card className="p-5 mt-5">
-          <Txt weight="semibold" className="text-ink-900 mb-2">{t("profile.name")}</Txt>
-          <TextField
-            value={name}
-            editable={!savingName}
-            onChangeText={(v) => {
-              setName(v);
-              pendingName.current = v.trim().slice(0, 60) !== profile.displayName ? v : null;
-              setNameStatus("idle");
-            }}
-            onBlur={() => { if (dirty && !savingNameRef.current) void persistName(name); }}
-            onSubmitEditing={() => { if (dirty && !savingNameRef.current) void persistName(name); }}
-            returnKeyType="done"
-            maxLength={60}
-            placeholder={t("profile.namePlaceholder")}
-            accessibilityLabel={t("profile.name")}
-          />
-          <Txt accessibilityLiveRegion="polite" className="text-ink-500 text-xs mt-2" style={nameStatus === "error" ? { color: feedback.danger700 } : undefined}>
-            {nameStatus === "error" ? t("error.saveFailed") : dirty ? t("profile.nameUnsaved") : nameStatus === "saved" ? t("profile.nameSaved") : ""}
-          </Txt>
-          <View className="mt-3"><Button label={t("profile.saveName")} variant="outline" size="md" loading={savingName} disabled={!dirty || savingName} onPress={() => void persistName(name)} /></View>
-        </Card>
 
         <SectionHeader title={t("profile.target")} className="mt-6 mb-1" />
         <Txt className="text-ink-500 text-xs leading-5 mb-3">{t("profile.targetHint")}</Txt>
@@ -208,6 +199,14 @@ export default function ProfileScreen() {
         </Card>
         <Txt className="text-ink-500 text-[11px] leading-4 text-center mt-4">{t("profile.localOnly")}</Txt>
       </ScrollView>
+
+      <ProfilePhotoSheet
+        visible={sheetOpen}
+        hasPhoto={photo.photoUri !== null}
+        onClose={closeSheet}
+        onChoose={() => { closeSheet(); void photo.choose(); }}
+        onRemove={() => { closeSheet(); void photo.remove(); }}
+      />
     </Screen>
   );
 }

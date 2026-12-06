@@ -1,6 +1,6 @@
 # BD Admission — product and engineering overview
 
-Last updated: 2026-11-19
+Last updated: 2026-12-06
 
 ## Product
 
@@ -14,10 +14,13 @@ BD Admission is an offline-first Android app for Bangladesh university (Varsity)
 - Standard Exam sessions that use paper-specific rules when a complete usable configuration exists. General practice and selected papers without a supported exam pattern use explicit Custom Practice instead of inheriting an invented official pattern.
 - Scrollable exam question lists, answer persistence, review flags, result summaries and configurable marking profiles.
 - A separate Publications & Books area for standalone question-bank/library material. Library book practice remains scoped to that book and does not inherit university exam rules.
+- A local learner profile with editable display name, optional device-local profile photo, language preference, target category and activity summaries. Profile photos are kept in app-private document storage and are never uploaded or attached to issue reports.
 
-## Current bundled content
+## Current content delivery
 
-The combined local seed contains **231 entries / 16,407 question rows / 66,793 options**, including **230 Varsity question-pack files / 14,579 university questions** and one separate ASPECT Library publication (1,828 questions / 26 units). The shared question-figure asset index contains 65 local assets. University/publisher identity and artwork are managed by the signed Store brand registry in the sibling content repository.
+Production Android builds intentionally use an empty question-content seed (`bundle=none`). Canonical question packs, publication packages, figures and signed Store releases are maintained in the sibling `bd-admission-content` repository, not in this app repository. The current source validation checkpoint covers 183 packs; these are not preloaded into a fresh APK. Learners discover and install collections through the optional signed Store. Installed question content is stored in local SQLite and supported figures in app-private storage, so installed collections remain usable offline. The app itself does not require a Store network request to start or use previously installed content.
+
+University and publisher identity metadata is managed by the signed Store brand registry. For exact current counts and release/installation status, use [CURRENT_STATE.md](CURRENT_STATE.md) rather than treating source catalogue totals as bundled content.
 
 ### University of Chittagong — A Unit Science
 
@@ -47,9 +50,9 @@ Question answer verification, question-content verification, paper exam rules an
 
 - **App:** React Native, Expo SDK 57, Expo Router and TypeScript.
 - **Styling:** NativeWind with shared theme/brand tokens and Bangla/English translations.
-- **Data:** SQLite is the local source of truth; canonical question packs are versioned JSON files under `data/question-packs/`.
-- **Bundling:** `scripts/build-content.mjs` validates the source packs and generates a compact manifest plus an ignored SQLite seed database. EAS regenerates the seed before native prebuild.
-- **Runtime:** transactional, idempotent and recoverable seed synchronization; content sync does not overwrite user-owned profile, bookmark or practice-history tables.
+- **Data:** SQLite is the on-device source of truth; canonical question packs are maintained in the sibling `bd-admission-content` repository.
+- **Bundling and delivery:** `scripts/build-content.mjs` validates the external source and generates a manifest plus an ignored SQLite seed. Production builds use `bundle=none`; signed Store packages are installed on demand.
+- **Runtime:** content installation and synchronization are recoverable and preserve user-owned profile, bookmark and practice-history records. The profile photo is a relative reference to a durable file under the app-private document directory; migration v22 adds the nullable reference without rewriting existing learner data.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [QUESTION_DATA_SCHEMA.md](QUESTION_DATA_SCHEMA.md), and [STARTUP_PERFORMANCE.md](STARTUP_PERFORMANCE.md).
 
