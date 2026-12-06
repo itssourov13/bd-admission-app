@@ -17,7 +17,8 @@ Fixes and deferrals are in [docs/audits/AUDIT_REMEDIATION_2026-12-04.md](audits/
 - **First reported:** 2026-12-06, owner observation after the v0.2.2 APK build/install checkpoint.
 - **Area:** Store bottom tab / Store screen → another tab, section or route; includes Store-origin offer-detail and installed-offer Open navigation.
 - **Owner observation:** leaving Store, or using the Store navbar shortcut and then changing to another section/route, can make the app appear stuck for approximately 1–2 seconds. Exact tap sequence and affected destination are not yet isolated.
-- **Status:** Open — owner-reported runtime observation; no root cause confirmed.
+- **Status:** Open — host-verified correction implemented (2026-12-06); awaiting release-device confirmation. Closure requires the owner's device before/after check.
+- **Likely cause (inferred, not device-measured):** synchronous native file walk of `store/objects` (StorageCard on Store focus, twice on first focus; startup sweep) held the JS thread. Offer-model rebuild on progress rejected (0.02–0.15 ms host). **Correction:** yielding `scan()`, abort-safe `sweepOrphans`, single-flight `storeDiskUsage()`; host longest-run 4,258 → 62 and 8,258 → 95 native calls at 2,000 objects. Regression: `tests/store-scan-yield.test.ts`. Full suite 820/819/0/1 skip; typecheck, lint, content:check, diff check pass. No device evidence.
 - **Priority:** Medium / focused performance investigation.
 - **Evidence limits:** no profiler trace, JS/UI frame-rate capture, Android logcat, device model/OS, catalogue/object counts, exact build artifact record or reproducible case matrix was supplied. The audit host has no ADB/attached Android device. Existing navigation tests assert route structure, not transition performance.
 - **Scope correction:** the Store download-percentage issue is already fixed and is explicitly out of scope for this incident. No issue screenshots were used in the source audit.

@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-- **Status:** Open — owner-reported runtime observation; root cause not reproduced or measured in this audit.
+- **Status:** Source audit (above) plus host investigation and a host-verified correction (see “Investigation and correction (2026-12-06)” at the end). **Not device-verified; RUNTIME-003 stays open pending a release-APK check.**
 - **Baseline:** branch `feat/runtime-benchmark-issue-fixes`, audit HEAD `2141b45`, app release context v0.2.2 / Android versionCode 22.
 - **Symptom reported:** when leaving the Store, or using the Store bottom-navigation shortcut and then moving to another section/route, the app appears to pause or stick for roughly 1–2 seconds.
 - **In scope:** Store tab entry/exit, Store-origin route changes (offer details and the offer's Open target), and Store bottom-tab navigation to other sections.
@@ -92,3 +92,54 @@ Run timing comparisons on a production/release build; development mode can mater
 - Expo Router JavaScript Tabs (React Navigation bottom-tabs): https://docs.expo.dev/router/advanced/tabs/
 - React Navigation Bottom Tabs Navigator: https://reactnavigation.org/docs/bottom-tab-navigator/
 - React Navigation lifecycle (screens remain mounted across navigation): https://reactnavigation.org/docs/navigation-lifecycle/
+
+
+---
+
+# Investigation and correction (2026-12-06, host only)
+
+**Environment limits (stated first):** no Android device, no `adb`, no release APK on this host, so none of the device stages in “Required next investigation” could be captured. There are **no physical-device, profiler, Perfetto, logcat or frame-rate measurements** in this section. Everything below is host evidence (Node 22.23.1 / pnpm 11.10.0, in-memory fake file system, counting instrumentation). Host milliseconds are not device milliseconds and are not presented as such.
+
+## What “stuck” most plausibly is
+
+The reported sequence (open Store, then immediately leave, or leave Store shortly after it is shown) matches a **JS thread held by synchronous work, delaying the tap/route change**, not a native transition or destination-query problem. This is an inference from source: every `FileOps` call in `deviceStorage.ts` (Expo `File`/`Directory`: `.exists`, `.size`, `.list()`) is a *synchronous* native call. It could not be confirmed on a device which of the listed experiences the owner sees.
+
+## Hypotheses tested
+
+| Hypothesis | Host evidence | Verdict |
+|---|---|---|
+| Progress emissions rebuild/sort the offer model | `buildOfferViews`: 0.02–0.15 ms per rebuild at 8 / 50 / 500 offers (the publisher rehearsal has 8 offers). Even 100× slower on a phone is ≈15 ms at 500 offers. Cannot cause a 1–2 s pause; also cannot explain an idle Store. | Rejected as the cause of a 1–2 s pause (a modest cost during active downloads remains and was left unchanged) |
+| Tab-bar `onPress` does heavy work | Source: haptic + `navigation.navigate` only. | Rejected (source-level) |
+| Warm-up / pool-index load | Already deferred, debounced, skips while a job is active and waits for `InteractionManager`; async SQLite. Not reproduced or measured; no host evidence of a synchronous multi-second block. | Not established; left unchanged |
+| `StorageCard` object-tree walk on Store focus | `scan()` was one uninterrupted loop of synchronous native calls: `measureDiskUsage` issued **1,644 native calls with no yield at 700 objects and 4,258 at 2,000**; `sweepOrphans` 3,044 / 8,258. `StorageCard` starts it on every Store focus, **twice** on first focus (focus effect + mount effect, no de-duplication), and again after every install/remove revision. | **Confirmed mechanism on host; cost on a phone unmeasured** |
+| Destination focus queries | Not measurable without the app UI/device. | Not established |
+
+## Chosen explanation
+
+Opening the Store makes `StorageCard` walk `store/objects` with a fully synchronous loop (about 2–4 native calls per object: path resolution, `exists`, `size`, plus a `list` per shard), twice on first focus. With hundreds of installed figures this holds the JS thread for one continuous stretch right when the user is tapping onward (“Store shortcut, then navigate”), so the next tap or route change waits for it. The same unbounded walk also ran in the delayed (4 s) startup `sweepOrphans`, which matches the “early post-launch navigation” case. The codebase already recognised this class of problem in `loadAssetIndex` (yields every 64 stats); `scan()` was the remaining unbounded walk.
+
+The cause on the owner's handset is **inferred, not measured**: the object count and per-call native cost on that device are unknown.
+
+## Correction
+
+- `objectStorage.scan()` is now async and yields to the event loop every `SCAN_SLICE` (32) walk steps.
+- `measureDiskUsage` awaits it; `sweepOrphans` awaits it, re-reads the protected sets **after** the walk (the walk can now overlap a Store job), yields once after the walk, yields during removals, and accepts `shouldStop` (wired to “a Store job is active” for both the startup sweep and the student's “free up space”). A job starting mid-sweep aborts the sweep without deleting anything further.
+- `storeDiskUsage()` is single-flight per `dataRevision`, so the focus effect and the mount effect share one walk, and a walk begun before an install/remove finished is never reused afterwards.
+- Not changed: Store screen rendering, `useStoreOffers`, navigation options, tab layout, catalogue refresh, warm-up, job controller (an active download is unaffected by leaving the Store; no code path touching `storeJobs` was changed).
+
+## Host measurements (same harness, fake FS, 2,000 objects)
+
+| Operation | Longest run of native calls without yielding — before | after |
+|---|---|---|
+| `measureDiskUsage` | 4,258 | 62 |
+| `sweepOrphans` | 8,258 | 95 |
+
+Wall time on the host rose (about 98 → 242 ms and 90 → 357 ms) because each yield costs a timer turn; the work now happens in many short slices instead of one long block. That trade is intentional; its effect on a real device (e.g. slower StorageCard figures appearing) was not measured.
+
+## Regression coverage
+
+`tests/store-scan-yield.test.ts` (6 tests): bounded native-call runs for `scan`, `measureDiskUsage` and `sweepOrphans`; unchanged accounting results; a job starting mid-walk or mid-removal stops the sweep without deleting staged/unstarted files; installed figures and staged objects are still protected. Against the pre-change source this file fails to load (it imports the new `SCAN_SLICE`), so it cannot detect a revert by itself beyond that; the bounded-run assertions are what guard the mechanism going forward.
+
+## Remaining / owner device check
+
+On the release APK and the same handset: record Store object count, open Store then immediately tap Home/Library/Profile, early post-launch (first ~6 s) and warm cases, idle vs. active download; ideally capture a Perfetto/JS-thread trace. Until that shows the pause gone, RUNTIME-003 should not be closed.

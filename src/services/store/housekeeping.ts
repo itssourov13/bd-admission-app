@@ -47,20 +47,31 @@ export interface SweepResult { removedFiles: number; removedBytes: number; keptS
  * Deletes files nothing refers to: leftover `.part` temp files, files no store_assets row owns and no interrupted install staged.
  * Objects staged by an offer that is `installing`/`failed` (resumable) are kept so a retry never re-downloads them.
  */
-export async function sweepOrphans(db: SqlDb, storage: DiskObjectStorage): Promise<SweepResult> {
+export async function sweepOrphans(db: SqlDb, storage: DiskObjectStorage, opts: { shouldStop?: () => boolean } = {}): Promise<SweepResult> {
+  // The tree walk yields to the UI (RUNTIME-003), so an install can start while it runs. What is protected is therefore read AFTER the walk,
+  // and a running Store job aborts the sweep before it removes anything: a file an install just staged or reused must never be deleted.
+  const found = await storage.scan();
+  await new Promise<void>((r) => setTimeout(r, 0)); // the last walk slice and the first removal slice must not run back to back
+  if (opts.shouldStop?.()) return { removedFiles: 0, removedBytes: 0, keptStaged: 0 };
   const keep = new Set<string>((await store.listAllAssets(db)).map((a) => a.sha256));
   let keptStaged = 0;
   for (const m of await store.listMetaByPrefix(db, "stage:")) {
     try { for (const r of JSON.parse(m.value) as ObjectRef[]) if (typeof r?.sha256 === "string") { keep.add(r.sha256); keptStaged++; } } catch { /* damaged bookkeeping: protects nothing */ }
   }
   let removedFiles = 0; let removedBytes = 0;
-  for (const f of storage.scan()) {
+  for (const f of found) {
     if (!f.partial && f.sha256 && keep.has(f.sha256)) continue;
+    if (removedFiles > 0 && removedFiles % SWEEP_SLICE === 0) {
+      await new Promise<void>((r) => setTimeout(r, 0));
+      if (opts.shouldStop?.()) break;
+    }
     storage.removeRel(f.rel);
     removedFiles++; removedBytes += f.bytes;
   }
   return { removedFiles, removedBytes, keptStaged };
 }
+
+const SWEEP_SLICE = 32;
 
 export interface DiskUsage { objectFiles: number; objectBytes: number; figureBytes: number; stagedBytes: number; orphanBytes: number }
 
@@ -72,7 +83,7 @@ export async function measureDiskUsage(db: SqlDb, storage: DiskObjectStorage): P
     try { for (const r of JSON.parse(m.value) as ObjectRef[]) if (typeof r?.sha256 === "string") staged.add(r.sha256); } catch { /* ignore */ }
   }
   const u: DiskUsage = { objectFiles: 0, objectBytes: 0, figureBytes: 0, stagedBytes: 0, orphanBytes: 0 };
-  for (const f of storage.scan()) {
+  for (const f of await storage.scan()) {
     u.objectFiles++; u.objectBytes += f.bytes;
     if (!f.partial && f.sha256 && assets.has(f.sha256)) u.figureBytes += f.bytes;
     else if (!f.partial && f.sha256 && staged.has(f.sha256)) u.stagedBytes += f.bytes;

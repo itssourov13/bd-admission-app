@@ -1,3 +1,14 @@
+## Handoff checkpoint — RUNTIME-003 correction (host verified; device check pending) — 2026-12-06
+
+Branch `feat/runtime-benchmark-issue-fixes`, on top of `f58a2f1`; local only, not pushed.
+
+- Cause (inferred, host-measured call counts only): synchronous native file walk of `store/objects` run by StorageCard on Store focus (twice on first focus) and by the 4 s startup sweep held the JS thread. Fixed in `objectStorage.ts`, `housekeeping.ts`, `runtime.ts`; details and rejected hypotheses in the audit file.
+- Job continuity unchanged: the job controller was not modified; the sweep now aborts rather than deleting when a job becomes active.
+- Verification (Node 22.23.1 / pnpm 11.10.0, host only): typecheck PASS; lint PASS; full suite 820 total / 819 passed / 0 failed / 1 skipped (the RU-V ASPECT staging dry-run); content:check PASS (183 packs, bundle=none); `git diff --check` PASS. No Android device, release APK, profiler or logcat was available: no physical-device verification.
+- Next: owner/device check on the release APK with the same route sequence before and after (see audit “Remaining / owner device check”). Do not close RUNTIME-003 until then. The fixed download-percentage issue was not touched.
+
+---
+
 ## Handoff checkpoint — Android preview v0.2.2 built, installed and owner-checked — 2026-12-06
 
 Branch: feat/runtime-benchmark-issue-fixes; version commit 7bd644b; implementation commit 86f35ac.

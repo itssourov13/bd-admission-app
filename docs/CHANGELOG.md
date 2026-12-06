@@ -1,3 +1,14 @@
+## 2026-12-06 — RUNTIME-003 Store navigation stutter: host-verified correction (device check pending)
+
+- Likely cause (inferred from source and host call counting, not device-measured): the Store's `StorageCard` disk measurement (twice on first focus) and the delayed startup orphan sweep walked `store/objects` in one uninterrupted loop of synchronous native file calls, holding the JS thread.
+- Fix: `scan()` is async and yields every 32 steps; `sweepOrphans` re-reads protected sets after the walk, yields while removing and aborts if a Store job starts; `storeDiskUsage()` is single-flight per data revision. Store job controller, Store screen and navigation are unchanged.
+- Host measurement (2,000 objects, fake FS): longest run without yielding 4,258 → 62 calls (usage scan), 8,258 → 95 (sweep). Wall time on host rose; device effect unmeasured.
+- Rejected: offer-model rebuild on progress (0.02–0.15 ms per rebuild at up to 500 offers).
+- New `tests/store-scan-yield.test.ts` (6 tests).
+- Verification (Node 22.23.1 / pnpm 11.10.0, host only): typecheck PASS; lint PASS; full suite 820 total / 819 passed / 0 failed / 1 skipped (the RU-V ASPECT staging dry-run); content:check PASS (183 packs, bundle=none); `git diff --check` PASS. No Android device, release APK, profiler or logcat was available: no physical-device verification.
+
+---
+
 ## 2026-12-06 — Android preview v0.2.2 built, installed and owner-checked
 
 - Package / brand / Expo version 0.2.2 and Android versionCode 22; app ID, Expo slug, EAS project and signing identity unchanged.

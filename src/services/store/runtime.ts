@@ -119,7 +119,7 @@ export function attachStoreRuntime(db: SqlDb | null): void {
   setTimeout(() => {
     void (async () => {
       try {
-        await sweepOrphans(db, deviceObjectStorage);
+        await sweepOrphans(db, deviceObjectStorage, { shouldStop: storeBusy });
         // Bounded SHA-256 slice (see auditObjects): catches same-size corruption that size checks cannot; skipped while a job runs.
         const audit = await auditObjects(db, deviceObjectStorage, { sha256Bytes: sha256BytesNative, shouldStop: () => storeJobs.getState().active !== null }).catch(() => null);
         const { changed, missing } = await inspectAssets(db, { storage: deviceObjectStorage });
@@ -134,10 +134,22 @@ export function attachStoreRuntime(db: SqlDb | null): void {
 export async function cleanUpStoreFiles(): Promise<SweepResult | null> {
   const db = currentDb;
   if (!db || storeJobs.getState().active) return null;
-  return sweepOrphans(db, deviceObjectStorage);
+  return sweepOrphans(db, deviceObjectStorage, { shouldStop: storeBusy });
 }
 
-export async function storeDiskUsage(): Promise<DiskUsage | null> {
+let usageFlight: { revision: number; promise: Promise<DiskUsage | null> } | null = null;
+/**
+ * Single-flight per data revision: focus and revision effects (and quick tab switches) share one object-tree walk instead of starting one
+ * each (RUNTIME-003). A walk that began before an install/remove finished is never reused afterwards, so the numbers stay current.
+ */
+export function storeDiskUsage(): Promise<DiskUsage | null> {
   const db = currentDb;
-  return db ? measureDiskUsage(db, deviceObjectStorage) : null;
+  if (!db) return Promise.resolve(null);
+  const revision = storeJobs.getState().dataRevision;
+  if (usageFlight && usageFlight.revision === revision) return usageFlight.promise;
+  const flight = { revision, promise: measureDiskUsage(db, deviceObjectStorage) };
+  usageFlight = flight;
+  const clear = () => { if (usageFlight === flight) usageFlight = null; };
+  flight.promise.then(clear, clear);
+  return flight.promise;
 }

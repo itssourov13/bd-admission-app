@@ -1,3 +1,11 @@
+## 2026-12-06 — RUNTIME-003 correction committed locally (host verified; device check pending)
+
+- Store object-tree walks (`scan`, disk-usage measurement, orphan sweep) now yield to the UI and the sweep aborts when a Store job starts; disk usage is single-flight per revision. See `docs/audits/STORE_NAVIGATION_STUTTER_AUDIT_2026-12-06.md`.
+- RUNTIME-003 remains **open**: the cause is inferred from host evidence; the owner's release-APK device check has not been done.
+- Verification (Node 22.23.1 / pnpm 11.10.0, host only): typecheck PASS; lint PASS; full suite 820 total / 819 passed / 0 failed / 1 skipped (the RU-V ASPECT staging dry-run); content:check PASS (183 packs, bundle=none); `git diff --check` PASS. No Android device, release APK, profiler or logcat was available: no physical-device verification.
+
+---
+
 ## 2026-12-06 — Android preview v0.2.2 built, installed and owner-checked
 
 - Version tuple: package / brand / Expo 0.2.2; Android versionCode 22; package com.admissionbd.app; EAS project and Expo slug retained. Version commit: 7bd644b.

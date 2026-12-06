@@ -1,3 +1,13 @@
+## 2026-12-06 — RUNTIME-003 investigation and correction
+
+- [x] Independently verify audit claims; reject offer-model rebuild as a 1–2 s cause on host evidence.
+- [x] Identify synchronous object-tree walk (StorageCard on focus ×2, startup sweep) as the held-thread mechanism; implement yielding scan, safe sweep and single-flight usage measurement.
+- [x] Add `tests/store-scan-yield.test.ts`; full suite, typecheck, lint, content:check and diff check pass on Node 22.23.1.
+- [ ] Release-APK / physical-device before-after check (Store object count, Store → Home/Library/Profile, early post-launch, active download, trace). Required before closing RUNTIME-003.
+- [ ] No push.
+
+---
+
 ## 2026-12-06 — Android preview v0.2.2 built and device-checked
 
 - [x] Bump package / brand / Expo version to 0.2.2 and Android versionCode 22; preserve app ID, slug, EAS project and signing identity.
