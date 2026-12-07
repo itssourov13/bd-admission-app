@@ -12,20 +12,27 @@ Fixes and deferrals are in [docs/audits/AUDIT_REMEDIATION_2026-12-04.md](audits/
 
 ## Open items
 
-### RUNTIME-003 — 1–2 second pause when navigating away from Store
+### UI-003 — Profile photo crop flow has no visible Save action
 
-- **First reported:** 2026-12-06, owner observation after the v0.2.2 APK build/install checkpoint.
-- **Area:** Store bottom tab / Store screen → another tab, section or route; includes Store-origin offer-detail and installed-offer Open navigation.
-- **Owner observation:** leaving Store, or using the Store navbar shortcut and then changing to another section/route, can make the app appear stuck for approximately 1–2 seconds. Exact tap sequence and affected destination are not yet isolated.
-- **Status:** Open — host-verified correction implemented (2026-12-06); awaiting release-device confirmation. Closure requires the owner's device before/after check.
-- **Likely cause (inferred, not device-measured):** synchronous native file walk of `store/objects` (StorageCard on Store focus, twice on first focus; startup sweep) held the JS thread. Offer-model rebuild on progress rejected (0.02–0.15 ms host). **Correction:** yielding `scan()`, abort-safe `sweepOrphans`, single-flight `storeDiskUsage()`; host longest-run 4,258 → 62 and 8,258 → 95 native calls at 2,000 objects. Regression: `tests/store-scan-yield.test.ts`. Full suite 820/819/0/1 skip; typecheck, lint, content:check, diff check pass. No device evidence.
+- **First reported:** 2026-12-07, during owner testing of the v0.2.3 Android preview.
+- **Area:** Profile → add/change profile photo → crop flow.
+- **Owner observation:** the crop screen/action displays `CROP` where the owner expects a `Save` action; no visible Save option is available in that flow.
+- **Status:** Open — owner-observed UI issue; not changed in v0.2.3.
+- **Priority:** Medium / Profile photo completion flow.
+- **Evidence limits:** the exact tap sequence, crop-screen state and screenshot are not included in this text-only report. Do not infer whether the image was already persisted or whether the label is attached to the wrong action without reproducing it.
+- **Next action:** reproduce the add/change-photo flow on device, trace the crop/apply/save states and restore a clear final Save action without regressing crop behavior.
+
+### RUNTIME-004 — App-wide slowdown while a Store download is active
+
+- **First reported:** 2026-12-07, during owner testing of the v0.2.3 Android preview.
+- **Area:** Store package/content download in progress; app-wide interaction and navigation to other routes.
+- **Owner observation:** while a Store download is running, overall app responsiveness drops and the UI can appear stuck for approximately 1–2 seconds; navigating to another route can also pause. The slowdown is not observed after the download finishes or while offline with no active download.
+- **Status:** Open — owner-observed device performance issue; not changed in v0.2.3.
 - **Priority:** Medium / focused performance investigation.
-- **Evidence limits:** no profiler trace, JS/UI frame-rate capture, Android logcat, device model/OS, catalogue/object counts, exact build artifact record or reproducible case matrix was supplied. The audit host has no ADB/attached Android device. Existing navigation tests assert route structure, not transition performance.
-- **Scope correction:** the Store download-percentage issue is already fixed and is explicitly out of scope for this incident. No issue screenshots were used in the source audit.
+- **Evidence limits:** no profiler trace, frame-time capture, Android logcat, device model/OS, download size/speed or repeatable timing matrix was supplied. Root cause is unknown; do not attribute it to progress events, rendering, storage I/O or navigation without measurement.
+- **Next action:** reproduce on the same device with an active download and a no-download control; capture JS/UI frame timing and timestamps around download progress, storage writes, state updates and route transitions. Fix only the measured bottleneck in the next update.
 
-**Source audit:** [docs/audits/STORE_NAVIGATION_STUTTER_AUDIT_2026-12-06.md](audits/STORE_NAVIGATION_STUTTER_AUDIT_2026-12-06.md) records the current route/source trace, workload candidates and verification gaps. The tab-bar callback itself has no obvious long synchronous operation. Areas requiring measurement include the Store's eager offer-card rendering, global job-state subscriptions during progress, focus-triggered catalogue refresh, delayed warm-up/housekeeping, filesystem enumeration, and destination focus queries. These are candidates only, not confirmed causes or a prescribed implementation plan.
 
-**Next action:** give the audit and Claude prompt to Claude Code. Claude should independently establish a release-device reproduction, measure the precise slow stage, form its own plan and implement only an evidence-supported correction. It must not infer a fix from the source audit alone. Record actual tests and device results; do not claim device verification without a device run.
 
 ### RUNTIME-001 — Delay while WhatsApp prepares a shared question-report export
 
@@ -65,6 +72,15 @@ Fixes and deferrals are in [docs/audits/AUDIT_REMEDIATION_2026-12-04.md](audits/
 
 ## Resolved / closed
 
+### RUNTIME-003 — 1–2 second pause when navigating away from Store (resolved; owner-verified 2026-12-07)
+
+- **First reported:** 2026-12-06, after the v0.2.2 APK checkpoint.
+- **Owner verification:** on the installed v0.2.3 APK, the owner confirmed that the previous Store-to-other-route pause no longer occurs when no download is active (including the offline/no-download condition).
+- **Correction:** the Store disk scan now yields during long object-tree walks; orphan sweeping is abort-safe and yields while removing; `storeDiskUsage()` is single-flight per data revision. Host regression coverage is `tests/store-scan-yield.test.ts`; source verification is recorded in the 2026-12-06 changelog entry.
+- **Status:** Resolved — owner-verified for the non-download navigation scenario. This closure does **not** cover navigation while a Store download is active; that separate condition is tracked as RUNTIME-004.
+- **Evidence limits:** the owner did not provide handset model/OS, profiler trace or a detailed route matrix. Record this as manual device smoke verification, not exhaustive performance certification.
+
+
 ### UI-002 — Gap under the Issue Report bottom sheet (resolved; owner-verified 2026-11-29)
 - **First reported:** 2026-11-24 owner screenshots (Android, gesture navigation), form/edit state and "Report updated" confirmation.
 - **Cause:** `KeyboardAvoidingView` padding outside the sheet surface inside an edge-to-edge Modal could remain non-zero after the keyboard hid (keyboard events are measured on the activity window, not the dialog).
@@ -90,4 +106,4 @@ These are tracked in their owning documents rather than duplicated as new runtim
 
 No runtime observation yet: the feature has not run against a deployed relay, a real bot or a physical device. When tested, record: whether the community is a group or channel, bot permission result, document arrival, behavior on airplane mode, timeouts, and bulk send of more than 20 reports.
 
-Last updated: 2026-12-06.
+Last updated: 2026-12-07.

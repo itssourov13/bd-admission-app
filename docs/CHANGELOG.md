@@ -1,3 +1,13 @@
+## 2026-12-07 — v0.2.3 Android preview installed and owner-checked
+
+- EAS Android preview build `7a1a0ea2-9932-4321-8081-bd238d1dd148` finished successfully for app version 0.2.3 / Android versionCode 23. The owner installed the APK and performed a device smoke check.
+- The owner confirmed the earlier Store navigation pause is resolved when no download is active (RUNTIME-003).
+- Two new owner-observed issues remain open for the next update: the Profile photo crop flow has no visible Save action (UI-003), and an active Store download causes app-wide responsiveness drops / 1–2 second navigation stalls (RUNTIME-004). No fixes for these two issues are included in v0.2.3.
+- Source verification: full suite 847 total / 846 passed / 0 failed / 1 skipped; typecheck, lint, content check and diff check passed. The one skip is the optional RU-V ASPECT staging dry-run because the external staging pack is absent.
+- This is an internal preview APK, not a Google Play production release. See [ANDROID_RELEASE.md](ANDROID_RELEASE.md) and [RUNTIME_ISSUES.md](RUNTIME_ISSUES.md).
+
+---
+
 ## 2026-12-07 — Profile UX remediation and v0.2.3 release metadata
 
 - Name editor: Cancel, Android Back and leaving the tab now discard the draft; only Save / the keyboard Done key writes (the old save-on-leave behaviour contradicted the Cancel button). Android Back closes the editor first.
