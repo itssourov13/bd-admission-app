@@ -43,8 +43,8 @@ export interface DiskObjectStorage extends ObjectStorage {
   /** Moves a fully verified part file into place (atomic). The caller must have proven size and hash first. */
   commitPart(ref: ObjectRef): Promise<void>;
   discardPart(ref: ObjectRef): Promise<void>;
-  /** Every file under the object root (used for accounting and orphan cleanup). */
-  scan(): ScannedObject[];
+  /** Every file under the object root (used for accounting and orphan cleanup). Walks in slices that yield to the UI (RUNTIME-003). */
+  scan(): Promise<ScannedObject[]>;
   removeRel(rel: string): void;
 }
 
@@ -56,6 +56,8 @@ function relOf(ref: Pick<ObjectRef, "sha256" | "ext">): string {
 const NAME_RE = /^([0-9a-f]{64})\.([a-z]+)(\.part)?$/;
 
 const yieldToEventLoop = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
+/** Synchronous native file calls per uninterrupted run of the object-tree walk (each object costs ~3: path resolve, exists, size). */
+export const SCAN_SLICE = 32;
 
 export function createObjectStorage(ops: FileOps): DiskObjectStorage {
   const safeRemove = (rel: string) => { try { if (ops.exists(rel)) ops.remove(rel); } catch { /* best effort */ } };
@@ -119,15 +121,21 @@ export function createObjectStorage(ops: FileOps): DiskObjectStorage {
     uriOf(ref) {
       try { const rel = relOf(ref); return ops.size(rel) === ref.bytes ? ops.uri(rel) : null; } catch { return null; }
     },
-    scan() {
+    async scan() {
       const out: ScannedObject[] = [];
       let shards: FileEntry[] = [];
       try { shards = ops.exists(OBJECT_ROOT) ? ops.list(OBJECT_ROOT) : []; } catch { return out; }
+      // Every ops.* call is a synchronous native call on the JS thread (Expo File/Directory). A whole-tree walk in one turn starves touch
+      // handling and navigation (RUNTIME-003), so hand the thread back every SCAN_SLICE native stats.
+      let work = 0;
+      const slice = async () => { if (++work % SCAN_SLICE === 0) await yieldToEventLoop(); };
       for (const shard of shards) {
+        await slice();
         if (!shard.isDir) { out.push({ rel: `${OBJECT_ROOT}/${shard.name}`, sha256: null, ext: null, bytes: ops.size(`${OBJECT_ROOT}/${shard.name}`) ?? 0, partial: false }); continue; }
         let files: FileEntry[] = [];
         try { files = ops.list(`${OBJECT_ROOT}/${shard.name}`); } catch { continue; }
         for (const f of files) {
+          await slice();
           const rel = `${OBJECT_ROOT}/${shard.name}/${f.name}`;
           const m = NAME_RE.exec(f.name);
           out.push({ rel, sha256: m && m[1]!.startsWith(shard.name) ? m[1]! : null, ext: m ? (m[2] as ObjectExt) : null, bytes: ops.size(rel) ?? 0, partial: !!m?.[3] });

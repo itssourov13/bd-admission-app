@@ -12,7 +12,30 @@ Fixes and deferrals are in [docs/audits/AUDIT_REMEDIATION_2026-12-04.md](audits/
 
 ## Open items
 
+### UI-003 — Profile photo crop flow has no visible Save action
+
+- **First reported:** 2026-12-07, during owner testing of the v0.2.3 Android preview.
+- **Area:** Profile → add/change profile photo → crop flow.
+- **Owner observation:** the crop screen/action displays `CROP` where the owner expects a `Save` action; no visible Save option is available in that flow.
+- **Status:** Open — owner-observed UI issue; not changed in v0.2.3.
+- **Priority:** Medium / Profile photo completion flow.
+- **Evidence limits:** the exact tap sequence, crop-screen state and screenshot are not included in this text-only report. Do not infer whether the image was already persisted or whether the label is attached to the wrong action without reproducing it.
+- **Next action:** reproduce the add/change-photo flow on device, trace the crop/apply/save states and restore a clear final Save action without regressing crop behavior.
+
+### RUNTIME-004 — App-wide slowdown while a Store download is active
+
+- **First reported:** 2026-12-07, during owner testing of the v0.2.3 Android preview.
+- **Area:** Store package/content download in progress; app-wide interaction and navigation to other routes.
+- **Owner observation:** while a Store download is running, overall app responsiveness drops and the UI can appear stuck for approximately 1–2 seconds; navigating to another route can also pause. The slowdown is not observed after the download finishes or while offline with no active download.
+- **Status:** Open — owner-observed device performance issue; not changed in v0.2.3.
+- **Priority:** Medium / focused performance investigation.
+- **Evidence limits:** no profiler trace, frame-time capture, Android logcat, device model/OS, download size/speed or repeatable timing matrix was supplied. Root cause is unknown; do not attribute it to progress events, rendering, storage I/O or navigation without measurement.
+- **Next action:** reproduce on the same device with an active download and a no-download control; capture JS/UI frame timing and timestamps around download progress, storage writes, state updates and route transitions. Fix only the measured bottleneck in the next update.
+
+
+
 ### RUNTIME-001 — Delay while WhatsApp prepares a shared question-report export
+
 
 - **First reported:** 2026-11-22, during owner testing of Android preview v0.1.12 / versionCode 12.
 - **Area:** Profile → Reported questions → JSON share → Android Sharesheet → WhatsApp.
@@ -49,6 +72,15 @@ Fixes and deferrals are in [docs/audits/AUDIT_REMEDIATION_2026-12-04.md](audits/
 
 ## Resolved / closed
 
+### RUNTIME-003 — 1–2 second pause when navigating away from Store (resolved; owner-verified 2026-12-07)
+
+- **First reported:** 2026-12-06, after the v0.2.2 APK checkpoint.
+- **Owner verification:** on the installed v0.2.3 APK, the owner confirmed that the previous Store-to-other-route pause no longer occurs when no download is active (including the offline/no-download condition).
+- **Correction:** the Store disk scan now yields during long object-tree walks; orphan sweeping is abort-safe and yields while removing; `storeDiskUsage()` is single-flight per data revision. Host regression coverage is `tests/store-scan-yield.test.ts`; source verification is recorded in the 2026-12-06 changelog entry.
+- **Status:** Resolved — owner-verified for the non-download navigation scenario. This closure does **not** cover navigation while a Store download is active; that separate condition is tracked as RUNTIME-004.
+- **Evidence limits:** the owner did not provide handset model/OS, profiler trace or a detailed route matrix. Record this as manual device smoke verification, not exhaustive performance certification.
+
+
 ### UI-002 — Gap under the Issue Report bottom sheet (resolved; owner-verified 2026-11-29)
 - **First reported:** 2026-11-24 owner screenshots (Android, gesture navigation), form/edit state and "Report updated" confirmation.
 - **Cause:** `KeyboardAvoidingView` padding outside the sheet surface inside an edge-to-edge Modal could remain non-zero after the keyboard hid (keyboard events are measured on the activity window, not the dialog).
@@ -74,4 +106,4 @@ These are tracked in their owning documents rather than duplicated as new runtim
 
 No runtime observation yet: the feature has not run against a deployed relay, a real bot or a physical device. When tested, record: whether the community is a group or channel, bot permission result, document arrival, behavior on airplane mode, timeouts, and bulk send of more than 20 reports.
 
-Last updated: 2026-12-04.
+Last updated: 2026-12-07.

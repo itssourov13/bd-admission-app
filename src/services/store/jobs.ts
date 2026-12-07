@@ -9,6 +9,8 @@ import type { SqlDb } from "../../db/types.ts";
 import { installOffer, removeOffer, syncCatalogue, type StoreDeps, type StoreProgress, type StoreResult } from "./installer.ts";
 
 export type StoreOp = "install" | "remove";
+/** What just changed, so housekeeping can be scoped: an operation touches one offer's files; a catalogue sync touches no files at all. */
+export interface StoreChange { kind: "operation" | "catalogue"; offerId?: string }
 export type JobPhase = StoreProgress["phase"] | "waiting" | "removing";
 
 export interface ActiveJob {
@@ -48,7 +50,7 @@ export interface JobsEnv {
   /** Fresh device dependencies for one operation (signal/onProgress are added by the controller). */
   deps(): StoreDeps;
   /** Called after any operation or catalogue sync: rebuild the asset index, re-check files. Must not throw. */
-  afterChange?(db: SqlDb): Promise<void>;
+  afterChange?(db: SqlDb, change: StoreChange): Promise<void>;
   now?: () => number;
   progressIntervalMs?: number;
 }
@@ -93,7 +95,7 @@ export function createStoreJobs(env: JobsEnv): StoreJobs {
     const at = clock();
     if (at - lastEmit >= interval) { lastEmit = at; emit(); }
   };
-  const settle = async (db: SqlDb) => { try { await env.afterChange?.(db); } catch { /* housekeeping never fails an operation */ } };
+  const settle = async (db: SqlDb, change: StoreChange) => { try { await env.afterChange?.(db, change); } catch { /* housekeeping never fails an operation */ } };
   const withOutcome = (offerId: string, o: OfferOutcome) => ({ ...state.outcomes, [offerId]: o });
 
   async function run(offerId: string, op: StoreOp): Promise<void> {
@@ -122,7 +124,7 @@ export function createStoreJobs(env: JobsEnv): StoreJobs {
       result = { ok: false, offerId, action: op, code: "import_failed", message: e instanceof Error ? e.message : String(e) };
     }
     controller = null;
-    await settle(db);
+    await settle(db, { kind: "operation", offerId });
     set({
       active: null,
       // A stop requested by the student is not an error to show: the offer simply shows "paused / resume".
@@ -198,7 +200,7 @@ export function createStoreJobs(env: JobsEnv): StoreJobs {
         } catch (e) {
           next = { status: "offline", at: state.catalogue.at, version: state.catalogue.version, verified: state.catalogue.verified, error: e instanceof Error ? e.message : String(e) };
         }
-        await settle(db);
+        await settle(db, { kind: "catalogue" });
         set({ catalogue: next, dataRevision: state.dataRevision + 1 });
         syncing = null;
         return next;

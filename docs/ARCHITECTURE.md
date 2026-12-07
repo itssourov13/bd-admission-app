@@ -1,3 +1,35 @@
+## Runtime catalogue caching and pool index — 2026-12-06 (ADR-078)
+
+- The SQL adapter exposes a per-connection content epoch and bounded memo map. Writes to catalogue-defining tables advance the epoch before and after settlement; content transactions invalidate at the transaction boundary. Bookmark/profile/session/answer writes deliberately do not invalidate catalogue aggregates.
+- queryMemo shares in-flight aggregate loads, removes failed promises and bounds the cache. It is not used for user-data-dependent values or inside transaction handles.
+- poolIndex builds a single active-question snapshot using the same ELIGIBLE_SQL and REVIEW_CANDIDATE_SQL definitions as the SQL fallback. The index stores the question classification plus active paper/institution appearances for per-scope aggregates.
+- Book/unit/retry scopes remain on SQL because they depend on membership/history outside the index. Narrow paper scopes do not trigger an index build independently. The SQL path remains the oracle in tests.
+- Home uses catalogueSize for first paint and loads eligibleTotal separately after interactions. catalogueWarmup builds the pool index first and warms the aggregates after startup/Store changes, waiting for UI idle and stopping while a Store transfer is active.
+- The index is in-memory only; no eligibility classification is persisted in SQLite. The next app launch rebuilds it.
+
+## Store asset-index refresh — 2026-12-06 (ADR-079)
+
+- assetIndexRefresher scopes an install/remove inspection to the operated offer and offers sharing its figures. inspectAssets returns status transitions and missing file hashes separately.
+- Existing verified files are reused while rebuilding the installed-offer key map. New files are statted; removed offer keys disappear; shared files remain while an installed owner references them.
+- Missing files, completeness changes and failed inspection trigger a full fresh file check/rebuild. This explicitly handles the case where an offer was already marked incomplete before a different figure disappeared.
+- Catalogue-only sync does not inspect object files or rebuild the resolver. Startup still performs a full rebuild; delayed startup housekeeping performs whole-catalogue completeness inspection and a bounded SHA-256 audit.
+- Integrity limitation: every operation checks its changed offer and asset-sharing closure, not all unrelated offers. Whole-catalogue checks remain on startup housekeeping. See ADR-079 and the runtime performance audit.
+
+## Store progress reporting — 2026-12-06 (ADR-080)
+
+- `overallFraction` remains a weighted 0..1 value for the whole install lifecycle: manifest 0–3%, download 3–70%, verification 70–78%, import 78–98%, finishing 98–100%.
+- `progressView.ts` converts the job snapshot into distinct whole-install percentage, current stage, download-only bytes/percentage and current-stage percentage. The screen labels these scopes separately; download byte progress is retained through verification/import so the transferred amount does not disappear at the phase transition.
+- `installer.ts` reports `bytesDone` as completed object bytes plus each in-flight object's cumulative transfer offset. For resumable large objects the existing part-file length is included before the first new transfer callback. This keeps the download-only counter monotonic with concurrent workers and resume.
+- Regression coverage: `tests/store-progress-view.test.ts` and the resumed-transfer case in `tests/store-package-delivery.test.ts`. Current host suite passes; Android export is pending because the local Hermes compiler exited with SIGILL (see the UI/UX audit handoff and ADR-080).
+
+## Navigation and shared UI kit — 2026-12-06 (ADR-077)
+
+- **Bottom bar:** `app/(tabs)/_layout.tsx` renders `src/components/navigation/AppTabBar.tsx` through the Tabs `tabBar` prop. `ROOT_TABS` (`index, library, store, profile`) fixes the visible order and is independent of the Tabs.Screen declaration order; routes outside it (varsity, medical) never get a slot. Bar height and safe-area padding come from `src/features/navigation/tabBarMetrics.ts`, so the system inset is added below the designed content band.
+- **Active state and motion:** each item animates a brand pill behind its icon (opacity + scaleX), a bolder label and a press spring; focusing a different tab fires one selection haptic. With reduced motion the state changes immediately and no spring runs. Items expose `accessibilityRole="tab"` with `selected` state and a 48 px minimum target.
+- **Reanimated convention:** shared values are read with `.get()` and written with `.set()` (Reanimated 4.x). The React Compiler lint rule `react-hooks/immutability` rejects `.value =` on hook results, so new animated code must use the accessors, not `.value`.
+- **Shared components:** `src/components/ui/` holds `Tappable` (spring press-in on an inner Animated.View; layout classes stay on the Pressable because NativeWind 4 does not support Pressable style callbacks), `IconTile` (one rounded icon container; decorative, hidden from assistive tech), `ListRow` / `RowGroup` / `SectionHeader`. `src/components/common/TabHeader.tsx` holds `TabHeader`, `HeaderAction`, `FilterPill` and `SearchField`, used by Library and Store so tab screens share one header, search field and filter-chip shape.
+- **Screens:** Library is a root tab (`TabHeader`, search, package-management action to `/library/packages`, link to the Store). Store shows an offline-shelf summary (installed / updates / available counts derived from the offer model), category `FilterPill`s, grouped sections and `OfferCard`s. Profile has the gradient hero, goal picker, grouped `ListRow`s; settings persistence still goes through `repositories/userData` (`saveDisplayName`, `updateProfile`).
+
 ## Content ownership and delivery — current architecture (2026-12-04)
 
 **Canonical content source:** the sibling repository `bd-admission-content` (branch `main`, local commits only; GitHub currently reports it *public* — the owner must make it private before any push). The app repository contains **no production question packs, books, figures, overlays or Store collections**; only code, the publisher/validators, and small synthetic fixtures (`tests/fixtures/`, temporary per-test fixtures).
@@ -26,7 +58,7 @@ The complete Store path consists of a signed static publisher, a pure catalogue/
 
 **Post-install integrity (ADR-069):** delayed housekeeping performs a rotating SHA-256 audit of at most 8 MiB / 40 objects per run, rechecking verified objects after 30 days and stopping between objects when a Store job is active. Corrupt files are deleted without deleting ownership rows; the normal asset-completeness and installer repair path marks every owner incomplete and re-downloads the shared object. Unreadable files are skipped. This is eventual detection, not a per-render or immediate integrity guarantee.
 
-**Navigation/UI:** tabs are Home · Store · Profile. Varsity/Medical remain routable hidden destinations; Home and Library link to the Store. Offer status/actions are derived by the pure offer model, with install state changes owned by the shared job controller. Store-open refresh is throttled; cached offers and installed content remain visible offline.
+**Navigation/UI:** the bottom bar has four destinations — Home · Library · Store · Profile (2026-12-06, ADR-077). Varsity/Medical remain routable tab-group screens (`href: null`: deep links, Home shortcuts, Store Open) but get no bar slot; Home and Library link to the Store. Offer status/actions are derived by the pure offer model, with install state changes owned by the shared job controller. Store-open refresh is throttled; cached offers and installed content remain visible offline.
 
 **Host verification:** S7 full suite 683 / 682 pass / 0 fail / 1 expected skip; typecheck/lint, pack/content/asset checks pass; the signed development publisher tree was independently checked across all 160 objects with no orphan or hash mismatch; Android no-bytecode Expo export succeeds. These are host checks only. No physical-device lifecycle QA or production host/deployment is claimed. See docs/store/RUNTIME.md, docs/store/BACKEND.md, docs/store/PUBLISHING.md, ADR-053–069 and docs/TASK_STATE.md.
 
@@ -233,7 +265,7 @@ The production path uses src/content/bundledManifest.ts and the generated SQLite
 Progress is weighted by question counts and reports processed pack attempts, including failures. A failed pack remains visible in `importIssues`; `libraryComplete` is false until every bundled pack is synchronized. A first launch with no usable pack enters a retryable error state; an existing populated database can continue with its old content and a warning when sync fails. Database/app-data/finalizing stages remain stage-level indicators, not exact percentages for every SQL statement. The 22.63 MiB seed is a generated application asset, not a JavaScript module; this shifts payload from JS evaluation into a SQLite asset and does not establish the final APK size. See `docs/STARTUP_PERFORMANCE.md` for benchmark interpretation, Android background-work decisions and the release/device gate.
 
 ## Routing (implemented)
-- app/(tabs): index (Home), varsity, medical, profile
+- app/(tabs): index (Home), library, store, profile are the four bar destinations; varsity and medical are routable but hidden (`href: null`). `/library` resolves to `app/(tabs)/library.tsx`; Library sub-routes (`app/library/book|read|publisher|search|install/[id]`, `app/library/packages`) are unchanged stack screens above the tabs.
 - app/institution/[id], app/paper/[id], app/browse
 - app/flash/setup, app/flash/play
 - app/exam/setup, app/exam/[id] (play)

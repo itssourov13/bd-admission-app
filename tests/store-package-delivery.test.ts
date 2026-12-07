@@ -225,6 +225,30 @@ test("an interrupted large download resumes from the surviving part file instead
   assert.equal(disk.parts.size, 0);
 });
 
+test("download progress counts the resumed bytes from the first report and never moves backwards", async () => {
+  const db = await freshDb();
+  const pub = new Publisher();
+  const { deps, disk } = setup(pub);
+
+  publish(pub, bookPackage(10, 10), [{ key: "assets/syn/big.webp", seed: "big", bytes: big(4 * MiB + 500) }]);
+  await syncCatalogue(db, deps);
+  pub.rangeFailAfter = 2;
+  assert.equal((await installOffer(db, "syn-parts", deps)).code, "network");
+  assert.equal([...disk.parts.values()][0]?.length, 2 * MiB);
+
+  const seen: { bytesDone: number; bytesTotal: number }[] = [];
+  const resumedDeps = setup(pub, { storage: disk }).deps;
+  resumedDeps.onProgress = (p) => { if (p.phase === "downloading") seen.push({ bytesDone: p.bytesDone ?? 0, bytesTotal: p.bytesTotal ?? 0 }); };
+  assert.equal((await installOffer(db, "syn-parts", resumedDeps)).ok, true);
+
+  assert.ok(seen.length >= 3);
+  assert.ok(seen[0]!.bytesDone >= 2 * MiB, "the first report already includes the surviving part file");
+  for (let i = 1; i < seen.length; i++) assert.ok(seen[i]!.bytesDone >= seen[i - 1]!.bytesDone, `report ${i} did not go backwards`);
+  const last = seen[seen.length - 1]!;
+  assert.equal(last.bytesDone, last.bytesTotal, "the download-only counter ends exactly at its total");
+  assert.ok(seen.every((s) => s.bytesDone <= s.bytesTotal));
+});
+
 test("a corrupt large download is discarded and retry restarts from zero", async () => {
   const db = await freshDb();
   const pub = new Publisher();

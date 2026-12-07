@@ -896,6 +896,16 @@ CREATE TABLE store_brand_logos (
   bytes INTEGER NOT NULL
 ) WITHOUT ROWID;
 `
+  },
+  {
+    version: 22,
+    name: "profile_photo",
+    sql: `
+-- Optional local profile photo (services/profilePhoto.ts). ADDITIVE: one nullable column on the existing single-row user_profile table.
+-- photo_path is a path RELATIVE to the app-private document directory (profile/photo-<time>-<rand>.jpg), never an absolute or cache URI,
+-- so it survives container moves. NULL = no photo. Existing rows keep every other value untouched and simply read NULL.
+ALTER TABLE user_profile ADD COLUMN photo_path TEXT;
+`
   }
 ];
 

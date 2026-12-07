@@ -9,7 +9,7 @@
  * module stays importable by the plain-Node unit tests; tests/settings-theme.test.ts asserts it matches the JSON.
  */
 const p = {
-  navy900: "#14243A", navy800: "#1C3451",
+  navy900: "#14243A", navy800: "#1C3451", iconPlate: "#F4F7FB",
   brand100: "#DDF3EA", brand200: "#A9DDCC", brand500: "#16866A", brand600: "#0E735A", brand700: "#0A5B48", brand800: "#064738",
   gold100: "#FFF1CC", gold400: "#F6C65B", gold500: "#E8AB35", gold700: "#84580B",
   ink900: "#14243A", ink800: "#263A51", ink700: "#405168", ink500: "#627185", ink400: "#8E9BAC", ink300: "#B8C1CD",
@@ -86,6 +86,8 @@ export const HERO = {
   title: "#FFFFFF",
   body: "#E3EAF2",
   context: "#BFE8D9",
+  /** Inline error text on the hero gradient (≈9:1 on navy900); the theme's danger tokens are too dark for this always-dark surface. */
+  error: "#FFB4AB",
   gold: p.gold400,
   primary: { bg: "#F4F7FA", fg: p.navy900 },
   resume: { bg: p.gold400, fg: p.navy900 },

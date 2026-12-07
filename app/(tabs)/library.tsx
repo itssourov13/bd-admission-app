@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
-import { FlatList, Pressable, ScrollView, View } from "react-native";
+import { FlatList, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { Card, Chip, PublisherMark, Screen, Txt } from "@/components/ui";
-import { ScreenHeader } from "@/components/common/ScreenHeader";
+import { Card, Chip, IconTile, PublisherMark, Screen, Tappable, Txt } from "@/components/ui";
+import { SectionHeader } from "@/components/ui/ListRow";
+import { FilterPill, HeaderAction, SearchField, TabHeader } from "@/components/common/TabHeader";
 import { EmptyView, ErrorView, LoadingView } from "@/components/common/StateViews";
-import { TextField } from "@/components/common/TextField";
 import { BookCard } from "@/components/library/BookCard";
 import { useQuery } from "@/hooks/useQuery";
 import { href } from "@/features/navigation/links";
@@ -18,16 +18,7 @@ import type { BookSummary, PublisherSummary } from "@/types/domain";
 
 type Row = { kind: "publisher"; p: PublisherSummary } | { kind: "book"; b: BookSummary };
 
-/** Tappable filter chip (selected state is announced, 44dp-friendly padding). */
-function FilterChip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
-  return (
-    <Pressable accessibilityRole="button" accessibilityState={{ selected }} accessibilityLabel={label} onPress={onPress} hitSlop={6}>
-      <Chip label={label} tone={selected ? "brand" : "neutral"} />
-    </Pressable>
-  );
-}
-
-/** Publications library entry point: publishers with real (possibly zero) content counts. */
+/** Library tab: publishers with real (possibly zero) content counts, your installed shelf, search and filters. */
 export default function LibraryScreen() {
   const { colors } = useTheme();
   const t = useT();
@@ -47,51 +38,53 @@ export default function LibraryScreen() {
   const showBar = (books?.length ?? 0) > 0;
   const shelf = useMemo(() => (books ?? []).filter((b) => !bookIsAvailable(b.installState)), [books]);
   const header = (
-    <View className="mb-4 gap-3">
-      <Txt className="text-ink-500 text-sm leading-6">{t("library.subtitle")}</Txt>
-      <Pressable accessibilityRole="button" accessibilityLabel={t("store.home.title")} onPress={() => router.push(href("/(tabs)/store"))} className="active:opacity-90">
-        <Card className="p-3 flex-row items-center gap-3">
-          <Ionicons name="storefront-outline" size={22} color={colors.gold700} />
+    <View className="mb-4 gap-4">
+      <Tappable accessibilityLabel={t("store.home.title")} onPress={() => router.push(href("/(tabs)/store"))}>
+        <Card className="p-3.5 flex-row items-center gap-3">
+          <IconTile icon="storefront-outline" tone="gold" solid size={44} />
           <View className="flex-1">
-            <Txt weight="bold" className="text-ink-900 text-sm">{t("store.home.title")}</Txt>
-            <Txt className="text-ink-500 text-xs leading-5">{t("store.home.subtitle")}</Txt>
+            <Txt weight="bold" className="text-ink-900 text-sm">{t("store.cta.library")}</Txt>
+            <Txt className="text-ink-500 text-xs leading-5">{t("store.cta.libraryBody")}</Txt>
           </View>
           <Ionicons name="chevron-forward" size={19} color={colors.ink400} />
         </Card>
-      </Pressable>
+      </Tappable>
       {!filtering && shelf.length > 0 ? (
-        <View className="gap-2.5">
-          <Txt weight="bold" className="text-ink-900 text-base">{t("pkg.shelfTitle")}</Txt>
-          <Txt className="text-ink-500 text-xs leading-5">{t("pkg.shelfBody")}</Txt>
+        <View className="gap-3">
+          <SectionHeader title={t("pkg.shelfTitle")} count={num(shelf.length)} />
+          <Txt className="text-ink-500 text-xs leading-5 -mt-1">{t("pkg.shelfBody")}</Txt>
           {shelf.map((b) => <BookCard key={b.id} book={b} showPublisher />)}
         </View>
       ) : null}
       {showBar ? (
         <>
-          <TextField value={filter.text ?? ""} onChangeText={(text) => set({ text })} placeholder={t("library.searchPlaceholder")} accessibilityLabel={t("library.searchLabel")} returnKeyType="search" autoCorrect={false} />
+          <SearchField value={filter.text ?? ""} onChangeText={(text) => set({ text })} placeholder={t("library.searchPlaceholder")} accessibilityLabel={t("library.searchLabel")} clearLabel={t("common.clearSearch")} />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-            <FilterChip label={t("common.all")} selected={!filtering} onPress={() => setFilter({})} />
-            {categories.map((c) => <FilterChip key={c} label={t(`library.category.${c}` as const)} selected={filter.category === c} onPress={() => set({ category: filter.category === c ? "all" : c })} />)}
-            {collections.map((c) => <FilterChip key={c.name} label={`${c.name} (${num(c.count)})`} selected={filter.collection === c.name} onPress={() => set({ collection: filter.collection === c.name ? "all" : c.name })} />)}
+            <FilterPill label={t("common.all")} selected={!filtering} onPress={() => setFilter({})} />
+            {categories.map((c) => <FilterPill key={c} label={t(`library.category.${c}` as const)} selected={filter.category === c} onPress={() => set({ category: filter.category === c ? "all" : c })} />)}
+            {collections.map((c) => <FilterPill key={c.name} label={`${c.name} (${num(c.count)})`} selected={filter.collection === c.name} onPress={() => set({ collection: filter.collection === c.name ? "all" : c.name })} />)}
           </ScrollView>
-          <Txt weight="bold" className="text-ink-900 text-base">{filtering ? t("library.resultsCount", { n: num(rows.length) }) : t("library.publishersHeading")}</Txt>
+          <SectionHeader title={filtering ? t("library.resultsCount", { n: num(rows.length) }) : t("library.publishersHeading")} />
         </>
       ) : null}
     </View>
   );
 
   return (
-    <Screen edges={["top", "bottom"]}>
-      <ScreenHeader title={t("library.title")} right={
-        <Pressable accessibilityRole="button" accessibilityLabel={t("pkg.manage")} onPress={() => router.push(href("/library/packages"))} hitSlop={8} className="w-11 h-11 rounded-full items-center justify-center active:bg-sand-100">
-          <Ionicons name="file-tray-stacked-outline" size={22} color={colors.ink900} />
-        </Pressable>
-      } />
+    <Screen edges={["top"]}>
+      <View className="px-5">
+        <TabHeader
+          title={t("tab.library")}
+          subtitle={t("library.subtitle")}
+          right={<HeaderAction icon="file-tray-stacked-outline" label={t("pkg.manage")} onPress={() => router.push(href("/library/packages"))} />}
+        />
+      </View>
       {q.loading ? <LoadingView /> : q.error && !q.data ? <ErrorView onRetry={q.reload} /> : (
         <FlatList
           data={rows}
           keyExtractor={(r) => (r.kind === "book" ? `b:${r.b.id}` : `p:${r.p.id}`)}
           keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 28, flexGrow: rows.length === 0 ? 1 : undefined }}
           ItemSeparatorComponent={() => <View className="h-3" />}
           ListHeaderComponent={header}
@@ -104,7 +97,7 @@ export default function LibraryScreen() {
             const name = localizedName(p.name, p.nameBn, lang);
             const secondary = lang === "bn" ? p.name : p.nameBn;
             return (
-              <Pressable accessibilityRole="button" accessibilityLabel={name} onPress={() => router.push(href(`/library/publisher/${encodeURIComponent(p.id)}`))} className="active:opacity-90">
+              <Tappable accessibilityLabel={name} onPress={() => router.push(href(`/library/publisher/${encodeURIComponent(p.id)}`))} pressedScale={0.98}>
                 <Card className="p-4 flex-row items-center gap-3">
                   <PublisherMark name={p.name} logoKey={p.logoKey} slug={p.slug} />
                   <View className="flex-1">
@@ -123,7 +116,7 @@ export default function LibraryScreen() {
                   </View>
                   <Ionicons name="chevron-forward" size={19} color={colors.ink400} />
                 </Card>
-              </Pressable>
+              </Tappable>
             );
           }}
         />

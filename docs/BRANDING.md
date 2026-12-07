@@ -8,7 +8,7 @@ The product identity is centralized in brand.config.json:
 - Slug: bd-admission-app.
 - Android application ID / iOS bundle identifier: com.admissionbd.app.
 - Deep-link scheme: bdadmission.
-- Version: 0.1.1 (Android `versionCode 2`; historical v0.1.0 preview used code 1).
+- Version: 0.2.3 (Android `versionCode 23`); see `brand.config.json`, `package.json` and `app.config.js` for the current values.
 - Bangla tagline: ভর্তি প্রস্তুতি, আত্মবিশ্বাসের সাথে
 - English tagline: Prepare smarter. Move forward.
 
@@ -42,15 +42,17 @@ Assets are stored locally and do not require remote images during rendering.
 
 ## README preview showcase
 
-The README uses three branded portrait composites in `docs/assets/showcase/`. Each is **1080×1920 (9:16), JPEG** and uses a real runtime screen capture as the foreground, with generated abstract artwork, restrained Bangla headlines and a light floating-surface treatment. No device mockup or fabricated app UI is used.
+The README uses five branded portrait panels in `docs/assets/showcase/` plus the banner `docs/assets/brand/readme-banner.png` (1600×560 PNG). Each panel is **900×1800 JPEG** and shows one genuine runtime capture (status bar removed) in a plain phone frame on the navy brand background, with the Fraunces headline and Manrope eyebrow used by the app. The generator is `scripts/readme-showcase.py`; the source-to-output mapping, sizes, audit of rejected captures and limitations are in [README_VISUALS.md](README_VISUALS.md).
 
-| File | Runtime screen | Alt-text intent |
-|---|---|---|
-| `docs/assets/showcase/01-home.jpg` | Home | Home entry points for Varsity, Medical, Flash Question and Standard Exam |
-| `docs/assets/showcase/02-varsity.jpg` | Varsity catalogue | University question-bank catalogue and its verification labels |
-| `docs/assets/showcase/03-profile.jpg` | Profile | Language and practice preferences, progress, bookmarks and history |
+| File | Runtime screen |
+|---|---|
+| `01-home.jpg` | Home with the intentional empty catalogue and Open Store entry point |
+| `02-store.jpg` | Store offline shelf and installed collections |
+| `03-publications.jpg` | Publisher page (ASPECT) |
+| `04-flash.jpg` | Flash Question |
+| `05-standard-exam.jpg` | Standard Exam |
 
-The sample account display name is replaced with `Learner` before publishing. Profile counters visible in the captured image are local example data, not product-wide usage claims. These files are README showcase artwork only; they are not a finalized Play Console listing pack. Google's current guidance highly recommends at least four 1080px-or-higher screenshots for app recommendation surfaces, so capture another genuine runtime screen before preparing store-specific screenshots. See [Google Play preview-asset guidance](https://support.google.com/googleplay/android-developer/answer/9866151).
+No device-store listing pack exists yet; these files are README artwork only. Google's guidance recommends at least four 1080px-or-higher screenshots for store surfaces, so capture dedicated genuine screens before preparing Play Console assets. See [Google Play preview-asset guidance](https://support.google.com/googleplay/android-developer/answer/9866151).
 
 ## Naming and future changes
 
@@ -66,4 +68,4 @@ Changing applicationId after a native build changes the app identity; generate a
 - [ ] Launcher icon and splash appearance have not been separately recorded as a focused visual QA result.
 - [x] Owner-reported physical-device installation and smoke verification completed for the preview APK. Detailed per-control visual measurements were not separately recorded.
 - [ ] Product display name remains provisional.
-- [ ] Final Play Console listing assets/screenshots have not been finalized; the three README showcase composites are not a complete store listing pack.
+- [ ] Final Play Console listing assets/screenshots have not been finalized; the five README showcase panels are not a complete store listing pack.
