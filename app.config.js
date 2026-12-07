@@ -14,7 +14,7 @@ module.exports = {
   ios: { supportsTablet: true, bundleIdentifier: brand.applicationId },
   android: {
     package: brand.applicationId,
-    versionCode: 22,
+    versionCode: 23,
     permissions: [],
     // The profile-photo picker uses the system Photo Picker (no runtime permission). expo-image-picker's library manifest declares CAMERA, which this
     // gallery-only feature never uses, so it (and RECORD_AUDIO) is removed from the merged manifest. The legacy READ/WRITE_EXTERNAL_STORAGE (<= SDK 32)

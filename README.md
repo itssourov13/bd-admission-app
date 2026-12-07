@@ -126,7 +126,7 @@ SQLite is the source of truth for installed content and learner data. The Store 
 
 ## Android preview status
 
-Builds are internal EAS **preview APKs** for `com.admissionbd.app`. The latest recorded build is **v0.2.2** (versionCode 22), which was built, installed and checked by the owner on a device. It is an internal preview, **not a Google Play production release**, and no Play submission has been made. Newer work on this branch (such as the Profile name and photo upgrade) is host-verified only until a new preview build is installed and checked. Build links, history and verification notes are in [ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md); open observations are in [RUNTIME_ISSUES.md](docs/RUNTIME_ISSUES.md).
+Builds are internal EAS **preview APKs** for `com.admissionbd.app`. The latest recorded build is **v0.2.2** (versionCode 22), which was built, installed and checked by the owner on a device; the source is now at **v0.2.3** (versionCode 23), not yet built. It is an internal preview, **not a Google Play production release**, and no Play submission has been made. Newer work on this branch (such as the Profile name and photo upgrade) is host-verified only until a new preview build is installed and checked. Build links, history and verification notes are in [ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md); open observations are in [RUNTIME_ISSUES.md](docs/RUNTIME_ISSUES.md).
 
 ## Tech stack
 

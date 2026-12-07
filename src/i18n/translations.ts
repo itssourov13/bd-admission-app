@@ -425,6 +425,8 @@ export const translations = {
   "profile.photo.add": { bn: "গ্যালারি থেকে ছবি বাছুন", en: "Choose from gallery" },
   "profile.photo.change": { bn: "ছবি পরিবর্তন করুন", en: "Change photo" },
   "profile.photo.remove": { bn: "ছবি সরান", en: "Remove photo" },
+  "profile.photo.removeTitle": { bn: "ছবি সরাবেন?", en: "Remove profile photo?" },
+  "profile.photo.removeBody": { bn: "ছবিটি এই ডিভাইস থেকে মুছে যাবে। চাইলে পরে আবার গ্যালারি থেকে বেছে নিতে পারবেন।", en: "The photo will be deleted from this device. You can choose a new one from your gallery any time." },
   "profile.photo.hint": { bn: "ছবিটি শুধু এই ডিভাইসে থাকে; কোথাও আপলোড হয় না।", en: "The photo stays on this device and is never uploaded." },
   "profile.photo.error.picker": { bn: "গ্যালারি খোলা যায়নি। আবার চেষ্টা করুন।", en: "Couldn't open the gallery. Please try again." },
   "profile.photo.error.invalid": { bn: "এই ছবিটি ব্যবহার করা যায়নি। অন্য একটি ছবি বেছে নিন।", en: "This image couldn't be used. Please pick a different one." },

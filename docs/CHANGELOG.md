@@ -1,3 +1,15 @@
+## 2026-12-07 — Profile UX remediation and v0.2.3 release metadata
+
+- Name editor: Cancel, Android Back and leaving the tab now discard the draft; only Save / the keyboard Done key writes (the old save-on-leave behaviour contradicted the Cancel button). Android Back closes the editor first.
+- The bottom tab bar is hidden while the keyboard is open (Profile name editor, Library and Store search) so it no longer rides on top of the keyboard.
+- Profile photo: removing a photo asks for confirmation (native destructive alert, same pattern as Store remove); the sheet slides up like the issue-report sheet and its title is a header for screen readers; the avatar dims while a photo action runs; the camera-badge ring uses the Profile gradient's start colour.
+- A failed target-category save now shows the standard save-failed alert instead of failing silently.
+- A Bengali name uses the Hind Siliguri family even when the app language is English (Manrope/Fraunces have no Bengali glyphs).
+- Version 0.2.3 / Android versionCode 23 (0.2.2 / 22 was already built and device-checked). Removed `autoIncrement` from the `production` EAS profile: with `appVersionSource: local` and a dynamic `app.config.js`, EAS CLI's local bump path requires a static app.json (verified in installed eas-cli 25.3.0 source); versionCode is bumped by hand in `app.config.js`.
+- Tests: new `tests/profile-ux.test.ts` (7). Full `pnpm test`: **847 total / 846 passed / 0 failed / 1 skipped / 0 cancelled** (the optional RU-V ASPECT staging dry-run is skipped because the external staging pack is absent). `pnpm typecheck`, full `pnpm lint` and `git diff --check` pass on Node 22.23.1 / pnpm 11.10.0.
+
+---
+
 ## 2026-12-06 — Profile identity and README showcase refresh
 
 - Moved display-name editing into the Profile identity header and removed the separate Name card.

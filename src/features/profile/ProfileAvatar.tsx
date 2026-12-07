@@ -22,15 +22,18 @@ export function InitialAvatar({ name, size = AVATAR_SIZE }: { name: string; size
 
 /**
  * The Profile identity avatar: the local photo when there is one and it loads, otherwise the initial/person fallback.
+ * While a photo action runs the avatar dims and the badge shows a spinner. The badge ring uses the Profile gradient's start colour, which is what sits behind the avatar.
  * A small camera badge makes the avatar discoverable as the photo control without adding another row to the header.
  * An image that fails to decode falls back for that URI only, so a later replacement (new URI) is tried again.
  */
 export function ProfileAvatar({ name, photoUri, busy, label, onPress }: { name: string; photoUri: string | null; busy: boolean; label: string; onPress: () => void }) {
+  const { gradients } = useTheme();
   const [failedUri, setFailedUri] = useState<string | null>(null);
   const showPhoto = photoUri !== null && failedUri !== photoUri;
   return (
     <Tappable accessibilityLabel={label} accessibilityState={{ busy }} disabled={busy} onPress={onPress} hitSlop={6}>
       <View style={{ width: AVATAR_SIZE, height: AVATAR_SIZE }}>
+        <View style={{ opacity: busy ? 0.6 : 1 }}>
         {showPhoto ? (
           <Image
             key={photoUri}
@@ -42,8 +45,9 @@ export function ProfileAvatar({ name, photoUri, busy, label, onPress }: { name: 
         ) : (
           <InitialAvatar name={name} />
         )}
+        </View>
         <View
-          style={{ position: "absolute", right: -6, bottom: -6, width: 30, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: HERO.primary.bg, borderWidth: 2, borderColor: HERO.stops[1] }}
+          style={{ position: "absolute", right: -6, bottom: -6, width: 30, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: HERO.primary.bg, borderWidth: 2, borderColor: gradients.profile[0] }}
         >
           {busy ? <ActivityIndicator size="small" color={HERO.primary.fg} /> : <Ionicons name="camera" size={15} color={HERO.primary.fg} />}
         </View>

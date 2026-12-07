@@ -8,7 +8,7 @@ The product identity is centralized in brand.config.json:
 - Slug: bd-admission-app.
 - Android application ID / iOS bundle identifier: com.admissionbd.app.
 - Deep-link scheme: bdadmission.
-- Version: 0.2.2 (Android `versionCode 22`); see `brand.config.json`, `package.json` and `app.config.js` for the current values.
+- Version: 0.2.3 (Android `versionCode 23`); see `brand.config.json`, `package.json` and `app.config.js` for the current values.
 - Bangla tagline: ভর্তি প্রস্তুতি, আত্মবিশ্বাসের সাথে
 - English tagline: Prepare smarter. Move forward.
 

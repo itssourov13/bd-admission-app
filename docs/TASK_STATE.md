@@ -1,3 +1,15 @@
+## 2026-12-07 — Profile UX remediation and pre-APK readiness
+
+- [x] Re-evaluate the pre-APK audit against the source; fix confirmed items, defer/reject the rest (see CURRENT_STATE).
+- [x] Name editor discards on Cancel/Back/blur; tab bar hides with the keyboard; photo removal confirmation; slide sheet; avatar busy dim; badge ring colour; surfaced target-save failure; script-aware name font.
+- [x] Version 0.2.3 / versionCode 23 in brand.config.json, package.json, app.config.js; README and BRANDING updated; `autoIncrement` removed from the production EAS profile.
+- [x] Full `pnpm test`: **847 total / 846 passed / 0 failed / 1 skipped / 0 cancelled**, exit 0 (optional RU-V ASPECT staging dry-run skipped because the external staging pack is absent).
+- [x] Node 22.23.1 / pnpm 11.10.0: `pnpm typecheck`, full `pnpm lint` and `git diff --check` passed.
+- [x] Final review and documentation completed; local commit `68bf1bf` created on this branch. No push, EAS build or release.
+- [ ] Owner device check (status: Implemented — Pending Owner Verification): name editor with keyboard, Back key, tab bar hide/show, Bengali name rendering, photo pick/replace/remove, dark theme. No EAS build has been started.
+
+---
+
 ## 2026-12-06 — Profile upgrade and README/showcase closeout
 
 - [x] Integrate display-name editing into the Profile header and remove the separate Name card.

@@ -1,3 +1,14 @@
+## Handoff — Profile UX remediation and v0.2.3 metadata — 2026-12-07
+
+- Branch `feat/runtime-benchmark-issue-fixes`; commit `68bf1bf` (`feat(profile): polish profile editing and release metadata`) on top of `149fd1c`. Local commit only; not pushed. No EAS/APK build or release started.
+- Verification: full `pnpm test` **847 total / 846 passed / 0 failed / 1 skipped** (optional RU-V ASPECT staging pack unavailable); `pnpm typecheck`, full `pnpm lint` and `git diff --check` passed on Node 22.23.1 / pnpm 11.10.0.
+- Behaviour decisions: the name editor saves only on Save/Done; Cancel, Android Back and tab change discard. Photo removal confirms first. `Alert.alert` stays the app's dialog pattern (about a dozen call sites), so photo/name failures keep using it. The tab bar hides while the keyboard is open (app-wide, `AppTabBar`).
+- Rejected: picker-interruption recovery. `ImagePicker.getPendingResultAsync` keeps its result only in the native module's memory (`pendingMediaPickingResult`), so it survives an activity recreation inside a live process but not the process death that a low-memory kill causes; it would add a rarely reachable path that cannot be tested here. Home-greeting avatar left as optional polish. 11 px captions left as the app-wide caption size (tab labels use it too).
+- Config: stale gitignored `android/` is only relevant to local Gradle builds (it predates the picker config); EAS cloud builds prebuild from `app.config.js`. Regenerate it with `expo prebuild --clean` only if a local native build is ever needed. `autoIncrement` was removed from the production profile (see CHANGELOG); preview builds are unaffected. Next release: bump `brand.config.json`, `package.json` and `app.config.js` `versionCode` together.
+- Not verified: no ADB/emulator/device on this host. Keyboard + tab-bar behaviour, Back key, Bengali rendering, photo flows and dark theme still need the owner's device check.
+
+---
+
 ## Handoff — Profile identity and README showcase refresh — 2026-12-06
 
 - Profile name editing is integrated into the identity header; the old standalone Name card is removed. Optional profile photos are selected through the device gallery, processed to a square JPEG and stored under the app-private document directory. SQLite migration v22 adds nullable `user_profile.photo_path` containing a relative managed path only.

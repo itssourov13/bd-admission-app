@@ -1,5 +1,5 @@
-import { useEffect, type ComponentProps } from "react";
-import { Pressable, View } from "react-native";
+import { useEffect, useState, type ComponentProps } from "react";
+import { Keyboard, Platform, Pressable, View } from "react-native";
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
@@ -21,6 +21,20 @@ const ICONS: Record<RootTab, { off: IconName; on: IconName }> = {
   store: { off: "storefront-outline", on: "storefront" },
   profile: { off: "person-outline", on: "person" }
 };
+
+/** True while the on-screen keyboard is up. The window resizes with it (adjustResize), so a fixed-height bar would ride on top of the keyboard. */
+function useKeyboardVisible(): boolean {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const ios = Platform.OS === "ios";
+    const subs = [
+      Keyboard.addListener(ios ? "keyboardWillShow" : "keyboardDidShow", () => setVisible(true)),
+      Keyboard.addListener(ios ? "keyboardWillHide" : "keyboardDidHide", () => setVisible(false))
+    ];
+    return () => subs.forEach((s) => s.remove());
+  }, []);
+  return visible;
+}
 
 const PILL_WIDTH = 60;
 const PILL_HEIGHT = 32;
@@ -67,12 +81,15 @@ function TabItem({ name, label, focused, onPress, onLongPress }: { name: RootTab
 /**
  * Four-destination bottom bar (Home, Library, Store, Profile). The bar keeps its designed content band and the system
  * inset is added below it (see tabBarMetrics); the active destination gets an animated brand pill behind its icon, a bolder
- * label and a light haptic tick. Reduced motion shows the state change without the animation.
+ * label and a light haptic tick. Reduced motion shows the state change without the animation. The bar is hidden while the keyboard is
+ * open (Profile name editor, Library/Store search) so it never takes screen space above the keyboard.
  */
 export function AppTabBar({ state, descriptors, navigation, metrics }: TabBarProps & { metrics: { height: number; paddingTop: number; paddingBottom: number } }) {
   const { colors, isDark } = useTheme();
   const haptics = useHaptics();
+  const keyboardVisible = useKeyboardVisible();
   const items = ROOT_TABS.map((name) => state.routes.findIndex((r) => r.name === name)).filter((i) => i >= 0);
+  if (keyboardVisible) return null;
   return (
     <View
       accessibilityRole="tablist"

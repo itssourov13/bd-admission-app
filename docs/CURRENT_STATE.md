@@ -1,3 +1,12 @@
+## 2026-12-07 — Profile UX remediation and v0.2.3 metadata
+
+- Audit follow-up (source-level; no device available). Confirmed from source: save-on-leave contradicted Cancel; no keyboard handling in the tab bar; photo removal was instant; the sheet faded while the report sheet slides; target-category save errors were swallowed; the Bengali font followed the app language only; the badge ring colour did not match the Profile gradient; `0.2.2 / 22` was already built.
+- Fixed: name editor discards on Cancel/Back/blur; tab bar hides while the keyboard is open; removal confirmation; slide-up sheet with header role; avatar dim while busy; ring colour from `gradients.profile[0]`; target save failure alert; script-aware name font; version 0.2.3 / 23; production `autoIncrement` removed.
+- Deferred or rejected: picker-interruption recovery (in-memory only, unreliable); Home avatar; 11 px captions; replacing `Alert.alert` (app-wide pattern); regenerating the local `android/` folder.
+- Verification (Node 22.23.1 / pnpm 11.10.0): full `pnpm test` **847 total / 846 passed / 0 failed / 1 skipped / 0 cancelled**; the only skip is the optional RU-V ASPECT staging dry-run because its external staging pack is absent. `pnpm typecheck`, full `pnpm lint` and `git diff --check` passed. Profile UX runtime/device verification is still pending.
+
+---
+
 ## 2026-12-06 — Profile upgrade and README showcase refresh
 
 - Profile identity now supports inline display-name editing in the header; the standalone Name card is removed. Existing trimming, 60-character limit, empty-name fallback and SQLite name persistence remain in place.

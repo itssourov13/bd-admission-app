@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ScrollView, TextInput, View } from "react-native";
+import { Alert, ScrollView, TextInput, View } from "react-native";
 import { useRouter } from "expo-router";
 import Constants from "expo-constants";
 import { LinearGradient } from "expo-linear-gradient";
@@ -13,6 +13,7 @@ import { useQuery } from "@/hooks/useQuery";
 import { href } from "@/features/navigation/links";
 import { ProfileAvatar } from "@/features/profile/ProfileAvatar";
 import { ProfilePhotoSheet } from "@/features/profile/ProfilePhotoSheet";
+import { prefersBengaliFamily } from "@/features/profile/nameScript";
 import { NAME_MAX_LENGTH, useProfileName } from "@/features/profile/useProfileName";
 import { useProfilePhoto } from "@/features/profile/useProfilePhoto";
 import { useLang, useNum, useT } from "@/i18n";
@@ -63,13 +64,18 @@ function ProfileContent({ profile, activity, reload }: { profile: ProfileRow; ac
     errorTitle: t("error.title"), picker: t("profile.photo.error.picker"), invalid: t("profile.photo.error.invalid"), save: t("profile.photo.error.save"), remove: t("profile.photo.error.remove")
   });
 
-  const save = (patch: Parameters<typeof updateProfile>[1]) => updateProfile(db, patch).then(reload, () => undefined);
+  const save = (patch: Parameters<typeof updateProfile>[1]) => updateProfile(db, patch).then(reload, () => Alert.alert(t("error.title"), t("error.saveFailed")));
   const target = profile.targetCategory;
   const savedName = profile.displayName;
   const hasActivity = activity.sessions > 0 || activity.bookmarks > 0;
   const targetText = target ? t("profile.targetLabel", { c: t(target === "medical" ? "tab.medical" : "tab.varsity") }) : t("profile.targetNone");
   const displayName = savedName || t("profile.guest");
+  // The name may be Bengali while the app is in English (or the reverse); Manrope/Fraunces have no Bengali glyphs, so the name follows its own script.
   const closeSheet = () => setSheetOpen(false);
+  const confirmRemovePhoto = () => Alert.alert(t("profile.photo.removeTitle"), t("profile.photo.removeBody"), [
+    { text: t("common.cancel"), style: "cancel" },
+    { text: t("profile.photo.remove"), style: "destructive", onPress: () => void photo.remove() }
+  ]);
 
   return (
     <Screen edges={["top"]}>
@@ -91,12 +97,12 @@ function ProfileContent({ profile, activity, reload }: { profile: ProfileRow; ac
                   placeholder={t("profile.namePlaceholder")}
                   placeholderTextColor={HERO.context}
                   accessibilityLabel={t("profile.name")}
-                  style={{ minHeight: 48, borderRadius: 14, borderWidth: 1, borderColor: nameState.failed ? HERO.error : HERO.secondary.border, backgroundColor: GLASS, paddingHorizontal: 12, color: HERO.title, fontSize: 18, fontFamily: lang === "bn" ? fonts.bengaliSemibold : fonts.bodySemibold }}
+                  style={{ minHeight: 48, borderRadius: 14, borderWidth: 1, borderColor: nameState.failed ? HERO.error : HERO.secondary.border, backgroundColor: GLASS, paddingHorizontal: 12, color: HERO.title, fontSize: 18, fontFamily: prefersBengaliFamily(lang, nameState.draft) ? fonts.bengaliSemibold : fonts.bodySemibold }}
                 />
               ) : (
                 <Tappable accessibilityLabel={`${t("profile.editName")}: ${displayName}`} onPress={nameState.start} pressedScale={0.98} hitSlop={6}>
                   <View className="flex-row items-center gap-2">
-                    <Txt font="display" weight="bold" className="text-white text-2xl leading-8 shrink" numberOfLines={2} style={{ color: HERO.title }}>{displayName}</Txt>
+                    <Txt font="display" weight="bold" className="text-white text-2xl leading-8 shrink" numberOfLines={2} style={{ color: HERO.title, ...(lang !== "bn" && prefersBengaliFamily(lang, displayName) ? { fontFamily: fonts.bengaliBold } : null) }}>{displayName}</Txt>
                     <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: GLASS, alignItems: "center", justifyContent: "center" }}>
                       <Ionicons name="pencil" size={14} color={HERO.title} />
                     </View>
@@ -205,7 +211,7 @@ function ProfileContent({ profile, activity, reload }: { profile: ProfileRow; ac
         hasPhoto={photo.photoUri !== null}
         onClose={closeSheet}
         onChoose={() => { closeSheet(); void photo.choose(); }}
-        onRemove={() => { closeSheet(); void photo.remove(); }}
+        onRemove={() => { closeSheet(); confirmRemovePhoto(); }}
       />
     </Screen>
   );
