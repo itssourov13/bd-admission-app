@@ -6,6 +6,8 @@
 **Scope:** The two owner-reported observations in `bd-admission-app-data/issues/screenshort/`
 **Implementation status:** No application code, native resources, assets, dependencies or runtime configuration were changed.
 
+> **Update 2026-12-13:** both items are implemented (ADR-080), pending owner device verification. The text below describes the state before that change.
+
 ## Executive summary
 
 | ID | Owner observation | Audit verdict | Classification |

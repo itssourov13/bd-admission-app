@@ -1,3 +1,16 @@
+## 2026-12-13 — Profile photo Save label and launch brand lockup (UI-003, BRAND-001)
+
+- [x] Verify the audit against source, installed dependencies and the generated Android project.
+- [x] Crop action label override + in-place save/remove confirmation.
+- [x] Splash lockup assets (light/dark) from the brand generator.
+- [x] `tests/launch-branding-photo-confirm.test.ts`; clean `expo prebuild -p android` in a temporary copy (override files and splash drawables present).
+- [ ] Owner, release APK: crop screen shows `Save` (English and Bengali device language); save, replace, remove, cancel; photo survives restart.
+- [ ] Owner, release APK: cold launch in light and dark (name not clipped by the launcher's splash mask/animation), first run into setup screen, returning launch into Home; an Android version below 12 if available.
+- [x] Full `pnpm test` (Node 22.23.1): **853 total / 846 passed / 6 failed / 1 skipped**; typecheck, lint and `git diff --check` pass.
+- [ ] Separate follow-up: The 6 failures also occur on a clean export of `46f6f50` against the same content repo, so they predate this change. They are in `brandAssets`, `ju-hstu-question-packs`, `ju-hstu-unverified-import`, `ru-retirement-migration` and `store-publisher` tests, which read the sibling content repo.
+
+---
+
 ## 2026-12-13 — Profile photo confirmation and launch branding audit
 
 - [x] Review both owner screenshots and trace their current Profile photo / Android splash source paths.

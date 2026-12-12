@@ -610,6 +610,18 @@ Context: static Metro-imported university/publisher logos increased the app bund
 
 Context: the removed `/institution/[id]` screen duplicated the university-scoped Varsity experience and could show a redundant destination after Store installation. Decision: opening an installed university collection navigates directly to `/(tabs)/varsity` with its stored institution id. The Varsity screen resolves that id to the parent identity group, preserving internal `-U` / `-V` variants, then consumes the parameter. The redundant intermediate route stays removed. Status: implemented; regression tests cover the destination and variant grouping, while physical UI navigation remains owner QA.
 
+## ADR-080 — Crop action reads Save; brand name is part of the splash artwork (2026-12-13)
+
+**Status:** Accepted; device verification pending.
+
+**Crop confirmation.** The tap on the cropper's action already saves, so the label is the defect. Override the library string `crop_image_menu_crop` with an app resource through a small config plugin, and confirm success in the Profile header. Rejected: a second in-app Save/preview step (two confirmations for one action), a custom cropper (new gesture surface to maintain), patching node_modules.
+
+**Launch branding.** Draw the name under the mark inside the splash image, within the 96 dp radius Android 12+ keeps visible. Works with the current Expo splash plugin on every Android version, adds no startup time. Rejected: Android `windowSplashScreenBrandingImage` (bottom of screen, API 31+, discouraged by the platform), showing SetupScreen on every launch or delaying the splash (slower returning launches).
+
+**Trade-offs:** the crop label follows device language; the splash name must be regenerated on rename and is smaller than a full-screen lockup would be; both couplings are covered by tests.
+
+---
+
 ## ADR-079 — Scoped Store asset checks with integrity-triggered full resolver rebuilds (2026-12-06)
 
 **Status:** Accepted; implementation and host regression tests complete.

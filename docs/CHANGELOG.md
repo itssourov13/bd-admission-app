@@ -1,3 +1,11 @@
+## 2026-12-13 — Profile photo Save label and launch brand lockup (UI-003, BRAND-001)
+
+- Profile photo: the crop editor's final action reads `Save`; the Profile header confirms a saved or removed photo.
+- Launch splash: brand name shown beneath the mark in light and dark.
+- New config plugin `plugins/withCropSaveLabel.js`; generator now needs the installed Fraunces font package. No new dependency, schema or version change.
+
+---
+
 ## 2026-12-13 — Agri GST added to the development Store
 
 - Added external varsity offer gst-agri / gst-agriculture: 7 annual QuestionPacks (2019–20 to 2025–26), 698 questions / 2,792 options.

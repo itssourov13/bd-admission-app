@@ -34,7 +34,7 @@ Palette anchors:
 |---|---|
 | assets/brand/app-icon.png | 1024×1024 launcher/store icon |
 | assets/brand/adaptive-icon.png | Transparent Android adaptive foreground |
-| assets/brand/splash-icon.png | Transparent splash mark |
+| assets/brand/splash-icon.png | Transparent splash lockup: mark + brand name (regenerate after a rename; name from `brand.config.json`) |
 | assets/brand/logo-mark.png | Bundled in-app logo mark |
 | assets/brand/brand-mark.svg | Editable vector master |
 

@@ -13,17 +13,31 @@ Variants (same shapes, different ink):
   mono  : one opaque colour                      -> Android 13+ themed (monochrome) icon layer
 
 Surfaces: launcher icon (white-led plate), Android adaptive foreground (inside the 66dp safe zone of the 108dp canvas), monochrome
-layer, light/dark splash mark, light/dark in-app mark, and the editable SVG masters. Requires Pillow only.
+layer, light/dark splash lockup (mark + brand name), light/dark in-app mark, and the editable SVG masters. Requires Pillow and
+the installed Fraunces font package.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont, PngImagePlugin
 
-OUT = Path(__file__).resolve().parents[2] / "assets" / "brand"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "assets" / "brand"
+WORDMARK = json.loads((ROOT / "brand.config.json").read_text(encoding="utf-8"))["name"]
+# Same display face as the name on the setup screen. Needs `pnpm install` once.
+WORDMARK_FONT = ROOT / "node_modules" / "@expo-google-fonts" / "fraunces" / "700Bold" / "Fraunces_700Bold.ttf"
+
+# Splash lockup geometry in dp. app.config.js shows the 1024 px image SPLASH_WIDTH_DP wide on a 288 dp canvas, and
+# Android 12+ clips that canvas to a circle of 192 dp diameter, so mark + name must stay inside a 96 dp radius.
+SPLASH_WIDTH_DP = 196  # keep equal to `imageWidth` in app.config.js
+LOCKUP_MARK_DP = 92  # larger side of the mark
+LOCKUP_GAP_DP = 15
+LOCKUP_TEXT_MAX_WIDTH_DP = 128
+LOCKUP_TEXT_MAX_SIZE_DP = 22
 SS = 4  # supersampling factor for anti-aliasing
 
 # Palette: brand.config.json anchors. Dark-variant inks are chosen for >= 4.5:1 on the dark surfaces #0E1722 / #162131.
@@ -32,8 +46,8 @@ D_PAGE_A, D_PAGE_B, D_GOLD = "#FFFFFF", "#5FD0AA", "#F6C65B"
 PLATE_TOP, PLATE_BOTTOM, ADAPTIVE_BG = "#FFFFFF", "#E9F0F7", "#F4F7FB"
 
 VARIANTS = {
-    "light": {"left": NAVY, "right": EMERALD, "spark": GOLD},
-    "dark": {"left": D_PAGE_A, "right": D_PAGE_B, "spark": D_GOLD},
+    "light": {"left": NAVY, "right": EMERALD, "spark": GOLD, "text": NAVY},
+    "dark": {"left": D_PAGE_A, "right": D_PAGE_B, "spark": D_GOLD, "text": D_PAGE_A},
     "mono": {"left": "#000000", "right": "#000000", "spark": "#000000"},
 }
 
@@ -153,6 +167,33 @@ def fit_scale(canvas: int, fraction: float) -> float:
     return canvas * fraction / max(BW, BH)
 
 
+def splash_lockup(variant: str, canvas: int = 1024) -> Image.Image:
+    """The mark with the brand name under it, centred as one block: the system splash has no text slot, so the name is artwork."""
+    px = canvas / SPLASH_WIDTH_DP * SS  # supersampled pixels per dp
+    big = canvas * SS
+    size = LOCKUP_TEXT_MAX_SIZE_DP * px
+    while True:
+        font = ImageFont.truetype(str(WORDMARK_FONT), round(size))
+        left, top, right, bottom = font.getbbox(WORDMARK)
+        if right - left <= LOCKUP_TEXT_MAX_WIDTH_DP * px:
+            break
+        size *= 0.97
+
+    scale = LOCKUP_MARK_DP * px / max(BW, BH)
+    mark_h, text_h, gap = BH * scale, bottom - top, LOCKUP_GAP_DP * px
+    y0 = (big - (mark_h + gap + text_h)) / 2
+
+    img = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    ink = VARIANTS[variant]
+    for name, segs in SHAPES.items():
+        pts = [((x - CX) * scale + big / 2, (y - BBOX[1]) * scale + y0) for x, y in flatten(segs)]
+        layer = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+        ImageDraw.Draw(layer).polygon(pts, fill=ink[name])
+        img = Image.alpha_composite(img, layer)
+    ImageDraw.Draw(img).text(((big - (right - left)) / 2 - left, y0 + mark_h + gap - top), WORDMARK, font=font, fill=ink["text"])
+    return img.resize((canvas, canvas), Image.LANCZOS)
+
+
 def _rgb(hex_: str) -> tuple[int, int, int]:
     return tuple(int(hex_[i:i + 2], 16) for i in (1, 3, 5))  # type: ignore[return-value]
 
@@ -229,15 +270,20 @@ def build(preview_path: Path | None) -> None:
     # Android adaptive foreground / monochrome: the 66dp safe zone is 61% of the 108dp canvas -> larger side <= 56%.
     made["adaptive-icon.png"] = draw_mark(1024, fit_scale(1024, 0.56), "light")
     made["adaptive-monochrome.png"] = draw_mark(1024, fit_scale(1024, 0.56), "mono")
-    # Splash marks (Android 12+ crops to a circle: stay inside the central ~60%).
-    made["splash-icon.png"] = draw_mark(1024, fit_scale(1024, 0.56), "light")
-    made["splash-icon-dark.png"] = draw_mark(1024, fit_scale(1024, 0.56), "dark")
+    # Splash lockup (mark + name) per theme.
+    made["splash-icon.png"] = splash_lockup("light")
+    made["splash-icon-dark.png"] = splash_lockup("dark")
     # In-app marks: tight, 512 px, one per theme. Used at ~28-68 px, so they carry only large shapes.
     made["logo-mark.png"] = draw_mark(512, fit_scale(512, 0.92), "light")
     made["logo-mark-dark.png"] = draw_mark(512, fit_scale(512, 0.92), "dark")
 
     for name, im in made.items():
-        im.save(OUT / name, optimize=True)
+        info = None
+        if name.startswith("splash-icon"):
+            # Lets the test suite detect a rename in brand.config.json that was not followed by regenerating the assets.
+            info = PngImagePlugin.PngInfo()
+            info.add_text("wordmark", WORDMARK)
+        im.save(OUT / name, optimize=True, pnginfo=info)
     (OUT / "brand-mark.svg").write_text(svg("light", "BD Admission brand mark"), encoding="utf-8")
     (OUT / "brand-mark-dark.svg").write_text(svg("dark", "BD Admission brand mark (dark surfaces)"), encoding="utf-8")
     if preview_path:

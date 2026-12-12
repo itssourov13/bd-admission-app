@@ -61,7 +61,8 @@ function ProfileContent({ profile, activity, reload }: { profile: ProfileRow; ac
 
   const nameState = useProfileName(db, profile.displayName, reload, { errorTitle: t("error.title"), errorBody: t("error.saveFailed"), saved: t("profile.nameSaved") });
   const photo = useProfilePhoto(db, profile.photoPath, reload, {
-    errorTitle: t("error.title"), picker: t("profile.photo.error.picker"), invalid: t("profile.photo.error.invalid"), save: t("profile.photo.error.save"), remove: t("profile.photo.error.remove")
+    errorTitle: t("error.title"), picker: t("profile.photo.error.picker"), invalid: t("profile.photo.error.invalid"), save: t("profile.photo.error.save"), remove: t("profile.photo.error.remove"),
+    saved: t("profile.photo.saved"), removed: t("profile.photo.removed")
   });
 
   const save = (patch: Parameters<typeof updateProfile>[1]) => updateProfile(db, patch).then(reload, () => Alert.alert(t("error.title"), t("error.saveFailed")));
@@ -131,9 +132,12 @@ function ProfileContent({ profile, activity, reload }: { profile: ProfileRow; ac
             </View>
           ) : null}
 
+          {/* A finished photo change is confirmed in place of the device badge, so the header does not jump. */}
           <View className="flex-row items-center gap-1.5 mt-4">
-            <Ionicons name="phone-portrait-outline" size={14} color={HERO.context} />
-            <Txt weight="medium" className="text-white text-xs flex-1" style={{ color: HERO.context }}>{t("profile.deviceBadge")}</Txt>
+            <Ionicons name={photo.notice ? "checkmark-circle" : "phone-portrait-outline"} size={14} color={photo.notice ? HERO.title : HERO.context} />
+            <Txt weight={photo.notice ? "semibold" : "medium"} className="text-white text-xs flex-1" style={{ color: photo.notice ? HERO.title : HERO.context }}>
+              {t(photo.notice === "saved" ? "profile.photo.saved" : photo.notice === "removed" ? "profile.photo.removed" : "profile.deviceBadge")}
+            </Txt>
           </View>
           {hasActivity ? (
             <View className="flex-row gap-2.5 mt-4">

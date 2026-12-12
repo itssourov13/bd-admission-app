@@ -40,6 +40,8 @@ module.exports = {
     "expo-font",
     // Profile photo: gallery only. Camera and microphone are explicitly disabled (blocked on Android, no usage strings on iOS).
     ["expo-image-picker", { cameraPermission: false, microphonePermission: false }],
+    // UI-003: the native cropper's confirm action reads "Save", because that tap is what saves the profile photo.
+    "./plugins/withCropSaveLabel",
     ["expo-localization", { supportedLocales: { android: ["bn", "en"], ios: ["bn", "en"] } }],
     ["expo-splash-screen", { image: "./assets/brand/splash-icon.png", imageWidth: 196, backgroundColor: brand.colors.body, dark: { image: "./assets/brand/splash-icon-dark.png", backgroundColor: "#0E1722" } }]
   ],

@@ -1,3 +1,14 @@
+## Handoff — Crop `Save` label and launch brand lockup — 2026-12-13
+
+- Branch `feat/runtime-benchmark-issue-fixes`, on top of `46f6f50`. Local commit only; no push, EAS or APK build. Version unchanged (0.2.3 / 23); bump all three places before the next release if wanted.
+- Design: ADR-080. The audit's two constraints (no label option in the ImagePicker plugin, no text slot in the splash API) are real but have supported ways around them: Android app-resource override, and the name drawn inside the splash icon.
+- `android/` is gitignored and the local copy is stale; EAS prebuilds from `app.config.js`, so the plugin and new images apply there. A local Gradle build needs `expo prebuild --clean` first.
+- Not verified: no Android SDK build or device on this host, so resource merging and on-device appearance are unconfirmed. Device checklist is in TASK_STATE.
+- RUNTIME-004 untouched and still open.
+- Full `pnpm test` (Node 22.23.1): **853 total / 846 passed / 6 failed / 1 skipped**; typecheck, lint and `git diff --check` pass. The 6 failures also occur on a clean export of `46f6f50` against the same content repo, so they predate this change. They are in `brandAssets`, `ju-hstu-question-packs`, `ju-hstu-unverified-import`, `ru-retirement-migration` and `store-publisher` tests, which read the sibling content repo.
+
+---
+
 ## Handoff — Profile photo confirmation and Android launch branding audit — 2026-12-13
 
 Read-only audit: `docs/audits/PROFILE_PHOTO_AND_ANDROID_SPLASH_AUDIT_2026-12-13.md`. Baseline `51e3061` on `feat/runtime-benchmark-issue-fixes`.

@@ -420,6 +420,8 @@ export const translations = {
   "profile.version": { bn: "সংস্করণ {v}", en: "Version {v}" },
   "profile.nameSaved": { bn: "নাম সংরক্ষিত হয়েছে", en: "Name saved" },
   "profile.editName": { bn: "নাম সম্পাদনা করুন", en: "Edit name" },
+  "profile.photo.saved": { bn: "প্রোফাইল ছবি সংরক্ষিত হয়েছে", en: "Profile photo saved" },
+  "profile.photo.removed": { bn: "প্রোফাইল ছবি সরানো হয়েছে", en: "Profile photo removed" },
   "profile.photo.edit": { bn: "প্রোফাইল ছবি পরিবর্তন করুন", en: "Change profile photo" },
   "profile.photo.title": { bn: "প্রোফাইল ছবি", en: "Profile photo" },
   "profile.photo.add": { bn: "গ্যালারি থেকে ছবি বাছুন", en: "Choose from gallery" },

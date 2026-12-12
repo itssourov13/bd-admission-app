@@ -305,6 +305,8 @@ The source mobile project uses Expo SDK 57, React Native 0.86, NativeWind and a 
 
 The app name, slug, app scheme, application ID, taglines and palette are centralized in brand.config.json. app.config.js uses that file to define Expo identity, launcher icon, Android adaptive icon and splash image. src/brand.ts, src/theme.ts and tailwind.config.js read the same brand configuration.
 
+The splash image is a mark + brand-name lockup sized for Android 12+'s 192 dp circle (ADR-080). `plugins/withCropSaveLabel.js` is the one local config plugin: it renames the native photo cropper's confirm action to Save.
+
 The current identity is provisional and can be renamed by editing brand.config.json. Local brand assets live in assets/brand: app-icon.png, adaptive-icon.png, splash-icon.png, logo-mark.png and brand-mark.svg.
 
 All reusable code needed for the prepared foundation is stored inside this repository. Runtime source files, package configuration and build configuration do not require the original source checkout. docs/REUSE_INVENTORY.md is provenance documentation only.
