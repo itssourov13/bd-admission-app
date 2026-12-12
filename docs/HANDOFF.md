@@ -1,3 +1,13 @@
+## Handoff — Agri GST external Store content — 2026-12-13
+
+The content repo has published gst-agri@1 in signed Neon development catalogue v4. It contains seven separate annual packs (2019–20 to 2025–26), 698 questions / 2,792 options, under identity gst-agriculture / GST-AGRI. Brand registry v2 carries the official standalone ACAS logo. Catalogue v4 has 11 offers and 968 current content objects; content-side deep reconciliation is clean.
+
+The app repo intentionally contains no copy of these packs. Store remains the delivery path; SQLite is populated only when the user installs the offer. No app implementation, schema, dependency, seed, release metadata or APK changed for this publication. The source explanations are AI-written and were not all independently re-verified; see bd-admission-content/provenance/gst-agri/README.md.
+
+Remaining owner check: refresh the development Store on a device, install Agri GST, restart, enable airplane mode, and check Browse/Practice. The last verified app release metadata remains v0.2.3 / Android versionCode 23.
+
+---
+
 ## Handoff — Profile UX remediation and v0.2.3 metadata — 2026-12-07
 
 - Branch `feat/runtime-benchmark-issue-fixes`; commit `68bf1bf` (`feat(profile): polish profile editing and release metadata`) on top of `149fd1c`. Local commit only; not pushed. No EAS/APK build or release started.

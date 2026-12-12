@@ -1,3 +1,10 @@
+## 2026-12-13 — Agri GST added to the development Store
+
+- Added external varsity offer gst-agri / gst-agriculture: 7 annual QuestionPacks (2019–20 to 2025–26), 698 questions / 2,792 options.
+- Published in signed Neon development catalogue v4. Brand registry v2 includes the official standalone ACAS mark.
+- Content remains in bd-admission-content; no app bundle, SQLite seed, runtime code, dependency or app-version change.
+- Physical-device Store refresh/install and offline Browse/Practice QA remain pending.
+
 ## 2026-12-07 — v0.2.3 Android preview installed and owner-checked
 
 - EAS Android preview build `7a1a0ea2-9932-4321-8081-bd238d1dd148` finished successfully for app version 0.2.3 / Android versionCode 23. The owner installed the APK and performed a device smoke check.

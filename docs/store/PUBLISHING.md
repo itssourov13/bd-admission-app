@@ -10,13 +10,13 @@ Any static HTTPS host can serve it (Neon Object Storage, S3, Cloudflare R2, a CD
 ```
 
 ## Scope: `<CONTENT_ROOT>/data/store/collections.json`
-- University offers select packs from `<CONTENT_ROOT>/data/question-packs` by **file-name prefix** (`ju-`, `cu-`, `du-`, `hstu-` excluding `hstu-unverified-`, and `hstu-unverified-` as its own offer).
-- Retired Rajshahi `ru-` question packs are **excluded** (replaced by the ASPECT RU-V book offer). Every other pack file must belong to exactly one offer, otherwise `store:build` fails ("not assigned to any offer").
+- University offers select packs from `<CONTENT_ROOT>/data/question-packs` by **file-name prefix**: `ju-`, `ru-sci-`, `cu-`, `gst-agri-`, `du-`, `hstu- (excluding hstu-unverified-)`, `hstu-unverified-`.
+- Only retired Rajshahi `ru-c-` and `ru-vq-` prefixes are excluded; curated `ru-sci-*` packs remain a separate RU university offer. Every other pack file must belong to exactly one offer, otherwise `store:build` fails ("not assigned to any offer").
 - `aspect-ru-verified-sets` is a `publisher_book` delivered as a **LibraryPack JSON** (`<CONTENT_ROOT>/data/library-packs/ruv-aspect-library-pack.json`), installed on the device with the existing `installLibraryPack`. No Format-2 ZIP exists for it; see ADR-056.
 - `medical` and `engineering` are `coming_soon` catalogue entries (no content).
 - Figures are discovered from each pack's asset references and published as separate content-addressed objects.
 
-Current verified scope (2026-12-03): 136 question packs / 11,046 questions in 5 university offers + the RU-V LibraryPack (1,828 questions, 17 figures). The older plan figure "182 packs / 15,295 questions" included the retired `ru-` packs (46 packs) and is superseded.
+Current published scope (catalogue v4, 2026-12-13): 189 university QuestionPacks / 15,993 questions across 7 varsity offers, plus the separate ASPECT RU-V LibraryPack and ASPECT Master QB publisher-book offers. The gst-agri addition contributes 7 packs / 698 questions. The development catalogue contains 11 offers / 968 current content objects; details and provenance are maintained in `bd-admission-content/docs/PUBLISHING.md`.
 
 ## Commands (Node 22.23.1: `export PATH=$HOME/.nvm/versions/node/v22.23.1/bin:$PATH`)
 ```bash

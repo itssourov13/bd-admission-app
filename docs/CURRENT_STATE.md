@@ -1,3 +1,13 @@
+## 2026-12-13 — Agri GST external Store collection
+
+- The content repository added and published the separate gst-agri varsity offer: 7 annual packs (2019–20 to 2025–26), 698 questions / 2,792 options. It is identified as gst-agriculture / GST-AGRI, with the official standalone ACAS logo in brand registry v2.
+- Available in the Neon development Store catalogue v4 (11 offers / 968 current content objects). Content remains external in bd-admission-content; the app bundle and SQLite seed were not changed.
+- Imported answer/content records retain their verified status. Source explanations were AI-written and were not all independently re-verified; see bd-admission-content/provenance/gst-agri/README.md.
+- Content-side verification: 7/7 pack validators clean, CLI tests 23/23, signed catalogue verified and published; deep reconciliation reported zero discrepancies. No app implementation or schema change was required.
+- Owner/device follow-up: refresh Store, install Agri GST, restart, then verify Browse and Practice in airplane mode. No app APK/build QA is implied by this content publication.
+
+---
+
 ## 2026-12-07 — Profile UX remediation and v0.2.3 metadata
 
 - Audit follow-up (source-level; no device available). Confirmed from source: save-on-leave contradicted Cancel; no keyboard handling in the tab bar; photo removal was instant; the sheet faded while the report sheet slides; target-category save errors were swallowed; the Bengali font followed the app language only; the badge ring colour did not match the Profile gradient; `0.2.2 / 22` was already built.

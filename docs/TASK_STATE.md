@@ -1,3 +1,13 @@
+## 2026-12-13 — Agri GST Store content handoff
+
+- [x] Add and publish the external gst-agri offer (7 packs / 698 questions) in Neon development catalogue v4.
+- [x] Register brand registry v2 with the official standalone ACAS logo.
+- [x] Verify signed catalogue, 968 current objects, and deep reconciliation (zero discrepancies) in the content repository.
+- [x] Record external-content boundary; app code, app bundle and SQLite seed remain unchanged.
+- [ ] Owner device: refresh Store, install Agri GST, restart, and verify offline Browse/Practice.
+
+---
+
 ## 2026-12-07 — Profile UX remediation and pre-APK readiness
 
 - [x] Re-evaluate the pre-APK audit against the source; fix confirmed items, defer/reject the rest (see CURRENT_STATE).
