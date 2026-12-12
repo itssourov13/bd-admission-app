@@ -1,3 +1,13 @@
+## 2026-12-13 — Profile photo confirmation and Android splash branding audit
+
+- Read-only audit of the two supplied screenshots is recorded in `docs/audits/PROFILE_PHOTO_AND_ANDROID_SPLASH_AUDIT_2026-12-13.md`.
+- UI-003: the native crop editor shows `CROP`, but this is the crop confirmation, not a missing app-side persistence step. The app automatically normalizes the returned image and commits it to app-private storage + SQLite; successful persistence/replacement and failure rollback are covered by existing tests. The remaining concern is action-label clarity.
+- BRAND-001: normal returning cold launches use the Android native icon/background splash; the `BD Admission` app label is already configured, and the in-app SetupScreen already includes the brand name/tagline but is normally skipped for returning users. Android/Expo splash constraints and non-prescriptive options are documented in the audit.
+- Focused checks: `tests/profile-photo.test.ts` + `tests/startupUiPolicy.test.ts` = **25/25 passed** on Node 22.23.1 / pnpm 11.10.0. No implementation, build or physical-device test was performed; ADB was unavailable.
+- RUNTIME-004 (active Store-download responsiveness) is outside this audit and unchanged.
+
+---
+
 ## 2026-12-13 — Agri GST external Store collection
 
 - The content repository added and published the separate gst-agri varsity offer: 7 annual packs (2019–20 to 2025–26), 698 questions / 2,792 options. It is identified as gst-agriculture / GST-AGRI, with the official standalone ACAS logo in brand registry v2.

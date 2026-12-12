@@ -1,3 +1,16 @@
+## 2026-12-13 — Profile photo confirmation and launch branding audit
+
+- [x] Review both owner screenshots and trace their current Profile photo / Android splash source paths.
+- [x] Reconcile UI-003: visible `CROP` label confirmed; missing functional save step not confirmed because the crop result is automatically committed to private storage and SQLite.
+- [x] Record BRAND-001: ordinary returning launches show the native icon-only splash; `BD Admission` app label exists, and the branded SetupScreen is intentionally not shown on the normal returning path.
+- [x] Cross-check official Android and Expo SDK 57 platform guidance; document possible directions without prescribing an implementation.
+- [x] Focused existing tests: 25/25 passed on Node 22.23.1 / pnpm 11.10.0.
+- [ ] Implementation owner to independently choose and complete the desired UX/branding treatment.
+- [ ] Owner to verify the resulting release APK on a physical Android device, including crop/cancel/save persistence and launch-to-Home visual transition.
+- [x] Audit and handoff documentation recorded; no app source, asset, configuration or dependency changes.
+
+---
+
 ## 2026-12-13 — Agri GST Store content handoff
 
 - [x] Add and publish the external gst-agri offer (7 packs / 698 questions) in Neon development catalogue v4.

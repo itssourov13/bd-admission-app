@@ -1,3 +1,15 @@
+## Handoff — Profile photo confirmation and Android launch branding audit — 2026-12-13
+
+Read-only audit: `docs/audits/PROFILE_PHOTO_AND_ANDROID_SPLASH_AUDIT_2026-12-13.md`. Baseline `51e3061` on `feat/runtime-benchmark-issue-fixes`.
+
+- UI-003: screenshot confirms native crop screen's `CROP` action and no explicit `Save` label. Pressing it returns the cropped asset; app code automatically normalizes and commits it to app-private storage and SQLite. The picker-cancel branch returns without committing; existing tests cover durable success, replacement, rollback, reconciliation and privacy. Treat the remaining issue as UX clarity unless device testing finds a real persistence defect.
+- BRAND-001: screenshot confirms icon-only Android native splash. Android app label `BD Admission` already exists. Normal returning launches deliberately skip the branded React Native SetupScreen; first-run/failure/slow-returning UI includes the brand name and tagline. Native Android / Expo SDK 57 splash constraints are in the audit.
+- Possible recommendations are intentionally non-prescriptive. The implementer should choose the best platform-consistent solution rather than treating any one option as mandatory.
+- Focused tests: 25/25 passed (20 profile-photo, 5 startup-policy). No app code changed. `adb` unavailable; no APK build or physical-device verification performed.
+- RUNTIME-004 (active-download app responsiveness) was not part of this audit and remains untouched.
+
+---
+
 ## Handoff — Agri GST external Store content — 2026-12-13
 
 The content repo has published gst-agri@1 in signed Neon development catalogue v4. It contains seven separate annual packs (2019–20 to 2025–26), 698 questions / 2,792 options, under identity gst-agriculture / GST-AGRI. Brand registry v2 carries the official standalone ACAS logo. Catalogue v4 has 11 offers and 968 current content objects; content-side deep reconciliation is clean.
